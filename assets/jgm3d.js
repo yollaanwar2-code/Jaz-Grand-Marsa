@@ -233,7 +233,9 @@ function build(){
    flat(ellShape(px,pz,3.4,2.6),shelf,.125,A);const dx=e[0]-px,dz=e[1]-pz,r=Math.atan2(dx,dz),tx=Math.cos(r),tz=-Math.sin(r);
    [-1.15,0,1.15].forEach(o=>FUR.lou.push([px+tx*o,0,pz+tz*o,r]))})}
  // dense umbrellas + loungers on the deck, as drawn
- for(let x=-90;x<16;x+=3.3)for(let z=-30;z<24;z+=3.3){const xx=x+(Math.round(z/3.3)%2?1.65:0);if(inAny(xx,z,DECK,-1.6)&&!inAny(xx,z,WATER,2.2)&&!inAny(xx,z,ISLE,1.8))umbrella(xx,z,A,rnd()*6)}
+ // one spaced row along the water's edge, as in Studio Five's renders (not a full grid)
+ {const pts=[];for(let x=-90;x<16;x+=1)for(let z=-30;z<24;z+=1){if(inAny(x,z,DECK,-1.6)&&!inAny(x,z,WATER,2.6)&&inAny(x,z,WATER,4.2)&&!inAny(x,z,ISLE,2))pts.push([x,z])}
+  const kept=[];for(const q of pts)if(kept.every(k=>Math.hypot(k[0]-q[0],k[1]-q[1])>7.5))kept.push(q);kept.forEach(q=>umbrella(q[0],q[1],A,rnd()*6))}
  // 03 kids' water games: splash pad on its own paved circle, sun-lounger sets either side
  flat(ellShape(-4,-33.6,8,8),MAT.paveLight,.07,A);
  {const c=cnv(512,512),x=c.getContext('2d');x.fillStyle='#3d8fb8';x.fillRect(0,0,512,512);const cols=['#5fb6d9','#f2c14e','#7bc24b','#ef7b45','#2f6f99'];for(let i=0;i<9;i++){x.strokeStyle=cols[i%5];x.lineWidth=26;x.beginPath();x.arc(256,256,20+i*26,i,i+2.5);x.stroke()}
@@ -487,6 +489,7 @@ window.J3D={
  attach(el){if(!R)init();box=el;el.appendChild(R.domElement);if(!ptLbl){ptLbl=document.createElement('div');ptLbl.style.cssText='position:absolute;right:28px;top:168px;background:rgba(28,84,37,.88);color:#fff;font:600 12px/1 system-ui,sans-serif;padding:7px 10px;border-radius:4px;z-index:3;display:none;cursor:pointer';ptLbl.title='Click to switch the photo-real render on or off';ptLbl.onclick=()=>{ptOn=!ptOn;ptActive=false;ptLbl.textContent=ptOn?'Photo-real render: on':'Photo-real render: off'}}el.appendChild(ptLbl)},
  hero(){hero=true;mode='a';if(sun)shadowFor(1)},
  go(i){const first=stop<0||hero;hero=false;stop=i;flyTo(i,first)},
+ view(p,t){hero=false;stop=1;yaw=0;pitch=0;zoom=1;shadowFor(1);cam.p.set(...p);cam.t.set(...t);anim=null},
  mode(m){mode=m},
  split(x){split=x}
 };

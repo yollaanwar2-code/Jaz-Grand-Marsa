@@ -4,5 +4,5 @@
 <script>
 const q=new URLSearchParams(location.search);
 J3D.attach(document.getElementById('v'));J3D.mode(q.get('m')||'a');
-if(q.get('hero'))J3D.hero();else J3D.go(+(q.get('s')||0));
+if(q.get('hero'))J3D.hero();else if(q.get('p'))J3D.view(q.get('p').split(',').map(Number),q.get('t').split(',').map(Number));else J3D.go(+(q.get('s')||0));
 </script></body></html>
