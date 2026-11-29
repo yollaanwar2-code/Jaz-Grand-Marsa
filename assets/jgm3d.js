@@ -214,8 +214,10 @@ function build(){
  const depthCols=['#cdeef1','#9edbe3','#79cad8','#5ab8cc'];WATER.forEach(e=>depthCols.forEach((col,k)=>{const rx=e[2]-k*2.6,rz=e[3]-k*2.6;if(rx>1&&rz>1)flat(ellShape(e[0],e[1],rx,rz),M({map:MAT.mosaic,color:col,roughness:.4}),.102+k*.002,A)}));
  WATER.forEach(e=>flat(ellShape(e[0],e[1],e[2],e[3]),MAT.water,.14,A));
  ISLE.forEach(e=>{flat(ellShape(e[0],e[1],e[2]+.6,e[3]+.6),coping,.15,A);flat(ellShape(e[0],e[1],e[2],e[3]),lawn,.16,A);for(let i=0;i<6;i++)VEG.bushA.push([e[0]+(rnd()-.5)*e[2],.1,e[1]+(rnd()-.5)*e[3],rnd()*6,.8+rnd()*.5])});
- {const dx=-9,dz=12,L=Math.hypot(dx,dz),ry=Math.atan2(-dz,dx);const b=mesh(new T.BoxGeometry(L,.35,2.4),MAT.deck,-36.5,.35,-5,A);b.rotation.y=ry;
-  [-1.15,1.15].forEach(o=>{const ox=Math.sin(ry)*o,oz=Math.cos(ry)*o;const rl=mesh(new T.BoxGeometry(L,.05,.05),MAT.steel,-36.5+ox,1.4,-5+oz,A);rl.rotation.y=ry;for(let i=0;i<7;i++){const t=(i/6-.5)*L;mesh(new T.CylinderGeometry(.025,.025,1,6),MAT.steel,-36.5+Math.cos(ry)*t+ox,.95,-5-Math.sin(ry)*t+oz,A)}})}
+ {// stone footbridge from the north deck to the island across the waist between the lobes (Studio Five)
+  const x0=-35,z0=-6,x1=-39.3,z1=-13.6,dx=x1-x0,dz=z1-z0,L=Math.hypot(dx,dz)+.6,ry=Math.atan2(-dz,dx),cx=(x0+x1)/2,cz=(z0+z1)/2;
+  const b=mesh(new T.BoxGeometry(L,.32,3),MAT.paveLight,cx,.3,cz,A);b.rotation.y=ry;
+  [-1.38,1.38].forEach(o=>{const ox=Math.sin(ry)*o,oz=Math.cos(ry)*o;const pa=mesh(new T.BoxGeometry(L,.55,.24),MAT.sandst,cx+ox,.73,cz+oz,A);pa.rotation.y=ry;const cp=mesh(new T.BoxGeometry(L+.04,.06,.32),MAT.paveLight,cx+ox,1.03,cz+oz,A);cp.rotation.y=ry})}
  // 02 kids' pool
  flat(ellShape(1,-12.4,5.8,5.8),coping,.15,A);flat(ellShape(1,-12.4,5,5),M({map:MAT.mosaic,color:'#d5f3f5'}),.155,A);flat(ellShape(1,-12.4,5,5),MAT.water,.2,A);
  mesh(new T.CylinderGeometry(5.4,5.4,.3,48,1,true),coping,1,.15,-12.4,A);
