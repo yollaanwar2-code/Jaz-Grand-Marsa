@@ -1,0 +1,51 @@
+{
+  "name": "Sea-view guest room (example, 4.2 x 7.5 m)",
+  "style": "coastal-modern",
+  "resolution": [1280, 720],
+  "fps": 24,
+  "seconds": 10,
+  "lens": 18,
+  "sun_elevation": 30,
+  "sun_azimuth": 160,
+  "sea": {"y": 12},
+  "rooms": [
+    {
+      "name": "GuestRoom",
+      "origin": [0, 0],
+      "size": [4.2, 5.5],
+      "height": 3.0,
+      "openings": [
+        {"wall": "N", "kind": "window", "offset": 2.1, "width": 3.6, "sill": 0.05, "height": 2.6},
+        {"wall": "S", "kind": "open", "offset": 3.2, "width": 1.0, "height": 2.4}
+      ],
+      "furniture": [
+        {"type": "bed_king", "pos": [2.1, 2.2], "rot": 180, "name": "Bed"},
+        {"type": "nightstand", "pos": [0.7, 1.15]},
+        {"type": "nightstand", "pos": [3.5, 1.15]},
+        {"type": "pendant", "pos": [0.7, 1.15], "z": 1.4},
+        {"type": "pendant", "pos": [3.5, 1.15], "z": 1.4},
+        {"type": "rug", "pos": [2.1, 3.2]},
+        {"type": "armchair", "pos": [0.8, 4.6], "rot": 210},
+        {"type": "plant", "pos": [3.7, 5.0]},
+        {"type": "desk", "pos": [3.7, 3.6], "rot": 90}
+      ]
+    },
+    {
+      "name": "Bath",
+      "origin": [0, -2.0],
+      "size": [4.2, 2.0],
+      "height": 3.0,
+      "omit_walls": ["N"],
+      "furniture": [
+        {"type": "vanity", "pos": [1.1, 0.3], "rot": 180},
+        {"type": "shower", "pos": [3.4, 0.9]}
+      ]
+    }
+  ],
+  "path": [
+    {"label": "entry", "pos": [3.2, -1.2, 1.6], "look": [2.4, 3.0, 1.2]},
+    {"label": "bed", "pos": [0.5, 4.4, 1.6], "look": [2.6, 1.4, 0.7], "hold": 1},
+    {"label": "sea-view", "pos": [2.1, 3.9, 1.6], "look": [2.1, 12.0, 0.9], "hold": 1.5},
+    {"label": "room-back", "pos": [3.8, 5.0, 1.7], "look": [1.4, 0.8, 0.8]}
+  ]
+}
