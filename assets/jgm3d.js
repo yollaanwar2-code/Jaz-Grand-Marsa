@@ -387,6 +387,16 @@ function room(){const o=ROOM,W=4,H=2.9,Z0=-6.4,ZW=4.9,ZB=7.0;
  sh(new T.SphereGeometry(.1,16,12),M({color:'#faf7f1'}),1.0,.82,6.0);
  chair(.4,6.0,Math.PI/2);chair(1.6,6.0,-Math.PI/2);
  [-1.98,1.98].forEach(x=>sh(new T.SphereGeometry(.12,16,8,0,Math.PI*2,0,Math.PI/2),M({color:'#fff6e6',emissive:'#ffd69a',emissiveIntensity:.8}),x,1.85,5.9));
+ {const gc=cnv(256,32),gx=gc.getContext('2d');gx.fillStyle='#f4f1ea';gx.fillRect(0,0,256,32);gx.fillStyle='#2a2a2a';for(let i=0;i<3;i++)gx.fillRect(6,5+i*8,244,4);const gm=M({map:tex(gc),roughness:.5});
+  const rc=cnv(128,128),rx=rc.getContext('2d');rx.fillStyle='#f4f1ea';rx.fillRect(0,0,128,128);rx.fillStyle='#3a3a3a';for(let i=0;i<11;i++)rx.fillRect(8,10+i*10,112,4);const rm=M({map:tex(rc),roughness:.5});
+  sh(new T.BoxGeometry(W,.42,.62),ceil,0,H-.21,.37);sh(new T.BoxGeometry(1.3,.14,.02),gm,-.85,H-.2,.69);sh(new T.BoxGeometry(.62,.02,.42),rm,-.85,H-.43,.37);
+  sh(new T.BoxGeometry(1.1,.02,.12),gm,-.85,H-.005,-1.3);
+  sh(new T.BoxGeometry(.02,.13,.09),M({color:'#f7f5f0',roughness:.4}),-W/2+.012,1.4,.95);sh(new T.BoxGeometry(.012,.05,.05),M({color:'#20262b',emissive:'#7fd18c',emissiveIntensity:.5}),-W/2+.026,1.42,.95);
+  [[0,2.6],[.6,-1.6]].forEach(q=>sh(new T.CylinderGeometry(.07,.08,.035,20),M({color:'#fbfaf7',roughness:.4}),q[0],H-.018,q[1]))}
+ {const dl=M({color:'#fffaf0',emissive:'#ffe2b0',emissiveIntensity:1.4}),pl=M({color:'#f4f2ee',roughness:.4}),dk=M({color:'#2a2a2a'});
+  [[-1.2,1.2],[1.2,1.2],[-1.2,3.4],[1.2,3.4],[-1.2,-1.6],[1.2,-1.6],[.9,-4.6]].forEach(q=>{sh(new T.CylinderGeometry(.06,.06,.012,16),dl,q[0],H-.006,q[1]);sh(new T.TorusGeometry(.068,.01,6,20).rotateX(Math.PI/2),pl,q[0],H-.008,q[1])});
+  sh(new T.BoxGeometry(.012,.09,.16),pl,-W/2+.008,1.2,.6);[[-.04],[.04]].forEach(d=>sh(new T.BoxGeometry(.008,.05,.03),dk,-W/2+.016,1.2,.6+d[0]));
+  [[W/2-.008,.95,2.2],[W/2-.008,.95,3.0],[-W/2+.008,.55,3.6],[-W/2+.008,.55,1.4]].forEach(q=>{sh(new T.BoxGeometry(.012,.09,.09),pl,q[0],q[1],q[2]);sh(new T.CylinderGeometry(.022,.022,.014,12).rotateZ(Math.PI/2),dk,q[0]-Math.sign(q[0])*.004,q[1],q[2])})}
  // view out to the pool
  flat(rectShape(o.x-70,o.z+7.2,o.x+70,o.z+97),MAT.lawn,.01,A);flat(rectShape(o.x-30,o.z+8,o.x+30,o.z+13),MAT.deck,.02,A);
  flat(rectShape(o.x-28.6,o.z+12.6,o.x+28.6,o.z+35.4),MAT.paveLight,.025,A);flat(rectShape(o.x-28,o.z+13,o.x+28,o.z+35),M({map:MAT.mosaic,color:'#8fd3dc'}),.03,A);flat(rectShape(o.x-28,o.z+13,o.x+28,o.z+35),MAT.water,.06,A);
