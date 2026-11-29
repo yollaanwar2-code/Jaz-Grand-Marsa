@@ -61,7 +61,7 @@ function makeMaterials(){
   MAT.sea=new T.MeshPhysicalMaterial({map:t,roughness:.08,metalness:0,normalMap:MAT.seaN,normalScale:new T.Vector2(.6,.6),clearcoat:.6,envMapIntensity:1.1})}
  {const N=256,H=fbm(N,5,8);const c=paint(H,N,['#e6ddcf','#ece4d7','#f1eadf'],v=>(v-.2)*1.5);MAT.plaster=M({map:tex(c,[1/3,1/3]),roughness:.9});MAT.plasterC=c}
  MAT.glass=new T.MeshStandardMaterial({color:'#cfe3ea',roughness:.04,metalness:.7,transparent:true,opacity:.22,envMapIntensity:1.4,depthWrite:false});
- MAT.white=M({color:'#f3f0ea',roughness:.6});MAT.terra=M({color:'#c8733c',roughness:.85});MAT.tile=M({color:'#8e3f26',roughness:.75});MAT.sandst=M({color:'#d9b27a',roughness:.8});MAT.iron=M({color:'#3a2a22',roughness:.6,metalness:.3});MAT.timber=M({color:'#7a5536',roughness:.7});MAT.steel=M({color:'#b9bcbf',metalness:.9,roughness:.25});MAT.dark=M({color:'#2a2a2a',roughness:.5});
+ MAT.white=M({color:'#f3f0ea',roughness:.6});MAT.terra=M({color:'#ca703a',roughness:.85});MAT.tile=M({color:'#93391f',roughness:.75});MAT.sandst=M({color:'#e2bb80',roughness:.8});MAT.iron=M({color:'#3a2a22',roughness:.6,metalness:.3});MAT.timber=M({color:'#7a5536',roughness:.7});MAT.steel=M({color:'#b9bcbf',metalness:.9,roughness:.25});MAT.dark=M({color:'#2a2a2a',roughness:.5});
  MAT.gravel=(()=>{const N=256,H=fbm(N,4,32);return M({map:tex(paint(H,N,['#a9a59e','#c2beb6','#d6d2ca']),[1/3,1/3]),roughness:1})})();
  MAT.leafTex=(()=>{const N=512,c=cnv(N,N),x=c.getContext('2d');for(let i=0;i<1400;i++){const px=N/2+(rnd()-.5)*N*.9*Math.sqrt(rnd()),py=N/2+(rnd()-.5)*N*.9*Math.sqrt(rnd());if(Math.hypot(px-N/2,py-N/2)>N*.46)continue;const l=10+rnd()*16;x.save();x.translate(px,py);x.rotate(rnd()*6.28);
   const shade=py/N;x.fillStyle=`hsl(${85+rnd()*35},${38+rnd()*25}%,${36-shade*16+rnd()*14}%)`;x.beginPath();x.ellipse(0,0,l,l*.42,0,0,6.28);x.fill();x.restore()}const t=tex(c);t.wrapS=t.wrapT=T.ClampToEdgeWrapping;return t})();
@@ -126,7 +126,7 @@ function buildFur(){
 const FAC={};
 function facMat(cols,floors,fin){const k=cols+'_'+floors+'_'+fin;if(FAC[k])return FAC[k];
  const W=1024,Hh=512,c=cnv(W,Hh),x=c.getContext('2d'),r=cnv(W,Hh),y=r.getContext('2d');
- if(fin){x.fillStyle='#c8733c';x.fillRect(0,0,W,Hh);for(let i=0;i<2500;i++){x.fillStyle=`rgba(${rnd()<.5?90:230},${rnd()<.5?50:150},30,${rnd()*.05})`;x.fillRect(rnd()*W,rnd()*Hh,4+rnd()*14,4+rnd()*14)}}else{x.fillStyle='#8f8a82';x.fillRect(0,0,W,Hh);for(let i=0;i<900;i++){x.fillStyle=`rgba(50,45,40,${rnd()*.12})`;x.fillRect(rnd()*W,rnd()*Hh,3+rnd()*8,3+rnd()*8)}}
+ if(fin){x.fillStyle='#ca703a';x.fillRect(0,0,W,Hh);for(let i=0;i<2500;i++){x.fillStyle=`rgba(${rnd()<.5?90:230},${rnd()<.5?50:150},30,${rnd()*.05})`;x.fillRect(rnd()*W,rnd()*Hh,4+rnd()*14,4+rnd()*14)}}else{x.fillStyle='#8f8a82';x.fillRect(0,0,W,Hh);for(let i=0;i<900;i++){x.fillStyle=`rgba(50,45,40,${rnd()*.12})`;x.fillRect(rnd()*W,rnd()*Hh,3+rnd()*8,3+rnd()*8)}}
  y.fillStyle='rgb(0,235,0)';y.fillRect(0,0,W,Hh);
  const fh=Hh/floors,cw=W/cols;
  for(let f=0;f<floors;f++)for(let cI=0;cI<cols;cI++){const X=cI*cw+cw*.12,Y=f*fh+fh*.1,Ww=cw*.76,H=fh*.78;
@@ -143,34 +143,31 @@ function facMat(cols,floors,fin){const k=cols+'_'+floors+'_'+fin;if(FAC[k])retur
 const BAL={a:[],b:[],r:[],eq:[],pier:[],arch:[],col:[],cap:[],oa:[],or:[],oe:[]};
 function block(w,d,h,x,z,rot,floors){const cw=Math.max(2,Math.round(w/3.8)),cd=Math.max(2,Math.round(d/3.8));
  const ma=[facMat(cd,floors,1),facMat(cd,floors,1),MAT.gravel,MAT.gravel,facMat(cw,floors,1),facMat(cw,floors,1)];
- const mb=[facMat(cd,floors,0),facMat(cd,floors,0),MAT.conc,MAT.conc,facMat(cw,floors,0),facMat(cw,floors,0)];const g=new T.BoxGeometry(w,h,d);const a=mesh(g,ma,x,h/2,z,B);a.rotation.y=rot;
- // After (design model): simple finished block
- {const a2=mesh(g,ma,x,h/2,z,A);a2.rotation.y=rot;const p=mesh(new T.BoxGeometry(w+1.2,.45,d+1.2),MAT.tile,x,h+.22,z,A);p.rotation.y=rot;const pi=mesh(new T.BoxGeometry(w-.4,.95,d-.4),MAT.gravel,x,h+.47,z,A);pi.rotation.y=rot}
+ const mb=[facMat(cd,floors,0),facMat(cd,floors,0),MAT.conc,MAT.conc,facMat(cw,floors,0),facMat(cw,floors,0)];const g=new T.BoxGeometry(w,h,d);const a=mesh(g,ma,x,h/2,z,K);a.rotation.y=rot;
  // sloped clay-tile eave around a flat service roof
- {const rg=new T.BoxGeometry(w+1.8,1.5,d+1.8),q=rg.attributes.position;for(let i=0;i<q.count;i++)if(q.getY(i)>0){q.setX(i,q.getX(i)-Math.sign(q.getX(i))*2.1);q.setZ(i,q.getZ(i)-Math.sign(q.getZ(i))*2.1)}rg.computeVertexNormals();
-  const p=mesh(rg,MAT.tile,x,h+.75,z,B);p.rotation.y=rot;const pi=mesh(new T.BoxGeometry(w-3,.2,d-3),MAT.gravel,x,h+1.45,z,B);pi.rotation.y=rot;
-  const fa=mesh(new T.BoxGeometry(w+1.9,.22,d+1.9),MAT.sandst,x,h-.05,z,B);fa.rotation.y=rot}
+ {const rg=new T.BoxGeometry(w+1.0,.8,d+1.0),q=rg.attributes.position;for(let i=0;i<q.count;i++)if(q.getY(i)>0){q.setX(i,q.getX(i)-Math.sign(q.getX(i))*1.2);q.setZ(i,q.getZ(i)-Math.sign(q.getZ(i))*1.2)}rg.computeVertexNormals();
+  const p=mesh(rg,MAT.tile,x,h+.4,z,K);p.rotation.y=rot;const pi=mesh(new T.BoxGeometry(w-1.6,.2,d-1.6),MAT.gravel,x,h+.74,z,K);pi.rotation.y=rot;
+  const fa=mesh(new T.BoxGeometry(w+1.06,.16,d+1.06),MAT.sandst,x,h-.04,z,K);fa.rotation.y=rot}
  const c=Math.cos(rot),s=Math.sin(rot),bw=w/cw,fh=h/floors;
  const P=(lx,lz)=>[x+lx*c+lz*s,z-lx*s+lz*c];
  for(const side of[-1,1]){
-  for(let i=0;i<=cw;i++){const lx=-w/2+bw*i;let q=P(lx,side*(d/2+.72));BAL.pier.push([q[0],h/2,q[1],rot,1,0,h]);
-   q=P(lx,side*(d/2+1.36));BAL.col.push([q[0],1.05,q[1],rot]);BAL.cap.push([q[0],2.17,q[1],rot])}
+  for(let i=0;i<=cw;i++){const lx=-w/2+bw*i;let q=P(lx,side*(d/2+.5));BAL.pier.push([q[0],h/2,q[1],rot,1,0,h]);
+   q=P(lx,side*(d/2+1.36));BAL.col.push([q[0],1.1,q[1],rot]);BAL.cap.push([q[0],2.25,q[1],rot])}
   for(let f=0;f<floors;f++)for(let i=0;i<cw;i++){const lx=-w/2+bw*(i+.5),q=P(lx,side*(d/2+.7)),wx=q[0],wz=q[1],yy=f*fh;
    if(f>0){BAL.a.push([wx,yy+.09,wz,rot]);BAL.oa.push([wx,yy+.09,wz,rot]);const r=P(lx,side*(d/2+1.38));BAL.r.push([r[0],yy+.68,r[1],rot]);BAL.or.push([r[0],yy+.68,r[1],rot])}
    else{BAL.a.push([wx,.06,wz,rot]);BAL.oa.push([wx,.06,wz,rot]);const r=P(lx,side*(d/2+1.36));BAL.arch.push([r[0],0,r[1],rot,bw/3.8,0,fh/3.5])}}}
- const ne=Math.max(2,cw>>1);for(let i=0;i<ne;i++){const lx=-w/4+i*(w/2)/(ne-1),lz=(i%2?.15:-.15)*d;BAL.eq.push([x+lx*c+lz*s,h+2.05,z-lx*s+lz*c,rot]);const ox=-w/3+i*(w/1.5)/(ne-1),oz=(i%2?.25:-.25)*d;BAL.oe.push([x+ox*c+oz*s,h+1.1,z-ox*s+oz*c,rot])}}
-function buildBalconies(){inst(new T.BoxGeometry(3.4,.18,1.4),MAT.terra,BAL.oa,A);inst(new T.BoxGeometry(3.4,1.0,.12),MAT.terra,BAL.or.map(a=>[a[0],a[1]-.15,a[2],a[3]]),A);inst(new T.BoxGeometry(3.42,.08,.16),MAT.sandst,BAL.or.map(a=>[a[0],a[1]+.38,a[2],a[3]]),A);inst(new T.BoxGeometry(1.4,1,.9),MAT.white,BAL.oe,A);
- inst(new T.BoxGeometry(3.4,.18,1.4),MAT.terra,BAL.a,B);
- inst(new T.BoxGeometry(.5,1,1.5),MAT.terra,BAL.pier,B);
+ const ne=Math.max(2,cw>>1);for(let i=0;i<ne;i++){const lx=-w/4+i*(w/2)/(ne-1),lz=(i%2?.15:-.15)*d;BAL.eq.push([x+lx*c+lz*s,h+1.34,z-lx*s+lz*c,rot]);const ox=-w/3+i*(w/1.5)/(ne-1),oz=(i%2?.25:-.25)*d;BAL.oe.push([x+ox*c+oz*s,h+1.1,z-ox*s+oz*c,rot])}}
+function buildBalconies(){inst(new T.BoxGeometry(3.4,.18,1.4),MAT.terra,BAL.a,K);
+ inst(new T.BoxGeometry(.34,1,1.0),MAT.terra,BAL.pier,K);
  {const sh=new T.Shape();sh.moveTo(-1.9,0);sh.lineTo(1.9,0);sh.lineTo(1.9,3.5);sh.lineTo(-1.9,3.5);sh.closePath();
-  const ho=new T.Path();ho.moveTo(-1.42,0);ho.lineTo(-1.42,2.15);ho.quadraticCurveTo(0,3.75,1.42,2.15);ho.lineTo(1.42,0);ho.closePath();sh.holes.push(ho);
-  const ag=new T.ExtrudeGeometry(sh,{depth:.3,bevelEnabled:false,curveSegments:14});ag.translate(0,0,-.15);inst(ag,MAT.terra,BAL.arch,B)}
- inst(new T.BoxGeometry(1.0,2.1,.44),MAT.sandst,BAL.col,B);inst(new T.BoxGeometry(1.14,.14,.56),MAT.white,BAL.cap,B);
+  const ho=new T.Path();ho.moveTo(-1.6,0);ho.lineTo(-1.6,2.25);ho.quadraticCurveTo(0,3.55,1.6,2.25);ho.lineTo(1.6,0);ho.closePath();sh.holes.push(ho);
+  const ag=new T.ExtrudeGeometry(sh,{depth:.22,bevelEnabled:false,curveSegments:14});ag.translate(0,0,-.11);inst(ag,MAT.terra,BAL.arch,K)}
+ inst(new T.BoxGeometry(.56,2.2,.3),MAT.sandst,BAL.col,K);inst(new T.BoxGeometry(.66,.1,.38),MAT.sandst,BAL.cap,K);
  // solid parapets with small square openings, sandstone coping
- {const pc=cnv(256,64),px=pc.getContext('2d');px.fillStyle='#c8733c';px.fillRect(0,0,256,64);px.fillStyle='#5a2d16';for(let i=0;i<5;i++)px.fillRect(28+i*45,22,20,20);
+ {const pc=cnv(256,64),px=pc.getContext('2d');px.fillStyle='#ca703a';px.fillRect(0,0,256,64);px.fillStyle='#5a2d16';for(let i=0;i<5;i++)px.fillRect(28+i*45,22,20,20);
   const pt=tex(pc);pt.wrapS=pt.wrapT=T.ClampToEdgeWrapping;const pm=M({map:pt,roughness:.85});
-  inst(new T.BoxGeometry(3.4,1.0,.14),[MAT.terra,MAT.terra,MAT.terra,MAT.terra,pm,pm],BAL.r.map(a=>[a[0],a[1]-.15,a[2],a[3]]),B)}
- inst(new T.BoxGeometry(3.46,.09,.22),MAT.sandst,BAL.r.map(a=>[a[0],a[1]+.38,a[2],a[3]]),B);inst(new T.BoxGeometry(1.4,1,.9),MAT.white,BAL.eq,B)}
+  inst(new T.BoxGeometry(3.4,1.0,.14),[MAT.terra,MAT.terra,MAT.terra,MAT.terra,pm,pm],BAL.r.map(a=>[a[0],a[1]-.15,a[2],a[3]]),K)}
+ inst(new T.BoxGeometry(3.46,.09,.22),MAT.sandst,BAL.r.map(a=>[a[0],a[1]+.38,a[2],a[3]]),K);inst(new T.BoxGeometry(1.4,1,.9),MAT.white,BAL.eq,K)}
 // ---- master plan Rev 01, traced (1 px of the plan = 0.2 m; x east, z south) ----
 const DECK=[[-65.5,-6.5,22.5,21.5],[-15,-3,29,24],[-43,-6,8,14]];
 const WATER=[[-67,-7.5,14.8,11.5],[-16.5,-8.5,23.5,16.5],[-45,-6,9,8]];
@@ -401,7 +398,7 @@ const STOPS=[ // camera position, target
  [[STAFF.x+75,32,STAFF.z+70],[STAFF.x,4,STAFF.z]],
  [[86,14,70],[110,1,102]]
 ];
-function init(){R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});LOW=matchMedia('(pointer:coarse)').matches||innerWidth<900||(navigator.hardwareConcurrency||8)<=4;PR=LOW?1:Math.min(devicePixelRatio,1.5);R.setPixelRatio(PR);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.62;R.outputColorSpace=T.SRGBColorSpace;
+function init(){R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});LOW=matchMedia('(pointer:coarse)').matches||innerWidth<900||(navigator.hardwareConcurrency||8)<=4;PR=LOW?1:Math.min(devicePixelRatio,1.5);R.setPixelRatio(PR);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.67;R.outputColorSpace=T.SRGBColorSpace;
  MAXA=R.capabilities.getMaxAnisotropy();
  S=new T.Scene();C=new T.PerspectiveCamera(55,1,.05,6000);
  sky=new T.Sky();sky.scale.setScalar(4500);const u=sky.material.uniforms;u.turbidity.value=4;u.rayleigh.value=1.2;u.mieCoefficient.value=.004;u.mieDirectionalG.value=.82;
@@ -409,7 +406,7 @@ function init(){R=new T.WebGLRenderer({antialias:true,powerPreference:'high-perf
  const pm=new T.PMREMGenerator(R);const es=new T.Scene();const s2=new T.Sky();s2.scale.setScalar(1000);Object.keys(u).forEach(k=>{const v=u[k].value;s2.material.uniforms[k].value=v&&v.clone?v.clone():v});s2.material=s2.material.clone();s2.material.fragmentShader=s2.material.fragmentShader.replace('L0 += ( vSunE * 19000.0 * Fex ) * sundisk;','');es.add(s2);
  const gnd=new T.Mesh(new T.PlaneGeometry(4000,4000),new T.MeshBasicMaterial({color:'#b89a72'}));gnd.rotation.x=-Math.PI/2;gnd.position.y=-5;es.add(gnd);S.environment=pm.fromScene(es,.02).texture;try{const crt=new T.WebGLCubeRenderTarget(512,{type:T.HalfFloatType});const cc=new T.CubeCamera(1,5000,crt);cc.update(R,es);ptEnv=crt.texture}catch(e){ptOn=false}
  S.fog=new T.Fog('#d4dde2',450,3800);
- S.add(new T.HemisphereLight('#dfeefa','#b39a78',.35));sun=new T.DirectionalLight('#fff0d8',3.2);sun.castShadow=true;sun.shadow.mapSize.set(LOW?1024:2048,LOW?1024:2048);const sc=sun.shadow.camera;sc.left=sc.bottom=-170;sc.right=sc.top=170;sc.far=900;sun.shadow.bias=-.0003;sun.shadow.normalBias=.04;S.add(sun);S.add(sun.target);
+ S.add(new T.HemisphereLight('#dfeefa','#b39a78',.35));sun=new T.DirectionalLight('#ffe9c8',3.3);sun.castShadow=true;sun.shadow.mapSize.set(LOW?1024:2048,LOW?1024:2048);const sc=sun.shadow.camera;sc.left=sc.bottom=-170;sc.right=sc.top=170;sc.far=900;sun.shadow.bias=-.0003;sun.shadow.normalBias=.04;S.add(sun);S.add(sun.target);
  S.add(K,A,B);build();setMode('b');
  if(!LOW)try{comp=new T.EffectComposer(R);comp.addPass(new T.RenderPass(S,C));gtao=new T.GTAOPass(S,C,800,600);gtao.blendIntensity=1;gtao.updateGtaoMaterial({radius:2.5,distanceExponent:1.4,thickness:1.5,scale:1.1,samples:12});gtao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:6,rings:2,samples:16});comp.addPass(gtao);comp.addPass(new T.OutputPass())}catch(e){console.warn('AO off',e);comp=null;gtao=null}
  const el=R.domElement;el.style.cssText='width:100%;height:100%;display:block;touch-action:none;cursor:grab';
