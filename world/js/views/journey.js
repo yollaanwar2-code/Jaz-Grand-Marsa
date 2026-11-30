@@ -319,7 +319,13 @@ export default {
       sayIdx = k;
       sayEl.classList.remove('on');
       clearTimeout(narrate.tm);
-      narrate.tm = setTimeout(() => { if (k < 0) { sayEl.textContent = ''; return; } sayEl.textContent = ch.sentences[k].text; sayEl.classList.add('on'); }, playing ? 260 : 0);
+      narrate.tm = setTimeout(() => { if (k < 0) { sayEl.textContent = ''; return; } sayEl.textContent = ch.sentences[k].text; sayEl.classList.add('on'); keepInView(sayEl); }, playing ? 260 : 0);
+    }
+    /** Phones: the words scroll below the picture; bring the sentence being read into view while the film plays. */
+    function keepInView(el) {
+      if (!playing || main.scrollHeight <= main.clientHeight + 2) return;
+      const mr = main.getBoundingClientRect(), r = el.getBoundingClientRect();
+      if (r.bottom > mr.bottom - 10) main.scrollTo({ top: main.scrollTop + r.bottom - mr.bottom + 18, behavior: 'smooth' });
     }
     function reveal(ch) {
       if (!factEls.length) return;

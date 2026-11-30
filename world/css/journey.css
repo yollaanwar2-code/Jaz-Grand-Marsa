@@ -252,75 +252,88 @@
 
 /* ---------- phones and portrait screens: vertical framing, the words below the image ---------- */
 @media(max-width:699px),(max-width:1099px) and (orientation:portrait){
-  .jy{--img-h:min(48dvh,calc(100vw * 1.12))}
+  .jy{--img-h:min(43dvh,calc(100vw * 1.1))}
   .jy-stage{bottom:auto;height:var(--img-h)}
   .jy-veil{background:
-    linear-gradient(180deg,rgba(var(--shade),.7) 0,rgba(var(--shade),.12) 26%,rgba(var(--shade),0) 40%),
-    linear-gradient(0deg,rgba(var(--shade),.86) 0,rgba(var(--shade),.32) 26%,rgba(var(--shade),0) 46%)}
-  .jy-veil:after{display:none}
-  .jy-veil:before{display:none}
-  .jy-shot{top:auto;bottom:12px;right:var(--gut);max-width:none}
-  .jy-shot-badge,.jy-shot-cap{display:none}
+    linear-gradient(180deg,rgba(var(--shade),.72) 0,rgba(var(--shade),.14) 28%,rgba(var(--shade),0) 42%),
+    linear-gradient(0deg,rgba(var(--shade),.88) 0,rgba(var(--shade),.34) 28%,rgba(var(--shade),0) 48%)}
+  .jy-veil:after,.jy-veil:before{display:none}
+  .jy-layer.is-plan .jy-img{filter:brightness(.84) saturate(.9)}
+  /* on the picture: what it is (top right), the day (bottom left), the way into a 360° (bottom right) */
+  .jy-shot{display:contents}
+  .jy-shot-badge{position:absolute;z-index:2;top:calc(var(--bar-h) + 30px);right:var(--gut);max-width:calc(100% - 2 * var(--gut));pointer-events:none}
+  .jy-shot-badge .prov{padding:5px 9px 5px 8px;font-size:9.5px;letter-spacing:.14em}
+  .jy-shot-cap{display:none}
+  .jy-shot-go{position:absolute;z-index:2;right:var(--gut);bottom:12px;margin:0}
   .jy-step-in{min-height:40px;padding:0 12px;font-size:9.5px;letter-spacing:.13em}
-  .jy-count{top:auto;bottom:12px;left:var(--gut);gap:5px;max-width:calc(100vw - 2 * var(--gut) - 172px)}
-  .jy-count small{font-size:9.5px;letter-spacing:.24em;gap:9px}
+  .jy-count{top:auto;bottom:12px;left:var(--gut);gap:5px;max-width:calc(100% - 2 * var(--gut))}
+  .jy-stage:has(.jy-step-in) .jy-count{max-width:calc(100% - 2 * var(--gut) - 170px)}
+  .jy-count small{font-size:9.5px;letter-spacing:.22em;gap:9px}
   .jy-count small:before{width:18px}
   .jy-count b{font-size:clamp(44px,12vw,64px)}
   .jy-count.is-before b{font-size:clamp(32px,9vw,46px)}
   .jy-count span{font-size:11.5px;line-height:1.4}
 
+  /* below the picture: the title and the narration, then the caption of the image */
   .jy-ui{top:var(--img-h);display:flex;flex-direction:column;padding:0;background:var(--night)}
-  .jy-main{flex:1;align-self:stretch;max-width:none;max-height:none;padding:14px var(--gut) 18px;-webkit-overflow-scrolling:touch}
-  .jy-cap-phone{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-bottom:13px;margin-bottom:18px;border-bottom:1px solid var(--rule);font:400 12px/1.5 var(--sans);color:rgba(243,238,227,.72)}
+  .jy-main{flex:1;display:flex;flex-direction:column;align-self:stretch;max-width:none;max-height:none;padding:16px var(--gut) 22px;-webkit-overflow-scrolling:touch}
+  .jy-titles{order:1}
+  .jy-cap-phone{order:2;display:block;margin-top:22px;padding-top:12px;border-top:1px solid var(--rule);font:400 12px/1.5 var(--sans);color:rgba(243,238,227,.6)}
   .jy-cap-phone:empty{display:none}
-  .jy-cap-phone .prov{flex:none;padding:5px 9px 5px 8px;font-size:9.5px}
+  .jy-cap-phone .prov{display:none}
+  .jy-end{order:3}
   .jy-kicker{font-size:10px;letter-spacing:.22em}
   .jy-kicker span{font-size:15px}
-  .jy-h{margin-top:10px;font-size:clamp(42px,11.6vw,72px);line-height:.94}
-  .jy-when{margin-top:14px;font-size:12.5px}
+  .jy-h{margin-top:9px;font-size:clamp(40px,11vw,72px);line-height:.95}
+  .jy-when{margin-top:13px;font-size:12.5px;gap:3px 0}
   .jy-when > * + *:before{margin:0 8px}
   .jy-when > .jy-rel{order:2;flex-basis:100%}
   .jy-when > .jy-rel:before{content:none}
+  .jy-when > .jy-dim:not(:last-child){font-size:11.5px}
+  .jy-status{margin-top:10px}
   .jy-status .status{font-size:11.5px}
-  .jy-say{margin-top:20px;padding-top:15px;max-width:none;min-height:calc(3 * 1.38em + 15px);font-size:clamp(19px,5.2vw,23px);line-height:1.38}
+  .jy-say{margin-top:18px;padding-top:14px;max-width:none;min-height:0;font-size:clamp(19px,5.2vw,23px);line-height:1.38}
   .jy-say.is-full{font-size:17.5px;line-height:1.5}
   .jy.is-end .jy-count{display:none}
-  .jy.is-end .jy-end{margin-top:28px}
-
-  .jy-rail{flex:none;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ctls chap" "track track" "cal cal" "acts acts";column-gap:10px;row-gap:2px;padding:6px var(--gut) calc(10px + env(safe-area-inset-bottom));border-top:1px solid rgba(243,238,227,.12);background:var(--night)}
-  .jy-ctl-row{display:contents}
-  .jy-ctls{grid-area:ctls}
-  .jy-ctl--play{width:48px;height:48px;margin:0 2px}
-  .jy-chap{grid-area:chap;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px}
-  .jy-chap .n{font-size:9.5px}
-  .jy-chap .t{font-size:20px;max-width:100%}
-  .jy-track{grid-area:track;height:36px}
-  .jy-cal{grid-area:cal;height:28px}
-  .jy-acts{grid-area:acts;display:grid;grid-template-columns:44px 44px minmax(0,1fr) 44px;gap:8px;margin:4px 0 0}
-  .jy-btn--go{min-width:0;padding:0 12px}
-  .jy-acts .jy-btn:not(.jy-btn--go){padding:0;width:44px}
-  .jy-acts .jy-btn:not(.jy-btn--go) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-  .jy-go-l{overflow:hidden;text-overflow:ellipsis}
-  .jy-btn--go small{font-size:15px;padding-left:8px;overflow:hidden;text-overflow:ellipsis;min-width:0}
-  .jy-ctl--sound{display:none}
+  .jy.is-end .jy-end{margin-top:30px}
 
   .jy-end-head{grid-template-columns:minmax(0,1fr)}
   .jy-prog{--l:7.4rem;--d:5.6rem;--g:10px}
   .jy-prog-row .l{font-size:12px}
   .jy-prog-row .d{font-size:10.5px}
 }
+/* phones: one row of quiet controls, the film and the calendar, then the way into the place */
+@media(max-width:699px){
+  .jy-rail{flex:none;grid-template-columns:auto minmax(0,1fr) 44px 44px 44px;grid-template-areas:"ctls . idx rec map" "track track track track track" "cal cal cal cal cal" "go go go go go";column-gap:4px;row-gap:0;padding:4px var(--gut) calc(10px + env(safe-area-inset-bottom));border-top:1px solid rgba(243,238,227,.12);background:var(--night)}
+  .jy-ctl-row,.jy-acts{display:contents}
+  .jy-ctls{grid-area:ctls}
+  .jy-ctl--play{width:46px;height:46px;margin:0 2px}
+  .jy-chap{display:none}
+  .jy-btn--index{grid-area:idx}
+  .jy-acts > button.jy-btn:not(.jy-btn--index){grid-area:rec}
+  .jy-acts > a.jy-btn:not(.jy-btn--go){grid-area:map}
+  .jy-acts .jy-btn:not(.jy-btn--go){width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border-color:transparent}
+  .jy-acts .jy-btn:not(.jy-btn--go):hover{border-color:rgba(243,238,227,.38)}
+  .jy-acts .jy-btn:not(.jy-btn--go) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .jy-acts .jy-btn:not(.jy-btn--go) .ico{width:19px;height:19px}
+  .jy-track{grid-area:track;height:32px}
+  .jy-cal{grid-area:cal;height:27px}
+  .jy-btn--go{grid-area:go;margin-top:6px;min-height:46px;min-width:0;padding:0 14px}
+  .jy-go-l{overflow:hidden;text-overflow:ellipsis}
+  .jy-btn--go small{font-size:16px;padding-left:10px;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .jy-ctl--sound{display:none}
+}
 @media(max-width:380px){
   .jy-prog{--d:0px;--g:8px}
   .jy-prog-row .d{display:none}
 }
-/* portrait tablets have room for the words beside the controls */
+/* portrait tablets: the controls in one row above the film */
 @media(min-width:700px) and (max-width:1099px) and (orientation:portrait){
-  .jy{--img-h:52dvh}
+  .jy{--img-h:50dvh}
   .jy-main{padding:26px var(--gut) 22px}
-  .jy-rail{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"ctls chap acts" "track track track" "cal cal cal"}
-  .jy-acts{display:flex;margin:0}
-  .jy-btn--go{padding:0 16px}
-  .jy-ctl--sound{display:inline-grid}
+  .jy-rail{padding:8px var(--gut) calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(243,238,227,.12);background:var(--night)}
+  .jy-acts .jy-btn:not(.jy-btn--go){padding:0;width:44px}
+  .jy-acts .jy-btn:not(.jy-btn--go) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
   .jy-end-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
   .jy-end-cols > section:first-child{grid-column:1/-1}
 }

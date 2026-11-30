@@ -347,3 +347,10 @@ figcaption{display:flex;justify-content:space-between;gap:16px;padding-top:10px;
 .blk-details summary::-webkit-details-marker{display:none}
 .blk-details > .blk{padding-bottom:18px}
 .reg td .status + span{display:block;margin-top:4px;color:var(--dim);font-size:13px}
+
+/* On reading pages the way back to the map is a compact round button (label on hover / focus),
+   so it never covers navigation or text; in immersive places it keeps its full label. */
+body:not(.immersive) .home-pin{padding:6px;gap:0}
+body:not(.immersive) .home-pin-txt{max-width:0;overflow:hidden;opacity:0;transition:max-width .35s var(--ease),opacity .25s,margin .35s var(--ease)}
+body:not(.immersive) .home-pin:hover .home-pin-txt,body:not(.immersive) .home-pin:focus-visible .home-pin-txt{max-width:200px;opacity:1;margin:0 12px 0 10px}
+@media(min-width:1180px){body:not(.immersive) .home-pin{left:auto;right:var(--gut)}}

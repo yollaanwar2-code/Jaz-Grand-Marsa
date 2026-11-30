@@ -3,12 +3,15 @@
    Only what is specific to this view; tokens and primitives are in world.css. Prefix: .dg- */
 
 .view--design{padding-bottom:120px}
-.dg{--dg-off:calc(var(--bar-h) + 92px)}
+.dg{--dg-off:calc(var(--bar-h) + 92px);overflow-x:clip}
+/* single-column grids never take their width from their content */
+.dg :where(.dg-head,.dg-toc,.dg-body,.dg-intro,.dg-cmp,.dg-crops,.dg-mat,.dg-pg,.dg-aer,.dg-reg,.dg-reg-g,.dg-spaces,.dg-space,.dg-zones,.dg-zone,.dg-mp,.dg-gg,.dg-two,.dg-asseen,.dg-foot,.dg-space-i,.dg-space-t,.dg-zone-t,.dg-gg-t,.dg-mp-side,.dg-seq){grid-template-columns:minmax(0,1fr)}
+.dg .rel .status{white-space:normal;text-align:right}
 .dg,.dg :where(*){font-feature-settings:'lnum' 1}
 
 /* ---------- title page ---------- */
 .dg-head{display:grid;gap:18px;padding-top:clamp(18px,4vw,56px);padding-bottom:clamp(28px,4vw,52px)}
-.dg-title{font:400 clamp(44px,8.4vw,118px)/.94 var(--serif);letter-spacing:-.008em;max-width:12ch}
+.dg-title{font:400 clamp(44px,8.4vw,118px)/.94 var(--serif);letter-spacing:-.008em;max-width:9.6em}
 .dg-head-cols{display:grid;gap:22px 8%;margin-top:clamp(8px,1.6vw,22px)}
 @media(min-width:960px){.dg-head-cols{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
 .dg-head-side{display:grid;gap:16px;align-content:start}
@@ -46,9 +49,9 @@
 .dg-index.on{transform:none;opacity:1;visibility:visible}
 .dg-index-in{display:flex;align-items:center;gap:18px;max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
 .dg-index-home{flex:none;display:none;font:400 19px/1 var(--serif);padding:10px 0}
-.dg-index-l{display:flex;gap:2px clamp(12px,1.6vw,22px);overflow-x:auto;scrollbar-width:none;min-width:0;flex:1}
+.dg-index-l{display:flex;gap:2px clamp(12px,1.5vw,20px);overflow-x:auto;scrollbar-width:none;min-width:0;flex:1}
 .dg-index-l::-webkit-scrollbar{display:none}
-.dg-index-l a{display:inline-flex;align-items:baseline;gap:7px;min-height:44px;align-items:center;white-space:nowrap;font:500 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid transparent;margin-bottom:-1px}
+.dg-index-l a{display:inline-flex;align-items:center;gap:7px;min-height:44px;white-space:nowrap;font:500 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid transparent;margin-bottom:-1px;flex:none}
 .dg-index-l a .num{font:400 15px/1 var(--serif);letter-spacing:0}
 .dg-index-l a:hover{color:var(--fg)}
 .dg-index-l a[aria-current]{color:var(--fg);border-bottom-color:var(--fg)}
@@ -77,6 +80,7 @@
 .dg-two{display:grid;gap:clamp(24px,3vw,48px)}
 @media(min-width:900px){.dg-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .dg-two > div{display:grid;gap:14px;align-content:start}
+.dg-two .dl{border-top:0}
 .dg-refs{display:grid;gap:10px}
 .dg-refs .rel > button{font-size:13.5px}
 
@@ -93,7 +97,9 @@
 
 /* ---------- plates ---------- */
 .dg-fig{display:grid;gap:0;min-width:0}
-.dg-fig-btn{position:relative;display:block;width:100%;overflow:hidden;background:var(--surface2);cursor:zoom-in}
+.dg-fig-btn{position:relative;display:block;width:100%;overflow:hidden;background:var(--surface2);cursor:zoom-in;container-type:inline-size}
+@container (max-width:250px){.dg-fig-btn .prov{left:6px;bottom:6px;padding:5px 7px 5px 6px;gap:6px;font-size:8.5px;letter-spacing:.1em}}
+@container (max-width:150px){.dg-fig-btn .prov{font-size:7.5px;letter-spacing:.06em;padding:4px 5px;gap:4px}}
 .dg-fig-btn > img,.dg-fig-btn > .img-missing{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .dg-fig-btn:hover > img{transform:scale(1.025)}
 .dg-fig-btn .prov{position:absolute;left:10px;bottom:10px;z-index:2}
@@ -175,7 +181,7 @@ button.dg-reg-t:hover{text-decoration:underline;text-underline-offset:4px;text-d
 .dg-reg-s{grid-area:s}
 .dg-reg-l{grid-area:l;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 @media(min-width:900px){
-  .dg-reg-r{grid-template-columns:86px minmax(0,1fr) 150px minmax(180px,auto);grid-template-areas:'d m s l';align-items:start}
+  .dg-reg-r{grid-template-columns:86px minmax(0,1fr) 140px 270px;grid-template-areas:'d m s l';align-items:start}
   .dg-reg-s{padding-top:6px}
   .dg-reg-l{justify-content:flex-end;padding-top:0}
 }
@@ -185,7 +191,7 @@ button.dg-reg-t:hover{text-decoration:underline;text-underline-offset:4px;text-d
 
 /* ---------- 02 master plan ---------- */
 .dg-mp{display:grid;gap:clamp(24px,3vw,48px);align-items:start}
-@media(min-width:1100px){.dg-mp{grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr)}}
+@media(min-width:1100px){.dg-mp{grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr)}.dg-plan{position:sticky;top:calc(var(--dg-off) + 10px)}}
 .dg-plan{display:grid;gap:0;min-width:0}
 .dg-plan-in{position:relative;width:100%;background:var(--paper);border:1px solid var(--rule);overflow:hidden}
 .dg-plan-in > img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
@@ -200,7 +206,7 @@ button.dg-reg-t:hover{text-decoration:underline;text-underline-offset:4px;text-d
 .dg-mp-side{display:grid;gap:10px;align-content:start}
 .dg-leg{display:grid;border-top:1px solid var(--rule)}
 @media(min-width:1100px){.dg-leg{max-height:none}}
-.dg-leg li{display:grid;gap:6px;padding:10px 0 12px;border-bottom:1px solid var(--rule);scroll-margin-top:var(--dg-off);transition:background .25s}
+.dg-leg li{display:grid;gap:4px;padding:9px 0 11px;border-bottom:1px solid var(--rule);scroll-margin-top:var(--dg-off);transition:background .25s}
 .dg-leg li.on{background:color-mix(in srgb,var(--sea) 7%,transparent)}
 .dg-leg-b{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:baseline;text-align:left;min-height:36px}
 .dg-leg-b .num{font-size:20px;line-height:1;color:var(--dim)}
@@ -236,9 +242,10 @@ button.dg-reg-t:hover{text-decoration:underline;text-underline-offset:4px;text-d
 .dg-moon{background:var(--ink2);box-shadow:inset -3px -2px 0 0 var(--bg)}
 .dg-none{display:grid;align-content:center;justify-items:start;gap:6px;aspect-ratio:16/10;padding:16px;border:1px dashed var(--line2);background:repeating-linear-gradient(135deg,transparent 0 9px,color-mix(in srgb,var(--fg) 3%,transparent) 9px 10px)}
 .dg-none small{font-size:12px;line-height:1.45;color:var(--dim)}
-.dg-blank{min-height:1px}
-.dg-space-c{font-size:12px;line-height:1.5;color:var(--dim)}
-@media(max-width:520px){.dg-dd{gap:10px 8px}.dg-dd .prov{padding:5px 7px 5px 6px;font-size:9px;letter-spacing:.12em;left:6px;bottom:6px}.dg-none{padding:10px}.dg-none small{font-size:11px}}
+.dg-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px clamp(10px,1.6vw,20px);margin-top:8px}
+.dg-more--1{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dg-more--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.dg-dd,.dg-more{gap:10px 8px}.dg-more--3{grid-template-columns:repeat(2,minmax(0,1fr))}.dg-none{padding:10px}.dg-none small{font-size:11px}.dg-space-i .dg-cap{font-size:12px}.dg-space-i .dg-cap-t span{font-size:12px}}
 
 /* ---------- 04 guest rooms ---------- */
 .dg-cmp{display:grid;gap:clamp(18px,2.4vw,30px)}
@@ -268,7 +275,7 @@ button.dg-reg-t:hover{text-decoration:underline;text-underline-offset:4px;text-d
 .dg-hl span{position:absolute;left:-1px;bottom:100%;margin-bottom:4px;padding:3px 6px;background:rgba(20,19,15,.7);color:#F3EEE3;font:500 9px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
 .dg-zones{display:grid;gap:clamp(36px,5vw,64px)}
 .dg-zone{display:grid;gap:clamp(16px,2.4vw,36px);align-items:start}
-@media(min-width:1000px){.dg-zone{grid-template-columns:minmax(260px,1fr) minmax(0,2fr)}}
+@media(min-width:1000px){.dg-zone{grid-template-columns:minmax(260px,1fr) minmax(0,2fr)}.dg-zone-t{position:sticky;top:calc(var(--dg-off) + 8px)}}
 .dg-zone-t{display:grid;gap:12px;align-content:start}
 .dg-zone-h{font:400 clamp(24px,2.4vw,32px)/1.1 var(--serif)}
 .dg-zone-i{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,16px)}
@@ -280,14 +287,20 @@ button.dg-reg-t:hover{text-decoration:underline;text-underline-offset:4px;text-d
 @media(min-width:760px){.dg-std{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 /* ---------- 05 bathroom ---------- */
-.dg-bath{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2.4vw,32px);max-width:1000px}
+.dg-bath-w{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,2.4vw,32px);align-items:start}
+@media(min-width:1100px){.dg-bath-w{grid-template-columns:minmax(0,2.4fr) minmax(250px,1fr)}.dg-bath-side{position:sticky;top:calc(var(--dg-off) + 10px)}}
+.dg-bath{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,28px)}
+.dg-bath-side{display:grid;gap:12px;align-content:start}
 .dg-bath-c{display:grid;gap:10px;align-content:start;min-width:0}
-.dg-bath-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.2vw,14px);max-width:1000px}
+.dg-bath-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.2vw,14px)}
+@media(min-width:1100px){.dg-bath-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}}
 .dg-bath-strip button{display:grid;gap:6px;text-align:left;min-height:44px}
 .dg-bath-th{display:grid;grid-template-columns:1fr 1fr;gap:2px;aspect-ratio:1.4}
 .dg-bath-th img{width:100%;height:100%;object-fit:cover}
 .dg-bath-strip small{font-size:11.5px;line-height:1.3;color:var(--dim)}
-.dg-bath-strip button:hover small{color:var(--fg)}
+.dg-bath-strip button:hover small,.dg-bath-strip button[aria-pressed=true] small{color:var(--fg)}
+.dg-bath-strip button[aria-pressed=true] .dg-bath-th{outline:1.5px solid var(--fg);outline-offset:3px}
+.dg-bath-th{transition:outline-color .2s}
 .dg-asseen{display:grid;gap:clamp(20px,3vw,40px)}
 @media(min-width:900px){.dg-asseen{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .dg-asseen > div{display:grid;gap:12px;align-content:start}
@@ -330,8 +343,8 @@ a.dg-pano:hover .dg-pano-i img{transform:scale(1.04)}
 a.dg-pano:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 
 /* ---------- 08 GCC concept, set apart ---------- */
-.dg-ch--gcc{max-width:none;padding-left:0;padding-right:0;background:var(--paper);border-top:3px double var(--gcc);padding-top:clamp(36px,5vw,64px)}
-.dg-ch--gcc > *{max-width:var(--wrap);width:100%;margin-left:auto;margin-right:auto;padding-left:var(--gut);padding-right:var(--gut)}
+.dg-ch--gcc{position:relative;isolation:isolate;padding-top:clamp(36px,5vw,64px)}
+.dg-ch--gcc::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--paper);border-top:3px double var(--gcc)}
 .dg-ch--gcc .dg-ch-head{border-top:0;padding-top:0}
 .dg-ch--gcc .dg-ch-no{color:color-mix(in srgb,var(--gcc) 38%,transparent)}
 .dg-ch--gcc .dg-ch-head h2{color:var(--gcc-d)}

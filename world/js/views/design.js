@@ -200,7 +200,7 @@ export default {
         h('a', { href: app.href('design/' + s.id), onclick: e => sameRoute(e, s.id) },
           h('span.dg-toc-no.num', s.no), h('span.dg-toc-t', h('b', s.title), h('small', s.short)), h('span.dg-toc-n', counts[s.id] || ''))))));
 
-    const indexLinks = SECTIONS.map(s => h('a', { href: app.href('design/' + s.id), dataset: { id: s.id }, class: s.separate ? 'dg-ix--gcc' : '', onclick: e => sameRoute(e, s.id) }, h('span.num', s.no), h('span', s.title)));
+    const indexLinks = SECTIONS.map(s => h('a', { href: app.href('design/' + s.id), dataset: { id: s.id }, class: s.separate ? 'dg-ix--gcc' : '', title: s.title, onclick: e => sameRoute(e, s.id) }, h('span.num', s.no), h('span', String(s.title).split(' · ')[0])));
     const indexList = h('div.dg-index-l', indexLinks);
     const index = h('nav.dg-index', { 'aria-label': 'Chapters' }, h('div.dg-index-in', h('a.dg-index-home', { href: app.href('design'), onclick: e => { if (location.hash === app.href('design')) { e.preventDefault(); scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' }); } } }, 'Design · Studio Five'), indexList));
 
@@ -223,14 +223,20 @@ export default {
       if (!el) { if (!id) scrollTo({ top: 0, behavior: smooth && !reducedMotion() ? 'smooth' : 'auto' }); return; }
       el.scrollIntoView({ behavior: smooth && !reducedMotion() ? 'smooth' : 'auto', block: 'start' });
     }
-    const ioToc = new IntersectionObserver(([e]) => index.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: '-64px 0px 0px 0px' });
-    ioToc.observe(toc);
+    let raf = 0;
+    const barH = () => document.getElementById('bar')?.offsetHeight || 64;
+    const onScroll = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; index.classList.toggle('on', toc.getBoundingClientRect().bottom < barH()); }); };
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
     const ioCh = new IntersectionObserver(es => {
       for (const e of es) if (e.isIntersecting) {
         const id = e.target.id.slice(3);
         indexLinks.forEach(a => a.toggleAttribute('aria-current', a.dataset.id === id));
         const cur = indexLinks.find(a => a.dataset.id === id);
-        if (cur && indexList.scrollWidth > indexList.clientWidth) indexList.scrollTo({ left: Math.max(0, cur.offsetLeft - 16), behavior: reducedMotion() ? 'auto' : 'smooth' });
+        if (cur && indexList.scrollWidth > indexList.clientWidth) {
+          const l = cur.offsetLeft - indexList.offsetLeft, r = l + cur.offsetWidth;
+          if (l < indexList.scrollLeft || r > indexList.scrollLeft + indexList.clientWidth) indexList.scrollTo({ left: Math.max(0, l - 24), behavior: reducedMotion() ? 'auto' : 'smooth' });
+        }
       }
     }, { rootMargin: '-30% 0px -65% 0px' });
     root.querySelectorAll('.dg-ch').forEach(c => ioCh.observe(c));
@@ -243,8 +249,8 @@ export default {
     if (route.params.section) requestAnimationFrame(() => go(route.params.section, false));
 
     return {
-      update({ params }) { closeLightbox({ restore: false }); crumbs(params.section); go(params.section); },
-      unmount() { closeLightbox({ restore: false }); ioToc.disconnect(); ioCh.disconnect(); },
+      update({ params }) { closeLightbox({ restore: false }); crumbs(params.section); go(params.section); onScroll(); },
+      unmount() { closeLightbox({ restore: false }); removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); ioCh.disconnect(); },
     };
 
     /* ======================================================================================
@@ -364,7 +370,7 @@ export default {
           h('p', e.description || ''),
           h('p.dg-leg-l',
             data.entity('masterPlanElements:' + e.id) ? h('button.dg-chip', { type: 'button', onclick: () => app.openEntity('masterPlanElements:' + e.id) }, 'Record') : null,
-            area ? h('a.dg-chip', { href: app.href(area.route || 'area/' + area.id) }, area.short || area.name) : null,
+            area ? h('a.dg-chip', { href: app.href(area.route || 'area/' + area.id) }, 'Enter ' + (area.short || area.name)) : null,
             pano ? h('a.dg-chip.dg-chip--sf', { href: pano.href }, '360° · ' + pano.title) : null));
       }));
       const enlarge = plan ? h('button.tool.dg-plan-zoom', { type: 'button', 'aria-label': 'Enlarge the master plan', onclick: () => openLightbox(['plan-masterplan'], 0) }, icon('expand', 17)) : null;
@@ -390,13 +396,9 @@ export default {
         const area = data.area(s.area);
         const el = s.zone ? MPE.find(e => e.id === s.zone) : null;
         const group = [...(s.day || []), ...(s.dusk || [])];
-        const rowsN = Math.max(1, (s.day || []).length, (s.dusk || []).length);
-        const pair = [];
-        for (let i = 0; i < rowsN; i++) {
-          const d = s.day?.[i], n = s.dusk?.[i];
-          pair.push(d ? plate(d, { w: 760, ratio: '16 / 10', cap: false, group }) : i === 0 ? missing('day') : h('div.dg-blank'));
-          pair.push(n ? plate(n, { w: 760, ratio: '16 / 10', cap: false, group }) : i === 0 ? missing('dusk') : h('div.dg-blank'));
-        }
+        const [d0, ...dMore] = s.day || [], [n0, ...nMore] = s.dusk || [];
+        const more = [...dMore.map(id => [id, 'Day']), ...nMore.map(id => [id, 'Dusk'])];
+        const pair = [d0 ? plate(d0, { w: 760, ratio: '16 / 10', group }) : missing('day'), n0 ? plate(n0, { w: 760, ratio: '16 / 10', group }) : missing('dusk')];
         const panos = (s.panos || []).map(id => ({ id, p: placeOf(id), a: data.asset(id) })).filter(x => x.p);
         const refs = (s.refs || []).map(r => entityRow(r, app)).filter(Boolean);
         return h('article.dg-space', { id: 'dg-space-' + s.id, class: k % 2 ? 'dg-space--alt' : '' },
@@ -408,7 +410,7 @@ export default {
             area ? h('a.more', { href: app.href(area.route || 'area/' + area.id) }, 'Enter ' + (area.short || area.name)) : null,
             refs.length ? h('div.dg-refs', h('span.dg-walk-l', 'In the record'), h('div.rel', refs)) : null),
           h('div.dg-space-i', h('div.dg-dd', h('span.dg-dd-h', h('i.dg-sun'), 'Day'), h('span.dg-dd-h', h('i.dg-moon'), 'Dusk'), pair),
-            h('p.dg-space-c', group.map(id => data.asset(id)?.title).filter(Boolean).join(' · '))));
+            more.length ? h('div.dg-more', { class: 'dg-more--' + Math.min(more.length, 3) }, more.map(([id, t]) => plate(id, { w: 520, ratio: '16 / 10', label: t, group }))) : null));
       })));
       function missing(t) { return h('div.dg-none', h('span', na(NOT_AVAILABLE)), h('small', t === 'dusk' ? 'No dusk render of this space in the Studio Five set' : 'No day render of this space in the Studio Five set')); }
     }
@@ -480,17 +482,19 @@ export default {
       const pair = h('div.dg-bath');
       const group = schemes.flatMap(s => s.files || []);
       function draw() {
+        strip?.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', String(k === vi)));
         set(pair, schemes.map(s => h('div.dg-bath-c',
           h('h4.dg-scheme-h', h('span.kicker', 'Scheme'), h('b', s.name)),
           s.files?.[vi] ? plate(s.files[vi], { w: 700, cap: false, group, place: true }) : h('p', na(NOT_AVAILABLE)))));
       }
+      let strip = null;
       draw();
-      const strip = h('div.dg-bath-strip', views.map((v, k) => h('button', { type: 'button', 'aria-label': `Show ${v}`, onclick: () => seg.children[k]?.click() },
+      strip = h('div.dg-bath-strip', views.map((v, k) => h('button', { type: 'button', 'aria-label': `Show ${v}`, 'aria-pressed': String(k === 0), onclick: () => seg.children[k]?.click() },
         h('span.dg-bath-th', schemes.map(s => (s.files?.[k] && data.asset(s.files[k]) ? img(srcFor(data.asset(s.files[k]), 160), '') : null))), h('small', v))));
       return chapter('bathroom',
         h('div.dg-intro', B.lead ? h('p.dg-text', B.lead) : null),
-        h('div.dg-cmp', h('div.dg-cmp-head', h('h3.dg-sub', 'Family room bathroom · two schemes'), seg), pair, strip,
-          B.viewNote ? h('p.small.dg-fine', B.viewNote) : null),
+        h('div.dg-cmp', h('div.dg-cmp-head', h('h3.dg-sub', 'Family room bathroom · two schemes'), seg),
+          h('div.dg-bath-w', pair, h('aside.dg-bath-side', h('p.dg-walk-l', 'The four views'), strip, B.viewNote ? h('p.small', B.viewNote) : null))),
         h('div.dg-asseen', schemes.map(s => h('div', h('h4.dg-sub', s.name), h('ul.bullets', (s.visible || []).map(t => h('li', t))), s.record ? h('p.src', s.record) : null))),
         h('div.dg-two',
           (B.same || []).length ? h('div', h('h4.dg-sub', 'In both schemes'), h('ul.bullets', B.same.map(t => h('li', t)))) : null,
