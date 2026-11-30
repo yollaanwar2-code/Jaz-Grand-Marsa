@@ -84,15 +84,18 @@ export function scale(items, { onPick, label = 'Counts', active } = {}) {
 }
 function legendOf(n, kids) { const el = h('div.ic-scale-leg', kids); el.style.setProperty('--n', String(n)); return el; }
 
-/** Title and detail of an action: the short title when it is whole, else the full task; the detail is what the task adds. */
+/** Title and detail of an action, from its short title and its full text: the full text when it reads as one
+ *  sentence of moderate length; else the short title, with what the full text adds after it as the detail. */
 export function titleParts(short, full) {
   short = (short || '').trim(); full = (full || '').trim();
+  if (!full || full === short) return { title: short || full, detail: '' };
   if (!short) return { title: full, detail: '' };
-  const cut = short.endsWith('…');
-  if (cut || !full) return { title: cut && full ? full : short, detail: '' };
-  if (full === short) return { title: short, detail: '' };
-  if (full.startsWith(short)) { const rest = full.slice(short.length).replace(/^[\s.,;:–—-]+/, '').trim(); return { title: short, detail: rest ? rest.charAt(0).toUpperCase() + rest.slice(1) : '' }; }
-  return { title: short, detail: full };
+  const head = short.replace(/…$/, '');
+  if (!short.endsWith('…') && full.startsWith(head)) {
+    const m = full.slice(head.length).match(/^\s*[.;:]\s+(.+)$/s);
+    if (m) return { title: short, detail: m[1].charAt(0).toUpperCase() + m[1].slice(1) };
+  }
+  return full.length <= 160 ? { title: full, detail: '' } : { title: short, detail: full };
 }
 
 /** Put a visible label in front of each filter group of a kit table, and make the groups scroll on phones. */
@@ -128,6 +131,26 @@ export function jumps(list) {
 export function sourceNode(r) {
   const links = (r.refLinks || []).filter(l => l && l.url);
   return h('span.ic-src', r.ref ? h('span', r.ref) : null, links.map(l => out(l.url, l.label || 'Email')), !links.length && r.refNote ? h('small', r.refNote) : null);
+}
+
+/** Due cell of a client action item: lateness only when the record's status is Open (the workspace rule). */
+export function caDue(r) {
+  const shown = caShown(r);
+  if (shown === 'Overdue') { const n = Math.max(0, Math.round((today() - toDate(r.dueISO)) / 864e5)); return h('span.ic-due.ic-due--late', h('span.ic-due-l', n ? [h('b.num', String(n)), n === 1 ? ' day late' : ' days late'] : 'Overdue'), h('small', 'due ' + fmtDate(r.dueISO, 'short'))); }
+  if (r.dueISO) return h('span.ic-due', (caDone(r.status) ? 'was due ' : 'due ') + fmtDate(r.dueISO, 'short'));
+  return h('span.ic-due.na', 'No due date');
+}
+
+/** One line of a tick-list: box, key, text, due, status; places below. The tick is the record's own. */
+export function tickLine(o, app) {
+  return h('li.ic-ck-li', { class: o.done ? 'is-done' : o.late ? 'is-late' : '' },
+    h('button.ic-ck-line', { type: 'button', dataset: { ref: o.ref }, onclick: () => app.openEntity(o.ref), 'aria-label': `${o.id}: ${o.title}. ${o.statusText}. Open the record` },
+      h('span.ic-ck-box', { 'aria-hidden': 'true' }),
+      h('span.ic-ck-id', o.id, o.tag ? h('small', o.tag) : null),
+      h('span.ic-ck-t', h('b', o.title), o.detail ? h('small', o.detail) : null),
+      h('span.ic-ck-due', o.due),
+      h('span.ic-ck-st', status(o.statusText))),
+    o.places ? h('div.ic-ck-pl', o.places) : null);
 }
 
 /* ---------------------------------------------------------------- the register */

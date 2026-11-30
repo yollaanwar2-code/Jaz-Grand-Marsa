@@ -10,12 +10,16 @@
 .ia-sub > span{font:400 clamp(21px,2vw,26px)/1.15 var(--serif);color:var(--fg)}
 .ia-sub > small{font-size:12.5px;line-height:1.45;color:var(--dim)}
 .ia-empty{padding:14px 0;border-bottom:1px solid var(--rule)}
-.ia-showall{margin-top:14px}
+.ia-showall{margin-top:14px;justify-self:start}
 .ia-places{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font:500 10.5px/1.5 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 .ia-places-l{color:var(--mut2)}
 .ia-places a{color:var(--fg2);border-bottom:1px solid var(--line2);padding:6px 0 2px;min-height:28px;display:inline-flex;align-items:flex-end}
 .ia-places a:hover{color:var(--fg);border-bottom-color:var(--fg)}
 .ia-places-more{color:var(--mut2)}
+
+/* a section head followed by a list with its own top line, or by a title block: one line, not two */
+.ia .ix-sec-head + .ia-rows,.ia .ix-sec-head + .ia-i-newslist,.ia .ix-sec-head + .ia-i-places{border-top:0}
+.ia .ix-sec-head:has(+ .ia-i-block),.ia .ix-sec-head:has(+ .ia-i-parties),.ia .ix-sec-head:has(+ .ia-strong){border-bottom-color:transparent}
 
 /* register rows: a lead figure, a title, a line of meta */
 .ia-rows{display:grid;border-top:1px solid var(--rule)}
@@ -38,9 +42,10 @@ button.ia-row-btn:hover .ia-row-t{text-decoration:underline;text-underline-offse
 .ia-stack i{display:block;height:100%;background:color-mix(in srgb,var(--fg) 62%,transparent);transition:width .9s var(--ease)}
 .ia-stack i.is-late{background:var(--brick)}
 .ia-stack i.is-wait{background:repeating-linear-gradient(135deg,var(--mut) 0 1.5px,transparent 1.5px 4px)}
-.ia-legend-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:4px}
-.ia-key{display:inline-block;width:10px;height:10px;background:color-mix(in srgb,var(--fg) 62%,transparent);margin-left:6px}
-.ia-key:first-child{margin-left:0}
+.ia-legend{display:grid;gap:6px}
+.ia-legend-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;font:500 10.5px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.ia-legend-line > span{display:inline-flex;align-items:center;gap:8px}
+.ia-key{display:inline-block;width:10px;height:10px;background:color-mix(in srgb,var(--fg) 62%,transparent)}
 .ia-key.is-late{background:var(--brick)}
 .ia-key.is-wait{background:repeating-linear-gradient(135deg,var(--mut) 0 1.5px,transparent 1.5px 4px);outline:1px solid var(--line2)}
 
@@ -74,20 +79,19 @@ button.ia-row-btn:hover .ia-row-t{text-decoration:underline;text-underline-offse
 .ia-i-seg:focus-visible{outline:1.5px solid var(--fg);outline-offset:2px}
 .ia-i-seg.is-done{background:var(--gcc)}
 .ia-i-seg.is-now{background:var(--sea);box-shadow:0 0 0 3px color-mix(in srgb,var(--sea) 20%,transparent)}
-.ia-i-seg.is-next{background:transparent;color:var(--brass);border:1px solid var(--brass);background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--brass) 34%,transparent) 0 2px,transparent 2px 6px)}
+.ia-i-seg.is-next{background:color-mix(in srgb,var(--brass) 7%,transparent);color:var(--brass);border:1px solid color-mix(in srgb,var(--brass) 70%,transparent);background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--brass) 20%,transparent) 0 1px,transparent 1px 7px)}
 .ia-i-today{position:absolute;top:0;bottom:28px;width:1px;background:var(--brick);z-index:2;pointer-events:none}
 .ia-i-today span{position:absolute;top:0;left:50%;transform:translateX(-50%);font:600 9px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--brick);background:var(--bg);padding:3px 5px;white-space:nowrap}
 .ia-i-months{position:absolute;left:0;right:0;bottom:0;height:20px}
 .ia-i-months span{position:absolute;bottom:0;padding-left:4px;font:500 9.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
 .ia-i-months em{font-style:normal;color:var(--fg);margin-left:5px}
-@media(max-width:700px){.ia-i-months span:not(.is-year):nth-child(even){display:none}.ia-i-months span{font-size:8.5px;letter-spacing:.08em}}
+@media(max-width:700px){.ia-i-months span:not(.is-q){display:none}.ia-i-months span{font-size:8.5px;letter-spacing:.08em}}
 .ia-i-phases{display:grid;border-top:1px solid var(--rule)}
-.ia-i-phases button{display:grid;grid-template-columns:30px minmax(0,1fr) auto;grid-template-areas:'n t s' 'n d d';column-gap:10px;row-gap:3px;width:100%;padding:11px 0;text-align:left;border-bottom:1px solid var(--rule);min-height:44px}
+.ia-i-phases button{display:grid;grid-template-columns:30px minmax(0,1fr);grid-template-areas:'n t' 'n d';column-gap:10px;row-gap:4px;width:100%;padding:11px 0;text-align:left;border-bottom:1px solid var(--rule);min-height:44px}
 .ia-i-phases button:hover .ia-i-ph-t{text-decoration:underline;text-underline-offset:3px}
 .ia-i-ph-n{grid-area:n;font:500 10.5px/1.6 var(--sans);letter-spacing:.12em;color:var(--dim)}
 .ia-i-ph-t{grid-area:t;font-size:14px;line-height:1.4}
-.ia-i-ph-d{grid-area:d;font-size:12px;color:var(--dim)}
-.ia-i-phases .status{grid-area:s;align-self:start;padding-top:2px}
+.ia-i-ph-d{grid-area:d;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:12px;color:var(--dim)}
 @media(min-width:760px){.ia-i-phases{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}}
 @media(min-width:1200px){.ia-i-phases{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:28px}}
 .ia-i-ruler figcaption{display:block;padding:0}
@@ -108,7 +112,7 @@ button.ia-row-btn:hover .ia-row-t{text-decoration:underline;text-underline-offse
 .ia-i-figs .is-alert b{color:var(--brick)}
 .ia-i-worst{display:block;line-height:1.45}
 .ia-i-worst span{color:var(--mut2)}
-@media(min-width:900px){.ia-i-parties{grid-template-columns:repeat(4,minmax(0,1fr))}.ia-i-party{padding:26px 22px 26px 0}.ia-i-party + .ia-i-party{padding-left:22px;border-left:1px solid var(--rule)}}
+@media(min-width:900px){.ia-i-parties{grid-template-columns:repeat(4,minmax(0,1fr))}.ia-i-party > .kicker{min-height:2.5em}.ia-i-party{padding:26px 22px 26px 0}.ia-i-party + .ia-i-party{padding-left:22px;border-left:1px solid var(--rule)}}
 
 /* attention */
 .ia-i-side + .ia-i-side{margin-top:40px}

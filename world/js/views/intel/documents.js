@@ -178,7 +178,7 @@ function recTable(b, app) {
   const rowsB = b.rows || [], width = Math.max(b.head?.length || 0, ...rowsB.map(r => r.length));
   const head = b.head?.length ? h('thead', h('tr', b.head.map(x => h('th', x)))) : null;
   return h('div.blk-table', h('div.reg-scroll', h('table.reg.ib-rt', { class: [head ? '' : 'ib-rt--nohead', width >= 5 ? 'ib-rt--wide' : ''].join(' ').trim() || null }, head,
-    h('tbody', rowsB.map(r => h('tr', { class: r.length === 1 && r[0]?.colspan ? 'ib-rt-sec' : null }, r.map(c => h(c?.header ? 'th' : 'td', { colspan: c?.colspan || null, class: c?.b ? 'ib-b' : null }, inline(c, app)))))))));
+    h('tbody', rowsB.map(r => h('tr', { class: r.length === 1 && r[0]?.colspan ? 'ib-rt-sec' : null }, r.map(c => h(c?.header ? 'th' : 'td', { colspan: c?.colspan || null, class: [c?.b ? 'ib-b' : '', parseDay(cellText(c)) || /^(Due )?\d{1,2} [A-Z][a-z]{2,3} \d{4}$/.test(cellText(c)) ? 'nowrap' : ''].join(' ').trim() || null }, inline(c, app)))))))));
 }
 function recBlock(b, app) {
   if (!b) return null;
@@ -344,12 +344,15 @@ export default {
 
     /* ---------- templates and forms ---------- */
     root.append(safe('Templates and forms', () => {
-      const lead = firstOf(viewBlocks(vTp), 'text');
+      const lead = firstOf(viewBlocks(vTp), 'text')?.text || '';
+      const intro = lead.split(/(?<=\.)\s+/).filter(x => !/^Open a form/i.test(x)).join(' ');
       const groups = [...new Set(tpls.map(t => t.group))];
-      return sec('templates', 'Templates and forms', lead ? lead.text : null,
-        groups.map(g => h('div.ib-tplg', h('h3.ib-grp', h('span', g), h('b.num', String(tpls.filter(t => t.group === g).length))),
-          h('div.ib-tpls', tpls.filter(t => t.group === g).map(t => h('button.ib-tpl', { type: 'button', dataset: { id: t.id }, onclick: () => openTemplate(t, app, viewBlocks(vRg)) },
-            h('b.ib-tpl-c', t.id), h('span.ib-tpl-n', t.name), h('span.ib-tpl-p', t.purpose)))))));
+      return sec('templates', 'Templates and forms', intro || null,
+        h('p.small.ib-note', 'The forms can be filled in on screen and printed in the ', h('a.blk-link', { href: 'workspace.html', style: 'margin-left:0' }, 'document workspace'), ', under Templates.'),
+        h('div.ib-tplgs', groups.map(g => { const list = tpls.filter(t => t.group === g);
+          return h('div.ib-tplg', { style: '--n:' + Math.min(4, list.length) }, h('h3.ib-grp', h('span', g), h('b.num', String(list.length))),
+            h('div.ib-tpls', list.map(t => h('button.ib-tpl', { type: 'button', dataset: { id: t.id }, onclick: () => openTemplate(t, app, viewBlocks(vRg)) },
+              h('b.ib-tpl-c', t.id), h('span.ib-tpl-n', t.name), h('span.ib-tpl-p', t.purpose))))); })));
     }));
 
     /* ---------- folders and procedures ---------- */
@@ -380,7 +383,7 @@ function flowMatrix(docs, onPick) {
         h('span.ib-flow-c.ib-flow-rh', { role: 'rowheader' }, short[f]),
         PARTY_CODES.map(t => { const c = n(f, t);
           return h('span.ib-flow-c', { role: 'cell' }, c ? h('button.ib-flow-b', { type: 'button', onclick: () => onPick(f, t, c), 'aria-label': `${c} documents from ${PARTY[f]} to ${PARTY[t]}` },
-            h('i', { style: { '--s': (Math.sqrt(c / max)).toFixed(3) } }), h('b.num', String(c))) : h('span.ib-flow-0', '–')); }),
+            h('i', { style: '--s:' + Math.sqrt(c / max).toFixed(3) }), h('b.num', String(c))) : h('span.ib-flow-0', '–')); }),
         h('span.ib-flow-c.ib-flow-t.num', { role: 'cell' }, String(docs.filter(d => d.fromCode === f).length)))),
       h('div.ib-flow-r.ib-flow-ft', { role: 'row' }, h('span.ib-flow-c.kicker', { role: 'rowheader' }, 'Received'), PARTY_CODES.map(t => h('span.ib-flow-c.ib-flow-t.num', { role: 'cell' }, String(docs.filter(d => d.toCode === t).length))), h('span.ib-flow-c.ib-flow-t.num', { role: 'cell' }, String(docs.length)))),
     h('figcaption', h('span', 'Read across for the sender, down for the recipient. Select a figure to list those documents.')));

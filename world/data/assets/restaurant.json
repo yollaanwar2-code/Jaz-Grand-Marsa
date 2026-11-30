@@ -1,0 +1,59 @@
+{
+  "assets": {
+    "plan-restaurant": {
+      "title": "Restaurant and kitchen layout",
+      "caption": "Studio Five layout, Rev 01: indoor dining (01), outdoor dining (02), bar area (03), restrooms (04), back kitchen (05), staff zone (06), off-loading zone and food/supplies elevator (07), bridge and service ramp (08). Positions only: no furniture, counters or kitchen layout are drawn.",
+      "area": "restaurant",
+      "related": ["zones:R", "masterPlanElements:08", "masterPlanElements:09", "estimatePackages:gt-03-restaurant-and-kitchen-incl-ff-and-e"]
+    },
+    "sf-day-pergola": {
+      "title": "Restaurant garden front by day",
+      "caption": "The terrace pergola in front of the glazed dining hall, with the path from the gardens.",
+      "area": "restaurant",
+      "related": ["masterPlanElements:08"]
+    },
+    "sf-night-restaurant-pergola": {
+      "title": "Restaurant garden front at dusk",
+      "caption": "The lit terrace pergola and the glazed front of the dining hall, seen from the lawn.",
+      "area": "restaurant",
+      "related": ["masterPlanElements:08"]
+    },
+    "gcc-cv-restaurant": {
+      "title": "Restaurant and fountain at sunset",
+      "caption": "A GCC concept image of the restaurant seen from the paving in front of it: terrace pergola, glazed hall and a low fountain basin.",
+      "area": "restaurant",
+      "time": "sunset",
+      "related": ["masterPlanElements:08"]
+    },
+    "gcc-roof-initial": {
+      "title": "Rooftop bar: arrival and lounge",
+      "caption": "A GCC concept image at dusk: a stair and a lift arriving on the roof, a bar under a reed pergola and lounge seating by the edge over the pool.",
+      "area": "rooftop",
+      "related": ["rfis:JGM-SF-RFI-004"]
+    },
+    "gcc-roof-island": {
+      "title": "Rooftop bar: the island bar",
+      "caption": "A GCC concept image at sunset: an island bar under a slatted pergola, lounge and table seating round it, the pool below.",
+      "area": "rooftop",
+      "related": ["rfis:JGM-SF-RFI-004"]
+    },
+    "gcc-roof-sunset": {
+      "title": "Rooftop bar: bar counter at sunset",
+      "caption": "A GCC concept image at sunset: a bar counter against a back wall with a door, stools, lounge chairs and the pool beyond the glass edge.",
+      "area": "rooftop",
+      "related": ["rfis:JGM-SF-RFI-004"]
+    },
+    "gcc-roof-barzone": {
+      "title": "Rooftop bar: bar counter by day",
+      "caption": "A GCC concept image by day: a stone bar counter with six stools under a timber and reed pergola.",
+      "area": "rooftop",
+      "related": ["rfis:JGM-SF-RFI-004"]
+    },
+    "gcc-rooftop-wide": {
+      "title": "Rooftop bar: wide concept view",
+      "caption": "A wide GCC concept view at sunset: island bar under a curved pergola, lounge on the pool side, café tables on the other.",
+      "area": "rooftop",
+      "related": ["rfis:JGM-SF-RFI-004"]
+    }
+  }
+}

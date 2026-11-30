@@ -1,3 +1,139 @@
 {
- "areas": []
+ "areas": [
+  {
+   "id": "utilities",
+   "name": "Utilities & Service Infrastructure",
+   "short": "Infrastructure layer",
+   "kicker": "Packages 1 and 2 · MEP and electrical",
+   "group": "technical",
+   "order": 100,
+   "summary": "Power, water, wastewater, fire and light-current networks of the resort, and the independent utilities of the staff complex. No drawing in the record places the plant yet: this pin marks the infrastructure layer, not a location.",
+   "entry": null,
+   "route": "technical",
+   "audio": "technical",
+   "cover": "sat-layout",
+   "map": {
+    "level": "site",
+    "pin": {
+     "x": 36,
+     "y": 88
+    },
+    "legend": "U"
+   },
+   "facts": [
+    {
+     "label": "Resort utilities and infrastructure",
+     "value": "EGP 78,000,000 (GCC OCE Rev.00)",
+     "src": "Project now, zone U; GCC OCE Rev.00"
+    },
+    {
+     "label": "Staff complex utilities",
+     "value": "EGP 52,000,000 (GCC OCE Rev.00)",
+     "src": "Project now, zone SU; GCC OCE Rev.00"
+    },
+    {
+     "label": "New STP for the resort",
+     "value": "600 m³/day, with pumping station",
+     "src": "MOM-06 Rev.01 item 6-3.4-2"
+    },
+    {
+     "label": "Staff complex demand load",
+     "value": "2,022 kVA (Studio Five BODR Rev 01, not yet reviewed by GCC)",
+     "src": "Studio Five, Staff Accommodation BODR Rev. 01 (email 29 Nov 2026)"
+    }
+   ],
+   "status": {
+    "stage": "Concept design",
+    "text": "Studio Five sent the VRF vs DX feasibility studies and the staff BODR Rev 01 on 29 Nov 2026; GCC has not yet reviewed them. The transformer comparison, RO and tank sizing, RO and STP capacities and the staff utilities master plan are still awaited.",
+    "src": "Studio Five email \"Re: JGM- MOM#007\", 29 Nov 2026; Discipline status, MEP (workspace)",
+    "asOf": "2026-11-30"
+   },
+   "links": {
+    "zones": [
+     "U",
+     "SU"
+    ],
+    "estimatePackages": [
+     "gt-06-resort-utilities-and-infrastructure",
+     "gt-08-staff-complex-utilities"
+    ],
+    "costLines": [
+     "ck-resort-electrical",
+     "ck-resort-light-current-elv",
+     "ck-resort-hvac-guest-rooms",
+     "ck-resort-hvac-kitchen-and-restaurant",
+     "ck-resort-firefighting",
+     "ck-resort-plumbing",
+     "ck-resort-ro-plant",
+     "ck-resort-stp-plant",
+     "ck-resort-hot-water-equipment",
+     "ck-staff-electrical-light-current-hvac-plumbing-in-buildings",
+     "ck-staff-generator-transformer-rmu-ats",
+     "ck-staff-firefighting-incl-pumps-and-tanks",
+     "ck-staff-stp-and-ro"
+    ],
+    "actions": [
+     "SF-13",
+     "SF-14",
+     "SF-15",
+     "SF-16",
+     "SF-20",
+     "SF-21",
+     "SF-32",
+     "SF-35",
+     "SF-40",
+     "SF-43",
+     "SF-44",
+     "SF-04",
+     "SF-05",
+     "GCC-01",
+     "GCC-12",
+     "GCC-15",
+     "GCC-33",
+     "AICHT-07"
+    ],
+    "rfis": [
+     "JGM-RFI",
+     "JGM-RFI-003"
+    ],
+    "risks": [
+     "R-03",
+     "R-13",
+     "R-14"
+    ],
+    "disciplines": [
+     "M"
+    ],
+    "submittals": [
+     "sub-2026-11-27-03",
+     "sub-2026-11-27-04"
+    ],
+    "clientActions": [
+     "ca-mom-006-02",
+     "ca-mom-006-03",
+     "ca-email-02"
+    ],
+    "forwardingCheck": [
+     "fw-2026-11-25-02",
+     "fw-2026-11-25-03"
+    ],
+    "documents": [
+     "doc-2026-08-17-02",
+     "doc-2026-08-17-03",
+     "doc-2026-08-17-04",
+     "doc-2026-08-06-03",
+     "doc-2026-08-06-04",
+     "doc-2026-11-25-03",
+     "doc-2026-11-25-04"
+    ]
+   },
+   "drawings": [],
+   "dataRequired": [
+    "Positions of the resort plant: RO, tanks, STP, transformers and generators (no drawing places them yet)",
+    "Resort electrical loads and transformer ratings",
+    "GCC decision between VRF and DX for the guest rooms",
+    "Staff complex utilities master plan (MOM-07 item 7-4-2)"
+   ]
+  }
+ ]
 }

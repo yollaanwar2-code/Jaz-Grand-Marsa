@@ -6,28 +6,10 @@
 // #/intel/checklists/<G|A|S|O|closed> shows one sheet; #/intel/checklists/<action id> finds a line.
 import { h, set } from '../../core/dom.js';
 import { data } from '../../core/data.js';
-import { pageHead, kpis, status, party, fmtDate, today, toDate } from './kit.js';
-import { CODES, PRI, asOfLine, actionCmp, isLate, lateDays, dueNode, caShown, caDone, caCmp, places, focusRow, titleParts } from './backlog.js';
+import { pageHead, kpis, party, fmtDate } from './kit.js';
+import { CODES, PRI, asOfLine, actionCmp, isLate, dueNode, caShown, caDone, caCmp, caDue, places, focusRow, titleParts, tickLine as line } from './backlog.js';
 
 const OWNS = { G: /GCC/, A: /AICHT/, S: /Studio Five/, O: /Operator/ };
-
-function caDue(r) {
-  const shown = caShown(r);
-  if (shown === 'Overdue') { const n = Math.max(0, Math.round((today() - toDate(r.dueISO)) / 864e5)); return h('span.ic-due.ic-due--late', h('span.ic-due-l', n ? [h('b.num', String(n)), n === 1 ? ' day late' : ' days late'] : 'Overdue'), h('small', 'due ' + fmtDate(r.dueISO, 'short'))); }
-  if (r.dueISO) return h('span.ic-due', (caDone(r.status) ? 'was due ' : 'due ') + fmtDate(r.dueISO, 'short'));
-  return h('span.ic-due.na', 'No due date');
-}
-
-function line(o, app) {
-  return h('li.ic-ck-li', { class: o.done ? 'is-done' : o.late ? 'is-late' : '' },
-    h('button.ic-ck-line', { type: 'button', dataset: { ref: o.ref }, onclick: () => app.openEntity(o.ref), 'aria-label': `${o.id}: ${o.title}. ${o.statusText}. Open the record` },
-      h('span.ic-ck-box', { 'aria-hidden': 'true' }),
-      h('span.ic-ck-id', o.id, o.tag ? h('small', o.tag) : null),
-      h('span.ic-ck-t', h('b', o.title), o.detail ? h('small', o.detail) : null),
-      h('span.ic-ck-due', o.due),
-      h('span.ic-ck-st', status(o.statusText))),
-    o.places ? h('div.ic-ck-pl', o.places) : null);
-}
 
 export default {
   id: 'checklists', title: 'Checklists', css: ['world/css/intel-c.css'],
@@ -48,7 +30,7 @@ export default {
     const head = pageHead({ kicker: 'Meetings · Checklists', title: 'Checklists',
       lead: 'What each party owes, read as a list: open actions with their due dates and lateness, then the client items of the minutes, with those delivered or decided struck through.',
       asOf: asOfLine(project) });
-    const figs = kpis(sheets.map(s => ({ label: s.name, value: s.acts.length, tone: s.late ? null : null, href: app.href('intel/checklists/' + s.key),
+    const figs = kpis(sheets.map(s => ({ label: s.name, value: s.acts.length, href: app.href('intel/checklists/' + s.key),
       note: [`${s.late} overdue`, s.openItems.length ? `${s.openItems.length} open from the minutes` : null].filter(Boolean).join(' · ') })));
 
     /* one sheet per party, then the closed sheet */

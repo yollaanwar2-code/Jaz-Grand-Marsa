@@ -45,6 +45,11 @@ export const isLate = a => lateDays(a) > 0 || !!a?.forcedLate;
 export const PRIORITY = { P1: 'High', P2: 'Medium', P3: 'Low' };
 /** Sort: late first, then more days late, then priority P1, P2, P3. */
 export const byUrgency = (a, b) => (Number(isLate(b)) - Number(isLate(a))) || (lateDays(b) - lateDays(a)) || String(a.priority || 'P9').localeCompare(String(b.priority || 'P9'));
+/** A date as a row lead: the day large, the month (and the year when it is not this year) small. */
+export function dateLead(iso) {
+  const d = toDate(iso); if (!d || isNaN(d)) return { lead: '', leadNote: 'no date' };
+  return { lead: String(d.getDate()), leadNote: d.toLocaleDateString('en-GB', { month: 'short' }) + (d.getFullYear() !== today().getFullYear() ? ' ' + d.getFullYear() : '') };
+}
 export const lateText = a => (lateDays(a) ? `${lateDays(a)} d late` : 'Overdue');
 /** Client action shown status: "Overdue" is never stored, it is worked out. */
 export const clientShown = r => (r.status === 'Open' && r.dueISO && toDate(r.dueISO) < today() ? 'Overdue' : r.status);
@@ -172,7 +177,7 @@ export default {
         cell(app.href('intel/programme'), 'Stage now', lead ? main.map(p => p.phase).join(' · ') || lead.phase : null,
           lead ? [`Day ${dayDiff(t, lead.startISO) + 1} of ${phaseDays(lead)}, to ${fmtDate(lead.endISO)}`, done ? `${done.phase} finished ${fmtDate(done.endISO)}` : null, side.length ? `${side.map(p => p.phase).join(', ')} runs alongside` : null].filter(Boolean).join(' · ') + ' · GCC master schedule' : 'No GCC phase runs today', true),
         cell(app.href('timeline'), 'Next on record', nextTm ? (dayDiff(nextTm.dateISO, t) === 0 ? 'Today' : fmtDate(nextTm.dateISO, 'short')) : null, nextTm ? `${nextTm.label} · ${nextTm.status}` : NOT_AVAILABLE),
-        cell(app.href('intel/programme'), 'Construction start', constr ? `${daysUntil(constr.startISO)} days` : null, constr ? `${fmtDate(constr.startISO)} · ${constr.phase}, GCC master schedule` : DATA_REQUIRED));
+        cell(app.href('intel/programme'), 'Construction start', constr ? String(daysUntil(constr.startISO)) : null, constr ? `days to ${fmtDate(constr.startISO)} · ${constr.phase}, GCC master schedule` : DATA_REQUIRED));
 
       const openRfi = rfis.filter(r => r.status !== 'Closed');
       const review = subs.filter(s => s.status === 'Under review');
@@ -212,11 +217,11 @@ export default {
           h('div.ia-i-ruler-grid', { 'aria-hidden': 'true' }, months.map(m => h('i', { style: { left: x(m) + '%' } }))),
           lanes.map(l => h('div.ia-i-lane', l.map(seg))),
           nowX != null ? h('div.ia-i-today', { style: { left: nowX + '%' } }, h('span', 'Today')) : null,
-          h('div.ia-i-months', { 'aria-hidden': 'true' }, months.map((m, i) => h('span', { style: { left: x(m) + '%' }, class: m.getMonth() === 0 || i === 0 ? 'is-year' : '' },
+          h('div.ia-i-months', { 'aria-hidden': 'true' }, months.map((m, i) => h('span', { style: { left: x(m) + '%' }, class: [m.getMonth() === 0 || i === 0 ? 'is-year' : '', m.getMonth() % 3 === 0 || i === 0 ? 'is-q' : ''].join(' ').trim() || null },
             MONTH(m, { month: 'short' }).slice(0, 3), m.getMonth() === 0 || i === 0 ? h('em', String(m.getFullYear())) : null)))),
         h('ol.ia-i-phases', rows.map(p => { const st = phaseState(p, now);
           return h('li', h('button', { type: 'button', onclick: () => app.openEntity('programmePhases:' + p.id) },
-            h('span.ia-i-ph-n', no(p)), h('span.ia-i-ph-t', p.phase), h('span.ia-i-ph-d', `${fmtDate(p.startISO, 'short')} – ${fmtDate(p.endISO)}`), h('span.status.status--' + st.key, st.word))); })),
+            h('span.ia-i-ph-n', no(p)), h('span.ia-i-ph-t', p.phase), h('span.ia-i-ph-d', h('span', `${fmtDate(p.startISO, 'short')} – ${fmtDate(p.endISO)}`), h('span.status.status--' + st.key, st.word)))); })),
         h('figcaption.small', 'GCC Project Master Schedule, phase by phase. Sequential phases share a line; the mock-up rooms and the second construction package run alongside.',
           ' ', h('a.more', { href: app.href('intel/programme') }, 'Both schedules')));
     }
@@ -241,17 +246,19 @@ export default {
           h('span.small.ia-i-worst', worst ? [h('span', 'Most overdue: '), worst.shortTitle || worst.task, ` · ${lateText(worst)}`] : 'Nothing late'));
       });
       return section('Who owes what', h('div.ia-i-parties', cols),
-        h('p.small.ia-legend-line', h('span.ia-key.is-late'), 'late', h('span.ia-key.is-wait'), 'waiting', h('span.ia-key'), 'other open actions. Late means past the due date in the action register, worked out today.'),
+        h('div.ia-legend',
+          h('p.ia-legend-line', h('span', h('i.ia-key.is-late'), 'Late'), h('span', h('i.ia-key.is-wait'), 'Waiting'), h('span', h('i.ia-key'), 'Other open actions')),
+          h('p.small', 'Late means past the due date in the action register, worked out today.')),
         { note: 'Open actions in the register by the party that owes them. Select a party for its list.' });
     }
 
     /* ---------- what needs attention ---------- */
     function attention() {
       const P = Object.fromEntries(parties.map(p => [p.code, p]));
-      const actRow = a => row(app, { ref: 'actions:' + a.id, lead: isLate(a) ? (lateDays(a) || '') : (a.dueISO ? fmtDate(a.dueISO, 'short') : ''), leadNote: isLate(a) ? (lateDays(a) ? 'd late' : 'overdue') : (a.dueISO ? '' : a.dueText), tone: isLate(a) ? 'alert' : '',
+      const actRow = a => row(app, { ref: 'actions:' + a.id, ...(isLate(a) ? { lead: lateDays(a) || '', leadNote: lateDays(a) ? 'd late' : 'overdue' } : a.dueISO ? dateLead(a.dueISO) : { lead: '', leadNote: a.dueText || 'no date' }), tone: isLate(a) ? 'alert' : '',
         title: a.shortTitle || a.task, meta: [a.id, P[a.partyCode]?.short || a.party, a.dueISO ? 'due ' + fmtDate(a.dueISO) : a.dueText, PRIORITY[a.priority], a.status].filter(Boolean).join(' · '), areas: areasOf('actions:' + a.id) });
       const caRow = r => { const st = clientShown(r);
-        return row(app, { ref: 'clientActions:' + r.id, lead: r.dueISO ? fmtDate(r.dueISO, 'short') : '', leadNote: r.dueISO ? '' : 'no date', tone: st === 'Overdue' ? 'alert' : '',
+        return row(app, { ref: 'clientActions:' + r.id, ...dateLead(r.dueISO), tone: st === 'Overdue' ? 'alert' : '',
           title: r.item, meta: ['Client item', r.source, r.owner, st].filter(Boolean).join(' · '), areas: areasOf('clientActions:' + r.id) }); };
       const clientSide = code => {
         const p = P[code] || { name: code, role: '' };
@@ -260,12 +267,12 @@ export default {
         const items = client.filter(r => key.test(r.owner || '') && clientOpen(r)).sort((a, b) => (Number(clientShown(b) === 'Overdue') - Number(clientShown(a) === 'Overdue')) || String(a.dueISO || '9').localeCompare(String(b.dueISO || '9')));
         return h('div.ia-i-side',
           h('h3.ia-sub', h('span', p.name), h('small', `${mine.length} actions, ${mine.filter(isLate).length} late · ${items.length} client items to give`)),
-          rowList(mine, actRow, { limit: 4, empty: 'No open actions.' }),
-          items.length ? rowList(items, caRow, { limit: 3 }) : null);
+          rowList(mine, actRow, { limit: 3, empty: 'No open actions.' }),
+          items.length ? rowList(items, caRow, { limit: 2 }) : null);
       };
       return section('What needs attention',
         h('div.ix-two',
-          h('div', h('h3.ia-sub', h('span', 'Overdue'), h('small', `${late.length} actions past their due date, most days late first`)), rowList(late, actRow, { limit: 7, empty: 'No action is late today.' })),
+          h('div', h('h3.ia-sub', h('span', 'Overdue'), h('small', `${late.length} actions past their due date, most days late first`)), rowList(late, actRow, { limit: 9, empty: 'No action is late today.' })),
           h('div', clientSide('A'), clientSide('O'))),
         { note: 'Every late action, and what the client and the Operator still have to give. Each line opens its record.' });
     }
@@ -281,7 +288,7 @@ export default {
               meta: [r.id, r.category, r.owner, r.status, r.trend].filter(Boolean).join(' · '), areas: areasOf('risks:' + r.id) }), { limit: 5 }),
             h('p', h('a.more', { href: app.href('intel/risks') }, 'Risk register'))),
           h('div', h('h3.ia-sub', h('span', 'Decisions not closed'), h('small', 'Status in the decision log’s own words')),
-            rowList(openDec, d => row(app, { ref: 'decisions:' + d.id, lead: d.dateISO ? fmtDate(d.dateISO, 'short') : '', leadNote: d.dateISO ? '' : 'no date', title: d.decision,
+            rowList(openDec, d => row(app, { ref: 'decisions:' + d.id, ...dateLead(d.dateISO), title: d.decision,
               meta: [d.id, d.by, d.status].filter(Boolean).join(' · '), areas: areasOf('decisions:' + d.id) }), { limit: 5, empty: 'Every decision on record is closed.' }),
             h('p', h('a.more', { href: app.href('intel/decisions') }, 'Decision log')))));
     }
