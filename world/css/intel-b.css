@@ -186,7 +186,7 @@ a.ib-reg:hover .ib-reg-n{text-decoration:underline;text-underline-offset:4px;tex
   .ib-stack .reg td .blk-link{margin-left:0}
   .ib-rt--lab thead{display:none}
   .ib-rt--lab,.ib-rt--lab tbody,.ib-rt--lab tr{display:block}
-  .ib-rec .reg-scroll .reg.ib-rt--lab{min-width:0}
+  .ib .reg-scroll .reg.ib-rt--lab{min-width:0}
   .ib-rt--lab tbody{border-top:1px solid var(--fg)}
   .ib-rt--lab tr{padding:12px 0 13px;border-bottom:1px solid var(--rule)}
   .ib-rt--lab td,.ib-rt--lab th{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:3px 0;border:0;font-size:13.5px}

@@ -624,8 +624,8 @@
       {
        "id": "junction",
        "type": "info",
-       "yaw": 55,
-       "pitch": -48,
+       "yaw": 60,
+       "pitch": -63,
        "title": "Path junction",
        "text": "The paths meet here in wide curves, laid in pale slabs with thin joints.",
        "topic": "paving"
@@ -2423,8 +2423,8 @@
        "id": "to-main",
        "type": "nav",
        "to": "pool-main",
-       "yaw": -159,
-       "pitch": -12,
+       "yaw": -150,
+       "pitch": -4,
        "label": "To the main pool"
       },
       {
@@ -2808,8 +2808,8 @@
       {
        "id": "fountain",
        "type": "info",
-       "yaw": 147,
-       "pitch": -3,
+       "yaw": 144,
+       "pitch": -4,
        "title": "Fountain pool beyond",
        "text": "In the distance, a small round pool with a white fountain jet in front of a long, low building with a dark glazed front.",
        "topic": "water"
@@ -3335,8 +3335,8 @@
       {
        "id": "palms",
        "type": "info",
-       "yaw": -18,
-       "pitch": 14,
+       "yaw": -6,
+       "pitch": 12,
        "title": "Date palms",
        "text": "Groups of tall date palms stand on the lawns between the radiating paths.",
        "topic": "planting"
@@ -3377,8 +3377,8 @@
        "id": "to-main",
        "type": "nav",
        "to": "pool-main",
-       "yaw": -3,
-       "pitch": -3,
+       "yaw": 1,
+       "pitch": -5,
        "label": "To the main pool"
       },
       {
@@ -3818,7 +3818,7 @@
        "id": "pergola",
        "type": "info",
        "yaw": 0,
-       "pitch": 9,
+       "pitch": 6,
        "title": "Timber pergola",
        "text": "A long pergola of deep timber-coloured beams and close rafters on square posts runs across the restaurant front.",
        "topic": "building",
@@ -3889,12 +3889,12 @@
        "topic": "building"
       },
       {
-       "id": "blank-block",
+       "id": "block-w",
        "type": "info",
        "yaw": -85,
        "pitch": 4,
-       "title": "Blank-walled block",
-       "text": "A block with a plain gable wall and few openings stands at the edge of the piazza.",
+       "title": "Two-storey guest block",
+       "text": "A two-storey guest block with recessed balconies stands at the edge of the piazza.",
        "topic": "building"
       },
       {
@@ -3910,8 +3910,8 @@
        "id": "d-rfi",
        "type": "data",
        "ref": "rfis:JGM-SF-RFI-004",
-       "yaw": 14,
-       "pitch": 20,
+       "yaw": 12,
+       "pitch": 14,
        "label": "Rooftop bar · RFI-004"
       },
       {
@@ -3934,16 +3934,16 @@
        "id": "to-rooftop",
        "type": "nav",
        "to": "rooftop-bar",
-       "yaw": -12,
-       "pitch": 16,
+       "yaw": -8,
+       "pitch": 14,
        "label": "Up to the rooftop bar"
       },
       {
        "id": "to-piazza",
        "type": "nav",
        "to": "landscape-piazza",
-       "yaw": 179,
-       "pitch": -14,
+       "yaw": -152,
+       "pitch": -15,
        "label": "Back to the fountain piazza"
       },
       {

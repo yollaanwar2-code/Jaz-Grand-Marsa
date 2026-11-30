@@ -4,9 +4,9 @@
 // actions of others whose next step names them. Every line opens its record and its places.
 //
 // #/intel/decisions/<D-nn | client item | action id> focuses one record.
-import { h } from '../../core/dom.js';
+import { h, clamp } from '../../core/dom.js';
 import { data } from '../../core/data.js';
-import { pageHead, section, kpis, status, party, out, na, fmtDate, today, toDate, clamp } from './dc-kit.js';
+import { pageHead, section, kpis, status, party, out, na, fmtDate, today, toDate } from './kit.js';
 import { asOfLine, actionCmp, isLate, dueNode, caShown, caDone, caCmp, caDue, places, placeTally, focusRow, jumps, titleParts, tickLine } from './backlog.js';
 
 export default {
@@ -56,10 +56,11 @@ export default {
       const placed = []; // stack marks that would touch
       const marks = [...dated].sort((a, b) => a.dateISO.localeCompare(b.dateISO)).map(d => {
         const px = x(d.dateISO); let lvl = 0; while (placed.some(p => p.lvl === lvl && Math.abs(p.px - px) < 6)) lvl++; placed.push({ px, lvl });
-        return h('button.ic-dc-mk', { type: 'button', style: { left: px + '%', bottom: `calc(50% + ${14 + lvl * 30}px)` }, onclick: () => app.openEntity('decisions:' + d.id), 'aria-label': `${d.id}, ${fmtDate(d.dateISO)}: ${d.decision}` }, h('i'), h('span', d.id));
+        return h('button.ic-dc-mk', { type: 'button', style: { left: px + '%' }, onclick: () => app.openEntity('decisions:' + d.id), 'aria-label': `${d.id}, ${fmtDate(d.dateISO)}: ${d.decision}` },
+          h('span', d.id), h('i.ic-dc-stem', { style: { height: (12 + lvl * 28) + 'px' } }), h('i.ic-dc-dia'));
       });
-      const ticks = meetings.filter(m => m.meetingDateISO).map(m => h('button.ic-dc-mt', { type: 'button', class: toDate(m.meetingDateISO) > now ? 'is-next' : '', style: { left: x(m.meetingDateISO) + '%' }, onclick: () => app.go('intel/mom/' + m.id), 'aria-label': `${m.id}, ${fmtDate(m.meetingDateISO)}. Open the meeting` }, h('i'), h('span', m.id.replace('MOM-', ''))));
-      const height = 132 + Math.max(0, ...placed.map(p => p.lvl)) * 30;
+      const ticks = meetings.filter(m => m.meetingDateISO).map(m => h('button.ic-dc-mt', { type: 'button', class: toDate(m.meetingDateISO) > now ? 'is-next' : '', style: { left: x(m.meetingDateISO) + '%' }, onclick: () => app.go('intel/mom/' + m.id), 'aria-label': `${m.id}, ${fmtDate(m.meetingDateISO)}. Open the meeting` }, h('i'), h('span', m.id.replace(/^MOM-0?/, ''))));
+      const height = 150 + Math.max(0, ...placed.map(p => p.lvl)) * 28;
       chrono = h('figure.ic-dc-chrono', { style: { height: height + 'px' }, 'aria-label': 'Chronology of decisions and meetings' },
         h('div.ic-dc-axis'),
         months.map(m => h('span.ic-dc-month', { style: { left: x(m) + '%' } }, m.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }))),

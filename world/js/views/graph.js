@@ -231,9 +231,12 @@ export default {
       }
       function score(x, q, toks) {
         if (!toks.every(t => x.text.includes(t))) return -1;
+        // the record's own number first, then the reference it carries, then its words
         let s = 0;
-        if (x.id === q || x.code === q) s += 1000; else if (x.id.startsWith(q) || x.code.startsWith(q)) s += 500; else if (x.id.includes(q) || x.code.includes(q)) s += 300;
-        if (x.title.startsWith(q)) s += 120; if (toks.every(t => x.words.some(w => compact(w).startsWith(t)))) s += 80;
+        if (x.id === q) s += 1000; else if (x.id.startsWith(q)) s += 700; else if (x.id.includes(q)) s += 450;
+        else if (x.code === q) s += 600; else if (x.code.startsWith(q)) s += 400; else if (x.code.includes(q)) s += 250;
+        if (x.title.startsWith(q)) s += 120;
+        if (toks.every(t => x.words.some(w => compact(w).startsWith(t)))) s += 80;
         if (x.coll === 'area') s += 60;
         return s + Math.min(deg(x.ref), 30);
       }
@@ -611,7 +614,7 @@ export default {
       ro?.disconnect(); ro = null; reveal?.cancel?.(); revealK = 1; clip = null; clipBox = null;
       const ref = params.ref || null;
       if (ref) renderFocus(ref, query.kind || null);
-      else { drawEl = null; pending = null; bodyEl.classList.remove('is-leaving'); renderOverview(); scrollTo({ top: 0, behavior: 'auto' }); }
+      else { drawEl = null; pending = null; saveTrail([]); bodyEl.classList.remove('is-leaving'); renderOverview(); scrollTo({ top: 0, behavior: 'auto' }); }
     }
     const onResize = () => schedule();
     addEventListener('resize', onResize);

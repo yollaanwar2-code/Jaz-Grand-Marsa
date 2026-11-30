@@ -219,7 +219,7 @@ export default {
       const lineSvg = svg('svg', { class: 'tech-dia-lines', 'aria-hidden': 'true' });
       const sysCol = h('div.tech-dia-sys', { role: 'group', 'aria-label': 'Systems' },
         groupsOf().map(([gid, gname, list]) => h('div.tech-dia-group', h('span.kicker', gname),
-          list.map(s => h('button.tech-sys', { type: 'button', dataset: { sys: s.id }, 'aria-pressed': 'false', style: { '--c': s.colour },
+          list.map(s => h('button.tech-sys', { type: 'button', dataset: { sys: s.id }, 'aria-pressed': 'false', style: '--c:' + s.colour,
             onclick: () => (phone() ? app.go('technical/' + s.id) : onSystem(s.id)),
             onmouseenter: () => preview(s.id, true), onmouseleave: () => preview(s.id, false) },
             h('i.tech-sys-tick'), h('span.tech-sys-n', s.name), h('span.tech-sys-st', s.status?.label || ''),
@@ -289,16 +289,15 @@ export default {
         const over = svg('svg', { viewBox: '0 0 100 100', preserveAspectRatio: 'none', class: 'tech-plan-svg' });
         const pts = h('div.tech-plan-pts');
         const marks = new Map();
+        const zones = new Map();
         for (const l of layersOf(level, [...active])) {
           const s = sysById[l.system]; if (!s) continue;
           for (const sh of l.shapes || []) {
             if (sh.kind === 'zone') {
               for (const poly of sh.polygons || (sh.points ? [sh.points] : [])) {
-                const pg = svg('polygon', { points: poly.map(p => p.join(',')).join(' '), class: 'tech-zone', fill: s.colour, stroke: s.colour, 'vector-effect': 'non-scaling-stroke', tabindex: '0', role: 'button', 'aria-label': `${sh.label}: ${s.name}` });
-                pg.dataset.place = sh.place; pg.dataset.sys = s.id;
-                const t = svg('title'); t.textContent = `${sh.label} · ${s.name}`; pg.append(t);
-                pg.addEventListener('click', () => pick(sh.place)); pg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(sh.place); } });
-                over.append(pg);
+                const key = poly.map(p => p.join(',')).join(' ');
+                const z = zones.get(key) || { key, place: sh.place, label: sh.label, sys: [] };
+                if (!z.sys.includes(s)) z.sys.push(s); zones.set(key, z);
               }
             } else {
               for (const [x, y] of sh.points || []) {
@@ -307,6 +306,16 @@ export default {
               }
             }
           }
+        }
+        let shared = false;
+        for (const z of zones.values()) {
+          const one = z.sys.length === 1, colour = one ? z.sys[0].colour : 'var(--ink)', names = z.sys.map(x => x.name).join(', ');
+          if (!one) shared = true;
+          const pg = svg('polygon', { points: z.key, class: 'tech-zone' + (one ? '' : ' tech-zone--shared'), fill: colour, stroke: colour, 'vector-effect': 'non-scaling-stroke', tabindex: '0', role: 'button', 'aria-label': `${z.label}: ${names}` });
+          pg.dataset.place = z.place;
+          const t = svg('title'); t.textContent = `${z.label} \u00b7 ${names}`; pg.append(t);
+          pg.addEventListener('click', () => pick(z.place)); pg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(z.place); } });
+          over.append(pg);
         }
         for (const m of marks.values()) {
           const names = m.sys.map(s => s.name).join(', ');
@@ -321,8 +330,9 @@ export default {
         const onLevel = systems.filter(id => layersOf(level, [id]).length);
         if (manager) set(chips,
           h('button.chip.tech-chip-all', { type: 'button', onclick: () => { active = new Set(active.size === onLevel.length ? [] : onLevel); draw(); } }, active.size === onLevel.length ? 'Clear all' : 'Show all'),
-          onLevel.map(id => { const s = sysById[id]; return h('button.chip.tech-chip', { type: 'button', 'aria-pressed': String(active.has(id)), style: { '--c': s.colour }, onclick: () => { active.has(id) ? active.delete(id) : active.add(id); draw(); } }, h('i'), s.short || s.name); }));
+          onLevel.map(id => { const s = sysById[id]; return h('button.chip.tech-chip', { type: 'button', 'aria-pressed': String(active.has(id)), style: '--c:' + s.colour, onclick: () => { active.has(id) ? active.delete(id) : active.add(id); draw(); } }, h('i'), s.short || s.name); }));
         set(legend, [...active].filter(id => layersOf(level, [id]).length).map(id => { const s = sysById[id]; return h('li', h('i', { style: { background: s.colour } }), s.name); }),
+          shared ? h('li.tech-legend-shared', h('i'), 'Served by several of the systems shown') : null,
           !active.size ? h('li.small', 'No layer shown. Choose one or more systems above.') : null);
         mark();
       }
@@ -345,8 +355,8 @@ export default {
       crumbsFor(s, itemId);
       const idx = T.systems.indexOf(s), prev = T.systems[(idx - 1 + T.systems.length) % T.systems.length], next = T.systems[(idx + 1) % T.systems.length];
       const nav = h('nav.tech-snav.wrap', { 'aria-label': 'Systems' }, h('a.tech-snav-all', { href: app.href('technical') }, icon('back', 14), 'All systems'),
-        h('div.tabs.tech-tabs', T.systems.map(x => h('a', { href: app.href('technical/' + x.id), 'aria-current': x.id === s.id ? 'page' : null, style: { '--c': x.colour } }, x.short || x.name))));
-      const head = h('header.tech-head.tech-head--sheet.wrap', { style: { '--c': s.colour } },
+        h('div.tabs.tech-tabs', T.systems.map(x => h('a', { href: app.href('technical/' + x.id), 'aria-current': x.id === s.id ? 'page' : null, style: '--c:' + x.colour }, x.short || x.name))));
+      const head = h('header.tech-head.tech-head--sheet.wrap', { style: '--c:' + s.colour },
         h('span.kicker', `${(T.groups || []).find(g => g.id === s.group)?.name || s.group} · System sheet`),
         h('h1.h1', s.name),
         h('p.lead', s.summary),
@@ -375,7 +385,7 @@ export default {
       const pager = h('nav.tech-pager.wrap', { 'aria-label': 'Previous and next system' },
         h('a', { href: app.href('technical/' + prev.id) }, h('span.kicker', 'Previous system'), h('b', prev.name)),
         h('a', { href: app.href('technical/' + next.id) }, h('span.kicker', 'Next system'), h('b', next.name)));
-      set(root, h('div.tech.tech--sheet', { style: { '--c': s.colour } }, nav, head, body, pager, footer(s)));
+      set(root, h('div.tech.tech--sheet', { style: '--c:' + s.colour }, nav, head, body, pager, footer(s)));
       if (itemId) requestAnimationFrame(() => focusItem(s, itemId));
       else if (pendingStudy) { const id = pendingStudy; pendingStudy = null; requestAnimationFrame(() => root.querySelector(`#tech-study-${CSS.escape(id)}`)?.scrollIntoView({ block: 'start' })); }
       root.querySelector('.tech-tabs [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
@@ -415,7 +425,7 @@ export default {
 
     function compareTable(c) {
       const tones = ['var(--ink)', 'var(--sea)', 'var(--brass)'];
-      return h('div.tech-cmp', { style: { '--n': c.columns.length } },
+      return h('div.tech-cmp', { style: '--n:' + c.columns.length },
         h('div.tech-cmp-row.tech-cmp-hd', h('span.tech-cmp-l', c.basis), c.columns.map((col, i) => h('span.tech-cmp-c', h('i', { style: { background: tones[i] } }), col))),
         c.rows.map(r => { const max = r.n ? Math.max(...r.n.map(Math.abs), 1) : 0;
           return h('div', { class: 'tech-cmp-row' + (r.key ? ' is-key' : '') }, h('span.tech-cmp-l', r.label),
