@@ -1,0 +1,1053 @@
+{
+ "generated": "2026-11-30",
+ "events": [
+  {
+   "type": "meeting",
+   "date": "2026-09-02",
+   "title": "RFP issued",
+   "ref": "RFP",
+   "source": "Project record"
+  },
+  {
+   "type": "action",
+   "date": "2026-10-06",
+   "id": "GCC-07",
+   "title": "Contract: review AICHT's 10 legal comments, agree GCC's position, reply to SF, reissue",
+   "ref": "1-04 Contract signing",
+   "status": "Waiting",
+   "prio": "P1",
+   "party": "GCC",
+   "owner": "GCC",
+   "waiting": "GCC review"
+  },
+  {
+   "type": "action",
+   "date": "2026-10-14",
+   "id": "AICHT-02",
+   "title": "Legal department answer on restaurant licensing and footprint",
+   "ref": "1-16",
+   "status": "To Do",
+   "prio": "P1",
+   "party": "AICHT",
+   "owner": "AICHT legal",
+   "waiting": "Follow up with AICHT legal (GCC-20)"
+  },
+  {
+   "type": "stage",
+   "source": "Studio Five programme",
+   "title": "Concept design",
+   "start": "2026-10-18",
+   "end": "2026-11-15",
+   "ref": "MS-1000 → P1-CD-1250"
+  },
+  {
+   "type": "milestone",
+   "source": "Studio Five programme",
+   "date": "2026-10-18",
+   "title": "Concept design starts",
+   "ref": "MS-1000 → P1-CD-1250"
+  },
+  {
+   "type": "milestone",
+   "date": "2026-10-18",
+   "title": "Commencement",
+   "ref": "Contract",
+   "source": "Project record"
+  },
+  {
+   "type": "stage",
+   "source": "GCC master schedule",
+   "title": "Concept design",
+   "start": "2026-10-19",
+   "end": "2026-11-30",
+   "ref": "A2980 / A3340"
+  },
+  {
+   "type": "milestone",
+   "source": "GCC master schedule",
+   "date": "2026-10-19",
+   "title": "Concept design starts",
+   "ref": "A2980 / A3340"
+  },
+  {
+   "type": "action",
+   "date": "2026-10-26",
+   "id": "AICHT-11",
+   "title": "Choose the final Additional Facilities with the operator (SF form of 8 Oct)",
+   "ref": "1-20",
+   "status": "To Do",
+   "prio": "P2",
+   "party": "AICHT",
+   "owner": "AICHT",
+   "waiting": "GCC sends one written list (GCC-18)"
+  },
+  {
+   "type": "action",
+   "date": "2026-10-28",
+   "id": "GCC-08",
+   "title": "Kitchen equipment list: get it from the operator, review, send to SF",
+   "ref": "3-6",
+   "status": "To Do",
+   "prio": "P1",
+   "party": "GCC",
+   "owner": "GCC",
+   "waiting": "Operator"
+  },
+  {
+   "type": "action",
+   "date": "2026-10-28",
+   "id": "OP-03",
+   "title": "Restaurant kitchen equipment list",
+   "ref": "3-6",
+   "status": "To Do",
+   "prio": "P1",
+   "party": "Operator (Jaz)",
+   "owner": "GM",
+   "waiting": "GCC follows up (GCC-08)"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-02",
+   "id": "GCC-20",
+   "title": "Ask AICHT for status: 208 rooms cleared; restaurant licensing legal answer",
+   "ref": "4-9 / 1-16",
+   "status": "To Do",
+   "prio": "P2",
+   "party": "GCC",
+   "owner": "GCC",
+   "waiting": "AICHT"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-02",
+   "id": "AICHT-04",
+   "title": "Status of the 208 rooms used by managers (operator to clear them)",
+   "ref": "4-9",
+   "status": "To Do",
+   "prio": "P1",
+   "party": "AICHT",
+   "owner": "AICHT",
+   "waiting": "Ask AICHT for status (GCC-20)"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-02",
+   "id": "OP-08",
+   "title": "Clear the 208 rooms used by managers",
+   "ref": "4-9",
+   "status": "To Do",
+   "prio": "P2",
+   "party": "Operator (Jaz)",
+   "owner": "Operator",
+   "waiting": "Confirm through AICHT (AICHT-04)"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-09",
+   "id": "SF-06",
+   "title": "Furnished staff accommodation layout",
+   "ref": "4-4",
+   "status": "In Progress",
+   "prio": "P1",
+   "party": "Studio Five",
+   "owner": "Studio Five",
+   "waiting": "Follow up under 7-4-1"
+  },
+  {
+   "type": "stage",
+   "source": "Studio Five programme",
+   "title": "Mock-up room (IFT to complete)",
+   "start": "2026-11-12",
+   "end": "2027-03-04",
+   "ref": "P3-DS-1050 → MS-1040"
+  },
+  {
+   "type": "milestone",
+   "source": "Studio Five programme",
+   "date": "2026-11-12",
+   "title": "Mock-up room (IFT to complete) starts",
+   "ref": "P3-DS-1050 → MS-1040"
+  },
+  {
+   "type": "milestone",
+   "source": "Studio Five programme",
+   "date": "2026-11-15",
+   "title": "Concept design ends",
+   "ref": "MS-1000 → P1-CD-1250"
+  },
+  {
+   "type": "stage",
+   "source": "Studio Five programme",
+   "title": "Schematic design",
+   "start": "2026-11-15",
+   "end": "2026-12-13",
+   "ref": "P1-SD-1180"
+  },
+  {
+   "type": "milestone",
+   "source": "Studio Five programme",
+   "date": "2026-11-15",
+   "title": "Schematic design starts",
+   "ref": "P1-SD-1180"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-15",
+   "id": "SF-08",
+   "title": "Re-design zoning for the two staff buildings",
+   "ref": "5-01",
+   "status": "In Progress",
+   "prio": "P1",
+   "party": "Studio Five",
+   "owner": "Studio Five",
+   "waiting": "Follow up under 7-4-1"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-16",
+   "id": "SF-10",
+   "title": "Turn water feature into carved void",
+   "ref": "5-06",
+   "status": "In Progress",
+   "prio": "P1",
+   "party": "Studio Five",
+   "owner": "Studio Five",
+   "waiting": "Check in next masterplan"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-16",
+   "id": "SF-11",
+   "title": "Confirm kids splash zone",
+   "ref": "5-07",
+   "status": "In Progress",
+   "prio": "P1",
+   "party": "Studio Five",
+   "owner": "Studio Five",
+   "waiting": "Confirm in MOM-08"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-16",
+   "id": "SF-12",
+   "title": "Replace palm reed matting (toilets and pool kiosk)",
+   "ref": "5-09",
+   "status": "In Progress",
+   "prio": "P1",
+   "party": "Studio Five",
+   "owner": "Studio Five",
+   "waiting": "Check in next masterplan review"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-18",
+   "id": "SF-15",
+   "title": "Update and resubmit the BODR (SF promises before MOM-08)",
+   "ref": "6-4-3",
+   "status": "To Do",
+   "prio": "P1",
+   "party": "Studio Five",
+   "owner": "Studio Five",
+   "waiting": "Check it arrives before MOM-08"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-18",
+   "id": "SF-16",
+   "title": "Preliminary cost estimate of all utilities",
+   "ref": "6-2-1",
+   "status": "To Do",
+   "prio": "P1",
+   "party": "Studio Five",
+   "owner": "Studio Five",
+   "waiting": "Follow up with SF (GCC-12)"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-19",
+   "id": "GCC-12",
+   "title": "Follow up on SF's overdue MOM-06 items: electrical load study, VRF/DX study, BODR update, utilities cost",
+   "ref": "6-3.1-1 / 6-4-3 / 7-2-2",
+   "status": "To Do",
+   "prio": "P2",
+   "party": "GCC",
+   "owner": "GCC",
+   "waiting": "Studio Five"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-19",
+   "id": "SF-13",
+   "title": "Electrical load study, staff complex, Phase 1 and Phase 2",
+   "ref": "6-4-4",
+   "status": "To Do",
+   "prio": "P1",
+   "party": "Studio Five",
+   "owner": "Studio Five",
+   "waiting": "Follow up with SF (GCC-12)"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-19",
+   "id": "SF-14",
+   "title": "VRF vs DX feasibility. SF promises it before MOM-08 but needs access to the existing units and their specs",
+   "ref": "6-3.1-1",
+   "status": "Waiting",
+   "prio": "P1",
+   "party": "Studio Five",
+   "owner": "Studio Five",
+   "waiting": "GCC to arrange access and specs (GCC-33*)"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-19",
+   "id": "SF-44",
+   "title": "Standby generator for RO/STP; lighting generator in load study",
+   "ref": "6-4-5",
+   "status": "To Do",
+   "prio": "P1",
+   "party": "Studio Five",
+   "owner": "Studio Five",
+   "waiting": "Follow up with 6-4-4 (GCC-12)"
+  },
+  {
+   "type": "stage",
+   "source": "GCC master schedule",
+   "title": "Mock-up room (IFT to complete)",
+   "start": "2026-11-22",
+   "end": "2027-03-07",
+   "ref": "A3100 → A2390"
+  },
+  {
+   "type": "milestone",
+   "source": "GCC master schedule",
+   "date": "2026-11-22",
+   "title": "Mock-up room (IFT to complete) starts",
+   "ref": "A3100 → A2390"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-23",
+   "id": "GCC-16",
+   "title": "Follow up with AICHT on the structural safety certificate (or written confirmation none exists)",
+   "ref": "MOM-06 6-5-1",
+   "status": "To Do",
+   "prio": "P2",
+   "party": "GCC",
+   "owner": "GCC",
+   "waiting": "AICHT"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-23",
+   "id": "AICHT-05",
+   "title": "Structural safety certificate, or written confirmation none exists",
+   "ref": "6-5-1",
+   "status": "To Do",
+   "prio": "P1",
+   "party": "AICHT",
+   "owner": "AICHT",
+   "waiting": "Follow up with AICHT (GCC-16)"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-23",
+   "id": "SF-18",
+   "title": "Night terrace around the water feature",
+   "ref": "6-3.2-1",
+   "status": "To Do",
+   "prio": "P1",
+   "party": "Studio Five",
+   "owner": "Studio Five",
+   "waiting": "Follow up with SF"
+  },
+  {
+   "type": "meeting",
+   "date": "2026-11-23",
+   "title": "MOM-07 coordination meeting",
+   "ref": "GCC-AICHT-JGM-MOM-07",
+   "source": "Project record"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-26",
+   "id": "GCC-01",
+   "title": "Review the GM's 25 Nov replies, then reply to SF. Staff complex comments sent to SF 26 Nov; MEP and boilers/generator replies still open",
+   "ref": "MOM-06 Utilities Inquiries",
+   "status": "In Progress",
+   "prio": "P1",
+   "party": "GCC",
+   "owner": "GCC",
+   "waiting": ""
+  },
+  {
+   "type": "action",
+   "date": "2026-11-26",
+   "id": "GCC-05",
+   "title": "Review the planner's Programme Review Report (7 Nov), then send GCC's programme comments to SF",
+   "ref": "Email Planner 7 Nov",
+   "status": "To Do",
+   "prio": "P1",
+   "party": "GCC",
+   "owner": "GCC",
+   "waiting": ""
+  },
+  {
+   "type": "action",
+   "date": "2026-11-26",
+   "id": "GCC-06",
+   "title": "King and twin building allocation: get it from the GM, review, reply to SF",
+   "ref": "RFI-002 Sec B item 7",
+   "status": "To Do",
+   "prio": "P1",
+   "party": "GCC",
+   "owner": "GCC",
+   "waiting": "Operator"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-26",
+   "id": "GCC-28",
+   "title": "RFI-003 item 3: GCC misread the question; re-answer correctly and reply to SF",
+   "ref": "RFI-003 item 3",
+   "status": "To Do",
+   "prio": "P1",
+   "party": "GCC",
+   "owner": "GCC",
+   "waiting": ""
+  },
+  {
+   "type": "action",
+   "date": "2026-11-26",
+   "id": "GCC-29",
+   "title": "RFI-003 item 5: get the operator's answer, review it, reply to SF",
+   "ref": "RFI-003 item 5",
+   "status": "Waiting",
+   "prio": "P1",
+   "party": "GCC",
+   "owner": "GCC",
+   "waiting": "Operator"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-26",
+   "id": "OP-02",
+   "title": "Building allocation of king and twin rooms",
+   "ref": "RFI-002 Sec B item 7",
+   "status": "To Do",
+   "prio": "P1",
+   "party": "Operator (Jaz)",
+   "owner": "GM",
+   "waiting": "GCC follows up (GCC-06)"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-26",
+   "id": "OP-04",
+   "title": "Answer to RFI-003 item 5 (MEP)",
+   "ref": "RFI-003 item 5",
+   "status": "Waiting",
+   "prio": "P1",
+   "party": "Operator (Jaz)",
+   "owner": "GM",
+   "waiting": "GCC follows up (GCC-29)"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-26",
+   "id": "SF-25",
+   "title": "One cost estimate, all disciplines. Resort and staff accommodation preliminary estimates came 27 Nov; full estimate \"to follow shortly\"",
+   "ref": "7-2-2",
+   "status": "In Progress",
+   "prio": "P2",
+   "party": "Studio Five",
+   "owner": "Studio Five",
+   "waiting": "Review the 27 Nov estimates, follow up on the full one"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-26",
+   "id": "SF-27",
+   "title": "Lowest guest room cost, 'rate only' items (SF revising, 27 Nov)",
+   "ref": "7-2-4",
+   "status": "In Progress",
+   "prio": "P1",
+   "party": "Studio Five",
+   "owner": "Studio Five",
+   "waiting": "Follow up with SF"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-26",
+   "id": "SF-29",
+   "title": "Priced mock-up BOQ (SF revising, 27 Nov)",
+   "ref": "7-3.1-1",
+   "status": "In Progress",
+   "prio": "P1",
+   "party": "Studio Five",
+   "owner": "Studio Five",
+   "waiting": "Follow up with SF"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-26",
+   "id": "SF-30",
+   "title": "As-built connecting rooms per building. SF: as-builts don't show them, needs the current arrangement",
+   "ref": "7-3.1-2",
+   "status": "Waiting",
+   "prio": "P2",
+   "party": "Studio Five",
+   "owner": "Studio Five",
+   "waiting": "Waiting on GCC and operator (GCC-13)"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-26",
+   "id": "SF-32",
+   "title": "RO and STP capacity (SF promises before MOM-08), then GCC checks the space",
+   "ref": "7-3.2-2",
+   "status": "To Do",
+   "prio": "P2",
+   "party": "Studio Five",
+   "owner": "Studio Five",
+   "waiting": "GCC checks space when SF sends (GCC-15)"
+  },
+  {
+   "type": "milestone",
+   "date": "2026-11-27",
+   "title": "Operator answers RFI-004 (rooftop bar)",
+   "ref": "JGM-RFI-004",
+   "source": "Project record"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-29",
+   "id": "GCC-33",
+   "title": "Arrange SF MEP access to the existing HVAC units and send their technical specs (SF asked 27 Nov).",
+   "ref": "6-3.1-1",
+   "status": "To Do",
+   "prio": "P1",
+   "party": "GCC",
+   "owner": "GCC",
+   "waiting": "AICHT and operator"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-29",
+   "id": "GCC-35",
+   "title": "Issue the RFI-004 transmittal GCC-AICHT-JGM-TRN-___ to SF (Annex A: operator response, items 1-11). Draft ready 27 Nov; number still blank, take it from the Transmittal Log. Not yet sent to SF",
+   "ref": "RFI-004 / 7-3.3-1",
+   "status": "In Progress",
+   "prio": "P1",
+   "party": "GCC",
+   "owner": "GCC",
+   "waiting": ""
+  },
+  {
+   "type": "meeting",
+   "date": "2026-11-29",
+   "title": "Operator meeting: rooftop bar and staff accommodation",
+   "ref": "Meeting notes",
+   "source": "Project record"
+  },
+  {
+   "type": "milestone",
+   "source": "GCC master schedule",
+   "date": "2026-11-30",
+   "title": "Concept design ends",
+   "ref": "A2980 / A3340"
+  },
+  {
+   "type": "stage",
+   "source": "GCC master schedule",
+   "title": "Schematic design",
+   "start": "2026-11-30",
+   "end": "2027-01-04",
+   "ref": "A3220 / A3370"
+  },
+  {
+   "type": "milestone",
+   "source": "GCC master schedule",
+   "date": "2026-11-30",
+   "title": "Schematic design starts",
+   "ref": "A3220 / A3370"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-30",
+   "id": "GCC-09",
+   "title": "Align GCC's master schedule (design ends 11 Feb) with MOM-07 (end of January)",
+   "ref": "7-1-2",
+   "status": "To Do",
+   "prio": "P1",
+   "party": "GCC",
+   "owner": "GCC",
+   "waiting": ""
+  },
+  {
+   "type": "action",
+   "date": "2026-11-30",
+   "id": "GCC-32",
+   "title": "MOM-08 in cumulative format: carry all open points from MOM-01 to MOM-07, add new items",
+   "ref": "Cumulative log",
+   "status": "In Progress",
+   "prio": "P1",
+   "party": "GCC",
+   "owner": "GCC",
+   "waiting": ""
+  },
+  {
+   "type": "action",
+   "date": "2026-11-30",
+   "id": "GCC-36",
+   "title": "Issue the minutes of the 29 Nov meeting (rooftop bar RFI-004 and staff accommodation) and confirm the date of the restaurant presentation",
+   "ref": "RFI-004 / 7-3.3-1",
+   "status": "To Do",
+   "prio": "P1",
+   "party": "GCC",
+   "owner": "GCC",
+   "waiting": "Studio Five and operator"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-30",
+   "id": "GCC-10",
+   "title": "Programme Rev02 received 27 Nov (SF-JGM-PLN-001): review with the planner, check end-Jan design finish, reply with comments",
+   "ref": "7-1-1 / 7-1-2",
+   "status": "To Do",
+   "prio": "P1",
+   "party": "GCC",
+   "owner": "GCC",
+   "waiting": "Planner"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-30",
+   "id": "GCC-13",
+   "title": "Connecting rooms: SF says the as-builts don't show them (27 Nov). Get the current arrangement per building from the operator, send to SF",
+   "ref": "7-3.1-2",
+   "status": "Waiting",
+   "prio": "P1",
+   "party": "GCC",
+   "owner": "GCC",
+   "waiting": "Operator"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-30",
+   "id": "GCC-18",
+   "title": "Send one written list of the final Additional Facilities (close the 8 Oct form)",
+   "ref": "1-20",
+   "status": "To Do",
+   "prio": "P2",
+   "party": "GCC",
+   "owner": "GCC",
+   "waiting": "AICHT and operator"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-30",
+   "id": "OP-06",
+   "title": "Give the current connecting room arrangement per building (the as-builts do not show it)",
+   "ref": "7-3.1-2",
+   "status": "To Do",
+   "prio": "P1",
+   "party": "Operator (Jaz)",
+   "owner": "GM",
+   "waiting": "GCC gets it and sends to SF (GCC-13)"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-30",
+   "id": "OP-07",
+   "title": "Final Additional Facilities choice, with AICHT",
+   "ref": "1-20",
+   "status": "To Do",
+   "prio": "P2",
+   "party": "Operator (Jaz)",
+   "owner": "GM",
+   "waiting": "GCC sends one written list (GCC-18)"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-30",
+   "id": "SF-20",
+   "title": "Dry-type vs oil transformer comparison (SF promises before MOM-08)",
+   "ref": "6-4-1",
+   "status": "To Do",
+   "prio": "P1",
+   "party": "Studio Five",
+   "owner": "Studio Five",
+   "waiting": "Check it arrives"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-30",
+   "id": "SF-21",
+   "title": "Element next to RO plant; water tank sizing (SF promises before MOM-08)",
+   "ref": "6-4-2",
+   "status": "To Do",
+   "prio": "P1",
+   "party": "Studio Five",
+   "owner": "Studio Five",
+   "waiting": "Check it arrives"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-30",
+   "id": "SF-31",
+   "title": "Fix the view from units facing the service buildings",
+   "ref": "7-3.2-1",
+   "status": "To Do",
+   "prio": "P2",
+   "party": "Studio Five",
+   "owner": "Studio Five",
+   "waiting": ""
+  },
+  {
+   "type": "action",
+   "date": "2026-11-30",
+   "id": "SF-33",
+   "title": "Rooftop proposal on 30 Nov. Operator answer to RFI-004 sent to SF by GCC 27 Nov; meeting Sun 29 Nov, 11:00",
+   "ref": "7-3.3-1",
+   "status": "To Do",
+   "prio": "P1",
+   "party": "Studio Five",
+   "owner": "Studio Five",
+   "waiting": "Check it arrives for MOM-08"
+  },
+  {
+   "type": "action",
+   "date": "2026-11-30",
+   "id": "SF-34",
+   "title": "Staff complex masterplan concept and zoning",
+   "ref": "7-4-1",
+   "status": "To Do",
+   "prio": "P2",
+   "party": "Studio Five",
+   "owner": "Studio Five",
+   "waiting": ""
+  },
+  {
+   "type": "action",
+   "date": "2026-11-30",
+   "id": "SF-35",
+   "title": "Staff complex utilities masterplan (SF promises before MOM-08)",
+   "ref": "7-4-2",
+   "status": "To Do",
+   "prio": "P2",
+   "party": "Studio Five",
+   "owner": "Studio Five",
+   "waiting": ""
+  },
+  {
+   "type": "action",
+   "date": "2026-11-30",
+   "id": "SF-38",
+   "title": "Share presentations before meetings (23 Nov ones came late)",
+   "ref": "7-5-2",
+   "status": "To Do",
+   "prio": "P1",
+   "party": "Studio Five",
+   "owner": "Studio Five",
+   "waiting": "Remind before MOM-08"
+  },
+  {
+   "type": "meeting",
+   "date": "2026-11-30",
+   "title": "MOM-08 coordination meeting, 12:00",
+   "ref": "GCC-AICHT-JGM-MOM-08",
+   "source": "Project record"
+  },
+  {
+   "type": "milestone",
+   "date": "2026-11-30",
+   "title": "Rooftop bar proposal due from Studio Five",
+   "ref": "MOM-07 7-3.3-1",
+   "source": "Project record"
+  },
+  {
+   "type": "action",
+   "date": "2026-12-07",
+   "id": "GCC-11",
+   "title": "Mock-up IFT package (20 Nov): review it and reply to SF with comments",
+   "ref": "MOM-05 / MOM-06 IFT",
+   "status": "To Do",
+   "prio": "P2",
+   "party": "GCC",
+   "owner": "GCC",
+   "waiting": "GCC tech team"
+  },
+  {
+   "type": "action",
+   "date": "2026-12-07",
+   "id": "GCC-14",
+   "title": "Addendum #01 (structural tests): draft sent to AICHT 25 Nov for legal review; SF sent revised test quotation Rev01 26 Nov. Get approval, reply to SF",
+   "ref": "7-5-3",
+   "status": "Waiting",
+   "prio": "P2",
+   "party": "GCC",
+   "owner": "GCC",
+   "waiting": "AICHT legal"
+  },
+  {
+   "type": "action",
+   "date": "2026-12-07",
+   "id": "GCC-25",
+   "title": "Issue MOM-06 Rev.01 with SF's comments (draft ready; GCC to decide flagged points)",
+   "ref": "MOM-06 Rev.01",
+   "status": "In Progress",
+   "prio": "P2",
+   "party": "GCC",
+   "owner": "GCC",
+   "waiting": "GCC review"
+  },
+  {
+   "type": "action",
+   "date": "2026-12-07",
+   "id": "AICHT-09",
+   "title": "Approve Addendum #01 for the structural tests (draft with AICHT legal since 25 Nov)",
+   "ref": "7-5-3",
+   "status": "Waiting",
+   "prio": "P2",
+   "party": "AICHT",
+   "owner": "AICHT",
+   "waiting": "Then GCC replies to SF (GCC-14)"
+  },
+  {
+   "type": "milestone",
+   "source": "Studio Five programme",
+   "date": "2026-12-13",
+   "title": "Schematic design ends",
+   "ref": "P1-SD-1180"
+  },
+  {
+   "type": "stage",
+   "source": "Studio Five programme",
+   "title": "Detailed design and IFT",
+   "start": "2026-12-13",
+   "end": "2027-01-10",
+   "ref": "P1-DD-1190"
+  },
+  {
+   "type": "milestone",
+   "source": "Studio Five programme",
+   "date": "2026-12-13",
+   "title": "Detailed design and IFT starts",
+   "ref": "P1-DD-1190"
+  },
+  {
+   "type": "action",
+   "date": "2026-12-14",
+   "id": "GCC-21",
+   "title": "Start one RFI log with one numbering system (SF used \"RFI-002\" twice)",
+   "ref": "RFI review",
+   "status": "To Do",
+   "prio": "P3",
+   "party": "GCC",
+   "owner": "GCC",
+   "waiting": ""
+  },
+  {
+   "type": "action",
+   "date": "2026-12-14",
+   "id": "GCC-22",
+   "title": "Start a transmittal log and log every SF submittal",
+   "ref": "GCC template",
+   "status": "To Do",
+   "prio": "P3",
+   "party": "GCC",
+   "owner": "GCC",
+   "waiting": ""
+  },
+  {
+   "type": "milestone",
+   "source": "GCC master schedule",
+   "date": "2027-01-04",
+   "title": "Schematic design ends",
+   "ref": "A3220 / A3370"
+  },
+  {
+   "type": "stage",
+   "source": "GCC master schedule",
+   "title": "Detailed design and IFT",
+   "start": "2027-01-04",
+   "end": "2027-02-08",
+   "ref": "A3040 / A3360"
+  },
+  {
+   "type": "milestone",
+   "source": "GCC master schedule",
+   "date": "2027-01-04",
+   "title": "Detailed design and IFT starts",
+   "ref": "A3040 / A3360"
+  },
+  {
+   "type": "milestone",
+   "source": "Studio Five programme",
+   "date": "2027-01-10",
+   "title": "Detailed design and IFT ends",
+   "ref": "P1-DD-1190"
+  },
+  {
+   "type": "stage",
+   "source": "Studio Five programme",
+   "title": "Tender to award",
+   "start": "2027-01-17",
+   "end": "2027-03-01",
+   "ref": "MS-1050 → MS-1060"
+  },
+  {
+   "type": "milestone",
+   "source": "Studio Five programme",
+   "date": "2027-01-17",
+   "title": "Tender to award starts",
+   "ref": "MS-1050 → MS-1060"
+  },
+  {
+   "type": "milestone",
+   "date": "2027-01-31",
+   "title": "All design stages complete (Owner target, MOM-07)",
+   "ref": "MOM-07 7-1-1",
+   "source": "Project record"
+  },
+  {
+   "type": "milestone",
+   "source": "GCC master schedule",
+   "date": "2027-02-08",
+   "title": "Detailed design and IFT ends",
+   "ref": "A3040 / A3360"
+  },
+  {
+   "type": "stage",
+   "source": "GCC master schedule",
+   "title": "Tender to award",
+   "start": "2027-02-14",
+   "end": "2027-03-31",
+   "ref": "A1260 → A1470"
+  },
+  {
+   "type": "milestone",
+   "source": "GCC master schedule",
+   "date": "2027-02-14",
+   "title": "Tender to award starts",
+   "ref": "A1260 → A1470"
+  },
+  {
+   "type": "milestone",
+   "source": "Studio Five programme",
+   "date": "2027-03-01",
+   "title": "Tender to award ends",
+   "ref": "MS-1050 → MS-1060"
+  },
+  {
+   "type": "milestone",
+   "source": "Studio Five programme",
+   "date": "2027-03-04",
+   "title": "Mock-up room (IFT to complete) ends",
+   "ref": "P3-DS-1050 → MS-1040"
+  },
+  {
+   "type": "milestone",
+   "source": "GCC master schedule",
+   "date": "2027-03-07",
+   "title": "Mock-up room (IFT to complete) ends",
+   "ref": "A3100 → A2390"
+  },
+  {
+   "type": "stage",
+   "source": "Studio Five programme",
+   "title": "Construction, staff accommodation",
+   "start": "2027-03-17",
+   "end": "2027-09-15",
+   "ref": "MS-1080"
+  },
+  {
+   "type": "milestone",
+   "source": "Studio Five programme",
+   "date": "2027-03-17",
+   "title": "Construction, staff accommodation starts",
+   "ref": "MS-1080"
+  },
+  {
+   "type": "stage",
+   "source": "Studio Five programme",
+   "title": "Construction, resort",
+   "start": "2027-03-17",
+   "end": "2027-11-13",
+   "ref": "MS-1090"
+  },
+  {
+   "type": "milestone",
+   "source": "Studio Five programme",
+   "date": "2027-03-17",
+   "title": "Construction, resort starts",
+   "ref": "MS-1090"
+  },
+  {
+   "type": "milestone",
+   "source": "GCC master schedule",
+   "date": "2027-03-31",
+   "title": "Tender to award ends",
+   "ref": "A1260 → A1470"
+  },
+  {
+   "type": "stage",
+   "source": "GCC master schedule",
+   "title": "Construction, staff accommodation",
+   "start": "2027-04-01",
+   "end": "2027-11-30",
+   "ref": "A3240 PK#03"
+  },
+  {
+   "type": "milestone",
+   "source": "GCC master schedule",
+   "date": "2027-04-01",
+   "title": "Construction, staff accommodation starts",
+   "ref": "A3240 PK#03"
+  },
+  {
+   "type": "stage",
+   "source": "GCC master schedule",
+   "title": "Construction, resort",
+   "start": "2027-04-01",
+   "end": "2027-11-30",
+   "ref": "A1010 PK#02"
+  },
+  {
+   "type": "milestone",
+   "source": "GCC master schedule",
+   "date": "2027-04-01",
+   "title": "Construction, resort starts",
+   "ref": "A1010 PK#02"
+  },
+  {
+   "type": "milestone",
+   "source": "Studio Five programme",
+   "date": "2027-09-15",
+   "title": "Construction, staff accommodation ends",
+   "ref": "MS-1080"
+  },
+  {
+   "type": "milestone",
+   "source": "Studio Five programme",
+   "date": "2027-11-13",
+   "title": "Construction, resort ends",
+   "ref": "MS-1090"
+  },
+  {
+   "type": "milestone",
+   "source": "GCC master schedule",
+   "date": "2027-11-30",
+   "title": "Construction, staff accommodation ends",
+   "ref": "A3240 PK#03"
+  },
+  {
+   "type": "milestone",
+   "source": "GCC master schedule",
+   "date": "2027-11-30",
+   "title": "Construction, resort ends",
+   "ref": "A1010 PK#02"
+  }
+ ]
+}

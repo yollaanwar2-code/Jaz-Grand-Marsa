@@ -1723,4 +1723,5 @@ function mpOpen(){let el=document.getElementById('mpw');if(!el){el=document.crea
 draw();
 dvOpen();
 
-</script></body></html>
+</script><script>addEventListener('load',()=>{const m=location.hash.match(/^#pv=(\w+)/);if(!m||typeof pvOpen!=='function'||!PVS[m[1]])return;setTimeout(()=>{try{dvClose()}catch(e){}pvOpen(m[1]);pvGo(m[1])},400)})</script>
+</body></html>

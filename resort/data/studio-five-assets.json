@@ -1,0 +1,562 @@
+[
+ {
+  "id": "hero-dusk-aerial",
+  "space": "site",
+  "label": "Resort at dusk, from above",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/ext/night-aerial-sea.jpg",
+  "w": 2560,
+  "h": 1440,
+  "files": {
+   "800": "hero-dusk-aerial-800.jpg",
+   "1600": "hero-dusk-aerial-1600.jpg",
+   "2400": "hero-dusk-aerial-2400.jpg"
+  }
+ },
+ {
+  "id": "aerial-pools-night",
+  "space": "site",
+  "label": "Pool court at night",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/ext/night-aerial-pools.jpg",
+  "w": 2560,
+  "h": 1440,
+  "files": {
+   "800": "aerial-pools-night-800.jpg",
+   "1600": "aerial-pools-night-1600.jpg",
+   "2400": "aerial-pools-night-2400.jpg"
+  }
+ },
+ {
+  "id": "plaza-aerial-night",
+  "space": "piazza",
+  "label": "Piazza and restaurant at dusk",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/ext/night-plaza-aerial.jpg",
+  "w": 2560,
+  "h": 1440,
+  "files": {
+   "800": "plaza-aerial-night-800.jpg",
+   "1600": "plaza-aerial-night-1600.jpg",
+   "2400": "plaza-aerial-night-2400.jpg"
+  }
+ },
+ {
+  "id": "pool-day",
+  "space": "pool",
+  "label": "Main pool",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/day/mainpool.jpg",
+  "w": 1920,
+  "h": 1080,
+  "files": {
+   "800": "pool-day-800.jpg",
+   "1600": "pool-day-1600.jpg"
+  }
+ },
+ {
+  "id": "poolside-day",
+  "space": "pool",
+  "label": "Poolside loungers",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/day/poolside.jpg",
+  "w": 1920,
+  "h": 1080,
+  "files": {
+   "800": "poolside-day-800.jpg",
+   "1600": "poolside-day-1600.jpg"
+  }
+ },
+ {
+  "id": "pool-lagoon-night",
+  "space": "pool",
+  "label": "Lagoon pool at dusk",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/ext/night-lagoon-pool.jpg",
+  "w": 2560,
+  "h": 1440,
+  "files": {
+   "800": "pool-lagoon-night-800.jpg",
+   "1600": "pool-lagoon-night-1600.jpg",
+   "2400": "pool-lagoon-night-2400.jpg"
+  }
+ },
+ {
+  "id": "pool-courtyard-night",
+  "space": "pool",
+  "label": "Pool courtyard at dusk",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/ext/night-pool-courtyard.jpg",
+  "w": 2560,
+  "h": 1440,
+  "files": {
+   "800": "pool-courtyard-night-800.jpg",
+   "1600": "pool-courtyard-night-1600.jpg",
+   "2400": "pool-courtyard-night-2400.jpg"
+  }
+ },
+ {
+  "id": "pool-gardens-night",
+  "space": "pool",
+  "label": "Pool gardens at dusk",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/ext/night-pool-gardens.jpg",
+  "w": 2560,
+  "h": 1440,
+  "files": {
+   "800": "pool-gardens-night-800.jpg",
+   "1600": "pool-gardens-night-1600.jpg",
+   "2400": "pool-gardens-night-2400.jpg"
+  }
+ },
+ {
+  "id": "pools-overhead-night",
+  "space": "pool",
+  "label": "Pools from above at dusk",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/ext/night-pools-overhead.jpg",
+  "w": 2560,
+  "h": 1440,
+  "files": {
+   "800": "pools-overhead-night-800.jpg",
+   "1600": "pools-overhead-night-1600.jpg",
+   "2400": "pools-overhead-night-2400.jpg"
+  }
+ },
+ {
+  "id": "kiosk-day",
+  "space": "pool",
+  "label": "Pool kiosk",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/day/kiosk.jpg",
+  "w": 1920,
+  "h": 1080,
+  "files": {
+   "800": "kiosk-day-800.jpg",
+   "1600": "kiosk-day-1600.jpg"
+  }
+ },
+ {
+  "id": "splashpad-day",
+  "space": "kids",
+  "label": "Kids splash pad",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/day/splashpad.jpg",
+  "w": 1920,
+  "h": 1080,
+  "files": {
+   "800": "splashpad-day-800.jpg",
+   "1600": "splashpad-day-1600.jpg"
+  }
+ },
+ {
+  "id": "splashpad-night",
+  "space": "kids",
+  "label": "Splash pad at dusk",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/ext/night-kids-splash-pad.jpg",
+  "w": 2560,
+  "h": 1429,
+  "files": {
+   "800": "splashpad-night-800.jpg",
+   "1600": "splashpad-night-1600.jpg",
+   "2400": "splashpad-night-2400.jpg"
+  }
+ },
+ {
+  "id": "fountain-day",
+  "space": "piazza",
+  "label": "Fountain piazza",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/day/fountain.jpg",
+  "w": 1920,
+  "h": 1080,
+  "files": {
+   "800": "fountain-day-800.jpg",
+   "1600": "fountain-day-1600.jpg"
+  }
+ },
+ {
+  "id": "pergola-day",
+  "space": "restaurant",
+  "label": "Restaurant terrace pergola",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/day/pergola.jpg",
+  "w": 1920,
+  "h": 1080,
+  "files": {
+   "800": "pergola-day-800.jpg",
+   "1600": "pergola-day-1600.jpg"
+  }
+ },
+ {
+  "id": "pergola-night",
+  "space": "restaurant",
+  "label": "Restaurant terrace at dusk",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/ext/night-restaurant-pergola.jpg",
+  "w": 2560,
+  "h": 1440,
+  "files": {
+   "800": "pergola-night-800.jpg",
+   "1600": "pergola-night-1600.jpg",
+   "2400": "pergola-night-2400.jpg"
+  }
+ },
+ {
+  "id": "gardens-day",
+  "space": "gardens",
+  "label": "Lawns and garden paths",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/day/lawnpaths.jpg",
+  "w": 1920,
+  "h": 1080,
+  "files": {
+   "800": "gardens-day-800.jpg",
+   "1600": "gardens-day-1600.jpg"
+  }
+ },
+ {
+  "id": "balcony-day",
+  "space": "gardens",
+  "label": "View from a garden balcony",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/day/balcony.jpg",
+  "w": 1920,
+  "h": 1080,
+  "files": {
+   "800": "balcony-day-800.jpg",
+   "1600": "balcony-day-1600.jpg"
+  }
+ },
+ {
+  "id": "family-bed-crema",
+  "space": "rooms",
+  "label": "Family room, Crema scheme",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/int/bed-crema-2.jpg",
+  "w": 1671,
+  "h": 941,
+  "files": {
+   "800": "family-bed-crema-800.jpg",
+   "1600": "family-bed-crema-1600.jpg"
+  }
+ },
+ {
+  "id": "family-bed-wall",
+  "space": "rooms",
+  "label": "Bed wall, oak and terracotta",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/int/bed-crema-1.jpg",
+  "w": 1672,
+  "h": 941,
+  "files": {
+   "800": "family-bed-wall-800.jpg",
+   "1600": "family-bed-wall-1600.jpg"
+  }
+ },
+ {
+  "id": "family-bed-carrara",
+  "space": "rooms",
+  "label": "Family room, Carrara scheme",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/int/bed-carrara-2.jpg",
+  "w": 1672,
+  "h": 941,
+  "files": {
+   "800": "family-bed-carrara-800.jpg",
+   "1600": "family-bed-carrara-1600.jpg"
+  }
+ },
+ {
+  "id": "family-bed-glass",
+  "space": "rooms",
+  "label": "Family room, glass scheme",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/int/bed-glass-2.jpg",
+  "w": 1670,
+  "h": 941,
+  "files": {
+   "800": "family-bed-glass-800.jpg",
+   "1600": "family-bed-glass-1600.jpg"
+  }
+ },
+ {
+  "id": "family-desk",
+  "space": "rooms",
+  "label": "Desk, dresser and minibar",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/int/bed-crema-3.jpg",
+  "w": 1672,
+  "h": 941,
+  "files": {
+   "800": "family-desk-800.jpg",
+   "1600": "family-desk-1600.jpg"
+  }
+ },
+ {
+  "id": "family-sofabeds",
+  "space": "rooms",
+  "label": "Sofa-bed zone",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/int/sofabeds.jpg",
+  "w": 1672,
+  "h": 941,
+  "files": {
+   "800": "family-sofabeds-800.jpg",
+   "1600": "family-sofabeds-1600.jpg"
+  }
+ },
+ {
+  "id": "family-terrace",
+  "space": "rooms",
+  "label": "Family room terrace",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/int/terrace-p1.jpg",
+  "w": 1672,
+  "h": 941,
+  "files": {
+   "800": "family-terrace-800.jpg",
+   "1600": "family-terrace-1600.jpg"
+  }
+ },
+ {
+  "id": "family-terrace-b",
+  "space": "rooms",
+  "label": "Family room terrace, dark furniture",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/int/terrace-p2.jpg",
+  "w": 1672,
+  "h": 941,
+  "files": {
+   "800": "family-terrace-b-800.jpg",
+   "1600": "family-terrace-b-1600.jpg"
+  }
+ },
+ {
+  "id": "room-entry",
+  "space": "rooms",
+  "label": "Room entrance",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/int/entry-door.jpg",
+  "w": 1672,
+  "h": 941,
+  "files": {
+   "800": "room-entry-800.jpg",
+   "1600": "room-entry-1600.jpg"
+  }
+ },
+ {
+  "id": "room-corridor",
+  "space": "rooms",
+  "label": "Entrance corridor",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/int/corridor-2.jpg",
+  "w": 1189,
+  "h": 1323,
+  "files": {
+   "800": "room-corridor-800.jpg",
+   "1600": "room-corridor-1600.jpg"
+  }
+ },
+ {
+  "id": "room-wardrobe",
+  "space": "rooms",
+  "label": "Wardrobe",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/int/wardrobe-open.jpg",
+  "w": 1672,
+  "h": 941,
+  "files": {
+   "800": "room-wardrobe-800.jpg",
+   "1600": "room-wardrobe-1600.jpg"
+  }
+ },
+ {
+  "id": "bath-vanity",
+  "space": "rooms",
+  "label": "Bathroom vanity",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/int/bath-p1-1.jpg",
+  "w": 931,
+  "h": 1323,
+  "files": {
+   "800": "bath-vanity-800.jpg",
+   "1600": "bath-vanity-1600.jpg"
+  }
+ },
+ {
+  "id": "bath-vanity-b",
+  "space": "rooms",
+  "label": "Bathroom, second scheme",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/int/bath-p2-1.jpg",
+  "w": 931,
+  "h": 1322,
+  "files": {
+   "800": "bath-vanity-b-800.jpg",
+   "1600": "bath-vanity-b-1600.jpg"
+  }
+ },
+ {
+  "id": "standard-bed",
+  "space": "rooms",
+  "label": "Standard room",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/int/std-bed-2.jpg",
+  "w": 1344,
+  "h": 752,
+  "files": {
+   "800": "standard-bed-800.jpg",
+   "1600": "standard-bed-1600.jpg"
+  }
+ },
+ {
+  "id": "standard-terrace",
+  "space": "rooms",
+  "label": "Standard room terrace",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/int/std-terrace.jpg",
+  "w": 2400,
+  "h": 1344,
+  "files": {
+   "800": "standard-terrace-800.jpg",
+   "1600": "standard-terrace-1600.jpg",
+   "2400": "standard-terrace-2400.jpg"
+  }
+ },
+ {
+  "id": "plan-master",
+  "space": "plans",
+  "label": "Master plan Rev 01",
+  "kind": "plan",
+  "source": "Studio Five",
+  "src": "assets/sf/plan/plan1_masterplan.jpg",
+  "w": 2000,
+  "h": 1135,
+  "files": {
+   "800": "plan-master-800.jpg",
+   "1600": "plan-master-1600.jpg"
+  }
+ },
+ {
+  "id": "plan-restaurant",
+  "space": "plans",
+  "label": "Restaurant layout",
+  "kind": "plan",
+  "source": "Studio Five",
+  "src": "assets/sf/plan/plan2_restaurant.jpg",
+  "w": 1794,
+  "h": 1710,
+  "files": {
+   "800": "plan-restaurant-800.jpg",
+   "1600": "plan-restaurant-1600.jpg"
+  }
+ },
+ {
+  "id": "plan-family",
+  "space": "plans",
+  "label": "Family room plan",
+  "kind": "plan",
+  "source": "Studio Five",
+  "src": "assets/sf/plan/plan3_family.jpg",
+  "w": 2600,
+  "h": 979,
+  "files": {
+   "800": "plan-family-800.jpg",
+   "1600": "plan-family-1600.jpg",
+   "2400": "plan-family-2400.jpg"
+  }
+ },
+ {
+  "id": "plan-standard",
+  "space": "plans",
+  "label": "Standard room plan",
+  "kind": "plan",
+  "source": "Studio Five",
+  "src": "assets/sf/plan/plan4_standard.jpg",
+  "w": 2600,
+  "h": 1316,
+  "files": {
+   "800": "plan-standard-800.jpg",
+   "1600": "plan-standard-1600.jpg",
+   "2400": "plan-standard-2400.jpg"
+  }
+ },
+ {
+  "id": "plan-accessible-family",
+  "space": "plans",
+  "label": "Accessible family room plan",
+  "kind": "plan",
+  "source": "Studio Five",
+  "src": "assets/sf/plan/plan5_accessible_family.jpg",
+  "w": 2600,
+  "h": 979,
+  "files": {
+   "800": "plan-accessible-family-800.jpg",
+   "1600": "plan-accessible-family-1600.jpg",
+   "2400": "plan-accessible-family-2400.jpg"
+  }
+ },
+ {
+  "id": "plan-accessible-standard",
+  "space": "plans",
+  "label": "Accessible standard room plan",
+  "kind": "plan",
+  "source": "Studio Five",
+  "src": "assets/sf/plan/plan6_accessible_standard.jpg",
+  "w": 2600,
+  "h": 1345,
+  "files": {
+   "800": "plan-accessible-standard-800.jpg",
+   "1600": "plan-accessible-standard-1600.jpg",
+   "2400": "plan-accessible-standard-2400.jpg"
+  }
+ },
+ {
+  "id": "plan-connecting",
+  "space": "plans",
+  "label": "Connecting rooms",
+  "kind": "plan",
+  "source": "Studio Five",
+  "src": "assets/sf/plan/plan7_connecting.jpg",
+  "w": 1920,
+  "h": 1080,
+  "files": {
+   "800": "plan-connecting-800.jpg",
+   "1600": "plan-connecting-1600.jpg"
+  }
+ }
+]
