@@ -558,5 +558,89 @@
    "800": "plan-connecting-800.jpg",
    "1600": "plan-connecting-1600.jpg"
   }
+ },
+ {
+  "id": "bath-shower",
+  "space": "rooms",
+  "label": "Walk-in shower with glass partition",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/int/bath-p1-4.jpg",
+  "w": 932,
+  "h": 1323,
+  "files": {
+   "800": "bath-shower-800.jpg",
+   "1600": "bath-shower-1600.jpg"
+  }
+ },
+ {
+  "id": "bath-wc",
+  "space": "rooms",
+  "label": "WC and door",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/int/bath-p1-3.jpg",
+  "w": 932,
+  "h": 1323,
+  "files": {
+   "800": "bath-wc-800.jpg",
+   "1600": "bath-wc-1600.jpg"
+  }
+ },
+ {
+  "id": "bath-overview",
+  "space": "rooms",
+  "label": "Vanity and shower",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/int/bath-p1-2.jpg",
+  "w": 932,
+  "h": 1323,
+  "files": {
+   "800": "bath-overview-800.jpg",
+   "1600": "bath-overview-1600.jpg"
+  }
+ },
+ {
+  "id": "bath-shower-b",
+  "space": "rooms",
+  "label": "Walk-in shower, second scheme",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/int/bath-p2-4.jpg",
+  "w": 931,
+  "h": 1322,
+  "files": {
+   "800": "bath-shower-b-800.jpg",
+   "1600": "bath-shower-b-1600.jpg"
+  }
+ },
+ {
+  "id": "bath-wc-b",
+  "space": "rooms",
+  "label": "WC, second scheme",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/int/bath-p2-3.jpg",
+  "w": 931,
+  "h": 1322,
+  "files": {
+   "800": "bath-wc-b-800.jpg",
+   "1600": "bath-wc-b-1600.jpg"
+  }
+ },
+ {
+  "id": "bath-overview-b",
+  "space": "rooms",
+  "label": "Vanity and shower, second scheme",
+  "kind": "render",
+  "source": "Studio Five",
+  "src": "assets/sf/int/bath-p2-2.jpg",
+  "w": 931,
+  "h": 1322,
+  "files": {
+   "800": "bath-overview-b-800.jpg",
+   "1600": "bath-overview-b-1600.jpg"
+  }
  }
 ]

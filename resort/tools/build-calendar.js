@@ -1,7 +1,7 @@
-// Build resort/data/calendar.json from the project data in ../index.html.
+// Build resort/data/calendar.json from the project data in ../workspace.html.
 // Run from the repo root:  node resort/tools/build-calendar.js
 const fs = require('fs');
-const html = fs.readFileSync('index.html', 'utf8');
+const html = fs.readFileSync('workspace.html', 'utf8');
 
 function grab(name) {
   const start = html.indexOf(`const ${name}=`);

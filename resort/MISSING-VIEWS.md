@@ -14,7 +14,7 @@ What Studio Five has delivered, what is missing, and the recommended source for 
 | Fountain piazza | fountain | piazza aerial | fountain | in master plan |
 | Restaurant | terrace pergola | terrace pergola | pergola (terrace) | restaurant layout |
 | Gardens | lawn paths, balcony view | – | lawn paths, balcony | in master plan |
-| Family room | bed (3 schemes), desk, sofa beds, terraces (2), entry, corridor, wardrobe, bath (2 schemes) | – | corridor, sofa beds, bedroom, bedroom desk, bathroom | family plan |
+| Family room | bed (3 schemes), desk, sofa beds, terraces (2), entry, corridor, wardrobe, bathroom: vanity, walk-in shower, WC (2 schemes) | – | corridor, sofa beds, bedroom, bedroom desk, bathroom | family plan |
 | Standard room | bed (4 views), terrace | – | – | standard plan |
 | Accessible rooms | – | – | – | accessible family, accessible standard plans |
 | Connecting rooms | – | – | – | connecting plan |
@@ -30,7 +30,7 @@ What Studio Five has delivered, what is missing, and the recommended source for 
 | 5 | **Rooftop bar** (day / sunset / night, 360) | Only GCC concept images exist; Studio Five proposal due 30 Nov | Ask SF (with their proposal) |
 | 6 | **Standard room 360°** | Only stills exist; 172 of 208 keys are standard rooms | Ask SF |
 | 7 | **Accessible room renders + 360°** (bedroom and bathroom) | Plans only; turning circles, roll-in shower, grab bars must be shown correctly | Ask SF |
-| 8 | **Standard bathroom with the shower visible** | Current bathroom views do not show the shower clearly | Ask SF |
+| 8 | ~~Standard bathroom with the shower visible~~ | **Not missing:** Studio Five's bathroom set shows the walk-in shower, glass partition, WC and vanity in two schemes (now on the site) | – |
 | 9 | **Room views by orientation**: garden, pool/piazza, sea (if any key truly sees the sea) | So "Sea view / Garden view / Restaurant view" are honest; Zone B is inland | Ask SF which blocks and floors face where, then one render per view |
 | 10 | **Night views of the rooms' terraces and gardens** | Evening atmosphere for the room experience | AI later (proposed) |
 | 11 | **Pool restrooms pavilion, exterior** | Only the interior 360 exists | Ask SF |
@@ -39,6 +39,6 @@ What Studio Five has delivered, what is missing, and the recommended source for 
 
 ## Recommendation
 
-- Send one request to Studio Five for items **1, 2, 4, 5, 6, 7, 8, 9 and 11** (design accuracy matters).
+- Send one request to Studio Five for items **1, 2, 4, 5, 6, 7, 9 and 11** (design accuracy matters).
 - Confirm with Studio Five whether the **lobby (3)** is in their scope.
 - Keep **10** as a later AI mood image, marked "proposed".
