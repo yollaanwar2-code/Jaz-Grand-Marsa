@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Project calendar · JAZ Grand Marsa</title>
+<meta name="description" content="JAZ Grand Marsa project calendar: programme stages, milestones, meetings and actions by day, week and month.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/calendar.css">
+</head>
+<body class="cal-page">
+
+<header class="hdr light" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="index.html">JAZ Grand Marsa<small>Marsa Alam · Red Sea</small></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#resort">The resort</a>
+      <a href="index.html#spaces">Spaces</a>
+      <a href="index.html#rooms">Rooms</a>
+      <a href="index.html#programme">Programme</a>
+      <a href="calendar.html" aria-current="page">Calendar</a>
+      <a href="../index.html">Workspace</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet">Menu</button>
+  </div>
+</header>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="top"><span class="brand">JAZ Grand Marsa</span><button class="menu-btn" id="menuClose">Close</button></div>
+  <nav>
+    <a href="index.html">The resort</a>
+    <a href="index.html#programme">Programme</a>
+    <a href="calendar.html">Calendar</a>
+    <a href="../index.html">Workspace</a>
+  </nav>
+</div>
+
+<main class="cal">
+  <div class="wrap">
+    <div class="cal-top">
+      <div>
+        <span class="label">Project calendar</span>
+        <h1 class="h2 cal-title" id="title">—</h1>
+      </div>
+      <div class="cal-ctl">
+        <button class="btn" id="today">Today</button>
+        <div class="cal-arrows"><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div>
+        <div class="seg" role="tablist" aria-label="View">
+          <button role="tab" data-v="day">Day</button><button role="tab" data-v="week">Week</button><button role="tab" data-v="month">Month</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cal-filters" id="filters" aria-label="Filters"></div>
+
+    <div id="view" class="cal-view" aria-live="polite"></div>
+
+    <p class="small cal-note" id="note"></p>
+  </div>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div><span class="brand">JAZ Grand Marsa</span><p class="small" style="margin:14px 0 0;max-width:560px">Dates from the GCC master schedule, the Studio Five programme, the action register and the meeting record. Updated with each weekly coordination meeting.</p></div>
+    <nav aria-label="Footer"><a href="index.html">The resort</a><a href="../index.html">Project workspace</a></nav>
+  </div>
+</footer>
+
+<script src="js/calendar.js" defer></script>
+</body>
+</html>
