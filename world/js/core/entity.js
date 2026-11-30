@@ -19,13 +19,13 @@ const CFG = {
     fields: [['Task', 'task'], ['Responsible', r => PARTY[r.partyCode] || r.party], ['Owner', 'owner'], ['Priority', r => ({ P1: 'High', P2: 'Medium', P3: 'Low' }[r.priority] || r.priority)], ['Due', r => [d(r.dueISO), r.dueText].filter(Boolean).join(' · ')], ['Waiting on / next', 'waitingOn'], ['Reference', 'ref'], ['GCC role', r => r.gccRole && [r.gccRole.getFrom && 'get from ' + r.gccRole.getFrom, 'GCC reviews', r.gccRole.sendTo && 'send to ' + r.gccRole.sendTo].filter(Boolean).join(' → ')]], links: r => r.refLinks },
   closedActions: { label: 'Closed action', route: 'intel/backlog', title: r => r.shortTitle || r.summary, status: r => r.status, fields: [['Summary', 'summary'], ['Reference', 'ref'], ['Evidence', 'evidence']], links: r => r.refLinks },
   clientActions: { label: 'Client action', route: 'intel/mom', title: r => r.item, status: r => clientStatus(r), fields: [['Owner', 'owner'], ['Source', r => [r.source, r.sourceDateText].filter(Boolean).join(' · ')], ['Due', r => d(r.dueISO)], ['Evidence', 'evidence']] },
-  meetings: { label: 'Meeting', route: 'intel/mom', title: r => `${r.id} · ${r.focus}`, status: r => r.status, fields: [['Held', r => d(r.meetingDateISO)], ['Minutes issued', r => d(r.issuedISO)], ['Focus', 'focus'], ['Note', 'linkNote']], links: r => [r.issueEmailLink && { label: 'Minutes (email)', url: r.issueEmailLink }, r.emailCopyLink && { label: r.emailCopyLabel || 'Email copy', url: r.emailCopyLink }] },
-  rfis: { label: 'RFI', route: 'intel/rfi', title: r => `${r.no} · ${r.subject}`, status: r => r.status, fields: [['Subject', 'subject'], ['Discipline', 'discipline'], ['Raised', r => d(r.raisedISO)], ['Raised by', r => PARTY[r.raisedByCode] || r.raisedBy], ['Answered', r => d(r.answeredISO)], ['Note', 'note']], links: r => [r.link && { label: 'RFI (email)', url: r.link }] },
-  submittals: { label: 'Submittal', route: 'intel/submittals', title: r => r.title, status: r => r.status, fields: [['Reference', 'ref'], ['Discipline', 'discipline'], ['Revision', 'rev'], ['Submitted', r => d(r.submittedISO)], ['Review note', 'reviewNote']], links: r => [r.link && { label: 'Submission', url: r.link }] },
+  meetings: { label: 'Meeting', route: r => 'intel/mom/' + encodeURIComponent(r.id), title: r => `${r.id} · ${r.focus}`, status: r => r.status, fields: [['Held', r => d(r.meetingDateISO)], ['Minutes issued', r => d(r.issuedISO)], ['Focus', 'focus'], ['Note', 'linkNote']], links: r => [r.issueEmailLink && { label: 'Minutes (email)', url: r.issueEmailLink }, r.emailCopyLink && { label: r.emailCopyLabel || 'Email copy', url: r.emailCopyLink }] },
+  rfis: { label: 'RFI', route: r => 'intel/rfi/' + encodeURIComponent(r.id), title: r => `${r.no} · ${r.subject}`, status: r => r.status, fields: [['Subject', 'subject'], ['Discipline', 'discipline'], ['Raised', r => d(r.raisedISO)], ['Raised by', r => PARTY[r.raisedByCode] || r.raisedBy], ['Answered', r => d(r.answeredISO)], ['Note', 'note']], links: r => [r.link && { label: 'RFI (email)', url: r.link }] },
+  submittals: { label: 'Submittal', route: r => 'intel/submittals/' + encodeURIComponent(r.id), title: r => r.title, status: r => r.status, fields: [['Reference', 'ref'], ['Discipline', 'discipline'], ['Revision', 'rev'], ['Submitted', r => d(r.submittedISO)], ['Review note', 'reviewNote']], links: r => [r.link && { label: 'Submission', url: r.link }] },
   transmittals: { label: 'Transmittal', route: 'intel/documents', title: r => r.description, status: r => r.status, fields: [['Reference', 'ref'], ['Date', r => d(r.dateISO)], ['To', r => PARTY[r.toCode] || r.to], ['Method', 'method']], links: r => [r.link && { label: 'Transmittal', url: r.link }] },
   documents: { label: 'Document', route: 'intel/documents', title: r => r.title, status: r => r.status, fields: [['Date', r => d(r.dateISO)], ['Reference', 'ref'], ['From', r => PARTY[r.fromCode] || r.from], ['To', r => PARTY[r.toCode] || r.to], ['Held in', 'source']], links: r => [r.link && { label: 'Open document', url: r.link }] },
   forwardingCheck: { label: 'Client input', route: 'intel/mom', title: r => r.item, status: r => r.status, fields: [['Received', r => d(r.dateISO)], ['From', r => PARTY[r.fromCode] || r.from], ['Note', 'note']], links: r => [r.link && { label: 'Source email', url: r.link }] },
-  risks: { label: 'Risk', route: 'intel/risks', title: r => r.risk, status: r => `${r.rating} · ${r.status}`, fields: [['Category', 'category'], ['Likelihood × impact', r => `${r.likelihood} × ${r.impact} = ${r.score}`], ['Response', 'response'], ['Action', 'action'], ['Owner', 'owner'], ['Trend', 'trend']] },
+  risks: { label: 'Risk', route: r => 'intel/risks/' + encodeURIComponent(r.id), title: r => r.risk, status: r => `${r.rating} · ${r.status}`, fields: [['Category', 'category'], ['Likelihood × impact', r => `${r.likelihood} × ${r.impact} = ${r.score}`], ['Response', 'response'], ['Action', 'action'], ['Owner', 'owner'], ['Trend', 'trend']] },
   issues: { label: 'Issue', route: 'intel/risks', title: r => r.issue, status: r => r.priority, fields: [['Category', 'category'], ['Owner', 'owner']], links: r => [r.sourceLink && { label: 'Source', url: r.sourceLink }] },
   decisions: { label: 'Decision', route: 'intel/decisions', title: r => r.decision, status: r => r.status, fields: [['Decided by', 'by'], ['Date', r => r.dateText || d(r.dateISO)]], links: r => [r.recordLink && { label: 'Record', url: r.recordLink }] },
   zones: { label: 'Project zone', route: 'intel/reports', title: r => r.name, status: r => (r.stages || []).find(s => s.state === 'active')?.name, fields: [['Package', 'package'], ['Scope', 'scope'], ['Where it stands', 'now'], ['GCC estimate (OCE Rev.00)', r => (r.budgetEGP ? money(r.budgetEGP) : null)], ['Stages', r => (r.stages || []).map(s => `${s.state === 'done' ? '✓ ' : s.state === 'active' ? '● ' : ''}${s.name}`).join('  ·  ')]] },
@@ -40,7 +40,7 @@ const CFG = {
   p6Sf: { label: 'Studio Five schedule activity', route: 'intel/programme', title: r => `${r.id} · ${r.name}`, fields: [['Start', r => r.start || d(r.startISO)], ['Finish', r => r.finish || d(r.finishISO)], ['Original duration (days)', 'originalDuration'], ['Total float', 'totalFloat']] },
   lookAhead: { label: 'Look-ahead slot', route: 'intel/lookahead', title: r => r.title, fields: [['Day', r => [r.day, r.time].filter(Boolean).join(' · ')], ['Kind', 'kind'], ['Note', 'note']] },
   masterPlanElements: { label: 'Master plan element', route: 'map', title: r => `${r.id} · ${r.name}`, fields: [['Description', 'description']] },
-  sfDocuments: { label: 'Studio Five document', route: 'design', title: r => (r.path || '').split('/').pop().replace(/\.pdf$/i, ''), fields: [['Folder', r => (r.path || '').split('/').slice(0, -1).join(' / ')]], links: r => [r.url && { label: 'Open on SharePoint', url: r.url }] },
+  sfDocuments: { label: 'Studio Five document', route: 'design/presentations', title: r => (r.path || '').split('/').pop().replace(/\.pdf$/i, ''), fields: [['Folder', r => (r.path || '').split('/').slice(0, -1).join(' / ')]], links: r => [r.url && { label: 'Open on SharePoint', url: r.url }] },
 };
 const ORDER = ['zones', 'estimatePackages', 'costLines', 'boqTracker', 'programmePhases', 'programmeMilestones', 'rfis', 'submittals', 'decisions', 'risks', 'issues', 'meetings', 'actions', 'clientActions', 'forwardingCheck', 'closedActions', 'transmittals', 'documents', 'disciplines', 'masterPlanElements', 'sfDocuments', 'timelineMilestones', 'lookAhead', 'p6Gcc', 'p6Sf'];
 const PLURAL = { zones: 'Project zones', estimatePackages: 'Cost', costLines: 'Cost lines', boqTracker: 'BOQ', programmePhases: 'Programme', programmeMilestones: 'Milestones', rfis: 'RFI', submittals: 'Submittals', decisions: 'Decisions', risks: 'Risks', issues: 'Issues', meetings: 'Meetings', actions: 'Open actions', clientActions: 'Client actions', forwardingCheck: 'Client inputs', closedActions: 'Closed actions', transmittals: 'Transmittals', documents: 'Documents', disciplines: 'Disciplines', masterPlanElements: 'Master plan', sfDocuments: 'Studio Five documents', timelineMilestones: 'Dated items', lookAhead: 'Look-ahead', p6Gcc: 'GCC schedule (P6)', p6Sf: 'Studio Five schedule (P6)' };
@@ -57,7 +57,8 @@ export const collectionLabel = c => CFG[c]?.label || c;
 export const collectionPlural = c => PLURAL[c] || c;
 export function entityTitle(ref) { const e = data.entity(ref); if (!e) return ref; const c = CFG[e._coll]; return String((c?.title ? c.title(e) : e.title || e.name || e.id) ?? e.id); }
 export function entityStatus(ref) { const e = data.entity(ref); const c = e && CFG[e._coll]; return (c?.status && c.status(e)) || ''; }
-export function entityRoute(ref) { const e = data.entity(ref); return e ? CFG[e._coll]?.route : null; }
+const routeOf = (c, e) => (typeof c?.route === 'function' ? c.route(e) : c?.route);
+export function entityRoute(ref) { const e = data.entity(ref); return e ? routeOf(CFG[e._coll], e) : null; }
 
 /** One clickable row for a record: [type] title … status */
 export function entityRow(ref, app, { showType = true } = {}) {
@@ -66,7 +67,7 @@ export function entityRow(ref, app, { showType = true } = {}) {
   return h('button', { type: 'button', dataset: { ref }, onclick: () => openEntity(ref, app) },
     showType ? h('span.t', collectionLabel(e._coll)) : h('span.t', String(e.id)),
     h('span', entityTitle(ref)),
-    st ? h('span.status.status--' + statusTone(st), st) : h('span.go', '→'));
+    st ? h('span.status.wrap-ok.status--' + statusTone(st), st) : h('span.go', '→'));
 }
 
 /** Related records of a ref, grouped by register, as DOM. limit = rows per group before "show all". */
@@ -126,6 +127,6 @@ export async function openEntity(ref, app) {
   if (!e) return app.toast('This record is not in the project data');
   const c = CFG[e._coll] || {};
   return app.panel.open({ kicker: `${c.label || e._coll} · ${e.id}`, title: entityTitle(ref), body: recordBody(e, app),
-    foot: [c.route ? h('a.btn.btn--sm', { href: app.href(c.route), onclick: () => app.panel.close() }, 'Open the register') : null,
+    foot: [c.route ? h('a.btn.btn--sm', { href: app.href(routeOf(c, e)), onclick: () => app.panel.close() }, 'Open the register') : null,
       h('a.btn.btn--sm', { href: app.href('graph/' + encodeURIComponent(ref)), onclick: () => app.panel.close() }, 'See in the project graph')] });
 }
