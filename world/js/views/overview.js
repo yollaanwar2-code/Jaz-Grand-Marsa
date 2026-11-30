@@ -17,6 +17,8 @@ const PARTY_ORDER = ['G', 'A', 'S', 'O'];
 const PARTY_NAME = { G: 'GCC', A: 'AICHT', S: 'Studio Five', O: 'Operator (JAZ)' };
 const SHORT = { building: 'Building', where: 'Where', done: 'Done', designed: 'Designed', procured: 'Procured', construction: 'On site', pending: 'Pending', next: 'Next', decision: 'Decisions' };
 // What stands on site today: real photographs only, each with the area it belongs to.
+// Project zones and the area of the world each belongs to, when the project graph does not say.
+const ZONE_AREA = { P0: 'rooms', G: 'rooms', R: 'restaurant', PL: 'pool', L: 'landscape', U: 'utilities', S: 'staff', SU: 'staff', SP: 'spa' };
 const ON_SITE = [['site-now-blocks', 'rooms', 'Guest room blocks'], ['site-now-pool', 'pool', 'The existing pool'], ['site-now-staff', 'staff', 'Staff buildings'], ['site-now-found', 'spa', 'Foundations on the spa plot']];
 const DOORS = [
   ['map', 'Master Plan', 'The world map', 'Every zone of the project on the Studio Five master plan and on the site as it stands.'],
@@ -139,7 +141,7 @@ export default {
       const row = (p, key, st) => {
         const s = dIso(p.startISO), e = dIso(p.endISO), len = dayDiff(e, s);
         const word = st === 'past' ? 'Completed' : st === 'now' ? 'Current' : 'Planned';
-        const note = st === 'past' ? `ended ${fmtDate(e)}` : st === 'now' ? (dayDiff(e, now) > 0 ? `day ${dayDiff(now, s) + 1} of ${len + 1} · ends in ${daysWord(dayDiff(e, now))}` : `day ${dayDiff(now, s) + 1} of ${len + 1} · last day`) : `starts in ${daysWord(dayDiff(s, now))}`;
+        const note = st === 'past' ? `ended ${fmtDate(e)}` : st === 'now' ? (dayDiff(e, now) > 0 ? `day ${dayDiff(now, s) + 1} of ${len + 1} · ends in ${daysWord(dayDiff(e, now))}` : `day ${dayDiff(now, s) + 1} of ${len + 1} · last day`) : (dayDiff(s, now) === 0 ? 'starts today' : `starts in ${daysWord(dayDiff(s, now))}`);
         return h('button.ov-ph', { type: 'button', class: 'ov-ph--' + st, onclick: openRef('programmePhases:' + p.id) },
           h('span.ov-ph-k', key), h('span.ov-ph-n', p.phase, h('small', `${fmtDate(p.startISO, 'short')} – ${fmtDate(p.endISO)} · ${p.activityRef}`)),
           h('span.ov-ph-s', h('span.status.status--' + (st === 'past' ? 'done' : st === 'now' ? 'now' : 'next'), word), h('small', note)));
@@ -173,14 +175,14 @@ export default {
         h('div.ov-zones', zones.map(z => {
           const act = (z.stages || []).find(s => s.state === 'active');
           const done = (z.stages || []).filter(s => s.state === 'done').length;
-          const aid = (areasOf['zones:' + z.id] || [])[0];
+          const aid = (areasOf['zones:' + z.id] || [])[0] || ZONE_AREA[z.id];
           return h('div.ov-zone',
             h('button.ov-zone-b', { type: 'button', onclick: openRef('zones:' + z.id) },
               h('span.ov-zone-n', z.name, h('small', z.package)),
               h('span.ov-cells', { role: 'img', 'aria-label': (z.stages || []).map(s => `${s.name}: ${s.state === 'done' ? 'done' : s.state === 'active' ? 'in hand' : 'not started'}`).join('; ') },
                 (z.stages || []).map(s => h('i', { class: 'ov-cell--' + s.state, title: s.name }))),
               h('span.ov-zone-s', act ? act.name : done && done === z.stages.length ? 'All stages done' : 'Not started', h('small', `${done} of ${(z.stages || []).length} stages done`))),
-            aid ? placeLink(aid) : null);
+            h('span.ov-zone-p', aid ? placeLink(aid) : null));
         })),
         h('div.ov-legend', h('span', h('i.ov-cell--done'), 'Done'), h('span', h('i.ov-cell--active'), 'In hand'), h('span', h('i.ov-cell--notStarted'), 'Not started')),
         h('p.ov-live-foot', h('a.more', { href: app.href('intel/design') }, 'Design management'))];
@@ -196,10 +198,11 @@ export default {
       const nextI = steps.findIndex(s => !/^done$/i.test(s.status));
       return [liveHead('Tender TP01 · mock-up rooms', `${done} of ${steps.length} steps done. The steps and their status are the tender register's own.`),
         h('ol.ov-steps-line', { 'aria-hidden': 'true' }, steps.map((s, i) => h('li', { class: /^done$/i.test(s.status) ? 'is-done' : i === nextI ? 'is-next' : '' }, h('i'), h('span', s.n)))),
-        h('ol.ov-steps', steps.map((s, i) => h('li', h('a.ov-step', { href: app.href('intel/procurement'), class: /^done$/i.test(s.status) ? 'is-done' : i === nextI ? 'is-next' : '' },
-          h('span.ov-step-n.num', s.n),
-          h('span.ov-step-t', s.step, h('small', [s.by, s.date].filter(Boolean).join(' · ') || ' ')),
-          h('span.ov-step-s', statusEl(s.status) || na()))))),
+        h('div.ov-steps', [steps.slice(0, Math.ceil(steps.length / 2)), steps.slice(Math.ceil(steps.length / 2))].map((part, k) => h('ol', part.map((s, j) => { const i = j + (k ? Math.ceil(steps.length / 2) : 0); const cls = /^done$/i.test(s.status) ? 'is-done' : i === nextI ? 'is-next' : '';
+          return h('li', h('a.ov-step', { href: app.href('intel/procurement'), class: cls || null },
+            h('span.ov-step-n.num', s.n),
+            h('span.ov-step-t', s.step, h('small', [s.by, s.date].filter(Boolean).join(' · ') || ' ')),
+            h('span.ov-step-s', statusEl(s.status) || na()))); })))),
         h('p.ov-live-foot', h('a.more', { href: app.href('intel/procurement') }, 'Procurement register'))];
     }
 

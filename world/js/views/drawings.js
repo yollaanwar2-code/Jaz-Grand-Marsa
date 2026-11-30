@@ -200,7 +200,7 @@ export default {
       set_(h('div.dr-index',
         head,
         h('section.dr-sheetlist.wrap', { 'aria-label': 'Sheet index' }, legendHead, rows),
-        h('p.dr-foot.wrap.small', 'Numbers are the order of this set; the sheets on record carry no drawing numbers of their own. Page numbers are given where the record states them. Status is the record\'s own wording for the presentation a sheet comes from.'),
+        h('div.dr-foot.wrap', h('p.small', 'Numbers are the order of this set; the sheets on record carry no drawing numbers of their own. Page numbers are given where the record states them. Status is the record\'s own wording for the presentation a sheet comes from.')),
         compare, tags,
         h('nav.dr-onward.wrap', { 'aria-label': 'Onward' },
           h('a.tile', { href: app.href('map') }, h('span.kicker', 'The world'), h('b', 'Master Plan'), h('p', 'The master plan sheet as a map you can walk into.')),

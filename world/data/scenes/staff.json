@@ -247,7 +247,7 @@
               "id": "upper-floors",
               "type": "info",
               "x": 50,
-              "y": 26,
+              "y": 29,
               "title": "Open upper floors",
               "text": "Above the walled ground floor the two upper floors are a bare frame of columns, beams and slabs.",
               "topic": "Frame"
@@ -349,15 +349,15 @@
           },
           "drift": {
             "from": [
-              17.5,
+              22,
               36,
-              45,
+              36,
               47
             ],
             "to": [
-              17.5,
+              22,
               21.5,
-              45,
+              36,
               47
             ],
             "ms": 15000
@@ -524,20 +524,20 @@
           "asset": "site-staff-block-structure",
           "initial": {
             "x": 55,
-            "y": 52,
+            "y": 56,
             "zoom": 1
           },
           "drift": {
             "from": [
-              32.5,
-              40,
-              45,
+              37,
+              42,
+              36,
               47
             ],
             "to": [
+              37,
               32.5,
-              28.5,
-              45,
+              36,
               47
             ],
             "ms": 15000
@@ -876,20 +876,20 @@
           "asset": "site-staff-block-courtyard",
           "initial": {
             "x": 50,
-            "y": 50,
+            "y": 56,
             "zoom": 1
           },
           "drift": {
             "from": [
-              27.5,
+              32,
               40,
-              45,
+              36,
               47
             ],
             "to": [
-              27.5,
-              26.5,
-              45,
+              32,
+              32.5,
+              36,
               47
             ],
             "ms": 15000
@@ -948,15 +948,6 @@
               "title": "Structure on the roof",
               "text": "A small block structure with a door opening stands on the roof.",
               "topic": "Roof"
-            },
-            {
-              "id": "beyond",
-              "type": "info",
-              "x": 80,
-              "y": 35.5,
-              "title": "Structures on the roof",
-              "text": "Beyond the parapet, low block walls and small block structures stand on the roof; the record does not identify them.",
-              "topic": "Surroundings"
             },
             {
               "id": "mast",
@@ -1079,10 +1070,10 @@
             {
               "id": "stair-head",
               "type": "info",
-              "x": 45,
-              "y": 20,
+              "x": 58.5,
+              "y": 32,
               "title": "Stair head",
-              "text": "Four columns hold a slab over the head of the stair, standing alone on the roof.",
+              "text": "Four columns rise from the roof slab around the stair and hold a slab over it.",
               "topic": "Roof"
             },
             {
