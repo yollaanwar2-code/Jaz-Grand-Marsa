@@ -185,7 +185,7 @@ function recTable(b, app) {
       const v = inline(c, app);
       return h(c?.header ? 'th' : 'td', { colspan: c?.colspan || null, dataset: lab && b.head[i] ? { label: b.head[i] } : null, class: [c?.b ? 'ib-b' : '', date ? 'nowrap' : '', v == null || (Array.isArray(v) && !v.length) ? 'ib-empty' : ''].join(' ').trim() || null },
         lab ? h('span.ib-tdv', v) : v);
-    }))))))));
+    })))))));
 }
 /** Mark a kit table so that on phones each row reads as a short entry (columns carry cls ib-c-k / ib-c-main / ib-c-x). */
 export const stack = el => { el.classList.add('ib-stack'); return el; };

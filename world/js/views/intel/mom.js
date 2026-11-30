@@ -9,7 +9,7 @@
 import { h, set } from '../../core/dom.js';
 import { data } from '../../core/data.js';
 import { pageHead, section, kpis, table, status, party, out, na, fmtDate, today, toDate, NOT_AVAILABLE } from './kit.js';
-import { asOfLine, actionCmp, isLate, dueNode, caShown, caDone, caCmp, caDue, places, placeTally, scale, labelFilters, pressFilter, focusRow, jumps, titleParts, tickLine, areasOf, areaName, PRI } from './backlog.js';
+import { asOfLine, actionCmp, isLate, dueNode, caShown, caDone, caCmp, caDue, places, placeTally, scale, labelFilters, pressFilter, focusRow, jumps, titleParts, tickLine, areasOf, areaName } from './backlog.js';
 
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 // "7-1-1/2" -> 7-1-1, 7-1-2 ; "7-2-1…5" -> 7-2-1 … 7-2-5 ; "7-3.1-1" -> itself
@@ -155,7 +155,7 @@ export default {
         h('tbody', rows.map(r => h('tr', h('td', h('span.id', r.ref)), h('td', r.item), h('td.ic-nw', r.by), h('td', status(r.st)),
           h('td.ic-col-links', r.linked.length ? h('span.ic-refs', r.linked.map(a => h('button.ic-ref', { type: 'button', class: a.ref.startsWith('closed') ? 'is-closed' : isLate(a.rec) ? 'is-late' : '', onclick: () => app.openEntity(a.ref), 'aria-label': `Open ${a.id}` }, a.id))) : h('span.small', '—'))))))),
         note ? h('p.small.ic-note', note) : null,
-        { id: 'ic-mom-agreed', note: `As the workspace overview states it. The last column finds the actions whose reference carries the same item number; select one to open it. ${stationEls.has(mid) ? '' : ''}` });
+        { id: 'ic-mom-agreed', note: `What ${mid} agreed, as the workspace overview states it. The last column finds the actions whose reference carries the same item number; select one to open it.` });
     });
 
     /* ---------- latest from the Operator (workspace overview) ---------- */

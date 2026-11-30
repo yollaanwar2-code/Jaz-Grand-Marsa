@@ -134,7 +134,7 @@ export default {
         h('div.ov-strip-grid', { 'aria-hidden': 'true' }, months.map(m => h('i', { class: m.getMonth() % 3 === 0 ? 'q' : '', style: { left: x(m) + '%' } }, m.getMonth() % 3 === 0 ? h('span', m.toLocaleDateString('en-GB', { month: 'short' }) + ' ' + String(m.getFullYear()).slice(2)) : null))),
         h('div.ov-track', groups.map((g, k) => { const p = g.rows[0]; return h('button.ov-seg', { type: 'button', class: 'ov-seg--' + stateOf(p), style: { left: x(dIso(g.s)) + '%', width: Math.max(0.8, x(dIso(g.e)) - x(dIso(g.s))) + '%' }, onclick: openRef('programmePhases:' + p.id), 'aria-label': `${k + 1}. ${g.rows.map(r => r.phase).join(' and ')}, ${fmtDate(g.s)} to ${fmtDate(g.e)}` }, h('b', String(k + 1))); })),
         mock.length ? h('div.ov-track.ov-track--thin', mock.map(p => h('button.ov-seg', { type: 'button', class: 'ov-seg--' + ({ past: 'past', current: 'now', next: 'next' }[phaseOf(p.startISO, p.endISO, now)]), style: { left: x(dIso(p.startISO)) + '%', width: Math.max(0.8, x(dIso(p.endISO)) - x(dIso(p.startISO))) + '%' }, onclick: openRef('programmePhases:' + p.id), 'aria-label': `${p.phase}, ${fmtDate(p.startISO)} to ${fmtDate(p.endISO)}` }, h('b', 'M')))) : null,
-        nowX != null ? h('div.ov-today', { style: { left: nowX + '%' }, 'aria-hidden': 'true' }, h('span', 'Today · ' + fmtDate(now, 'short'))) : null);
+        nowX != null ? h('div.ov-today', { class: nowX > 70 ? 'ov-today--r' : null, style: { left: nowX + '%' }, 'aria-hidden': 'true' }, h('span', 'Today · ' + fmtDate(now, 'short'))) : null);
       const row = (p, key, st) => {
         const s = dIso(p.startISO), e = dIso(p.endISO), len = dayDiff(e, s);
         const word = st === 'past' ? 'Completed' : st === 'now' ? 'Current' : 'Planned';
@@ -238,7 +238,7 @@ export default {
           h('a.ov-kpi', { href: app.href('intel/mom') }, h('b.num', String(fw.filter(f => f.status === 'Not yet sent').length)), h('span.kicker', 'Inputs not yet sent to Studio Five'))),
         h('div.ov-party', parties.map(p => h('a.ov-party-r', { href: app.href('intel/checklists') },
           h('span.ov-party-n', PARTY_NAME[p.code], h('small', role(p.code))),
-          h('span.ov-party-t', { 'aria-hidden': 'true' }, h('i', { style: { width: (p.open / max * 100).toFixed(2) + '%' } }, h('em', { style: { width: (p.open ? p.late / p.open * 100 : 0).toFixed(2) + '%' } })))),
+          h('span.ov-party-t', { 'aria-hidden': 'true' }, h('i', { style: { width: (p.open / max * 100).toFixed(2) + '%' } }, h('em', { style: { width: (p.open ? p.late / p.open * 100 : 0).toFixed(2) + '%' } }))),
           h('span.ov-party-v', h('b.num', String(p.open)), ' open', h('small', `${p.late} overdue · ${p.p1} high priority`))))),
         h('div.ov-legend', h('span', h('i.ov-k-open'), 'Open'), h('span', h('i.ov-k-late'), 'Of which overdue')),
         h('p.ov-live-foot', h('a.more', { href: app.href('intel/backlog') }, 'Every action'))];
@@ -293,7 +293,7 @@ export default {
     const hl = ov?.headline || {};
     const qs = ov?.questions || [];
     const plan = data.asset('plan-masterplan');
-    const cell = (label, value, note, cls) => h('div.ov-id-c', { class: cls || null }, h('dt.kicker', label), h('dd', value != null && value !== '' ? h('b', value) : na(), note ? h('small', note) : null));
+    const cell = (label, value, note) => h('div.ov-id-c', h('dt.kicker', label), h('dd', value != null && value !== '' ? h('b', value) : na(), note ? h('small', note) : null));
     const phaseText = allPast ? 'All phases past' : current.length ? current.map(p => p.phase).join(' · ') : null;
     const opening = h('header.ov-open',
       h('div.wrap.ov-open-in',
@@ -309,11 +309,10 @@ export default {
       h('div.wrap',
         h('dl.ov-id',
           cell('Project', idn.code || 'JGM', idn.name),
-          cell('Location', 'Marsa Alam', idn.location, 'ov-id-c--wide'),
+          cell('Location', 'Marsa Alam', idn.location),
           (idn.parties || []).map(p => cell(p.role, p.name, p.full)),
-          cell('Project day', day && day.n > 0 ? String(day.n).padStart(3, '0') : null, day && day.n > 0 ? `Since ${String(day.label || '').toLowerCase()}, ${fmtDate(day.zero)}` : NOT_AVAILABLE),
-          cell('Phase', phaseText, current.length ? `GCC master schedule · to ${fmtDate(current[0].endISO)}` : seq.length ? '' : DATA_REQUIRED, 'ov-id-c--wide'),
-          cell('Today', fmtDate(now, 'short'), fmtDate(now, 'long'))),
+          cell('Project day', day && day.n > 0 ? String(day.n).padStart(3, '0') : null, [fmtDate(now, 'long'), day && day.n > 0 ? `since ${String(day.label || '').toLowerCase()}, ${fmtDate(day.zero)}` : null].filter(Boolean).join(' · ')),
+          cell('Phase', phaseText, current.length ? `GCC master schedule · to ${fmtDate(current[0].endISO)}` : seq.length ? '' : DATA_REQUIRED)),
         (hl.facts || []).length ? h('div.ov-facts', hl.facts.map(f => h('div.ov-fact', h('b.num', f.value || ''), h('span.kicker', f.label), f.src ? h('p.src', f.src) : null))) : null,
         ov?.recordNote ? h('p.ov-note', ov.recordNote) : null,
         qs.length ? h('nav.ov-toc', { 'aria-label': 'The nine questions' },
@@ -344,7 +343,7 @@ export default {
           h('a.btn', { href: 'workspace.html' }, 'Document workspace'))));
 
     const body = h('div.ov-body', chapterBar, chapters);
-    set(root, h('div.ov', opening, qs.length ? body : h('div.wrap', h('p.ov-nodata', na(NOT_AVAILABLE), ' The overview text is not available. The registers and the world are unaffected.'))), doors));
+    set(root, h('div.ov', opening, qs.length ? body : h('div.wrap', h('p.ov-nodata', na(NOT_AVAILABLE), ' The overview text is not available. The registers and the world are unaffected.')), doors));
 
     /* ---------- behaviour ---------- */
     function jump(id) {

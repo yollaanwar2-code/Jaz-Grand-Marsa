@@ -1,0 +1,4468 @@
+{
+ "_about": "Overlays for the drawing set (world/js/views/drawings.js). Zones are polygons in percent of each image, traced on the drawing and checked by drawing them on a copy; tag boxes are the printed item tags, located by a text-blob detector and read by eye. Texts describe what is drawn; record facts carry src.",
+ "asOf": "2026-11-30",
+ "set": "Studio Five · Resort Masterplan & Room Layouts Rev 01, 16 Nov 2026 (record: Renders and design presentations, sfDocuments mp)",
+ "tagFamilies": {
+  "note": "No key to the item tags is printed on the sheets. The reading below is inferred from the drawings: what each tag sits on.",
+  "families": [
+   {
+    "code": "FN",
+    "name": "Furniture",
+    "items": {
+     "BD": "bed",
+     "MT": "mattress",
+     "HB": "headboard",
+     "BS": "bedside table",
+     "SB": "sofa bed",
+     "ST": "side table",
+     "LC": "lounge chair",
+     "TB": "table",
+     "DK": "desk",
+     "DC": "desk chair",
+     "MB": "minibar cabinet",
+     "WR": "wardrobe",
+     "LR": "luggage bench",
+     "OC": "outdoor chair",
+     "OT": "outdoor table",
+     "OS": "outdoor side table",
+     "OL": "outdoor lounge chair",
+     "OH": "not decoded"
+    }
+   },
+   {
+    "code": "FC",
+    "name": "Floor covering",
+    "items": {
+     "RG": "rug"
+    }
+   },
+   {
+    "code": "AW",
+    "name": "Art and wall accessories",
+    "items": {
+     "MR": "mirror",
+     "AR": "artwork"
+    }
+   },
+   {
+    "code": "LT",
+    "name": "Lighting",
+    "items": {
+     "FL": "floor lamp"
+    }
+   },
+   {
+    "code": "EQ",
+    "name": "Equipment",
+    "items": {
+     "MB": "minibar unit"
+    }
+   },
+   {
+    "code": "UP",
+    "name": "Not decoded",
+    "items": {
+     "BL": "not decoded"
+    }
+   }
+  ]
+ },
+ "drawings": {
+  "plan-masterplan": {
+   "number": "01",
+   "group": "sf",
+   "page": "Page 02",
+   "title": "Resort master plan",
+   "kind": "Master plan",
+   "source": "Studio Five",
+   "rev": "Rev 01",
+   "date": "2026-11-16",
+   "sfd": "mp",
+   "summary": "The pool court of the 208-key area (Zone B) as Studio Five proposes it: the two-lobed main pool on its deck, the kids' pool and splash pad, the pavilions, the circular piazza with the water feature, the restaurant and the kitchen block, and the existing main building in the corner.",
+   "zones": [
+    {
+     "id": "01",
+     "name": "Main pool",
+     "polygon": [
+      [
+       21.4,
+       45.81
+      ],
+      [
+       22.0,
+       40.09
+      ],
+      [
+       23.9,
+       36.12
+      ],
+      [
+       27.25,
+       34.01
+      ],
+      [
+       31.25,
+       34.54
+      ],
+      [
+       34.5,
+       36.83
+      ],
+      [
+       37.25,
+       38.06
+      ],
+      [
+       40.25,
+       36.3
+      ],
+      [
+       43.5,
+       34.54
+      ],
+      [
+       47.5,
+       33.83
+      ],
+      [
+       51.5,
+       34.54
+      ],
+      [
+       53.9,
+       37.44
+      ],
+      [
+       54.7,
+       42.29
+      ],
+      [
+       54.4,
+       48.02
+      ],
+      [
+       52.9,
+       51.98
+      ],
+      [
+       50.25,
+       54.63
+      ],
+      [
+       46.75,
+       56.39
+      ],
+      [
+       44.4,
+       60.35
+      ],
+      [
+       41.25,
+       62.73
+      ],
+      [
+       38.25,
+       62.38
+      ],
+      [
+       36.1,
+       59.91
+      ],
+      [
+       34.5,
+       56.83
+      ],
+      [
+       31.5,
+       56.56
+      ],
+      [
+       27.25,
+       55.68
+      ],
+      [
+       23.9,
+       53.3
+      ],
+      [
+       22.0,
+       50.04
+      ]
+     ],
+     "text": "Free-form basin in two lobes, with the timber deck and sun-lounger terraces around it.",
+     "label": "01",
+     "src": "Studio Five master plan Rev 01, element list (record: masterPlanElements)",
+     "refs": [
+      "masterPlanElements:01",
+      "zones:PL",
+      "clientActions:ca-mom-002-03",
+      "actions:SF-05"
+     ],
+     "area": "pool"
+    },
+    {
+     "id": "02",
+     "name": "Kids' pool",
+     "polygon": [
+      [
+       52.5,
+       43.0
+      ],
+      [
+       52.4,
+       44.08
+      ],
+      [
+       52.12,
+       45.07
+      ],
+      [
+       51.68,
+       45.85
+      ],
+      [
+       51.12,
+       46.35
+      ],
+      [
+       50.5,
+       46.52
+      ],
+      [
+       49.88,
+       46.35
+      ],
+      [
+       49.32,
+       45.85
+      ],
+      [
+       48.88,
+       45.07
+      ],
+      [
+       48.6,
+       44.08
+      ],
+      [
+       48.5,
+       43.0
+      ],
+      [
+       48.6,
+       41.91
+      ],
+      [
+       48.88,
+       40.92
+      ],
+      [
+       49.32,
+       40.14
+      ],
+      [
+       49.88,
+       39.64
+      ],
+      [
+       50.5,
+       39.47
+      ],
+      [
+       51.12,
+       39.64
+      ],
+      [
+       51.68,
+       40.14
+      ],
+      [
+       52.12,
+       40.92
+      ],
+      [
+       52.4,
+       41.91
+      ]
+     ],
+     "text": "Circular children’s basin at the east lobe, inside the same deck.",
+     "label": "02",
+     "src": "Studio Five master plan Rev 01, element list (record: masterPlanElements)",
+     "refs": [
+      "masterPlanElements:02",
+      "zones:PL"
+     ],
+     "area": "pool"
+    },
+    {
+     "id": "03",
+     "name": "Kids' water games",
+     "polygon": [
+      [
+       52.3,
+       30.48
+      ],
+      [
+       52.13,
+       32.34
+      ],
+      [
+       51.65,
+       34.01
+      ],
+      [
+       50.9,
+       35.33
+      ],
+      [
+       49.95,
+       36.18
+      ],
+      [
+       48.9,
+       36.48
+      ],
+      [
+       47.85,
+       36.18
+      ],
+      [
+       46.9,
+       35.33
+      ],
+      [
+       46.15,
+       34.01
+      ],
+      [
+       45.67,
+       32.34
+      ],
+      [
+       45.5,
+       30.48
+      ],
+      [
+       45.67,
+       28.63
+      ],
+      [
+       46.15,
+       26.96
+      ],
+      [
+       46.9,
+       25.64
+      ],
+      [
+       47.85,
+       24.79
+      ],
+      [
+       48.9,
+       24.49
+      ],
+      [
+       49.95,
+       24.79
+      ],
+      [
+       50.9,
+       25.64
+      ],
+      [
+       51.65,
+       26.96
+      ],
+      [
+       52.13,
+       28.63
+      ]
+     ],
+     "text": "Splash pad north of the deck on its own paved circle, with sun-lounger sets either side.",
+     "label": "03",
+     "src": "Studio Five master plan Rev 01, element list (record: masterPlanElements)",
+     "refs": [
+      "masterPlanElements:03",
+      "actions:SF-11",
+      "zones:PL"
+     ],
+     "area": "pool"
+    },
+    {
+     "id": "04",
+     "name": "Pool restrooms",
+     "polygon": [
+      [
+       34.4,
+       29.43
+      ],
+      [
+       40.3,
+       29.43
+      ],
+      [
+       40.3,
+       33.48
+      ],
+      [
+       34.4,
+       33.48
+      ]
+     ],
+     "text": "Two pavilions, north and south of the deck: female and male restrooms, an accessible toilet and a janitor’s closet in each. The number 04 appears twice on the sheet.",
+     "label": "04",
+     "src": "Studio Five master plan Rev 01, element list (record: masterPlanElements)",
+     "refs": [
+      "masterPlanElements:04",
+      "actions:SF-12",
+      "zones:PL"
+     ],
+     "area": "pool",
+     "polygons": [
+      [
+       [
+        51.1,
+        53.74
+       ],
+       [
+        53.7,
+        53.74
+       ],
+       [
+        53.7,
+        57.8
+       ],
+       [
+        51.1,
+        57.8
+       ]
+      ]
+     ]
+    },
+    {
+     "id": "05",
+     "name": "Showers",
+     "polygon": [
+      [
+       32.7,
+       33.22
+      ],
+      [
+       32.59,
+       34.06
+      ],
+      [
+       32.29,
+       34.73
+      ],
+      [
+       31.84,
+       35.11
+      ],
+      [
+       31.36,
+       35.11
+      ],
+      [
+       30.91,
+       34.73
+      ],
+      [
+       30.61,
+       34.06
+      ],
+      [
+       30.5,
+       33.22
+      ],
+      [
+       30.61,
+       32.37
+      ],
+      [
+       30.91,
+       31.7
+      ],
+      [
+       31.36,
+       31.33
+      ],
+      [
+       31.84,
+       31.33
+      ],
+      [
+       32.29,
+       31.7
+      ],
+      [
+       32.59,
+       32.37
+      ]
+     ],
+     "text": "Three open-air shower points on the deck: one at each restroom pavilion and one between them on the south side. The number 05 appears three times on the sheet.",
+     "label": "05",
+     "src": "Studio Five master plan Rev 01, element list (record: masterPlanElements)",
+     "refs": [
+      "masterPlanElements:05",
+      "zones:PL"
+     ],
+     "area": "pool",
+     "polygons": [
+      [
+       [
+        54.5,
+        34.36
+       ],
+       [
+        54.39,
+        35.2
+       ],
+       [
+        54.09,
+        35.88
+       ],
+       [
+        53.64,
+        36.25
+       ],
+       [
+        53.16,
+        36.25
+       ],
+       [
+        52.71,
+        35.88
+       ],
+       [
+        52.41,
+        35.2
+       ],
+       [
+        52.3,
+        34.36
+       ],
+       [
+        52.41,
+        33.52
+       ],
+       [
+        52.71,
+        32.85
+       ],
+       [
+        53.16,
+        32.47
+       ],
+       [
+        53.64,
+        32.47
+       ],
+       [
+        54.09,
+        32.85
+       ],
+       [
+        54.39,
+        33.52
+       ]
+      ],
+      [
+       [
+        48.1,
+        57.97
+       ],
+       [
+        47.99,
+        58.81
+       ],
+       [
+        47.69,
+        59.49
+       ],
+       [
+        47.24,
+        59.86
+       ],
+       [
+        46.76,
+        59.86
+       ],
+       [
+        46.31,
+        59.49
+       ],
+       [
+        46.01,
+        58.81
+       ],
+       [
+        45.9,
+        57.97
+       ],
+       [
+        46.01,
+        57.13
+       ],
+       [
+        46.31,
+        56.46
+       ],
+       [
+        46.76,
+        56.08
+       ],
+       [
+        47.24,
+        56.08
+       ],
+       [
+        47.69,
+        56.46
+       ],
+       [
+        47.99,
+        57.13
+       ]
+      ]
+     ]
+    },
+    {
+     "id": "06",
+     "name": "Towel kiosk & medical aid",
+     "polygon": [
+      [
+       44.8,
+       31.72
+      ],
+      [
+       44.7,
+       32.81
+      ],
+      [
+       44.42,
+       33.79
+      ],
+      [
+       43.98,
+       34.57
+      ],
+      [
+       43.42,
+       35.07
+      ],
+      [
+       42.8,
+       35.24
+      ],
+      [
+       42.18,
+       35.07
+      ],
+      [
+       41.62,
+       34.57
+      ],
+      [
+       41.18,
+       33.79
+      ],
+      [
+       40.9,
+       32.81
+      ],
+      [
+       40.8,
+       31.72
+      ],
+      [
+       40.9,
+       30.63
+      ],
+      [
+       41.18,
+       29.65
+      ],
+      [
+       41.62,
+       28.87
+      ],
+      [
+       42.18,
+       28.37
+      ],
+      [
+       42.8,
+       28.19
+      ],
+      [
+       43.42,
+       28.37
+      ],
+      [
+       43.98,
+       28.87
+      ],
+      [
+       44.42,
+       29.65
+      ],
+      [
+       44.7,
+       30.63
+      ]
+     ],
+     "text": "Small service pavilion on the north side of the deck. Its printed label is mostly hidden under the marker.",
+     "label": "06",
+     "src": "Studio Five master plan Rev 01, element list (record: masterPlanElements)",
+     "refs": [
+      "masterPlanElements:06",
+      "actions:SF-12",
+      "zones:PL"
+     ],
+     "area": "pool"
+    },
+    {
+     "id": "07",
+     "name": "Water feature & main piazza",
+     "polygon": [
+      [
+       72.3,
+       45.81
+      ],
+      [
+       72.15,
+       48.13
+      ],
+      [
+       71.72,
+       50.33
+      ],
+      [
+       71.01,
+       52.3
+      ],
+      [
+       70.08,
+       53.94
+      ],
+      [
+       68.96,
+       55.18
+      ],
+      [
+       67.71,
+       55.95
+      ],
+      [
+       66.4,
+       56.21
+      ],
+      [
+       65.09,
+       55.95
+      ],
+      [
+       63.84,
+       55.18
+      ],
+      [
+       62.72,
+       53.94
+      ],
+      [
+       61.79,
+       52.3
+      ],
+      [
+       61.08,
+       50.33
+      ],
+      [
+       60.65,
+       48.13
+      ],
+      [
+       60.5,
+       45.81
+      ],
+      [
+       60.65,
+       43.5
+      ],
+      [
+       61.08,
+       41.3
+      ],
+      [
+       61.79,
+       39.33
+      ],
+      [
+       62.72,
+       37.69
+      ],
+      [
+       63.84,
+       36.45
+      ],
+      [
+       65.09,
+       35.68
+      ],
+      [
+       66.4,
+       35.42
+      ],
+      [
+       67.71,
+       35.68
+      ],
+      [
+       68.96,
+       36.45
+      ],
+      [
+       70.08,
+       37.69
+      ],
+      [
+       71.01,
+       39.33
+      ],
+      [
+       71.72,
+       41.3
+      ],
+      [
+       72.15,
+       43.5
+      ]
+     ],
+     "text": "Circular plaza between the pool and the restaurant, with the water feature at its centre. The sheet labels it MAIN PIAZZA.",
+     "label": "07",
+     "src": "Studio Five master plan Rev 01, element list (record: masterPlanElements)",
+     "refs": [
+      "masterPlanElements:07",
+      "actions:SF-10",
+      "actions:SF-18",
+      "actions:SF-19",
+      "zones:L"
+     ],
+     "area": "landscape"
+    },
+    {
+     "id": "08",
+     "name": "Restaurant",
+     "polygon": [
+      [
+       77.0,
+       31.72
+      ],
+      [
+       88.5,
+       31.72
+      ],
+      [
+       88.5,
+       59.74
+      ],
+      [
+       77.0,
+       59.74
+      ]
+     ],
+     "text": "Indoor and outdoor dining either side of folding glass, bar at the west end, guest restrooms at the south. On the sheet: BAR AREA, OUTDOOR DINING AREA, INDOOR DINING AREA and RESTROOMS.",
+     "label": "08",
+     "src": "Studio Five master plan Rev 01, element list (record: masterPlanElements)",
+     "refs": [
+      "masterPlanElements:08",
+      "zones:R"
+     ],
+     "area": "restaurant"
+    },
+    {
+     "id": "09",
+     "name": "Back kitchen & staff zone",
+     "polygon": [
+      [
+       91.9,
+       31.72
+      ],
+      [
+       98.25,
+       31.72
+      ],
+      [
+       98.25,
+       53.13
+      ],
+      [
+       91.9,
+       53.13
+      ]
+     ],
+     "text": "Kitchen block behind the restaurant, with the staff zone, off-loading zone and food supplies lift. Reached from the restaurant across the BRIDGE over the SERVICE RAMP.",
+     "label": "09",
+     "src": "Studio Five master plan Rev 01, element list (record: masterPlanElements)",
+     "refs": [
+      "masterPlanElements:09",
+      "zones:R"
+     ],
+     "area": "kitchen"
+    },
+    {
+     "id": "10",
+     "name": "Main building",
+     "polygon": [
+      [
+       89.3,
+       0.7
+      ],
+      [
+       99.9,
+       0.7
+      ],
+      [
+       99.9,
+       21.85
+      ],
+      [
+       95.1,
+       21.85
+      ],
+      [
+       95.1,
+       18.5
+      ],
+      [
+       89.3,
+       18.5
+      ]
+     ],
+     "text": "The existing resort building at the north-east corner, reached across the bridge.",
+     "label": "10",
+     "src": "Studio Five master plan Rev 01, element list (record: masterPlanElements)",
+     "refs": [
+      "masterPlanElements:10"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "code": "BAR AREA",
+     "x": 79.1,
+     "y": 34.0,
+     "w": 2.4,
+     "h": 2.2,
+     "object": "Printed label at the head of the outdoor dining strip"
+    },
+    {
+     "code": "OUTDOOR DINING AREA",
+     "x": 79.1,
+     "y": 45.2,
+     "w": 3.4,
+     "h": 2.2,
+     "object": "Printed label in the narrow strip of the restaurant"
+    },
+    {
+     "code": "INDOOR DINING AREA",
+     "x": 84.8,
+     "y": 45.2,
+     "w": 3.4,
+     "h": 2.2,
+     "object": "Printed label in the main hall of the restaurant"
+    },
+    {
+     "code": "RESTROOMS",
+     "x": 79.0,
+     "y": 58.4,
+     "w": 3.0,
+     "h": 1.4,
+     "object": "Printed label at the end of the outdoor dining strip"
+    },
+    {
+     "code": "BRIDGE",
+     "x": 90.2,
+     "y": 34.6,
+     "w": 2.2,
+     "h": 1.4,
+     "object": "Printed label between the restaurant and the kitchen block"
+    },
+    {
+     "code": "SERVICE RAMP",
+     "x": 90.1,
+     "y": 41.9,
+     "w": 1.0,
+     "h": 6.0,
+     "object": "Printed label running along the ramp under the bridge",
+     "vertical": true
+    },
+    {
+     "code": "STAFF ZONE",
+     "x": 94.9,
+     "y": 50.4,
+     "w": 1.8,
+     "h": 2.2,
+     "object": "Printed label in the room south of the kitchen block"
+    },
+    {
+     "code": "OFF-LOADING ZONE",
+     "x": 92.7,
+     "y": 25.6,
+     "w": 2.6,
+     "h": 2.2,
+     "object": "Printed label in the yard north of the kitchen block"
+    },
+    {
+     "code": "FOOD/SUPPLIES ELEVATOR",
+     "x": 96.0,
+     "y": 30.2,
+     "w": 3.4,
+     "h": 2.2,
+     "object": "Printed label beside a square with a cross at the kitchen entrance"
+    },
+    {
+     "code": "MAIN PIAZZA",
+     "x": 66.5,
+     "y": 52.0,
+     "w": 3.0,
+     "h": 1.4,
+     "object": "Printed label inside the circular plaza, below the water feature"
+    }
+   ],
+   "notes": [
+    {
+     "text": "No legend is printed on the sheet: the names of the numbered elements come from the record's element list of the same presentation.",
+     "src": "Studio Five master plan Rev 01, element list (record: masterPlanElements)"
+    },
+    {
+     "text": "The grey footprints around the pool court are buildings; they carry no numbers or names on the sheet."
+    },
+    {
+     "text": "No dimensions, scale bar or north point are printed on the sheet."
+    },
+    {
+     "text": "This is the drawing the Master Plan of the project world is laid on."
+    }
+   ],
+   "refs": [
+    "zones:PL",
+    "zones:L",
+    "zones:R"
+   ]
+  },
+  "plan-restaurant": {
+   "number": "02",
+   "group": "sf",
+   "title": "Restaurant and kitchen layout",
+   "kind": "Layout",
+   "source": "Studio Five",
+   "rev": "Rev 01",
+   "date": "2026-11-16",
+   "sfd": "mp",
+   "summary": "The restaurant hall, the outdoor dining strip and the kitchen block behind it, with the bridge, the service ramp and the off-loading yard. The sheet has its own numbers, 01 to 08.",
+   "zones": [
+    {
+     "id": "01",
+     "name": "Indoor dining",
+     "polygon": [
+      [
+       24.08,
+       22.22
+      ],
+      [
+       54.35,
+       22.22
+      ],
+      [
+       54.35,
+       89.77
+      ],
+      [
+       24.08,
+       89.77
+      ]
+     ],
+     "text": "The main hall, labelled RESTAURANT and INDOOR DINING (partly hidden under the marker). Pairs of doors on the long sides.",
+     "label": "01",
+     "refs": [
+      "masterPlanElements:08",
+      "zones:R"
+     ],
+     "area": "restaurant"
+    },
+    {
+     "id": "02",
+     "name": "Outdoor dining",
+     "polygon": [
+      [
+       8.03,
+       30.53
+      ],
+      [
+       23.97,
+       30.53
+      ],
+      [
+       23.97,
+       78.36
+      ],
+      [
+       8.03,
+       78.36
+      ]
+     ],
+     "text": "Strip along the hall, between rows of columns, labelled OUTDOOR DINING (partly hidden).",
+     "label": "02",
+     "refs": [
+      "masterPlanElements:08",
+      "zones:R"
+     ],
+     "area": "restaurant"
+    },
+    {
+     "id": "03",
+     "name": "Bar area",
+     "polygon": [
+      [
+       8.03,
+       22.22
+      ],
+      [
+       23.97,
+       22.22
+      ],
+      [
+       23.97,
+       30.53
+      ],
+      [
+       8.03,
+       30.53
+      ]
+     ],
+     "text": "Head of the outdoor strip. Its label is hidden under the marker; the master plan sheet labels the same place BAR AREA.",
+     "label": "03",
+     "refs": [
+      "masterPlanElements:08"
+     ],
+     "area": "restaurant"
+    },
+    {
+     "id": "04",
+     "name": "Restrooms",
+     "polygon": [
+      [
+       8.03,
+       78.6
+      ],
+      [
+       23.97,
+       78.6
+      ],
+      [
+       23.97,
+       89.77
+      ],
+      [
+       8.03,
+       89.77
+      ]
+     ],
+     "text": "Guest restrooms at the end of the outdoor strip, labelled RESTROOMS (partly hidden): rows of cubicles and basins are drawn.",
+     "label": "04",
+     "refs": [
+      "masterPlanElements:08"
+     ],
+     "area": "restaurant"
+    },
+    {
+     "id": "05",
+     "name": "Back kitchen",
+     "polygon": [
+      [
+       68.9,
+       22.22
+      ],
+      [
+       94.31,
+       22.22
+      ],
+      [
+       94.31,
+       62.46
+      ],
+      [
+       68.9,
+       62.46
+      ]
+     ],
+     "text": "The kitchen block. The label is mostly hidden under the marker; the letters that show read B…K K…EN.",
+     "label": "05",
+     "refs": [
+      "masterPlanElements:09",
+      "zones:R"
+     ],
+     "area": "kitchen"
+    },
+    {
+     "id": "06",
+     "name": "Staff zone",
+     "polygon": [
+      [
+       68.9,
+       62.69
+      ],
+      [
+       85.56,
+       62.69
+      ],
+      [
+       85.56,
+       73.68
+      ],
+      [
+       68.9,
+       73.68
+      ]
+     ],
+     "text": "Room at the end of the kitchen block. The label is mostly hidden; the master plan sheet labels the same room STAFF ZONE.",
+     "label": "06",
+     "refs": [
+      "masterPlanElements:09"
+     ],
+     "area": "kitchen"
+    },
+    {
+     "id": "07",
+     "name": "Off-loading and food/supplies elevator",
+     "polygon": [
+      [
+       58.08,
+       0.23
+      ],
+      [
+       99.78,
+       0.23
+      ],
+      [
+       99.78,
+       19.59
+      ],
+      [
+       80.82,
+       19.59
+      ],
+      [
+       80.82,
+       21.75
+      ],
+      [
+       75.25,
+       21.75
+      ],
+      [
+       75.25,
+       19.59
+      ],
+      [
+       58.08,
+       19.59
+      ]
+     ],
+     "text": "The yard labelled OFF-LOADING and the square with a cross labelled FOOD SUPPLIES ELEVATOR at the kitchen entrance. The number 07 appears twice.",
+     "label": "07",
+     "refs": [
+      "masterPlanElements:09"
+     ],
+     "area": "kitchen"
+    },
+    {
+     "id": "08",
+     "name": "Bridge and service ramp",
+     "polygon": [
+      [
+       54.63,
+       22.22
+      ],
+      [
+       68.56,
+       22.22
+      ],
+      [
+       68.56,
+       35.96
+      ],
+      [
+       65.33,
+       35.96
+      ],
+      [
+       65.33,
+       78.07
+      ],
+      [
+       57.97,
+       78.07
+      ],
+      [
+       57.97,
+       35.96
+      ],
+      [
+       54.63,
+       35.96
+      ]
+     ],
+     "text": "The enclosed link between the hall and the kitchen block, labelled BRIDGE, over a ramp labelled SERVICE RAMP. The number 08 appears twice.",
+     "label": "08",
+     "refs": [
+      "masterPlanElements:09"
+     ]
+    }
+   ],
+   "tags": [],
+   "notes": [
+    {
+     "text": "The numbers 01 to 08 on this sheet are its own. They are not the master plan legend, where the restaurant is 08 and the kitchen 09. No legend is printed; the names here are the labels printed beside the numbers."
+    },
+    {
+     "text": "Not yet on record: a one-page sheet titled \"Resort Masterplan + Restaurant\", dated 29 Nov 2026, was found on file without a transmittal. Its formal issue is not confirmed, so it is not shown here.",
+     "src": "Project mailbox and SharePoint check, 30 Nov 2026"
+    },
+    {
+     "text": "No dimensions, scale bar or north point are printed on the sheet."
+    }
+   ],
+   "refs": [
+    "zones:R",
+    "masterPlanElements:08",
+    "masterPlanElements:09"
+   ]
+  },
+  "plan-family": {
+   "number": "03",
+   "group": "sf",
+   "title": "Family room plan",
+   "kind": "Room layout",
+   "source": "Studio Five",
+   "rev": "Rev 01",
+   "date": "2026-11-16",
+   "sfd": "mp",
+   "room": "family",
+   "pair": "family",
+   "summary": "One family room from the entrance door to the terrace: entrance with wardrobe, bathroom, a second zone with two sofa beds, the bedroom and the terrace. Every piece carries an item tag.",
+   "zones": [
+    {
+     "id": "entrance",
+     "name": "Entrance",
+     "polygon": [
+      [
+       2.5,
+       50.6
+      ],
+      [
+       24.3,
+       50.6
+      ],
+      [
+       24.3,
+       87.9
+      ],
+      [
+       2.5,
+       87.9
+      ]
+     ],
+     "text": "The entrance door swings in; a full-height wardrobe (FN-WR-01) runs along one wall and AW-MR-01 sits on the bathroom wall. The entrance opens straight into the sofa-bed zone."
+    },
+    {
+     "id": "bath",
+     "name": "Bathroom",
+     "polygon": [
+      [
+       8.2,
+       16.1
+      ],
+      [
+       24.8,
+       16.1
+      ],
+      [
+       24.8,
+       45.8
+      ],
+      [
+       3.3,
+       45.8
+      ],
+      [
+       3.3,
+       30
+      ],
+      [
+       8.2,
+       30
+      ]
+     ],
+     "text": "Bathroom off the entrance, with a door that opens into it: WC on the end wall, vanity with basin under the mirror AW-MR-02, and a shower behind a fixed glass screen with an overhead head and three round wall controls. A slatted rectangle is drawn on the shower floor.",
+     "refs": [
+      "decisions:D-03",
+      "clientActions:ca-mom-005-01",
+      "forwardingCheck:fw-2026-11-11-01"
+     ]
+    },
+    {
+     "id": "sofa",
+     "name": "Sofa-bed zone",
+     "polygon": [
+      [
+       26.2,
+       16
+      ],
+      [
+       44.8,
+       16
+      ],
+      [
+       44.8,
+       87.9
+      ],
+      [
+       26.2,
+       87.9
+      ]
+     ],
+     "text": "Two sofa beds (FN-SB-01) either side of a small table (FN-ST-01), a rug (FC-RG-01) and a slatted bench (FN-LR-01) with AW-AR-01 above it. A door leads on to the bedroom.",
+     "refs": [
+      "forwardingCheck:fw-2026-11-09-01"
+     ]
+    },
+    {
+     "id": "bedroom",
+     "name": "Bedroom",
+     "polygon": [
+      [
+       45.9,
+       16
+      ],
+      [
+       78.2,
+       16
+      ],
+      [
+       78.2,
+       87.9
+      ],
+      [
+       45.9,
+       87.9
+      ]
+     ],
+     "text": "Double bed (FN-BD-01) between bedside tables, two easy chairs and a round table by the window, and a desk run with chair, minibar cabinet and floor lamp. Curtains are drawn along the window line."
+    },
+    {
+     "id": "terrace",
+     "name": "Terrace",
+     "polygon": [
+      [
+       81.6,
+       16
+      ],
+      [
+       93.9,
+       16
+      ],
+      [
+       93.9,
+       87.9
+      ],
+      [
+       81.6,
+       87.9
+      ]
+     ],
+     "text": "Beyond the glazed doors: a round table with four chairs, a small round table and a round lounge chair."
+    }
+   ],
+   "tags": [
+    {
+     "code": "FN-HB-01",
+     "x": 72.69,
+     "y": 16.75,
+     "w": 2.62,
+     "h": 1.84,
+     "object": "Line along the bed-head wall, behind the bed and the bedside tables"
+    },
+    {
+     "code": "AW-MR-02",
+     "x": 15.83,
+     "y": 17.98,
+     "w": 2.88,
+     "h": 1.84,
+     "object": "Over the vanity and basin, inside the bathroom"
+    },
+    {
+     "code": "LT-FL-01",
+     "x": 76.44,
+     "y": 20.38,
+     "w": 2.42,
+     "h": 1.74,
+     "object": "Round symbol with two rings and a cross-hair"
+    },
+    {
+     "code": "FN-BS-01",
+     "x": 51.38,
+     "y": 22.73,
+     "w": 2.62,
+     "h": 1.74,
+     "object": "Square table beside the bed"
+    },
+    {
+     "code": "FN-BS-01",
+     "x": 68.63,
+     "y": 22.73,
+     "w": 2.58,
+     "h": 1.74,
+     "object": "Square table beside the bed"
+    },
+    {
+     "code": "FN-ST-01",
+     "x": 35.6,
+     "y": 23.39,
+     "w": 2.58,
+     "h": 1.84,
+     "object": "Small table between the two sofa beds"
+    },
+    {
+     "code": "FN-OC-01",
+     "x": 85.15,
+     "y": 25.64,
+     "w": 2.69,
+     "h": 1.84,
+     "object": "Chair at the terrace table"
+    },
+    {
+     "code": "FN-OC-01",
+     "x": 90.42,
+     "y": 25.64,
+     "w": 2.69,
+     "h": 1.84,
+     "object": "Chair at the terrace table"
+    },
+    {
+     "code": "FN-OT-01",
+     "x": 87.77,
+     "y": 31.66,
+     "w": 2.62,
+     "h": 1.84,
+     "object": "Round table on the terrace"
+    },
+    {
+     "code": "FN-LC-01",
+     "x": 74.29,
+     "y": 31.72,
+     "w": 2.58,
+     "h": 1.74,
+     "object": "Easy chair with a buttoned cushion"
+    },
+    {
+     "code": "FN-SB-01",
+     "x": 30.56,
+     "y": 33.61,
+     "w": 2.58,
+     "h": 1.84,
+     "object": "Long upholstered piece with two bolster cushions"
+    },
+    {
+     "code": "FN-SB-01",
+     "x": 40.67,
+     "y": 33.61,
+     "w": 2.58,
+     "h": 1.84,
+     "object": "Long upholstered piece with two bolster cushions"
+    },
+    {
+     "code": "FN-OC-01",
+     "x": 85.15,
+     "y": 37.64,
+     "w": 2.69,
+     "h": 1.74,
+     "object": "Chair at the terrace table"
+    },
+    {
+     "code": "FN-OC-01",
+     "x": 90.42,
+     "y": 37.64,
+     "w": 2.69,
+     "h": 1.74,
+     "object": "Chair at the terrace table"
+    },
+    {
+     "code": "FN-BD-01",
+     "x": 60.02,
+     "y": 43.72,
+     "w": 2.58,
+     "h": 1.84,
+     "object": "Double bed, drawn with two pillows and a band across the foot"
+    },
+    {
+     "code": "FN-TB-01",
+     "x": 74.5,
+     "y": 43.77,
+     "w": 2.54,
+     "h": 1.74,
+     "object": "Round table by the easy chairs"
+    },
+    {
+     "code": "FN-MT-01",
+     "x": 60.02,
+     "y": 45.61,
+     "w": 2.65,
+     "h": 1.74,
+     "object": "Printed on the bed, under FN-BD-01"
+    },
+    {
+     "code": "AW-MR-01",
+     "x": 21.04,
+     "y": 52.4,
+     "w": 2.85,
+     "h": 1.84,
+     "object": "Thin line on the entrance wall, outside the bathroom"
+    },
+    {
+     "code": "FN-LC-01",
+     "x": 74.29,
+     "y": 52.6,
+     "w": 2.58,
+     "h": 1.84,
+     "object": "Easy chair with a buttoned cushion"
+    },
+    {
+     "code": "FC-RG-01",
+     "x": 64.9,
+     "y": 63.02,
+     "w": 2.65,
+     "h": 1.84,
+     "object": "Rectangle drawn on the floor"
+    },
+    {
+     "code": "FC-RG-01",
+     "x": 40.42,
+     "y": 65.99,
+     "w": 2.69,
+     "h": 1.84,
+     "object": "Rectangle drawn on the floor"
+    },
+    {
+     "code": "FN-OS-01",
+     "x": 84.87,
+     "y": 68.34,
+     "w": 2.65,
+     "h": 1.84,
+     "object": "Small round table on the terrace"
+    },
+    {
+     "code": "FN-DC-01",
+     "x": 67.23,
+     "y": 74.06,
+     "w": 2.62,
+     "h": 1.84,
+     "object": "Chair at the desk"
+    },
+    {
+     "code": "FN-OL-01",
+     "x": 88.92,
+     "y": 76.4,
+     "w": 2.62,
+     "h": 1.84,
+     "object": "Round lounge chair with a cushion"
+    },
+    {
+     "code": "LT-FL-01",
+     "x": 47.9,
+     "y": 77.68,
+     "w": 2.42,
+     "h": 1.74,
+     "object": "Round symbol with two rings and a cross-hair"
+    },
+    {
+     "code": "FN-LR-01",
+     "x": 30.77,
+     "y": 80.29,
+     "w": 2.54,
+     "h": 1.84,
+     "object": "Slatted bench against the wall"
+    },
+    {
+     "code": "EQ-MB-01",
+     "x": 52.17,
+     "y": 81.92,
+     "w": 2.73,
+     "h": 1.84,
+     "object": "Dashed square inside the cabinet at the end of the desk run"
+    },
+    {
+     "code": "FN-WR-01",
+     "x": 6.37,
+     "y": 82.33,
+     "w": 2.73,
+     "h": 1.84,
+     "object": "Full-height cupboard with hangers drawn in plan"
+    },
+    {
+     "code": "FN-DK-01",
+     "x": 58.85,
+     "y": 82.53,
+     "w": 2.62,
+     "h": 1.84,
+     "object": "Desk run along the wall, with a dashed circle on it"
+    },
+    {
+     "code": "AW-MR-04",
+     "x": 67.25,
+     "y": 84.88,
+     "w": 2.88,
+     "h": 1.84,
+     "object": "Thin line on the wall above the desk"
+    },
+    {
+     "code": "AW-AR-02",
+     "x": 74.06,
+     "y": 84.88,
+     "w": 2.81,
+     "h": 1.84,
+     "object": "Thin line on the wall"
+    },
+    {
+     "code": "AW-AR-01",
+     "x": 35.6,
+     "y": 85.5,
+     "w": 2.81,
+     "h": 1.84,
+     "object": "Thin line on the wall above the slatted bench"
+    },
+    {
+     "code": "FN-OH-01",
+     "x": 91.21,
+     "y": 85.6,
+     "w": 2.65,
+     "h": 1.84,
+     "object": "Beside a thin element along the terrace wall; the object cannot be identified from the plan"
+    },
+    {
+     "code": "FN-MB-01",
+     "x": 52.17,
+     "y": 86.93,
+     "w": 2.65,
+     "h": 1.84,
+     "object": "Cabinet at the end of the desk run"
+    }
+   ],
+   "notes": [
+    {
+     "text": "The record describes this layout as \"Bathroom at the entrance, second room with two single beds, main bedroom with king bed, lounge chairs, desk run, balcony\". The drawing tags the two pieces in the second room FN-SB-01, which reads as sofa beds.",
+     "src": "Record: Resort master plan view, \"Room layouts in the same set\""
+    },
+    {
+     "text": "No dimensions, scale bar or north point are printed on the sheet."
+    }
+   ],
+   "refs": [
+    "zones:P0",
+    "zones:G",
+    "decisions:D-03",
+    "clientActions:ca-mom-005-01",
+    "forwardingCheck:fw-2026-11-09-01",
+    "forwardingCheck:fw-2026-11-13-03",
+    "risks:R-06"
+   ]
+  },
+  "plan-accessible-family": {
+   "number": "04",
+   "group": "sf",
+   "title": "Accessible family room plan",
+   "kind": "Room layout",
+   "source": "Studio Five",
+   "rev": "Rev 01",
+   "date": "2026-11-16",
+   "sfd": "mp",
+   "room": "accessible-family",
+   "pair": "family",
+   "summary": "The family room drawn for a wheelchair user: turning circles at the entrance, in the bathroom and in the bedroom, an open shower with grab rails, and the wardrobes moved out of the entrance.",
+   "zones": [
+    {
+     "id": "entrance",
+     "name": "Entrance",
+     "polygon": [
+      [
+       2.5,
+       52.6
+      ],
+      [
+       24.3,
+       52.6
+      ],
+      [
+       24.3,
+       87.9
+      ],
+      [
+       2.5,
+       87.9
+      ]
+     ],
+     "text": "A dashed turning circle with a wheelchair figure. No wardrobe is drawn here. The bathroom door opens out into the entrance."
+    },
+    {
+     "id": "bath",
+     "name": "Bathroom",
+     "polygon": [
+      [
+       8.2,
+       16.1
+      ],
+      [
+       24.8,
+       16.1
+      ],
+      [
+       24.8,
+       48.6
+      ],
+      [
+       3.3,
+       48.6
+      ],
+      [
+       3.3,
+       30
+      ],
+      [
+       8.2,
+       30
+      ]
+     ],
+     "text": "Bathroom with a dashed turning circle and a wheelchair figure: WC with grab rails beside and behind it, vanity with basin under AW-MR-02, and an open shower area along the end wall with grab rails and a fold-down seat. No glass screen is drawn. The door opens out into the entrance.",
+     "refs": [
+      "decisions:D-03"
+     ]
+    },
+    {
+     "id": "sofa",
+     "name": "Sofa-bed zone",
+     "polygon": [
+      [
+       26.2,
+       16
+      ],
+      [
+       44.8,
+       16
+      ],
+      [
+       44.8,
+       87.9
+      ],
+      [
+       26.2,
+       87.9
+      ]
+     ],
+     "text": "Sofa beds (FN-SB-01) and side table as in the family room. A wheelchair figure is drawn on the floor where the family plan has the rug; a wardrobe (FN-WR-02) and a slatted bench (FN-LR-02) with AW-AR-02 line the wall."
+    },
+    {
+     "id": "bedroom",
+     "name": "Bedroom",
+     "polygon": [
+      [
+       45.9,
+       16
+      ],
+      [
+       78.2,
+       16
+      ],
+      [
+       78.2,
+       87.9
+      ],
+      [
+       45.9,
+       87.9
+      ]
+     ],
+     "text": "A turning circle beside the bed; one easy chair (FN-LC-01) at the round table; a second wardrobe (FN-WR-02) at the start of the desk run; the minibar cabinet and the floor lamp at the window end.",
+     "refs": [
+      "actions:SF-41"
+     ]
+    },
+    {
+     "id": "terrace",
+     "name": "Terrace",
+     "polygon": [
+      [
+       81.6,
+       16
+      ],
+      [
+       93.9,
+       16
+      ],
+      [
+       93.9,
+       87.9
+      ],
+      [
+       81.6,
+       87.9
+      ]
+     ],
+     "text": "As in the family room: a round table with four chairs, a small round table and a round lounge chair."
+    }
+   ],
+   "tags": [
+    {
+     "code": "FN-HB-01",
+     "x": 72.96,
+     "y": 16.34,
+     "w": 2.62,
+     "h": 1.84,
+     "object": "Line along the bed-head wall, behind the bed and the bedside tables"
+    },
+    {
+     "code": "AW-MR-02",
+     "x": 15.83,
+     "y": 17.98,
+     "w": 2.88,
+     "h": 1.84,
+     "object": "Over the vanity and basin, inside the bathroom"
+    },
+    {
+     "code": "LT-FL-01",
+     "x": 76.44,
+     "y": 19.92,
+     "w": 2.42,
+     "h": 1.84,
+     "object": "Round symbol with two rings and a cross-hair"
+    },
+    {
+     "code": "FN-BS-01",
+     "x": 51.65,
+     "y": 22.37,
+     "w": 2.62,
+     "h": 1.84,
+     "object": "Square table beside the bed"
+    },
+    {
+     "code": "FN-BS-01",
+     "x": 68.94,
+     "y": 22.37,
+     "w": 2.58,
+     "h": 1.84,
+     "object": "Square table beside the bed"
+    },
+    {
+     "code": "FN-ST-01",
+     "x": 35.6,
+     "y": 23.39,
+     "w": 2.58,
+     "h": 1.84,
+     "object": "Small table between the two sofa beds"
+    },
+    {
+     "code": "FN-OC-01",
+     "x": 85.15,
+     "y": 25.64,
+     "w": 2.69,
+     "h": 1.84,
+     "object": "Chair at the terrace table"
+    },
+    {
+     "code": "FN-OC-01",
+     "x": 90.42,
+     "y": 25.64,
+     "w": 2.69,
+     "h": 1.84,
+     "object": "Chair at the terrace table"
+    },
+    {
+     "code": "FN-LC-01",
+     "x": 74.29,
+     "y": 30.03,
+     "w": 2.58,
+     "h": 1.84,
+     "object": "Easy chair with a buttoned cushion"
+    },
+    {
+     "code": "FN-OT-01",
+     "x": 87.77,
+     "y": 31.66,
+     "w": 2.62,
+     "h": 1.84,
+     "object": "Round table on the terrace"
+    },
+    {
+     "code": "FN-SB-01",
+     "x": 30.56,
+     "y": 33.61,
+     "w": 2.58,
+     "h": 1.84,
+     "object": "Long upholstered piece with two bolster cushions"
+    },
+    {
+     "code": "FN-SB-01",
+     "x": 40.67,
+     "y": 33.61,
+     "w": 2.58,
+     "h": 1.84,
+     "object": "Long upholstered piece with two bolster cushions"
+    },
+    {
+     "code": "FN-OC-01",
+     "x": 85.15,
+     "y": 37.64,
+     "w": 2.69,
+     "h": 1.74,
+     "object": "Chair at the terrace table"
+    },
+    {
+     "code": "FN-OC-01",
+     "x": 90.42,
+     "y": 37.64,
+     "w": 2.69,
+     "h": 1.74,
+     "object": "Chair at the terrace table"
+    },
+    {
+     "code": "FN-TB-01",
+     "x": 74.5,
+     "y": 40.45,
+     "w": 2.54,
+     "h": 1.84,
+     "object": "Round table by the easy chairs"
+    },
+    {
+     "code": "FN-BD-01",
+     "x": 60.29,
+     "y": 43.31,
+     "w": 2.65,
+     "h": 1.84,
+     "object": "Double bed, drawn with two pillows and a band across the foot"
+    },
+    {
+     "code": "FN-MT-01",
+     "x": 60.29,
+     "y": 45.25,
+     "w": 2.65,
+     "h": 1.84,
+     "object": "Printed on the bed, under FN-BD-01"
+    },
+    {
+     "code": "AW-MR-01",
+     "x": 21.21,
+     "y": 55.98,
+     "w": 2.88,
+     "h": 1.84,
+     "object": "Thin line on the entrance wall, outside the bathroom"
+    },
+    {
+     "code": "FN-OS-01",
+     "x": 84.87,
+     "y": 68.34,
+     "w": 2.65,
+     "h": 1.84,
+     "object": "Small round table on the terrace"
+    },
+    {
+     "code": "FN-DC-01",
+     "x": 67.65,
+     "y": 74.06,
+     "w": 2.62,
+     "h": 1.84,
+     "object": "Chair at the desk"
+    },
+    {
+     "code": "FN-OL-01",
+     "x": 88.92,
+     "y": 76.4,
+     "w": 2.62,
+     "h": 1.84,
+     "object": "Round lounge chair with a cushion"
+    },
+    {
+     "code": "LT-FL-01",
+     "x": 76.81,
+     "y": 77.78,
+     "w": 2.46,
+     "h": 1.74,
+     "object": "Round symbol with two rings and a cross-hair"
+    },
+    {
+     "code": "FN-LR-02",
+     "x": 29.85,
+     "y": 80.29,
+     "w": 2.62,
+     "h": 1.84,
+     "object": "Slatted bench against the wall"
+    },
+    {
+     "code": "EQ-MB-01",
+     "x": 72.83,
+     "y": 81.92,
+     "w": 2.73,
+     "h": 1.84,
+     "object": "Dashed square inside the cabinet at the end of the desk run"
+    },
+    {
+     "code": "FN-DK-01",
+     "x": 59.12,
+     "y": 82.53,
+     "w": 2.62,
+     "h": 1.84,
+     "object": "Desk run along the wall, with a dashed circle on it"
+    },
+    {
+     "code": "AW-MR-04",
+     "x": 67.52,
+     "y": 84.88,
+     "w": 2.88,
+     "h": 1.84,
+     "object": "Thin line on the wall above the desk"
+    },
+    {
+     "code": "FN-WR-02",
+     "x": 40.44,
+     "y": 85.6,
+     "w": 2.81,
+     "h": 1.84,
+     "object": "Cupboard with hangers drawn in plan"
+    },
+    {
+     "code": "FN-WR-02",
+     "x": 50.44,
+     "y": 85.6,
+     "w": 2.81,
+     "h": 1.84,
+     "object": "Cupboard with hangers drawn in plan"
+    },
+    {
+     "code": "FN-OH-01",
+     "x": 91.21,
+     "y": 85.6,
+     "w": 2.65,
+     "h": 1.84,
+     "object": "Beside a thin element along the terrace wall; the object cannot be identified from the plan"
+    },
+    {
+     "code": "AW-AR-02",
+     "x": 33.1,
+     "y": 85.9,
+     "w": 2.81,
+     "h": 1.84,
+     "object": "Thin line on the wall"
+    },
+    {
+     "code": "FN-MB-01",
+     "x": 72.83,
+     "y": 86.93,
+     "w": 2.65,
+     "h": 1.84,
+     "object": "Cabinet at the end of the desk run"
+    }
+   ],
+   "notes": [
+    {
+     "text": "The record: \"Turning circles at the entrance, both rooms and bathroom; roll-in shower\".",
+     "src": "Record: Resort master plan view, \"Room layouts in the same set\""
+    },
+    {
+     "text": "No dimensions, scale bar or north point are printed on the sheet."
+    }
+   ],
+   "refs": [
+    "actions:SF-41",
+    "clientActions:ca-mom-007-01",
+    "closedActions:DONE-16",
+    "actions:GCC-31",
+    "actions:AICHT-10",
+    "forwardingCheck:fw-2026-11-13-01",
+    "zones:G"
+   ]
+  },
+  "plan-standard": {
+   "number": "05",
+   "group": "sf",
+   "title": "Standard room plan",
+   "kind": "Room layout",
+   "source": "Studio Five",
+   "rev": "Rev 01",
+   "date": "2026-11-16",
+   "sfd": "mp",
+   "room": "standard",
+   "pair": "standard",
+   "summary": "The standard room on the same frontage without the second zone: entrance with wardrobe and bathroom, the bedroom, the terrace.",
+   "zones": [
+    {
+     "id": "entrance",
+     "name": "Entrance",
+     "polygon": [
+      [
+       4.8,
+       49.6
+      ],
+      [
+       28.3,
+       49.6
+      ],
+      [
+       28.3,
+       80.1
+      ],
+      [
+       4.8,
+       80.1
+      ]
+     ],
+     "text": "Entrance door, full-height wardrobe (FN-WR-01) and AW-MR-01 on the bathroom wall; it opens straight into the bedroom."
+    },
+    {
+     "id": "bath",
+     "name": "Bathroom",
+     "polygon": [
+      [
+       11.15,
+       21.3
+      ],
+      [
+       29.7,
+       21.3
+      ],
+      [
+       29.7,
+       45.6
+      ],
+      [
+       5.7,
+       45.6
+      ],
+      [
+       5.7,
+       33.8
+      ],
+      [
+       11.15,
+       33.8
+      ]
+     ],
+     "text": "Bathroom off the entrance, with a door that opens into it: WC on the end wall, vanity with basin under the mirror AW-MR-02, and a shower behind a fixed glass screen with an overhead head and three round wall controls. A slatted rectangle is drawn on the shower floor.",
+     "refs": [
+      "decisions:D-03",
+      "clientActions:ca-mom-005-01"
+     ]
+    },
+    {
+     "id": "bedroom",
+     "name": "Bedroom",
+     "polygon": [
+      [
+       31.3,
+       20.4
+      ],
+      [
+       74.5,
+       20.4
+      ],
+      [
+       74.5,
+       80.1
+      ],
+      [
+       31.3,
+       80.1
+      ]
+     ],
+     "text": "Double bed (FN-BD-01, with UP-BL-01 at its head) between bedside tables, a rug at its foot, two easy chairs and a round table by the window, and a desk run with a slatted bench (FN-LR-02), chair, minibar cabinet and two floor lamps."
+    },
+    {
+     "id": "terrace",
+     "name": "Terrace",
+     "polygon": [
+      [
+       77.6,
+       20.4
+      ],
+      [
+       93.0,
+       20.4
+      ],
+      [
+       93.0,
+       80.1
+      ],
+      [
+       77.6,
+       80.1
+      ]
+     ],
+     "text": "A round table with two chairs, a small round table and a round lounge chair."
+    }
+   ],
+   "tags": [
+    {
+     "code": "FN-HB-01",
+     "x": 59.56,
+     "y": 22.42,
+     "w": 3.27,
+     "h": 1.52,
+     "object": "Line along the bed-head wall, behind the bed and the bedside tables"
+    },
+    {
+     "code": "AW-MR-02",
+     "x": 19.69,
+     "y": 22.45,
+     "w": 3.15,
+     "h": 1.44,
+     "object": "Over the vanity and basin, inside the bathroom"
+    },
+    {
+     "code": "UP-BL-01",
+     "x": 49.56,
+     "y": 22.68,
+     "w": 3.19,
+     "h": 1.6,
+     "object": "Printed at the head of the bed, over the pillows"
+    },
+    {
+     "code": "FN-OC-01",
+     "x": 86.38,
+     "y": 26.48,
+     "w": 3.31,
+     "h": 1.6,
+     "object": "Chair at the terrace table"
+    },
+    {
+     "code": "LT-FL-01",
+     "x": 74.17,
+     "y": 27.55,
+     "w": 2.96,
+     "h": 1.6,
+     "object": "Round symbol with two rings and a cross-hair"
+    },
+    {
+     "code": "FN-LC-01",
+     "x": 68.73,
+     "y": 28.27,
+     "w": 3.15,
+     "h": 1.52,
+     "object": "Easy chair with a buttoned cushion"
+    },
+    {
+     "code": "FN-BS-01",
+     "x": 39.58,
+     "y": 29.03,
+     "w": 3.23,
+     "h": 1.52,
+     "object": "Square table beside the bed"
+    },
+    {
+     "code": "FN-BS-01",
+     "x": 59.62,
+     "y": 29.03,
+     "w": 3.23,
+     "h": 1.52,
+     "object": "Square table beside the bed"
+    },
+    {
+     "code": "FN-OT-01",
+     "x": 86.37,
+     "y": 33.7,
+     "w": 3.27,
+     "h": 1.6,
+     "object": "Round table on the terrace"
+    },
+    {
+     "code": "FN-TB-01",
+     "x": 68.94,
+     "y": 40.58,
+     "w": 3.19,
+     "h": 1.52,
+     "object": "Round table by the easy chairs"
+    },
+    {
+     "code": "FN-OC-01",
+     "x": 86.38,
+     "y": 40.92,
+     "w": 3.31,
+     "h": 1.6,
+     "object": "Chair at the terrace table"
+    },
+    {
+     "code": "FN-BD-01",
+     "x": 49.56,
+     "y": 44.41,
+     "w": 3.27,
+     "h": 1.6,
+     "object": "Double bed, drawn with two pillows and a band across the foot"
+    },
+    {
+     "code": "FN-MT-01",
+     "x": 49.58,
+     "y": 45.97,
+     "w": 3.31,
+     "h": 1.52,
+     "object": "Printed on the bed, under FN-BD-01"
+    },
+    {
+     "code": "AW-MR-01",
+     "x": 24.9,
+     "y": 50.91,
+     "w": 3.12,
+     "h": 1.37,
+     "object": "Thin line on the entrance wall, outside the bathroom"
+    },
+    {
+     "code": "FN-LC-01",
+     "x": 68.73,
+     "y": 52.85,
+     "w": 3.15,
+     "h": 1.6,
+     "object": "Easy chair with a buttoned cushion"
+    },
+    {
+     "code": "FN-OS-01",
+     "x": 83.17,
+     "y": 63.94,
+     "w": 3.27,
+     "h": 1.6,
+     "object": "Small round table on the terrace"
+    },
+    {
+     "code": "FN-DC-01",
+     "x": 57.75,
+     "y": 69.34,
+     "w": 3.27,
+     "h": 1.6,
+     "object": "Chair at the desk"
+    },
+    {
+     "code": "FN-OL-01",
+     "x": 87.69,
+     "y": 69.87,
+     "w": 3.23,
+     "h": 1.6,
+     "object": "Round lounge chair with a cushion"
+    },
+    {
+     "code": "LT-FL-01",
+     "x": 33.83,
+     "y": 71.66,
+     "w": 2.96,
+     "h": 1.52,
+     "object": "Round symbol with two rings and a cross-hair"
+    },
+    {
+     "code": "FN-LR-02",
+     "x": 38.46,
+     "y": 73.9,
+     "w": 2.85,
+     "h": 1.44,
+     "object": "Slatted bench against the wall"
+    },
+    {
+     "code": "FN-WR-01",
+     "x": 9.44,
+     "y": 75.57,
+     "w": 2.96,
+     "h": 1.44,
+     "object": "Full-height cupboard with hangers drawn in plan"
+    },
+    {
+     "code": "EQ-MB-01",
+     "x": 63.5,
+     "y": 75.65,
+     "w": 3.38,
+     "h": 1.6,
+     "object": "Dashed square inside the cabinet at the end of the desk run"
+    },
+    {
+     "code": "FN-DK-01",
+     "x": 48.42,
+     "y": 75.68,
+     "w": 3.23,
+     "h": 1.52,
+     "object": "Desk run along the wall, with a dashed circle on it"
+    },
+    {
+     "code": "AW-MR-04",
+     "x": 57.75,
+     "y": 77.66,
+     "w": 3.65,
+     "h": 1.52,
+     "object": "Thin line on the wall above the desk"
+    },
+    {
+     "code": "FN-OH-01",
+     "x": 90.19,
+     "y": 78.23,
+     "w": 3.31,
+     "h": 1.6,
+     "object": "Beside a thin element along the terrace wall; the object cannot be identified from the plan"
+    },
+    {
+     "code": "AW-AR-02",
+     "x": 70.88,
+     "y": 78.46,
+     "w": 3.54,
+     "h": 1.6,
+     "object": "Thin line on the wall"
+    },
+    {
+     "code": "FN-MB-01",
+     "x": 63.48,
+     "y": 79.37,
+     "w": 3.35,
+     "h": 1.6,
+     "object": "Cabinet at the end of the desk run"
+    },
+    {
+     "code": "FC-RG-01",
+     "x": 55.75,
+     "y": 58.8,
+     "w": 1.2,
+     "h": 6.4,
+     "vertical": true,
+     "object": "Rectangle drawn on the floor"
+    }
+   ],
+   "notes": [
+    {
+     "text": "The record: \"Same frontage without the second room: bathroom and wardrobe at the entrance, king bed, lounge chairs, desk, balcony\".",
+     "src": "Record: Resort master plan view, \"Room layouts in the same set\""
+    },
+    {
+     "text": "No dimensions, scale bar or north point are printed on the sheet."
+    }
+   ],
+   "refs": [
+    "zones:P0",
+    "zones:G",
+    "decisions:D-03",
+    "clientActions:ca-mom-005-01",
+    "forwardingCheck:fw-2026-11-13-03",
+    "risks:R-06"
+   ]
+  },
+  "plan-accessible-standard": {
+   "number": "06",
+   "group": "sf",
+   "title": "Accessible standard room plan",
+   "kind": "Room layout",
+   "source": "Studio Five",
+   "rev": "Rev 01",
+   "date": "2026-11-16",
+   "sfd": "mp",
+   "room": "accessible-standard",
+   "pair": "standard",
+   "summary": "The standard room drawn for a wheelchair user: turning circles at the entrance, in the bathroom and beside the bed, an open shower with grab rails, and the wardrobe moved into the bedroom.",
+   "zones": [
+    {
+     "id": "entrance",
+     "name": "Entrance",
+     "polygon": [
+      [
+       2.8,
+       52.4
+      ],
+      [
+       27.3,
+       52.4
+      ],
+      [
+       27.3,
+       80.2
+      ],
+      [
+       2.8,
+       80.2
+      ]
+     ],
+     "text": "A dashed turning circle with a wheelchair figure. No wardrobe is drawn here. The bathroom door opens out into the entrance."
+    },
+    {
+     "id": "bath",
+     "name": "Bathroom",
+     "polygon": [
+      [
+       9.0,
+       20.7
+      ],
+      [
+       27.8,
+       20.7
+      ],
+      [
+       27.8,
+       47.9
+      ],
+      [
+       3.5,
+       47.9
+      ],
+      [
+       3.5,
+       26.2
+      ],
+      [
+       9.0,
+       26.2
+      ]
+     ],
+     "text": "Bathroom with a dashed turning circle and a wheelchair figure: WC with grab rails beside and behind it, vanity with basin under AW-MR-02, and an open shower area along the end wall with grab rails and a fold-down seat. No glass screen is drawn. The door opens out into the entrance.",
+     "refs": [
+      "decisions:D-03"
+     ]
+    },
+    {
+     "id": "bedroom",
+     "name": "Bedroom",
+     "polygon": [
+      [
+       29.9,
+       20.6
+      ],
+      [
+       75.5,
+       20.6
+      ],
+      [
+       75.5,
+       80.2
+      ],
+      [
+       29.9,
+       80.2
+      ]
+     ],
+     "text": "A turning circle between the bed and the easy chairs; a hanging cupboard (no tag) at the start of the desk run; the slatted bench (FN-LR-02) at the window end; floor lamps in the two corners of the bed-head wall. No rug is drawn."
+    },
+    {
+     "id": "terrace",
+     "name": "Terrace",
+     "polygon": [
+      [
+       79.4,
+       20.6
+      ],
+      [
+       93.0,
+       20.6
+      ],
+      [
+       93.0,
+       80.2
+      ],
+      [
+       79.4,
+       80.2
+      ]
+     ],
+     "text": "As in the standard room: a round table with two chairs, a small round table and a round lounge chair."
+    }
+   ],
+   "tags": [
+    {
+     "code": "FN-HB-01",
+     "x": 37.85,
+     "y": 22.42,
+     "w": 3.31,
+     "h": 1.56,
+     "object": "Line along the bed-head wall, behind the bed and the bedside tables"
+    },
+    {
+     "code": "AW-MR-02",
+     "x": 17.9,
+     "y": 22.49,
+     "w": 3.19,
+     "h": 1.41,
+     "object": "Over the vanity and basin, inside the bathroom"
+    },
+    {
+     "code": "UP-BL-01",
+     "x": 48.12,
+     "y": 22.71,
+     "w": 3.23,
+     "h": 1.56,
+     "object": "Printed at the head of the bed, over the pillows"
+    },
+    {
+     "code": "FN-OC-01",
+     "x": 86.08,
+     "y": 26.43,
+     "w": 3.38,
+     "h": 1.56,
+     "object": "Chair at the terrace table"
+    },
+    {
+     "code": "LT-FL-01",
+     "x": 32.21,
+     "y": 27.55,
+     "w": 3.04,
+     "h": 1.56,
+     "object": "Round symbol with two rings and a cross-hair"
+    },
+    {
+     "code": "LT-FL-01",
+     "x": 73.6,
+     "y": 27.55,
+     "w": 3.04,
+     "h": 1.56,
+     "object": "Round symbol with two rings and a cross-hair"
+    },
+    {
+     "code": "FN-LC-01",
+     "x": 68.79,
+     "y": 28.29,
+     "w": 3.19,
+     "h": 1.56,
+     "object": "Easy chair with a buttoned cushion"
+    },
+    {
+     "code": "FN-BS-01",
+     "x": 37.79,
+     "y": 29.03,
+     "w": 3.27,
+     "h": 1.56,
+     "object": "Square table beside the bed"
+    },
+    {
+     "code": "FN-BS-01",
+     "x": 58.25,
+     "y": 29.03,
+     "w": 3.27,
+     "h": 1.56,
+     "object": "Square table beside the bed"
+    },
+    {
+     "code": "FN-OT-01",
+     "x": 86.08,
+     "y": 33.64,
+     "w": 3.31,
+     "h": 1.56,
+     "object": "Round table on the terrace"
+    },
+    {
+     "code": "FN-TB-01",
+     "x": 69.02,
+     "y": 36.91,
+     "w": 3.27,
+     "h": 1.56,
+     "object": "Round table by the easy chairs"
+    },
+    {
+     "code": "FN-OC-01",
+     "x": 86.08,
+     "y": 40.93,
+     "w": 3.38,
+     "h": 1.56,
+     "object": "Chair at the terrace table"
+    },
+    {
+     "code": "FN-BD-01",
+     "x": 48.06,
+     "y": 44.35,
+     "w": 3.27,
+     "h": 1.56,
+     "object": "Double bed, drawn with two pillows and a band across the foot"
+    },
+    {
+     "code": "FN-LC-01",
+     "x": 68.79,
+     "y": 45.54,
+     "w": 3.19,
+     "h": 1.56,
+     "object": "Easy chair with a buttoned cushion"
+    },
+    {
+     "code": "FN-MT-01",
+     "x": 48.06,
+     "y": 45.99,
+     "w": 3.35,
+     "h": 1.56,
+     "object": "Printed on the bed, under FN-BD-01"
+    },
+    {
+     "code": "AW-MR-01",
+     "x": 24.0,
+     "y": 53.79,
+     "w": 3.15,
+     "h": 1.41,
+     "object": "Thin line on the entrance wall, outside the bathroom"
+    },
+    {
+     "code": "FN-OS-01",
+     "x": 82.79,
+     "y": 63.98,
+     "w": 3.35,
+     "h": 1.56,
+     "object": "Small round table on the terrace"
+    },
+    {
+     "code": "FN-DC-01",
+     "x": 56.4,
+     "y": 69.37,
+     "w": 3.35,
+     "h": 1.64,
+     "object": "Chair at the desk"
+    },
+    {
+     "code": "FN-OL-01",
+     "x": 87.4,
+     "y": 69.85,
+     "w": 3.27,
+     "h": 1.56,
+     "object": "Round lounge chair with a cushion"
+    },
+    {
+     "code": "FN-DK-01",
+     "x": 46.88,
+     "y": 75.65,
+     "w": 3.31,
+     "h": 1.56,
+     "object": "Desk run along the wall, with a dashed circle on it"
+    },
+    {
+     "code": "EQ-MB-01",
+     "x": 62.27,
+     "y": 75.65,
+     "w": 3.46,
+     "h": 1.56,
+     "object": "Dashed square inside the cabinet at the end of the desk run"
+    },
+    {
+     "code": "FN-LR-02",
+     "x": 67.4,
+     "y": 75.69,
+     "w": 3.35,
+     "h": 1.64,
+     "object": "Slatted bench against the wall"
+    },
+    {
+     "code": "AW-MR-04",
+     "x": 56.44,
+     "y": 77.66,
+     "w": 3.73,
+     "h": 1.56,
+     "object": "Thin line on the wall above the desk"
+    },
+    {
+     "code": "FN-OH-01",
+     "x": 89.98,
+     "y": 78.25,
+     "w": 3.35,
+     "h": 1.56,
+     "object": "Beside a thin element along the terrace wall; the object cannot be identified from the plan"
+    },
+    {
+     "code": "FN-MB-01",
+     "x": 62.27,
+     "y": 79.37,
+     "w": 3.38,
+     "h": 1.56,
+     "object": "Cabinet at the end of the desk run"
+    }
+   ],
+   "notes": [
+    {
+     "text": "The record: \"Turning circles, roll-in shower, clear approaches to bed, desk and balcony\".",
+     "src": "Record: Resort master plan view, \"Room layouts in the same set\""
+    },
+    {
+     "text": "No dimensions, scale bar or north point are printed on the sheet."
+    }
+   ],
+   "refs": [
+    "actions:SF-41",
+    "clientActions:ca-mom-007-01",
+    "closedActions:DONE-16",
+    "actions:GCC-31",
+    "actions:AICHT-10",
+    "forwardingCheck:fw-2026-11-13-01",
+    "zones:G"
+   ]
+  },
+  "plan-connecting": {
+   "number": "07",
+   "group": "sf",
+   "title": "Connecting standard rooms plan",
+   "kind": "Room layout",
+   "source": "Studio Five",
+   "rev": "Rev 01",
+   "date": "2026-11-16",
+   "sfd": "mp",
+   "room": "connecting",
+   "summary": "Two standard rooms mirrored about the party wall, with a pair of connecting doors between the bedrooms. Room A is drawn at the top of the sheet, room B below.",
+   "zones": [
+    {
+     "id": "entrance-a",
+     "name": "Room A · entrance",
+     "polygon": [
+      [
+       24.8,
+       18.5
+      ],
+      [
+       39.2,
+       18.5
+      ],
+      [
+       39.2,
+       35.8
+      ],
+      [
+       24.8,
+       35.8
+      ]
+     ],
+     "text": "Entrance door, wardrobe FN-WR-01 and AW-MR-01."
+    },
+    {
+     "id": "bath-a",
+     "name": "Room A · bathroom",
+     "polygon": [
+      [
+       24.8,
+       35.8
+      ],
+      [
+       38.6,
+       35.8
+      ],
+      [
+       38.6,
+       48.6
+      ],
+      [
+       24.8,
+       48.6
+      ]
+     ],
+     "text": "WC, vanity under AW-MR-02 and a shower behind a glass screen; mirrored with the bathroom of room B about the party wall."
+    },
+    {
+     "id": "bedroom-a",
+     "name": "Room A · bedroom",
+     "polygon": [
+      [
+       39.4,
+       18.5
+      ],
+      [
+       64.6,
+       18.5
+      ],
+      [
+       64.6,
+       48.8
+      ],
+      [
+       39.4,
+       48.8
+      ]
+     ],
+     "text": "Bed head against the party wall (UP-BL-01, FN-HB-01), bedside tables, desk run on the outer wall, easy chairs and round table by the window."
+    },
+    {
+     "id": "terrace-a",
+     "name": "Room A · terrace",
+     "polygon": [
+      [
+       66.0,
+       18.5
+      ],
+      [
+       76.4,
+       18.5
+      ],
+      [
+       76.4,
+       48.8
+      ],
+      [
+       66.0,
+       48.8
+      ]
+     ],
+     "text": "A round table with two chairs, a small round table and a round lounge chair."
+    },
+    {
+     "id": "door",
+     "name": "Connecting doors",
+     "polygon": [
+      [
+       40.0,
+       45.6
+      ],
+      [
+       44.6,
+       45.6
+      ],
+      [
+       44.6,
+       54.4
+      ],
+      [
+       40.0,
+       54.4
+      ]
+     ],
+     "text": "Two door leaves drawn in the party wall, one swinging into each bedroom, beside the bedside tables.",
+     "refs": [
+      "actions:GCC-13",
+      "clientActions:ca-mom-007-03"
+     ]
+    },
+    {
+     "id": "entrance-b",
+     "name": "Room B · entrance",
+     "polygon": [
+      [
+       24.8,
+       64.0
+      ],
+      [
+       39.2,
+       64.0
+      ],
+      [
+       39.2,
+       81.3
+      ],
+      [
+       24.8,
+       81.3
+      ]
+     ],
+     "text": "Entrance door, wardrobe FN-WR-01 and AW-MR-01."
+    },
+    {
+     "id": "bath-b",
+     "name": "Room B · bathroom",
+     "polygon": [
+      [
+       24.8,
+       51.6
+      ],
+      [
+       38.6,
+       51.6
+      ],
+      [
+       38.6,
+       64.0
+      ],
+      [
+       24.8,
+       64.0
+      ]
+     ],
+     "text": "WC, vanity under AW-MR-02 and a shower behind a glass screen."
+    },
+    {
+     "id": "bedroom-b",
+     "name": "Room B · bedroom",
+     "polygon": [
+      [
+       39.4,
+       51.0
+      ],
+      [
+       64.6,
+       51.0
+      ],
+      [
+       64.6,
+       81.3
+      ],
+      [
+       39.4,
+       81.3
+      ]
+     ],
+     "text": "Mirror image of room A: bed head against the party wall, desk run on the outer wall."
+    },
+    {
+     "id": "terrace-b",
+     "name": "Room B · terrace",
+     "polygon": [
+      [
+       66.0,
+       51.0
+      ],
+      [
+       76.4,
+       51.0
+      ],
+      [
+       76.4,
+       81.3
+      ],
+      [
+       66.0,
+       81.3
+      ]
+     ],
+     "text": "A round table with two chairs, a small round table and a round lounge chair."
+    }
+   ],
+   "tags": [
+    {
+     "code": "FN-MB-01",
+     "x": 56.69,
+     "y": 18.8,
+     "w": 2.24,
+     "h": 1.3,
+     "object": "Cabinet at the end of the desk run"
+    },
+    {
+     "code": "AW-AR-02",
+     "x": 61.07,
+     "y": 19.26,
+     "w": 2.34,
+     "h": 1.3,
+     "object": "Thin line on the wall"
+    },
+    {
+     "code": "FN-OH-01",
+     "x": 72.58,
+     "y": 19.35,
+     "w": 2.24,
+     "h": 1.3,
+     "object": "Beside a thin element along the terrace wall; the object cannot be identified from the plan"
+    },
+    {
+     "code": "AW-MR-04",
+     "x": 47.24,
+     "y": 19.63,
+     "w": 2.4,
+     "h": 1.3,
+     "object": "Thin line on the wall above the desk"
+    },
+    {
+     "code": "FN-DK-01",
+     "x": 52.5,
+     "y": 20.65,
+     "w": 2.19,
+     "h": 1.3,
+     "object": "Desk run along the wall, with a dashed circle on it"
+    },
+    {
+     "code": "EQ-MB-01",
+     "x": 56.67,
+     "y": 20.69,
+     "w": 2.29,
+     "h": 1.39,
+     "object": "Dashed square inside the cabinet at the end of the desk run"
+    },
+    {
+     "code": "FN-LR-02",
+     "x": 42.5,
+     "y": 21.62,
+     "w": 1.98,
+     "h": 1.2,
+     "object": "Slatted bench against the wall"
+    },
+    {
+     "code": "LT-FL-01",
+     "x": 40.21,
+     "y": 22.69,
+     "w": 2.08,
+     "h": 1.3,
+     "object": "Round symbol with two rings and a cross-hair"
+    },
+    {
+     "code": "FN-OL-01",
+     "x": 71.2,
+     "y": 23.61,
+     "w": 2.19,
+     "h": 1.3,
+     "object": "Round lounge chair with a cushion"
+    },
+    {
+     "code": "FN-DC-01",
+     "x": 47.24,
+     "y": 23.89,
+     "w": 2.19,
+     "h": 1.3,
+     "object": "Chair at the desk"
+    },
+    {
+     "code": "FN-OS-01",
+     "x": 68.62,
+     "y": 26.67,
+     "w": 2.24,
+     "h": 1.3,
+     "object": "Small round table on the terrace"
+    },
+    {
+     "code": "FN-LC-01",
+     "x": 61.09,
+     "y": 30.28,
+     "w": 2.19,
+     "h": 1.3,
+     "object": "Easy chair with a buttoned cushion"
+    },
+    {
+     "code": "AW-MR-01",
+     "x": 36.04,
+     "y": 33.29,
+     "w": 2.08,
+     "h": 1.2,
+     "object": "Thin line on the entrance wall, outside the bathroom"
+    },
+    {
+     "code": "FN-MT-01",
+     "x": 51.8,
+     "y": 35.79,
+     "w": 2.24,
+     "h": 1.39,
+     "object": "Printed on the bed, under FN-BD-01"
+    },
+    {
+     "code": "FN-BD-01",
+     "x": 51.82,
+     "y": 36.57,
+     "w": 2.19,
+     "h": 1.3,
+     "object": "Double bed, drawn with two pillows and a band across the foot"
+    },
+    {
+     "code": "FN-TB-01",
+     "x": 61.25,
+     "y": 36.57,
+     "w": 2.19,
+     "h": 1.3,
+     "object": "Round table by the easy chairs"
+    },
+    {
+     "code": "FN-OC-01",
+     "x": 70.44,
+     "y": 38.33,
+     "w": 2.24,
+     "h": 1.3,
+     "object": "Chair at the terrace table"
+    },
+    {
+     "code": "FN-OT-01",
+     "x": 70.44,
+     "y": 42.04,
+     "w": 2.24,
+     "h": 1.3,
+     "object": "Round table on the terrace"
+    },
+    {
+     "code": "FN-LC-01",
+     "x": 61.09,
+     "y": 42.78,
+     "w": 2.19,
+     "h": 1.3,
+     "object": "Easy chair with a buttoned cushion"
+    },
+    {
+     "code": "FN-BS-01",
+     "x": 46.2,
+     "y": 44.35,
+     "w": 2.19,
+     "h": 1.3,
+     "object": "Square table beside the bed"
+    },
+    {
+     "code": "FN-BS-01",
+     "x": 57.5,
+     "y": 44.35,
+     "w": 2.19,
+     "h": 1.3,
+     "object": "Square table beside the bed"
+    },
+    {
+     "code": "LT-FL-01",
+     "x": 63.54,
+     "y": 45.09,
+     "w": 2.08,
+     "h": 1.3,
+     "object": "Round symbol with two rings and a cross-hair"
+    },
+    {
+     "code": "FN-OC-01",
+     "x": 70.44,
+     "y": 45.74,
+     "w": 2.24,
+     "h": 1.3,
+     "object": "Chair at the terrace table"
+    },
+    {
+     "code": "UP-BL-01",
+     "x": 51.82,
+     "y": 47.59,
+     "w": 2.19,
+     "h": 1.3,
+     "object": "Printed at the head of the bed, over the pillows"
+    },
+    {
+     "code": "AW-MR-02",
+     "x": 32.79,
+     "y": 47.73,
+     "w": 2.14,
+     "h": 1.2,
+     "object": "Over the vanity and basin, inside the bathroom"
+    },
+    {
+     "code": "FN-HB-01",
+     "x": 57.45,
+     "y": 47.78,
+     "w": 2.19,
+     "h": 1.3,
+     "object": "Line along the bed-head wall, behind the bed and the bedside tables"
+    },
+    {
+     "code": "AW-MR-02",
+     "x": 32.79,
+     "y": 52.08,
+     "w": 2.14,
+     "h": 1.2,
+     "object": "Over the vanity and basin, inside the bathroom"
+    },
+    {
+     "code": "FN-HB-01",
+     "x": 57.45,
+     "y": 52.13,
+     "w": 2.19,
+     "h": 1.3,
+     "object": "Line along the bed-head wall, behind the bed and the bedside tables"
+    },
+    {
+     "code": "UP-BL-01",
+     "x": 51.82,
+     "y": 52.27,
+     "w": 2.19,
+     "h": 1.39,
+     "object": "Printed at the head of the bed, over the pillows"
+    },
+    {
+     "code": "FN-OC-01",
+     "x": 70.44,
+     "y": 54.17,
+     "w": 2.24,
+     "h": 1.3,
+     "object": "Chair at the terrace table"
+    },
+    {
+     "code": "LT-FL-01",
+     "x": 63.54,
+     "y": 54.72,
+     "w": 2.08,
+     "h": 1.3,
+     "object": "Round symbol with two rings and a cross-hair"
+    },
+    {
+     "code": "FN-BS-01",
+     "x": 46.2,
+     "y": 55.46,
+     "w": 2.19,
+     "h": 1.3,
+     "object": "Square table beside the bed"
+    },
+    {
+     "code": "FN-BS-01",
+     "x": 57.5,
+     "y": 55.46,
+     "w": 2.19,
+     "h": 1.3,
+     "object": "Square table beside the bed"
+    },
+    {
+     "code": "FN-LC-01",
+     "x": 61.09,
+     "y": 57.13,
+     "w": 2.19,
+     "h": 1.3,
+     "object": "Easy chair with a buttoned cushion"
+    },
+    {
+     "code": "FN-OT-01",
+     "x": 70.44,
+     "y": 57.87,
+     "w": 2.24,
+     "h": 1.3,
+     "object": "Round table on the terrace"
+    },
+    {
+     "code": "FN-OC-01",
+     "x": 70.44,
+     "y": 61.57,
+     "w": 2.24,
+     "h": 1.3,
+     "object": "Chair at the terrace table"
+    },
+    {
+     "code": "FN-BD-01",
+     "x": 51.82,
+     "y": 63.33,
+     "w": 2.19,
+     "h": 1.3,
+     "object": "Double bed, drawn with two pillows and a band across the foot"
+    },
+    {
+     "code": "FN-TB-01",
+     "x": 61.25,
+     "y": 63.33,
+     "w": 2.19,
+     "h": 1.3,
+     "object": "Round table by the easy chairs"
+    },
+    {
+     "code": "FN-MT-01",
+     "x": 51.8,
+     "y": 64.07,
+     "w": 2.24,
+     "h": 1.3,
+     "object": "Printed on the bed, under FN-BD-01"
+    },
+    {
+     "code": "AW-MR-01",
+     "x": 36.04,
+     "y": 66.53,
+     "w": 2.08,
+     "h": 1.2,
+     "object": "Thin line on the entrance wall, outside the bathroom"
+    },
+    {
+     "code": "FN-LC-01",
+     "x": 61.09,
+     "y": 69.58,
+     "w": 2.19,
+     "h": 1.39,
+     "object": "Easy chair with a buttoned cushion"
+    },
+    {
+     "code": "FN-OS-01",
+     "x": 68.62,
+     "y": 73.24,
+     "w": 2.24,
+     "h": 1.3,
+     "object": "Small round table on the terrace"
+    },
+    {
+     "code": "FN-DC-01",
+     "x": 47.24,
+     "y": 76.02,
+     "w": 2.19,
+     "h": 1.3,
+     "object": "Chair at the desk"
+    },
+    {
+     "code": "FN-OL-01",
+     "x": 71.2,
+     "y": 76.25,
+     "w": 2.19,
+     "h": 1.39,
+     "object": "Round lounge chair with a cushion"
+    },
+    {
+     "code": "LT-FL-01",
+     "x": 40.21,
+     "y": 77.18,
+     "w": 2.08,
+     "h": 1.39,
+     "object": "Round symbol with two rings and a cross-hair"
+    },
+    {
+     "code": "FN-LR-02",
+     "x": 42.5,
+     "y": 78.29,
+     "w": 1.98,
+     "h": 1.2,
+     "object": "Slatted bench against the wall"
+    },
+    {
+     "code": "FN-WR-01",
+     "x": 27.01,
+     "y": 79.12,
+     "w": 2.03,
+     "h": 1.2,
+     "object": "Full-height cupboard with hangers drawn in plan"
+    },
+    {
+     "code": "FN-DK-01",
+     "x": 52.5,
+     "y": 79.21,
+     "w": 2.19,
+     "h": 1.39,
+     "object": "Desk run along the wall, with a dashed circle on it"
+    },
+    {
+     "code": "EQ-MB-01",
+     "x": 56.69,
+     "y": 79.17,
+     "w": 2.24,
+     "h": 1.3,
+     "object": "Dashed square inside the cabinet at the end of the desk run"
+    },
+    {
+     "code": "AW-MR-04",
+     "x": 47.24,
+     "y": 80.19,
+     "w": 2.4,
+     "h": 1.3,
+     "object": "Thin line on the wall above the desk"
+    },
+    {
+     "code": "FN-OH-01",
+     "x": 72.58,
+     "y": 80.46,
+     "w": 2.24,
+     "h": 1.3,
+     "object": "Beside a thin element along the terrace wall; the object cannot be identified from the plan"
+    },
+    {
+     "code": "AW-AR-02",
+     "x": 61.07,
+     "y": 80.65,
+     "w": 2.34,
+     "h": 1.3,
+     "object": "Thin line on the wall"
+    },
+    {
+     "code": "FN-MB-01",
+     "x": 56.69,
+     "y": 81.06,
+     "w": 2.24,
+     "h": 1.39,
+     "object": "Cabinet at the end of the desk run"
+    },
+    {
+     "code": "FN-WR-01",
+     "x": 27.0,
+     "y": 20.8,
+     "w": 1.9,
+     "h": 1.2,
+     "object": "Full-height cupboard with hangers drawn in plan"
+    },
+    {
+     "code": "FC-RG-01",
+     "x": 55.3,
+     "y": 29.0,
+     "w": 0.7,
+     "h": 3.6,
+     "vertical": true,
+     "object": "Rectangle drawn on the floor"
+    },
+    {
+     "code": "FC-RG-01",
+     "x": 55.3,
+     "y": 71.0,
+     "w": 0.7,
+     "h": 3.6,
+     "vertical": true,
+     "object": "Rectangle drawn on the floor"
+    }
+   ],
+   "notes": [
+    {
+     "text": "The record: \"Two standard rooms mirrored about the party wall with a connecting door\".",
+     "src": "Record: Resort master plan view, \"Room layouts in the same set\""
+    },
+    {
+     "text": "On 29 Nov 2026 GCC sent Studio Five, for reference, the connecting rooms that exist today: pairs in eleven of the twelve buildings listed (four rooms in Building 85, none in Building 91), all on the ground floor. The required number and distribution are still open.",
+     "src": "GCC email to Studio Five, 29 Nov 2026 (\"Outstanding Items - Bed Configuration\")"
+    },
+    {
+     "text": "No dimensions, scale bar or north point are printed on the sheet."
+    }
+   ],
+   "refs": [
+    "actions:GCC-13",
+    "actions:OP-06",
+    "actions:SF-30",
+    "clientActions:ca-mom-007-03",
+    "rfis:JGM-RFI-002",
+    "forwardingCheck:fw-2026-11-13-01",
+    "zones:G"
+   ]
+  },
+  "gcc-plan2d-family": {
+   "number": "08",
+   "group": "gcc",
+   "title": "Family room · GCC schematic",
+   "kind": "Schematic",
+   "source": "GCC",
+   "rev": "Based on room design Rev 04 / layouts Rev 01",
+   "date": null,
+   "room": "family",
+   "summary": "GCC's simplified diagram of the family room, used to explain the sequence of spaces. It is not a design document.",
+   "zones": [
+    {
+     "id": "entrance",
+     "name": "Entrance",
+     "polygon": [
+      [
+       6.05,
+       50.35
+      ],
+      [
+       28.31,
+       50.35
+      ],
+      [
+       28.31,
+       82.75
+      ],
+      [
+       6.05,
+       82.75
+      ]
+     ],
+     "text": "Labelled Entrance, with the Wardrobe along one wall."
+    },
+    {
+     "id": "bath",
+     "name": "Bathroom",
+     "polygon": [
+      [
+       6.33,
+       23.66
+      ],
+      [
+       27.75,
+       23.66
+      ],
+      [
+       27.75,
+       49.88
+      ],
+      [
+       6.33,
+       49.88
+      ]
+     ],
+     "text": "Labelled Bathroom."
+    },
+    {
+     "id": "sofa",
+     "name": "Second room",
+     "polygon": [
+      [
+       28.7,
+       23.08
+      ],
+      [
+       49.89,
+       23.08
+      ],
+      [
+       49.89,
+       82.75
+      ],
+      [
+       28.7,
+       82.75
+      ]
+     ],
+     "text": "Labelled Second room · 2 sofa beds."
+    },
+    {
+     "id": "bedroom",
+     "name": "King bedroom",
+     "polygon": [
+      [
+       50.17,
+       23.08
+      ],
+      [
+       79.76,
+       23.08
+      ],
+      [
+       79.76,
+       82.75
+      ],
+      [
+       50.17,
+       82.75
+      ]
+     ],
+     "text": "Labelled King bedroom, with Desk · TV · minibar."
+    },
+    {
+     "id": "terrace",
+     "name": "Balcony",
+     "polygon": [
+      [
+       80.16,
+       22.73
+      ],
+      [
+       94.17,
+       22.73
+      ],
+      [
+       94.17,
+       83.1
+      ],
+      [
+       80.16,
+       83.1
+      ]
+     ],
+     "text": "Labelled Balcony."
+    }
+   ],
+   "tags": [],
+   "notes": [
+    {
+     "text": "Printed on the sheet: \"2D plan drawn by GCC · schematic, not to scale · based on the room design Rev 04 / layouts Rev 01\"."
+    }
+   ],
+   "refs": [
+    "zones:G"
+   ]
+  },
+  "gcc-plan2d-standard": {
+   "number": "09",
+   "group": "gcc",
+   "title": "Standard room · GCC schematic",
+   "kind": "Schematic",
+   "source": "GCC",
+   "rev": "Based on room design Rev 04 / layouts Rev 01",
+   "date": null,
+   "room": "standard",
+   "summary": "GCC's simplified diagram of the standard room. It is not a design document.",
+   "zones": [
+    {
+     "id": "entrance",
+     "name": "Entrance",
+     "polygon": [
+      [
+       7.71,
+       50.35
+      ],
+      [
+       36.07,
+       50.35
+      ],
+      [
+       36.07,
+       82.75
+      ],
+      [
+       7.71,
+       82.75
+      ]
+     ],
+     "text": "Labelled Entrance, with the Wardrobe along one wall."
+    },
+    {
+     "id": "bath",
+     "name": "Bathroom",
+     "polygon": [
+      [
+       8.07,
+       23.66
+      ],
+      [
+       35.36,
+       23.66
+      ],
+      [
+       35.36,
+       49.88
+      ],
+      [
+       8.07,
+       49.88
+      ]
+     ],
+     "text": "Labelled Bathroom."
+    },
+    {
+     "id": "bedroom",
+     "name": "King bedroom",
+     "polygon": [
+      [
+       36.57,
+       23.08
+      ],
+      [
+       74.14,
+       23.08
+      ],
+      [
+       74.14,
+       82.75
+      ],
+      [
+       36.57,
+       82.75
+      ]
+     ],
+     "text": "Labelled King bedroom, with Desk · TV · minibar."
+    },
+    {
+     "id": "terrace",
+     "name": "Balcony",
+     "polygon": [
+      [
+       74.64,
+       22.73
+      ],
+      [
+       92.64,
+       22.73
+      ],
+      [
+       92.64,
+       83.1
+      ],
+      [
+       74.64,
+       83.1
+      ]
+     ],
+     "text": "Labelled Balcony."
+    }
+   ],
+   "tags": [],
+   "notes": [
+    {
+     "text": "Printed on the sheet: \"2D plan drawn by GCC · schematic, not to scale · based on the room design Rev 04 / layouts Rev 01\"."
+    }
+   ],
+   "refs": [
+    "zones:G"
+   ]
+  },
+  "gcc-plan2d-connecting": {
+   "number": "10",
+   "group": "gcc",
+   "title": "Connecting rooms · GCC schematic",
+   "kind": "Schematic",
+   "source": "GCC",
+   "rev": "Based on room design Rev 04 / layouts Rev 01",
+   "date": null,
+   "room": "connecting",
+   "summary": "GCC's simplified diagram of two standard rooms joined by an internal door. It is not a design document.",
+   "zones": [
+    {
+     "id": "bath-a",
+     "name": "Upper room · bathroom",
+     "polygon": [
+      [
+       8.07,
+       14.65
+      ],
+      [
+       35.36,
+       14.65
+      ],
+      [
+       35.36,
+       30.88
+      ],
+      [
+       8.07,
+       30.88
+      ]
+     ],
+     "text": "Labelled Bathroom."
+    },
+    {
+     "id": "entrance-a",
+     "name": "Upper room · entrance",
+     "polygon": [
+      [
+       7.71,
+       31.17
+      ],
+      [
+       36.07,
+       31.17
+      ],
+      [
+       36.07,
+       51.08
+      ],
+      [
+       7.71,
+       51.08
+      ]
+     ],
+     "text": "Labelled Entrance, with the Wardrobe."
+    },
+    {
+     "id": "bedroom-a",
+     "name": "Upper room · king bedroom",
+     "polygon": [
+      [
+       36.57,
+       14.29
+      ],
+      [
+       74.14,
+       14.29
+      ],
+      [
+       74.14,
+       51.08
+      ],
+      [
+       36.57,
+       51.08
+      ]
+     ],
+     "text": "Labelled King bedroom, with Desk · TV · minibar against the party wall."
+    },
+    {
+     "id": "terrace-a",
+     "name": "Upper room · balcony",
+     "polygon": [
+      [
+       74.64,
+       14.07
+      ],
+      [
+       92.64,
+       14.07
+      ],
+      [
+       92.64,
+       51.44
+      ],
+      [
+       74.64,
+       51.44
+      ]
+     ],
+     "text": "Labelled Balcony."
+    },
+    {
+     "id": "door",
+     "name": "Connecting door",
+     "polygon": [
+      [
+       51.07,
+       49.78
+      ],
+      [
+       61.07,
+       49.78
+      ],
+      [
+       61.07,
+       53.75
+      ],
+      [
+       51.07,
+       53.75
+      ]
+     ],
+     "text": "Labelled Connecting door, in the party wall between the two desks."
+    },
+    {
+     "id": "entrance-b",
+     "name": "Lower room · entrance",
+     "polygon": [
+      [
+       7.71,
+       52.6
+      ],
+      [
+       36.07,
+       52.6
+      ],
+      [
+       36.07,
+       72.37
+      ],
+      [
+       7.71,
+       72.37
+      ]
+     ],
+     "text": "Labelled Entrance, with the Wardrobe."
+    },
+    {
+     "id": "bath-b",
+     "name": "Lower room · bathroom",
+     "polygon": [
+      [
+       8.07,
+       72.73
+      ],
+      [
+       35.36,
+       72.73
+      ],
+      [
+       35.36,
+       89.11
+      ],
+      [
+       8.07,
+       89.11
+      ]
+     ],
+     "text": "Labelled Bathroom."
+    },
+    {
+     "id": "bedroom-b",
+     "name": "Lower room · king bedroom",
+     "polygon": [
+      [
+       36.57,
+       52.6
+      ],
+      [
+       74.14,
+       52.6
+      ],
+      [
+       74.14,
+       89.47
+      ],
+      [
+       36.57,
+       89.47
+      ]
+     ],
+     "text": "Labelled King bedroom, with Desk · TV · minibar against the party wall."
+    },
+    {
+     "id": "terrace-b",
+     "name": "Lower room · balcony",
+     "polygon": [
+      [
+       74.64,
+       52.09
+      ],
+      [
+       92.64,
+       52.09
+      ],
+      [
+       92.64,
+       89.68
+      ],
+      [
+       74.64,
+       89.68
+      ]
+     ],
+     "text": "Labelled Balcony."
+    }
+   ],
+   "tags": [],
+   "notes": [
+    {
+     "text": "Printed on the sheet: \"2D plan drawn by GCC · schematic, not to scale · based on the room design Rev 04 / layouts Rev 01\"."
+    },
+    {
+     "text": "This diagram and the Studio Five plan differ: here the beds are on the outer walls and the desks back to back against the party wall, with the connecting door between the desks. On the Studio Five plan the bed heads are against the party wall and the pair of doors is beside the bedside tables. Read the Studio Five plan for the design."
+    }
+   ],
+   "refs": [
+    "actions:GCC-13",
+    "actions:OP-06",
+    "actions:SF-30",
+    "clientActions:ca-mom-007-03",
+    "rfis:JGM-RFI-002",
+    "forwardingCheck:fw-2026-11-13-01",
+    "zones:G"
+   ]
+  },
+  "sat-layout": {
+   "number": "11",
+   "group": "current",
+   "title": "The resort from above",
+   "kind": "Satellite image",
+   "source": "Esri World Imagery",
+   "rev": null,
+   "date": null,
+   "summary": "The existing resort, north up: the main building at the centre, the entrance drive, and the unfinished 208-key area around the empty pool shell, between the drive and the beach-side road.",
+   "zones": [
+    {
+     "id": "main",
+     "name": "Main building (existing)",
+     "polygon": [
+      [
+       38.0,
+       39.17
+      ],
+      [
+       42.81,
+       29.17
+      ],
+      [
+       55.31,
+       40.83
+      ],
+      [
+       50.0,
+       50.0
+      ]
+     ],
+     "text": "Existing main building with lobby and public areas. Kept and refurbished under Project A.",
+     "src": "Record: Site location view (siteZones)"
+    },
+    {
+     "id": "rooms",
+     "name": "Guest room blocks around the pool shell",
+     "polygon": [
+      [
+       43.44,
+       51.25
+      ],
+      [
+       59.69,
+       62.5
+      ],
+      [
+       48.44,
+       82.5
+      ],
+      [
+       43.75,
+       88.33
+      ],
+      [
+       36.88,
+       91.67
+      ],
+      [
+       29.38,
+       90.83
+      ],
+      [
+       28.12,
+       80.0
+      ],
+      [
+       33.12,
+       68.33
+      ],
+      [
+       39.38,
+       57.5
+      ]
+     ],
+     "text": "The 208 guest rooms around the pool: the blocks west of the pool and those between the pool and the beach-side road.",
+     "src": "Record: Site location view (siteZones)",
+     "refs": [
+      "zones:G",
+      "zones:P0"
+     ],
+     "area": "rooms"
+    },
+    {
+     "id": "pool",
+     "name": "Pool zone",
+     "polygon": [
+      [
+       35.31,
+       80.0
+      ],
+      [
+       37.5,
+       75.0
+      ],
+      [
+       39.38,
+       71.67
+      ],
+      [
+       41.88,
+       68.5
+      ],
+      [
+       44.38,
+       69.17
+      ],
+      [
+       44.69,
+       75.0
+      ],
+      [
+       43.75,
+       78.33
+      ],
+      [
+       40.31,
+       81.67
+      ],
+      [
+       37.5,
+       83.75
+      ],
+      [
+       35.12,
+       82.5
+      ]
+     ],
+     "text": "The central pool and landscape zone that the guest room blocks look onto; today an empty pool shell.",
+     "src": "Record: Site location view (siteZones)",
+     "refs": [
+      "zones:PL"
+     ],
+     "area": "pool"
+    },
+    {
+     "id": "drive",
+     "name": "Entrance drive",
+     "polygon": [
+      [
+       20.62,
+       75.42
+      ],
+      [
+       38.62,
+       46.83
+      ],
+      [
+       41.75,
+       49.83
+      ],
+      [
+       23.62,
+       78.75
+      ]
+     ],
+     "text": "Main approach from the gate to the main building, with landscaped median.",
+     "src": "Record: Site location view (siteZones)"
+    },
+    {
+     "id": "road",
+     "name": "Beach-side service road",
+     "polygon": [
+      [
+       59.25,
+       61.83
+      ],
+      [
+       92.38,
+       9.33
+      ],
+      [
+       94.25,
+       10.67
+      ],
+      [
+       61.12,
+       63.33
+      ],
+      [
+       40.62,
+       100.0
+      ],
+      [
+       38.62,
+       100.0
+      ]
+     ],
+     "text": "Road along the east edge of the resort, between the rooms and the beach. Access and logistics route for the works.",
+     "src": "Record: Site location view (siteZones)"
+    }
+   ],
+   "tags": [],
+   "notes": [
+    {
+     "text": "The outlines were drawn by GCC on the image to orient the visitor; they are approximate. The date of the imagery is not stated."
+    }
+   ],
+   "refs": [
+    "zones:G",
+    "zones:PL"
+   ]
+  }
+ },
+ "compare": [
+  {
+   "id": "standard",
+   "title": "Standard and accessible standard",
+   "a": "plan-standard",
+   "b": "plan-accessible-standard",
+   "differences": [
+    {
+     "text": "Turning circles: the accessible plan draws three dashed turning circles with wheelchair figures, at the entrance, in the bathroom and beside the bed. The standard plan has none.",
+     "zones": [
+      "entrance",
+      "bath",
+      "bedroom"
+     ]
+    },
+    {
+     "text": "Shower: behind a fixed glass screen in the standard bathroom; in the accessible bathroom an open shower area along the end wall with grab rails and a fold-down seat, and no screen.",
+     "zones": [
+      "bath"
+     ]
+    },
+    {
+     "text": "WC: grab rails beside and behind the WC in the accessible bathroom only.",
+     "zones": [
+      "bath"
+     ]
+    },
+    {
+     "text": "Bathroom door: opens into the bathroom on the standard plan, out into the entrance on the accessible plan.",
+     "zones": [
+      "bath",
+      "entrance"
+     ]
+    },
+    {
+     "text": "Wardrobe: FN-WR-01 in the entrance of the standard room; the accessible entrance is clear and a hanging cupboard without a tag stands at the start of the desk run.",
+     "zones": [
+      "entrance"
+     ],
+     "tagsA": [
+      "FN-WR-01"
+     ]
+    },
+    {
+     "text": "Slatted bench FN-LR-02: at the start of the desk run (standard), at the window end of it (accessible).",
+     "tagsA": [
+      "FN-LR-02"
+     ],
+     "tagsB": [
+      "FN-LR-02"
+     ]
+    },
+    {
+     "text": "Floor lamps LT-FL-01: by the window and at the start of the desk run (standard); by the window and in the other corner of the bed-head wall (accessible).",
+     "tagsA": [
+      "LT-FL-01"
+     ],
+     "tagsB": [
+      "LT-FL-01"
+     ]
+    },
+    {
+     "text": "Rug FC-RG-01 at the foot of the bed and artwork AW-AR-02 on the desk wall appear on the standard plan only.",
+     "tagsA": [
+      "FC-RG-01",
+      "AW-AR-02"
+     ]
+    }
+   ],
+   "same": "Drawn the same on both: the bed between bedside tables, the two easy chairs and round table, the desk with chair and minibar cabinet, and the terrace furniture.",
+   "refs": [
+    "actions:SF-41",
+    "clientActions:ca-mom-007-01",
+    "closedActions:DONE-16",
+    "actions:GCC-31",
+    "actions:AICHT-10",
+    "forwardingCheck:fw-2026-11-13-01",
+    "zones:G"
+   ]
+  },
+  {
+   "id": "family",
+   "title": "Family and accessible family",
+   "a": "plan-family",
+   "b": "plan-accessible-family",
+   "differences": [
+    {
+     "text": "Turning circles: the accessible plan draws turning circles at the entrance, in the bathroom and in the bedroom, and a wheelchair figure in the sofa-bed zone where the family plan has the rug.",
+     "zones": [
+      "entrance",
+      "bath",
+      "bedroom",
+      "sofa"
+     ]
+    },
+    {
+     "text": "Shower: behind a fixed glass screen in the family bathroom; open, with grab rails and a fold-down seat, in the accessible bathroom.",
+     "zones": [
+      "bath"
+     ]
+    },
+    {
+     "text": "WC: grab rails beside and behind the WC in the accessible bathroom only.",
+     "zones": [
+      "bath"
+     ]
+    },
+    {
+     "text": "Bathroom door: opens into the bathroom on the family plan, out into the entrance on the accessible plan.",
+     "zones": [
+      "bath",
+      "entrance"
+     ]
+    },
+    {
+     "text": "Wardrobe: FN-WR-01 in the entrance of the family room; on the accessible plan two wardrobes FN-WR-02, one in the sofa-bed zone and one at the start of the desk run.",
+     "zones": [
+      "entrance"
+     ],
+     "tagsA": [
+      "FN-WR-01"
+     ],
+     "tagsB": [
+      "FN-WR-02"
+     ]
+    },
+    {
+     "text": "Easy chairs: two FN-LC-01 at the round table in the family room, one on the accessible plan.",
+     "tagsA": [
+      "FN-LC-01"
+     ],
+     "tagsB": [
+      "FN-LC-01"
+     ]
+    },
+    {
+     "text": "Minibar cabinet and floor lamp: at the door end of the desk run (family), at the window end (accessible).",
+     "tagsA": [
+      "FN-MB-01",
+      "EQ-MB-01",
+      "LT-FL-01"
+     ],
+     "tagsB": [
+      "FN-MB-01",
+      "EQ-MB-01",
+      "LT-FL-01"
+     ]
+    },
+    {
+     "text": "Bench and artwork: FN-LR-01 with AW-AR-01 in the sofa-bed zone and AW-AR-02 in the bedroom (family); FN-LR-02 with AW-AR-02 in the sofa-bed zone (accessible).",
+     "tagsA": [
+      "FN-LR-01",
+      "AW-AR-01",
+      "AW-AR-02"
+     ],
+     "tagsB": [
+      "FN-LR-02",
+      "AW-AR-02"
+     ]
+    },
+    {
+     "text": "Rugs FC-RG-01 in the sofa-bed zone and the bedroom appear on the family plan only.",
+     "tagsA": [
+      "FC-RG-01"
+     ]
+    }
+   ],
+   "same": "Drawn the same on both: the two sofa beds and side table, the bed between bedside tables, the round table, the desk with chair, and the terrace furniture.",
+   "refs": [
+    "actions:SF-41",
+    "clientActions:ca-mom-007-01",
+    "closedActions:DONE-16",
+    "actions:GCC-31",
+    "actions:AICHT-10",
+    "forwardingCheck:fw-2026-11-13-01",
+    "zones:G",
+    "actions:SF-41"
+   ]
+  }
+ ]
+}
