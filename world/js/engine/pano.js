@@ -1,0 +1,315 @@
+// 360° panorama viewer (equirectangular 2:1 images) on plain WebGL. No library.
+//
+// Coordinates (the same convention as tools/pano-grid.py and every scene file):
+//   yaw   : degrees, 0 = centre of the image, positive to the right, range -180..180
+//   pitch : degrees, 0 = horizon, positive up
+//   fov   : degrees along the LONGER side of the viewport
+//
+// const v = createPano(container, { src, lo, initial:{yaw,pitch,fov}, water:[{yawFrom,yawTo,pitchFrom,pitchTo}] })
+// Implements the common Viewer interface (see world/README.md): el, kind, ready, full, project(),
+// getView(), lookAt(), onChange(), setInteractive(), setIdleMotion(), resize(), destroy().
+import { h, clamp, lerp, ease, loadImage, reducedMotion } from '../core/dom.js';
+
+const D2R = Math.PI / 180;
+const VS = `
+attribute vec3 p; attribute vec2 uv; uniform mat4 m; varying vec2 v;
+void main(){ v = uv; gl_Position = m * vec4(p, 1.0); }`;
+const FS = `
+precision highp float;
+varying vec2 v; uniform sampler2D t; uniform float time; uniform float fade;
+uniform vec4 w0; uniform vec4 w1; uniform vec4 w2; uniform float nw;
+float inBox(vec4 b, vec2 q){ return step(b.x, q.x) * step(q.x, b.z) * step(b.y, q.y) * step(q.y, b.w); }
+void main(){
+  vec2 q = v;
+  float k = 0.0;
+  if (nw > 0.5) k = max(k, inBox(w0, q));
+  if (nw > 1.5) k = max(k, inBox(w1, q));
+  if (nw > 2.5) k = max(k, inBox(w2, q));
+  vec4 c = texture2D(t, q);
+  if (k > 0.0) {
+    // only pixels that read as water (blue dominant) are disturbed: a slow, small refraction
+    float blue = smoothstep(0.02, 0.16, c.b - max(c.r, c.g) * 0.92);
+    vec2 d = vec2(sin(q.y * 620.0 + time * 1.3) + sin(q.x * 410.0 - time * 0.9), cos(q.x * 540.0 + time * 1.1)) * 0.00055 * blue;
+    vec4 c2 = texture2D(t, q + d);
+    float glint = pow(max(0.0, sin(q.x * 900.0 + time * 1.7) * sin(q.y * 1300.0 - time * 1.2)), 6.0) * 0.07 * blue;
+    c = mix(c, c2, blue) + vec4(glint);
+  }
+  gl_FragColor = vec4(c.rgb * fade, 1.0);
+}`;
+
+function sphere(seg = 72, rings = 36) {
+  const pos = [], uv = [], idx = [];
+  for (let r = 0; r <= rings; r++) {
+    const vv = r / rings, pitch = (0.5 - vv) * Math.PI;
+    for (let s = 0; s <= seg; s++) {
+      const u = s / seg, yaw = (u - 0.5) * 2 * Math.PI;
+      pos.push(Math.cos(pitch) * Math.sin(yaw), Math.sin(pitch), -Math.cos(pitch) * Math.cos(yaw));
+      uv.push(u, vv);
+    }
+  }
+  for (let r = 0; r < rings; r++) for (let s = 0; s < seg; s++) {
+    const a = r * (seg + 1) + s, b = a + seg + 1;
+    idx.push(a, b, a + 1, b, b + 1, a + 1);
+  }
+  return { pos: new Float32Array(pos), uv: new Float32Array(uv), idx: new Uint16Array(idx) };
+}
+
+export function supportsWebGL() {
+  try { const c = document.createElement('canvas'); return !!(c.getContext('webgl') || c.getContext('experimental-webgl')); } catch (e) { return false; }
+}
+
+export function createPano(container, opts = {}) {
+  const { src, lo = null, initial = {}, water = [], limits = {} } = opts;
+  const FOV_MIN = limits.fovMin ?? 38, FOV_MAX = limits.fovMax ?? 108;
+  const PITCH_MAX = limits.pitchMax ?? 85, PITCH_MIN = limits.pitchMin ?? -85;
+  const el = h('div.viewer.viewer--pano', { tabindex: '0', role: 'application', 'aria-label': opts.label || '360° view. Drag to look around, scroll or pinch to zoom, arrow keys to turn.' });
+  const canvas = h('canvas');
+  el.append(canvas);
+  container.append(el);
+
+  const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!opts.preserve })
+    || canvas.getContext('experimental-webgl');
+  const view = { yaw: initial.yaw ?? 0, pitch: initial.pitch ?? 0, fov: clamp(initial.fov ?? 92, FOV_MIN, FOV_MAX) };
+  const listeners = new Set();
+  let W = 1, H = 1, dpr = 1, raf = 0, dirty = true, destroyed = false, interactive = true;
+  let fade = 0, fadeTarget = 1;
+  let tex = null, hasTex = false, isFull = false;
+  let vel = { yaw: 0, pitch: 0 }, dragging = false, lastMove = performance.now(), idle = false, idleOn = !!opts.idleMotion;
+  let anim = null;
+  let resolveReady, resolveFull;
+  const ready = new Promise(r => (resolveReady = r));
+  const full = new Promise(r => (resolveFull = r));
+
+  if (!gl) {
+    // No WebGL: say so honestly and show the panorama flat instead of a broken frame.
+    el.classList.add('viewer--nogl');
+    el.append(h('img', { src: src, alt: opts.label || 'Panorama', style: { width: '100%', height: '100%', objectFit: 'cover' } }),
+      h('p.viewer-note', '360° viewing needs WebGL, which this browser does not provide. The panorama is shown flat.'));
+    resolveReady(false); resolveFull(false);
+    const noop = () => {};
+    return { el, kind: 'pano', ready, full, project: () => ({ x: 0, y: 0, visible: false }), getView: () => ({ ...view }), lookAt: async () => {}, onChange: () => noop, setInteractive: noop, setIdleMotion: noop, resize: noop, fadeTo: async () => {}, destroy() { el.remove(); } };
+  }
+
+  // --- program
+  const sh = (type, s) => { const o = gl.createShader(type); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error('[pano] shader', gl.getShaderInfoLog(o)); return o; };
+  let prog, loc = {}, buffers = null, mesh = sphere();
+  function setup() {
+    prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(prog); gl.useProgram(prog);
+    for (const n of ['m', 't', 'time', 'fade', 'w0', 'w1', 'w2', 'nw']) loc[n] = gl.getUniformLocation(prog, n);
+    const bp = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bp); gl.bufferData(gl.ARRAY_BUFFER, mesh.pos, gl.STATIC_DRAW);
+    const ap = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 3, gl.FLOAT, false, 0, 0);
+    const bu = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bu); gl.bufferData(gl.ARRAY_BUFFER, mesh.uv, gl.STATIC_DRAW);
+    const au = gl.getAttribLocation(prog, 'uv'); gl.enableVertexAttribArray(au); gl.vertexAttribPointer(au, 2, gl.FLOAT, false, 0, 0);
+    const bi = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bi); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh.idx, gl.STATIC_DRAW);
+    buffers = [bp, bu, bi];
+    gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+    // water regions in texture space: (u0, v0, u1, v1)
+    const boxes = (water || []).slice(0, 3).map(b => [(b.yawFrom + 180) / 360, (90 - (b.pitchTo ?? 0)) / 180, (b.yawTo + 180) / 360, (90 - (b.pitchFrom ?? -60)) / 180]);
+    gl.uniform1f(loc.nw, reducedMotion() ? 0 : boxes.length);
+    ['w0', 'w1', 'w2'].forEach((n, i) => gl.uniform4fv(loc[n], boxes[i] || [0, 0, 0, 0]));
+  }
+  const pot = n => (n & (n - 1)) === 0;
+  function upload(image) {
+    if (destroyed || !image) return;
+    const max = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), (navigator.deviceMemory && navigator.deviceMemory <= 2) ? 2048 : 4096);
+    let source = image, w = image.naturalWidth || image.width, hh = image.naturalHeight || image.height;
+    if (w > max || !pot(w) || !pot(hh)) {
+      const tw = Math.min(max, 2 ** Math.round(Math.log2(Math.min(w, max)))), th = tw / 2;
+      const c = document.createElement('canvas'); c.width = tw; c.height = th;
+      c.getContext('2d').drawImage(image, 0, 0, tw, th); source = c; w = tw; hh = th;
+    }
+    if (!tex) tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, source); } catch (e) { console.error('[pano] texture', e); return; }
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    const an = gl.getExtension('EXT_texture_filter_anisotropic');
+    if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+    hasTex = true; dirty = true;
+  }
+
+  // --- matrices
+  function vfov() { const a = W / H; return a >= 1 ? 2 * Math.atan(Math.tan(view.fov * D2R / 2) / a) : view.fov * D2R; }
+  function matrix() {
+    const f = 1 / Math.tan(vfov() / 2), a = W / H, n = 0.1, fa = 10;
+    const cy = Math.cos(view.yaw * D2R), sy = Math.sin(view.yaw * D2R), cp = Math.cos(view.pitch * D2R), sp = Math.sin(view.pitch * D2R);
+    // view = Rx(-pitch) * Ry(yaw)   (world -> camera), column-major
+    const r = [cy, -sp * sy, -cp * sy, 0, 0, cp, -sp, 0, sy, sp * cy, cp * cy, 0, 0, 0, 0, 1];
+    const p = [f / a, 0, 0, 0, 0, f, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, 2 * fa * n / (n - fa), 0];
+    const o = new Float32Array(16);
+    for (let c = 0; c < 4; c++) for (let rr = 0; rr < 4; rr++) { let s = 0; for (let k = 0; k < 4; k++) s += p[k * 4 + rr] * r[c * 4 + k]; o[c * 4 + rr] = s; }
+    return o;
+  }
+  /** World direction -> camera space. */
+  function toCam(yaw, pitch) {
+    const x = Math.cos(pitch * D2R) * Math.sin(yaw * D2R), y = Math.sin(pitch * D2R), z = -Math.cos(pitch * D2R) * Math.cos(yaw * D2R);
+    const cy = Math.cos(view.yaw * D2R), sy = Math.sin(view.yaw * D2R), cp = Math.cos(view.pitch * D2R), sp = Math.sin(view.pitch * D2R);
+    const x1 = cy * x + sy * z, z1 = -sy * x + cy * z;         // Ry(yaw)
+    return [x1, cp * y + sp * z1, -sp * y + cp * z1];           // Rx(-pitch)
+  }
+  function project(p) {
+    const [cx, cyy, cz] = toCam(p.yaw, p.pitch ?? 0);
+    if (cz >= -1e-4) return { x: 0, y: 0, visible: false, behind: true };
+    const t = Math.tan(vfov() / 2), nx = (cx / -cz) / (t * (W / H)), ny = (cyy / -cz) / t;
+    return { x: (nx * 0.5 + 0.5) * W, y: (0.5 - ny * 0.5) * H, visible: Math.abs(nx) <= 1.06 && Math.abs(ny) <= 1.06, behind: false, nx, ny };
+  }
+  /** Screen point (container px) -> {yaw,pitch}. Used when authoring hotspots (dev aid) and for double-click zoom. */
+  function unproject(sx, sy) {
+    const t = Math.tan(vfov() / 2), nx = (sx / W * 2 - 1) * t * (W / H), ny = (1 - sy / H * 2) * t;
+    const cp = Math.cos(view.pitch * D2R), sp = Math.sin(view.pitch * D2R), cy = Math.cos(view.yaw * D2R), sy2 = Math.sin(view.yaw * D2R);
+    // camera ray (nx, ny, -1) back to world: inverse of Rx(-pitch) then inverse of Ry(yaw)
+    const y1 = cp * ny + sp * 1, z1 = sp * ny - cp * 1;   // note: z = -1
+    const x = cy * nx - sy2 * z1, z = sy2 * nx + cy * z1;
+    const len = Math.hypot(x, y1, z);
+    return { yaw: Math.atan2(x, -z) / D2R, pitch: Math.asin(y1 / len) / D2R };
+  }
+
+  // --- loop
+  function emit() { for (const fn of listeners) fn(view); }
+  function frame(now) {
+    raf = 0;
+    if (destroyed) return;
+    let moving = false;
+    if (anim) { moving = true; anim(now); }
+    if (!dragging && (Math.abs(vel.yaw) > 0.002 || Math.abs(vel.pitch) > 0.002)) {
+      view.yaw = wrap(view.yaw + vel.yaw); view.pitch = clamp(view.pitch + vel.pitch, PITCH_MIN, PITCH_MAX);
+      vel.yaw *= 0.93; vel.pitch *= 0.9; moving = true;
+    }
+    idle = idleOn && interactive && !dragging && !anim && now - lastMove > 5200 && !reducedMotion();
+    if (idle) { view.yaw = wrap(view.yaw + 0.022); moving = true; }
+    if (fade !== fadeTarget) { fade = Math.abs(fadeTarget - fade) < 0.02 ? fadeTarget : lerp(fade, fadeTarget, 0.09); moving = true; }
+    const animated = (water && water.length && !reducedMotion());
+    if ((dirty || moving || animated) && hasTex) {
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.useProgram(prog);
+      gl.uniformMatrix4fv(loc.m, false, matrix());
+      gl.uniform1f(loc.time, now / 1000); gl.uniform1f(loc.fade, fade);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(loc.t, 0);
+      gl.drawElements(gl.TRIANGLES, mesh.idx.length, gl.UNSIGNED_SHORT, 0);
+      if (dirty || moving) emit();
+      dirty = false;
+    }
+    if (moving || animated || idleOn) schedule();
+  }
+  const schedule = () => { if (!raf && !destroyed) raf = requestAnimationFrame(frame); };
+  const touch = () => { lastMove = performance.now(); dirty = true; schedule(); };
+  const wrap = y => ((y + 180) % 360 + 360) % 360 - 180;
+
+  function resize() {
+    const r = el.getBoundingClientRect();
+    W = Math.max(1, r.width); H = Math.max(1, r.height);
+    dpr = Math.min(window.devicePixelRatio || 1, W * H > 1.6e6 ? 1.5 : 2);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    touch();
+  }
+  const ro = new ResizeObserver(resize); ro.observe(el);
+
+  // --- input
+  const ptrs = new Map(); let pinch0 = 0, fov0 = 0, lastXY = null, lastT = 0;
+  const degPerPx = () => view.fov / Math.max(W, H);
+  function down(e) {
+    if (!interactive) return;
+    el.setPointerCapture?.(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+    cancelAnim();
+    if (ptrs.size === 1) { dragging = true; lastXY = [e.clientX, e.clientY]; lastT = performance.now(); vel = { yaw: 0, pitch: 0 }; el.classList.add('is-dragging'); }
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); fov0 = view.fov; }
+    touch();
+  }
+  function move(e) {
+    if (!ptrs.has(e.pointerId)) return;
+    ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+    if (ptrs.size === 2) {
+      const [a, b] = [...ptrs.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (pinch0 > 0) view.fov = clamp(fov0 * pinch0 / d, FOV_MIN, FOV_MAX);
+      touch(); return;
+    }
+    if (!dragging) return;
+    const k = degPerPx(), dx = e.clientX - lastXY[0], dy = e.clientY - lastXY[1];
+    const now = performance.now(), dt = Math.max(8, now - lastT);
+    view.yaw = wrap(view.yaw - dx * k); view.pitch = clamp(view.pitch + dy * k, PITCH_MIN, PITCH_MAX);
+    vel = { yaw: lerp(vel.yaw, -dx * k * (16 / dt), 0.5), pitch: lerp(vel.pitch, dy * k * (16 / dt), 0.5) };
+    lastXY = [e.clientX, e.clientY]; lastT = now; touch();
+  }
+  function up(e) {
+    ptrs.delete(e.pointerId);
+    if (ptrs.size < 2) pinch0 = 0;
+    if (ptrs.size === 0) { dragging = false; el.classList.remove('is-dragging'); if (performance.now() - lastT > 90) vel = { yaw: 0, pitch: 0 }; touch(); }
+    else if (ptrs.size === 1) { lastXY = [...ptrs.values()][0]; lastT = performance.now(); }
+  }
+  function wheel(e) {
+    if (!interactive) return;
+    e.preventDefault(); cancelAnim();
+    view.fov = clamp(view.fov * (1 + clamp(e.deltaY, -120, 120) * 0.0011), FOV_MIN, FOV_MAX); touch();
+  }
+  function key(e) {
+    if (!interactive) return;
+    const step = e.shiftKey ? 12 : 5;
+    const map = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] };
+    if (map[e.key]) { e.preventDefault(); cancelAnim(); vel = { yaw: map[e.key][0] * 0.28, pitch: map[e.key][1] * 0.28 }; touch(); }
+    else if (e.key === '+' || e.key === '=') { view.fov = clamp(view.fov - 6, FOV_MIN, FOV_MAX); touch(); }
+    else if (e.key === '-' || e.key === '_') { view.fov = clamp(view.fov + 6, FOV_MIN, FOV_MAX); touch(); }
+  }
+  el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move);
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('lostpointercapture', up);
+  el.addEventListener('wheel', wheel, { passive: false }); el.addEventListener('keydown', key);
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); hasTex = false; tex = null; });
+  canvas.addEventListener('webglcontextrestored', () => { setup(); load(); });
+
+  function cancelAnim() { if (anim) { anim = null; animDone?.(false); animDone = null; } }
+  let animDone = null;
+  /** Turn the camera. Takes the short way round. Resolves true when it arrived, false if interrupted. */
+  function lookAt(target = {}, ms = 900) {
+    cancelAnim(); vel = { yaw: 0, pitch: 0 };
+    const from = { ...view };
+    const to = { yaw: target.yaw ?? view.yaw, pitch: clamp(target.pitch ?? view.pitch, PITCH_MIN, PITCH_MAX), fov: clamp(target.fov ?? view.fov, FOV_MIN, FOV_MAX) };
+    const dy = wrap(to.yaw - from.yaw);
+    if (ms <= 0 || reducedMotion()) { Object.assign(view, { yaw: wrap(from.yaw + dy), pitch: to.pitch, fov: to.fov }); touch(); return Promise.resolve(true); }
+    return new Promise(res => {
+      const t0 = performance.now(); animDone = res;
+      anim = now => {
+        const k = clamp((now - t0) / ms, 0, 1), e = ease(k);
+        view.yaw = wrap(from.yaw + dy * e); view.pitch = lerp(from.pitch, to.pitch, e); view.fov = lerp(from.fov, to.fov, e);
+        lastMove = now;
+        if (k >= 1) { anim = null; animDone = null; res(true); }
+      };
+      schedule();
+    });
+  }
+
+  async function load() {
+    // low-resolution preview first (a few tens of KB), then the full image
+    if (lo) loadImage(lo).then(im => { if (im && !isFull) { upload(im); schedule(); resolveReady(true); } });
+    const im = await loadImage(src);
+    if (destroyed) return;
+    if (im) { isFull = true; upload(im); schedule(); el.classList.add('is-full'); resolveReady(true); resolveFull(true); }
+    else { el.classList.add('viewer--failed'); el.append(h('p.viewer-note', 'This 360° image could not be loaded.')); resolveReady(false); resolveFull(false); }
+  }
+
+  setup(); resize(); load();
+
+  return {
+    el, kind: 'pano', ready, full, project, unproject,
+    getView: () => ({ ...view }),
+    setView(v) { cancelAnim(); Object.assign(view, { yaw: wrap(v.yaw ?? view.yaw), pitch: clamp(v.pitch ?? view.pitch, PITCH_MIN, PITCH_MAX), fov: clamp(v.fov ?? view.fov, FOV_MIN, FOV_MAX) }); touch(); },
+    lookAt,
+    onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
+    setInteractive(v) { interactive = !!v; el.classList.toggle('is-locked', !interactive); },
+    setIdleMotion(v) { idleOn = !!v; lastMove = performance.now(); schedule(); },
+    /** The visitor is active (e.g. the pointer moves over a hotspot): hold the idle drift. */
+    poke() { lastMove = performance.now(); },
+    /** Brightness fade of the image itself (0..1), for scene transitions. */
+    fadeTo(v, immediate = false) { fadeTarget = clamp(v, 0, 1); if (immediate) fade = fadeTarget; touch(); return new Promise(r => setTimeout(r, immediate ? 0 : 520)); },
+    resize,
+    destroy() {
+      destroyed = true; cancelAnimationFrame(raf); ro.disconnect(); listeners.clear();
+      try { if (tex) gl.deleteTexture(tex); buffers?.forEach(b => gl.deleteBuffer(b)); gl.getExtension('WEBGL_lose_context')?.loseContext(); } catch (e) { /* ignore */ }
+      el.remove();
+    },
+  };
+}

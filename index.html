@@ -1,5 +1,69 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JAZ Grand Marsa</title>
-<script>(function(){var h=location.hash;location.replace(h&&/^#(pv=|film|3d)/.test(h)?'workspace.html'+h:'resort/'+h)})();</script>
-<noscript><meta http-equiv="refresh" content="0;url=resort/"></noscript>
-<style>body{margin:0;background:#0e1011}</style></head><body></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JAZ Grand Marsa · The Project World</title>
+<meta name="description" content="JAZ Grand Marsa, Marsa Alam: the project as an explorable world. Master plan, 360° spaces, guest rooms, restaurant, rooftop bar, pool, staff accommodation, building services, the construction journey and project intelligence. Project management by GCC.">
+<meta name="theme-color" content="#14130f">
+<script>
+/* Old deep links (#pv=…, #film, #3d) belong to the document workspace. */
+(function(){var h=location.hash;if(/^#(pv=|film|3d)/.test(h))location.replace('workspace.html'+h)})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="world/css/world.css">
+<link rel="modulepreload" href="world/js/app.js">
+</head>
+<body class="is-booting theme-dark">
+
+<a class="skip" href="#view">Skip to content</a>
+
+<header class="bar" id="bar">
+  <a class="bar-brand" href="#/" aria-label="JAZ Grand Marsa, the project world: start">
+    <b>JAZ Grand Marsa</b><small>The Project World</small>
+  </a>
+  <nav class="bar-nav" id="barNav" aria-label="Main"></nav>
+  <div class="bar-tools">
+    <a class="day-chip" id="dayChip" href="#/journey" title="Project day"></a>
+    <button class="tool" id="soundBtn" type="button" aria-pressed="false" aria-label="Ambient sound: off" title="Ambient sound"></button>
+    <button class="tool menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Menu"></button>
+  </div>
+</header>
+
+<nav class="crumbs" id="crumbs" aria-label="Where you are"></nav>
+
+<main id="view" tabindex="-1"></main>
+
+<!-- always-there way back to the world map -->
+<a class="home-pin" id="homePin" href="#/map" aria-label="Back to the Master Plan">
+  <span class="home-pin-ico" aria-hidden="true"></span><span class="home-pin-txt"><small>Return to</small>Master Plan</span>
+</a>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden></div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="panel" id="panel" aria-label="Details" hidden></aside>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<div class="boot" id="boot" role="status">
+  <div class="boot-in">
+    <small>Marsa Alam · Red Sea · Egypt</small>
+    <b>JAZ Grand Marsa</b>
+    <span>The Project World</span>
+    <i class="boot-line"><i></i></i>
+  </div>
+</div>
+
+<noscript>
+  <div class="noscript">
+    <h1>JAZ Grand Marsa</h1>
+    <p>The project world needs JavaScript. A text-readable version of the project is available here: <a href="lite/index.html">light version</a>. The document workspace is here: <a href="workspace.html">workspace</a>.</p>
+  </div>
+</noscript>
+
+<script type="module" src="world/js/app.js"></script>
+</body>
+</html>

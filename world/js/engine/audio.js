@@ -1,0 +1,192 @@
+// Spatial ambient sound, synthesised in the browser with Web Audio. There are no audio files:
+// no stock recordings, nothing to license, nothing to download. Each zone is a few layers of
+// filtered noise, slow movement and sparse small events, mixed very low and cross-faded when the
+// visitor moves from place to place. Nothing plays until the visitor switches sound on.
+//
+//   audio.toggle()        -> Promise<boolean>  (must be called from a click: browsers require it)
+//   audio.setZone('pool') -> cross-fade to the ambience of a place
+//   audio.enabled, audio.zone
+//
+// Zones: sea, pool, piazza, garden, room, bathroom, restaurant, kitchen, rooftop, spa, site, staff,
+// technical, none.
+
+const FADE = 2.4;          // seconds, cross-fade between places
+const MASTER = 0.55;
+
+// layer: {noise:'white|pink|brown', filters:[[type,freq,Q]], gain, lfo:[[hz,depth]], pan}
+// tone:  {tone:hz, gain, lfo}
+// event: {every:[min,max] seconds, make(ctx, out, t)}
+const clink = (lo, hi, level = 0.018) => (ctx, out, t) => {
+  const o = ctx.createOscillator(), g = ctx.createGain(), p = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+  o.type = 'sine'; o.frequency.value = lo + Math.random() * (hi - lo);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(level * (0.5 + Math.random() * 0.5), t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18 + Math.random() * 0.2);
+  o.connect(g); if (p) { p.pan.value = Math.random() * 1.6 - 0.8; g.connect(p); p.connect(out); } else g.connect(out);
+  o.start(t); o.stop(t + 0.5);
+};
+const drip = (ctx, out, t) => {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = 'sine'; const f = 900 + Math.random() * 900; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 1.9, t + 0.06);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.012, t + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.2);
+};
+
+const ZONES = {
+  sea: { level: 1, layers: [
+    { noise: 'brown', filters: [['lowpass', 520, 0.4]], gain: 0.5, lfo: [[0.085, 0.42], [0.031, 0.2]] },          // swell
+    { noise: 'pink', filters: [['bandpass', 1700, 0.5]], gain: 0.07, lfo: [[0.085, 0.8]] },                         // wash on the shore
+    { noise: 'pink', filters: [['bandpass', 420, 0.6]], gain: 0.10, lfo: [[0.047, 0.6]], pan: -0.3 } ] },         // wind
+  pool: { level: 0.9, layers: [
+    { noise: 'pink', filters: [['bandpass', 950, 0.9]], gain: 0.085, lfo: [[0.31, 0.55], [0.173, 0.35]] },        // water lapping
+    { noise: 'white', filters: [['highpass', 4200, 0.5]], gain: 0.012, lfo: [[0.23, 0.7]] },                        // small splashes of light
+    { noise: 'brown', filters: [['lowpass', 260, 0.5]], gain: 0.2, lfo: [[0.04, 0.3]] },                            // open air
+    { noise: 'pink', filters: [['bandpass', 2400, 0.7]], gain: 0.035, lfo: [[0.06, 0.85]], pan: 0.4 } ] },        // palms
+  piazza: { level: 0.9, layers: [
+    { noise: 'white', filters: [['highpass', 1700, 0.5], ['lowpass', 7200, 0.5]], gain: 0.05, lfo: [[0.37, 0.12]] }, // fountain
+    { noise: 'pink', filters: [['bandpass', 620, 1.1]], gain: 0.07, lfo: [[0.53, 0.4], [0.21, 0.3]] },             // burble
+    { noise: 'brown', filters: [['lowpass', 240, 0.5]], gain: 0.16 } ] },
+  garden: { level: 0.85, layers: [
+    { noise: 'pink', filters: [['bandpass', 2600, 0.8]], gain: 0.06, lfo: [[0.07, 0.9], [0.19, 0.3]], pan: -0.35 }, // palm fronds
+    { noise: 'pink', filters: [['bandpass', 1500, 0.6]], gain: 0.03, lfo: [[0.05, 0.9]], pan: 0.45 },
+    { noise: 'brown', filters: [['lowpass', 300, 0.5]], gain: 0.2, lfo: [[0.035, 0.35]] } ] },
+  room: { level: 0.55, layers: [
+    { noise: 'brown', filters: [['lowpass', 190, 0.5]], gain: 0.22 },                                                // air conditioning, far off
+    { noise: 'white', filters: [['highpass', 5200, 0.5]], gain: 0.0035 } ] },
+  bathroom: { level: 0.5, layers: [
+    { noise: 'brown', filters: [['lowpass', 320, 0.7]], gain: 0.16 },
+    { tone: 100, gain: 0.004 } ],
+    events: [{ every: [7, 16], make: drip }] },
+  restaurant: { level: 0.8, layers: [
+    { noise: 'pink', filters: [['bandpass', 430, 0.9]], gain: 0.085, lfo: [[3.1, 0.1], [0.27, 0.35], [0.11, 0.3]] }, // room murmur
+    { noise: 'pink', filters: [['bandpass', 1100, 1.2]], gain: 0.03, lfo: [[4.3, 0.12], [0.19, 0.5]], pan: 0.3 },
+    { noise: 'brown', filters: [['lowpass', 200, 0.5]], gain: 0.12 } ],
+    events: [{ every: [2.5, 7], make: clink(2100, 3600) }] },
+  kitchen: { level: 0.8, layers: [
+    { noise: 'brown', filters: [['lowpass', 230, 0.6]], gain: 0.3 },                                                // extraction
+    { tone: 120, gain: 0.008 },
+    { noise: 'white', filters: [['bandpass', 5200, 1.4]], gain: 0.012, lfo: [[0.33, 0.9], [0.9, 0.3]] } ],          // pans
+    events: [{ every: [3, 9], make: clink(1500, 2600, 0.014) }] },
+  rooftop: { level: 0.85, layers: [
+    { noise: 'pink', filters: [['bandpass', 560, 0.6]], gain: 0.13, lfo: [[0.06, 0.7], [0.021, 0.3]] },             // wind at height
+    { noise: 'pink', filters: [['bandpass', 2100, 0.8]], gain: 0.02, lfo: [[0.09, 0.9]], pan: 0.4 },
+    { noise: 'brown', filters: [['lowpass', 420, 0.4]], gain: 0.16, lfo: [[0.085, 0.4]] } ],                        // the sea, far
+    events: [{ every: [6, 14], make: clink(2400, 3400, 0.008) }] },
+  spa: { level: 0.7, layers: [
+    { tone: 196, gain: 0.011, lfo: [[0.05, 0.5]] }, { tone: 293.66, gain: 0.008, lfo: [[0.037, 0.6]] }, { tone: 392.4, gain: 0.004, lfo: [[0.061, 0.7]] },
+    { noise: 'white', filters: [['bandpass', 3400, 1.3]], gain: 0.012, lfo: [[0.6, 0.5], [0.23, 0.4]] },             // a trickle of water
+    { noise: 'brown', filters: [['lowpass', 220, 0.5]], gain: 0.1 } ],
+    events: [{ every: [5, 12], make: drip }] },
+  site: { level: 0.85, layers: [
+    { noise: 'pink', filters: [['bandpass', 360, 0.5]], gain: 0.16, lfo: [[0.045, 0.75], [0.013, 0.3]] },           // open desert wind
+    { noise: 'pink', filters: [['bandpass', 1300, 0.7]], gain: 0.025, lfo: [[0.07, 0.95]], pan: -0.4 },
+    { noise: 'brown', filters: [['lowpass', 180, 0.5]], gain: 0.2 } ] },
+  staff: { level: 0.8, layers: [
+    { noise: 'pink', filters: [['bandpass', 330, 0.5]], gain: 0.15, lfo: [[0.04, 0.8]] },
+    { noise: 'pink', filters: [['bandpass', 900, 1.5]], gain: 0.02, lfo: [[0.055, 0.95]], pan: 0.5 },               // wind through an open frame
+    { noise: 'brown', filters: [['lowpass', 170, 0.5]], gain: 0.2 } ] },
+  technical: { level: 0.6, layers: [
+    { tone: 50, gain: 0.02 }, { tone: 100, gain: 0.008 }, { tone: 150, gain: 0.003 },
+    { noise: 'brown', filters: [['lowpass', 160, 0.6]], gain: 0.22 },
+    { noise: 'white', filters: [['bandpass', 2800, 2]], gain: 0.006, lfo: [[0.11, 0.4]] } ] },
+  none: { level: 0, layers: [] },
+};
+
+let ctx = null, master = null, buffers = {}, active = null, enabled = false, zone = 'none', timers = new Set();
+
+function noiseBuffer(kind) {
+  if (buffers[kind]) return buffers[kind];
+  const len = ctx.sampleRate * 6, buf = ctx.createBuffer(2, len, ctx.sampleRate);
+  for (let ch = 0; ch < 2; ch++) {
+    const d = buf.getChannelData(ch);
+    let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0, last = 0;
+    for (let i = 0; i < len; i++) {
+      const w = Math.random() * 2 - 1;
+      if (kind === 'white') d[i] = w * 0.5;
+      else if (kind === 'pink') { b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759; b2 = 0.969 * b2 + w * 0.153852; b3 = 0.8665 * b3 + w * 0.3104856; b4 = 0.55 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.016898; d[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.11; b6 = w * 0.115926; }
+      else { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; }
+    }
+    // make the loop seamless: cross-fade the last 0.25 s into the start
+    const n = Math.floor(ctx.sampleRate * 0.25);
+    for (let i = 0; i < n; i++) { const k = i / n; d[len - n + i] = d[len - n + i] * (1 - k) + d[i] * k; }
+  }
+  return (buffers[kind] = buf);
+}
+
+function build(name) {
+  const spec = ZONES[name] || ZONES.none;
+  const out = ctx.createGain(); out.gain.value = 0; out.connect(master);
+  const nodes = [], t = ctx.currentTime;
+  for (const L of spec.layers) {
+    let src;
+    if (L.tone) { src = ctx.createOscillator(); src.type = 'sine'; src.frequency.value = L.tone; }
+    else { src = ctx.createBufferSource(); src.buffer = noiseBuffer(L.noise); src.loop = true; src.playbackRate.value = 0.9 + Math.random() * 0.2; }
+    let node = src;
+    for (const [type, freq, q] of L.filters || []) { const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q ?? 0.7; node.connect(f); node = f; }
+    const g = ctx.createGain(); g.gain.value = L.gain; node.connect(g); node = g;
+    for (const [hz, depth] of L.lfo || []) {
+      const o = ctx.createOscillator(), og = ctx.createGain();
+      o.frequency.value = hz * (0.9 + Math.random() * 0.2); og.gain.value = L.gain * depth * 0.5;
+      o.connect(og); og.connect(g.gain); o.start(t, 0); nodes.push(o);
+    }
+    if (L.pan && ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = L.pan; node.connect(p); node = p; }
+    node.connect(out);
+    if (L.tone) src.start(t); else src.start(t, Math.random() * 5);
+    nodes.push(src);
+  }
+  const mine = new Set();
+  for (const ev of spec.events || []) {
+    const next = () => {
+      const id = setTimeout(() => { mine.delete(id); timers.delete(id); if (!enabled || active?.out !== out) return; try { ev.make(ctx, out, ctx.currentTime + 0.02); } catch (e) { /* ignore */ } next(); }, (ev.every[0] + Math.random() * (ev.every[1] - ev.every[0])) * 1000);
+      mine.add(id); timers.add(id);
+    };
+    next();
+  }
+  out.gain.linearRampToValueAtTime(spec.level, t + FADE);
+  return { out, nodes, timers: mine, name };
+}
+function release(z, fast) {
+  if (!z) return;
+  const t = ctx.currentTime, f = fast ? 0.4 : FADE;
+  try { z.out.gain.cancelScheduledValues(t); z.out.gain.setValueAtTime(z.out.gain.value, t); z.out.gain.linearRampToValueAtTime(0, t + f); } catch (e) { /* ignore */ }
+  z.timers.forEach(id => { clearTimeout(id); timers.delete(id); });
+  setTimeout(() => { z.nodes.forEach(n => { try { n.stop(); } catch (e) { /* already stopped */ } }); try { z.out.disconnect(); } catch (e) { /* ignore */ } }, (f + 0.2) * 1000);
+}
+
+export const audio = {
+  get enabled() { return enabled; },
+  get zone() { return zone; },
+  get zones() { return Object.keys(ZONES); },
+  /** Switch sound on or off. Call from a user gesture. */
+  async toggle(force) {
+    const on = force ?? !enabled;
+    if (on) {
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) throw new Error('Web Audio is not available');
+        ctx = new AC(); master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+      }
+      if (ctx.state === 'suspended') await ctx.resume();
+      enabled = true;
+      master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(MASTER, ctx.currentTime + 0.8);
+      active = build(zone);
+    } else {
+      enabled = false;
+      if (ctx) { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.5); release(active, true); active = null; setTimeout(() => { if (!enabled) ctx.suspend?.(); }, 900); }
+    }
+    return enabled;
+  },
+  /** Cross-fade to the ambience of a place. Safe to call at any time; silent until sound is on. */
+  setZone(name) {
+    name = ZONES[name] ? name : 'none';
+    if (name === zone) return;
+    zone = name;
+    if (!enabled || !ctx) return;
+    release(active); active = build(zone);
+  },
+};
+
+// keep quiet when the page is in the background
+document.addEventListener('visibilitychange', () => {
+  if (!ctx || !enabled) return;
+  const t = ctx.currentTime; master.gain.cancelScheduledValues(t);
+  master.gain.linearRampToValueAtTime(document.hidden ? 0 : MASTER, t + 0.6);
+});
