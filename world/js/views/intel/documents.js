@@ -177,9 +177,18 @@ export function inline(x, app) {
 function recTable(b, app) {
   const rowsB = b.rows || [], width = Math.max(b.head?.length || 0, ...rowsB.map(r => r.length));
   const head = b.head?.length ? h('thead', h('tr', b.head.map(x => h('th', x)))) : null;
-  return h('div.blk-table', h('div.reg-scroll', h('table.reg.ib-rt', { class: [head ? '' : 'ib-rt--nohead', width >= 5 ? 'ib-rt--wide' : ''].join(' ').trim() || null }, head,
-    h('tbody', rowsB.map(r => h('tr', { class: r.length === 1 && r[0]?.colspan ? 'ib-rt-sec' : null }, r.map(c => h(c?.header ? 'th' : 'td', { colspan: c?.colspan || null, class: [c?.b ? 'ib-b' : '', parseDay(cellText(c)) || /^(Due )?\d{1,2} [A-Z][a-z]{2,3} \d{4}$/.test(cellText(c)) ? 'nowrap' : ''].join(' ').trim() || null }, inline(c, app)))))))));
+  const lab = head && width >= 3; // on phones each row becomes a small labelled sheet
+  const cls = [head ? '' : 'ib-rt--nohead', width >= 5 ? 'ib-rt--wide' : '', lab ? 'ib-rt--lab' : ''].join(' ').replace(/\s+/g, ' ').trim();
+  return h('div.blk-table', h('div.reg-scroll', h('table.reg.ib-rt', { class: cls || null }, head,
+    h('tbody', rowsB.map(r => h('tr', { class: r.length === 1 && r[0]?.colspan ? 'ib-rt-sec' : null }, r.map((c, i) => {
+      const t = cellText(c), date = parseDay(t) || /^(Due )?\d{1,2} [A-Z][a-z]{2,3} \d{4}$/.test(t);
+      const v = inline(c, app);
+      return h(c?.header ? 'th' : 'td', { colspan: c?.colspan || null, dataset: lab && b.head[i] ? { label: b.head[i] } : null, class: [c?.b ? 'ib-b' : '', date ? 'nowrap' : '', v == null || (Array.isArray(v) && !v.length) ? 'ib-empty' : ''].join(' ').trim() || null },
+        lab ? h('span.ib-tdv', v) : v);
+    }))))))));
 }
+/** Mark a kit table so that on phones each row reads as a short entry (columns carry cls ib-c-k / ib-c-main / ib-c-x). */
+export const stack = el => { el.classList.add('ib-stack'); return el; };
 function recBlock(b, app) {
   if (!b) return null;
   switch (b.type) {
@@ -265,9 +274,9 @@ export default {
     root.append(safe('Document library', () => {
       const holder = h('div.ib-lib');
       const cols = [
-        { key: 'date', label: 'Date', sort: r => r.dateISO || '', render: r => h('span.nowrap', fmtDate(r.dateISO)), text: r => fmtDate(r.dateISO) },
-        { key: 'title', label: 'Document', sort: r => r.title, render: r => [h('b.ib-cell-t', r.title), r.ref ? h('span.ib-cell-s', r.ref) : null], text: r => r.title + ' ' + r.ref },
-        { key: 'flow', label: 'From → To', sort: r => r.fromCode + r.toCode, render: r => h('span.nowrap', `${PARTY[r.fromCode] || r.from} → ${PARTY[r.toCode] || r.to}`), text: r => `${PARTY[r.fromCode]} ${PARTY[r.toCode]}` },
+        { key: 'date', label: 'Date', cls: 'ib-c-k', sort: r => r.dateISO || '', render: r => h('span.nowrap', fmtDate(r.dateISO)), text: r => fmtDate(r.dateISO) },
+        { key: 'title', label: 'Document', cls: 'ib-c-main', sort: r => r.title, render: r => [h('b.ib-cell-t', r.title), r.ref ? h('span.ib-cell-s', r.ref) : null], text: r => r.title + ' ' + r.ref },
+        { key: 'flow', label: 'From → To', cls: 'ib-c-k', sort: r => r.fromCode + r.toCode, render: r => h('span.nowrap', `${PARTY[r.fromCode] || r.from} → ${PARTY[r.toCode] || r.to}`), text: r => `${PARTY[r.fromCode]} ${PARTY[r.toCode]}` },
         { key: 'source', label: 'Held in' },
         { key: 'status', label: 'Status', render: r => K.status(r.status) },
         { key: 'link', label: '', sort: false, render: r => K.out(r.link, linkWord(r.linkKind)) },
@@ -275,12 +284,12 @@ export default {
       ];
       const draw = (pick, label) => set(holder,
         label ? h('p.ib-pick', h('span', label), h('button.chip', { type: 'button', onclick: () => draw(null) }, 'Show every document')) : null,
-        K.table({ columns: cols, rows: pick ? docs.filter(pick) : docs, refOf: r => 'documents:' + r.id, app, search: 'Search documents, references, parties',
+        stack(K.table({ columns: cols, rows: pick ? docs.filter(pick) : docs, refOf: r => 'documents:' + r.id, app, search: 'Search documents, references, parties',
           filters: [
             { key: 'party', label: 'Party', options: PARTY_CODES.map(c => [c, PARTY[c]]), test: (r, v) => r.fromCode === v || r.toCode === v },
             { key: 'source', label: 'Held in', options: p?.enums?.documentSources || [...new Set(docs.map(d => d.source))], test: (r, v) => r.source === v },
           ],
-          sort: { key: 'date', dir: -1 }, limit: pick ? 0 : 18 }));
+          sort: { key: 'date', dir: -1 }, limit: pick ? 0 : 18 })));
       draw(null);
       return sec('library', 'Document library', 'Newest first. Select a cell of the flow to list what one party sent to another; a row opens the document with its connections.',
         flowMatrix(docs, (f, t, n) => { draw(d => d.fromCode === f && d.toCode === t, `${n} document${n === 1 ? '' : 's'} from ${PARTY[f]} to ${PARTY[t]}`); focusEl(holder); }),
@@ -294,17 +303,17 @@ export default {
       return sec('transmittals', 'Transmittals', 'Everything GCC has issued, with recipient, method and status.',
         tally([[tx.filter(t => t.status === 'Sent').length, 'issued'], [tx.filter(t => t.toCode === 'S').length, 'to Studio Five'], [tx.filter(t => t.toCode === 'A').length, 'to AICHT'], [tx.filter(t => t.toCode === 'O').length, 'to the Operator'], [tx.filter(t => t.status !== 'Sent').length, 'draft, not issued']]),
         note ? h('p.blk-p.ib-note', note.text) : null,
-        K.table({ columns: [
-          { key: 'date', label: 'Date', sort: r => r.dateISO || '', render: r => h('span.nowrap', fmtDate(r.dateISO)), text: r => fmtDate(r.dateISO) },
-          { key: 'ref', label: 'Reference', render: r => h('span.ib-code', r.ref) },
-          { key: 'description', label: 'Description' },
+        stack(K.table({ columns: [
+          { key: 'date', label: 'Date', cls: 'ib-c-k', sort: r => r.dateISO || '', render: r => h('span.nowrap', fmtDate(r.dateISO)), text: r => fmtDate(r.dateISO) },
+          { key: 'ref', label: 'Reference', cls: 'ib-c-k', render: r => h('span.ib-code', r.ref) },
+          { key: 'description', label: 'Description', cls: 'ib-c-main' },
           { key: 'to', label: 'To', sort: r => r.toCode, render: r => PARTY[r.toCode] || r.to, text: r => PARTY[r.toCode] },
           { key: 'method', label: 'Method' },
           { key: 'status', label: 'Status', render: r => K.status(r.status) },
           { key: 'link', label: '', sort: false, render: r => (r.link ? K.out(r.link, linkWord(r.linkKind)) : h('span.small', 'Not found in Outlook')) },
         ], rows: tx, refOf: r => 'transmittals:' + r.id, app, search: 'Search transmittals',
         filters: [{ key: 'to', label: 'To', options: ['S', 'A', 'O'].map(c => [c, PARTY[c]]), test: (r, v) => r.toCode === v }],
-        sort: { key: 'date', dir: -1 }, limit: 12 }));
+        sort: { key: 'date', dir: -1 }, limit: 12 })));
     }));
 
     /* ---------- correspondence log ---------- */
@@ -432,10 +441,10 @@ function registers(bl, p, tpls, app) {
       if (r.route && location.hash.split('?')[0] === app.href(r.route[0]) && r.route[1]) { const el = document.getElementById('ib-' + r.route[1]); if (el) { e.preventDefault(); focusEl(el); } } } },
       h('span.ib-reg-c', r.label), h('span.ib-reg-n', r.value), h('span.ib-reg-s', r.section), h('b.num.ib-reg-k', r.n == null ? '' : String(r.n)), h('span.ib-reg-st', K.status(r.status || ''))))),
     later ? h('div.ib-sub', h('h3.h4', 'Registers ready for later stages'), h('p.small', 'Set up with their template; each starts when its stage begins.'),
-      K.table({ columns: [
-        { key: 'reg', label: 'Register', render: r => h('b.ib-cell-t', cellText(r[0])), text: r => cellText(r[0]), sort: r => cellText(r[0]) },
-        { key: 'sec', label: 'Section', render: r => cellText(r[1]), text: r => cellText(r[1]), sort: r => cellText(r[1]) },
+      stack(K.table({ columns: [
+        { key: 'reg', label: 'Register', cls: 'ib-c-main', render: r => h('b.ib-cell-t', cellText(r[0])), text: r => cellText(r[0]), sort: r => cellText(r[0]) },
+        { key: 'sec', label: 'Section', cls: 'ib-c-k', render: r => cellText(r[1]), text: r => cellText(r[1]), sort: r => cellText(r[1]) },
         { key: 'when', label: 'When it starts', render: r => cellText(r[2]), text: r => cellText(r[2]), sort: false },
         { key: 'tpl', label: 'Template', sort: false, render: r => { const l = cellLinks(r[3])[0]; return l?.template ? h('span.ib-code', l.template, ' · ', tpls.find(t => t.id === l.template)?.name || '') : cellText(r[3]); } },
-      ], rows: later.rows, onRow: r => { const l = cellLinks(r[3])[0]; const t = l?.template && tpls.find(x => x.id === l.template); if (t) openTemplate(t, app, bl); else app.toast(`${cellText(r[0])} · template: ${cellText(r[3])}`); } })) : null);
+      ], rows: later.rows, onRow: r => { const l = cellLinks(r[3])[0]; const t = l?.template && tpls.find(x => x.id === l.template); if (t) openTemplate(t, app, bl); else app.toast(`${cellText(r[0])} · template: ${cellText(r[3])}`); } }))) : null);
 }

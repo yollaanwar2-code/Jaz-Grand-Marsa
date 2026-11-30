@@ -167,3 +167,33 @@ a.ib-reg:hover .ib-reg-n{text-decoration:underline;text-underline-offset:4px;tex
 .ib-tpl-n{grid-area:n;font-size:14px;font-weight:500;line-height:1.35}
 .ib-tpl-p{grid-area:p;font-size:12.5px;line-height:1.45;color:var(--dim)}
 .ib-tpl:hover .ib-tpl-n{text-decoration:underline;text-underline-offset:3px}
+
+/* phones: a register row reads as a short entry, not a squeezed table */
+@media(max-width:700px){
+  .ib-stack .reg-scroll{overflow:visible}
+  .ib-stack .reg-scroll .reg{min-width:0}
+  .ib-stack .reg thead{display:none}
+  .ib-stack .reg,.ib-stack .reg tbody{display:block}
+  .ib-stack .reg tbody{border-top:1px solid var(--fg)}
+  .ib-stack .reg tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:14px 0 15px;border-bottom:1px solid var(--rule)}
+  .ib-stack .reg td{display:block;padding:0;border:0;font-size:13.5px;line-height:1.45}
+  .ib-stack .reg td.r{text-align:left}
+  .ib-stack .reg td.ib-c-k{order:-2;font:500 10.5px/1.5 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .ib-stack .reg td.ib-c-k .ib-code{font:inherit;letter-spacing:inherit;color:inherit}
+  .ib-stack .reg td.ib-c-main{order:-1;flex-basis:100%;font-size:15px}
+  .ib-stack .reg td.ib-c-full{flex-basis:100%}
+  .ib-stack .reg td.ib-c-x,.ib-stack .reg td:has(> .na:only-child){display:none}
+  .ib-stack .reg td .blk-link{margin-left:0}
+  .ib-rt--lab thead{display:none}
+  .ib-rt--lab,.ib-rt--lab tbody,.ib-rt--lab tr{display:block}
+  .ib-rec .reg-scroll .reg.ib-rt--lab{min-width:0}
+  .ib-rt--lab tbody{border-top:1px solid var(--fg)}
+  .ib-rt--lab tr{padding:12px 0 13px;border-bottom:1px solid var(--rule)}
+  .ib-rt--lab td,.ib-rt--lab th{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:3px 0;border:0;font-size:13.5px}
+  .ib-rt--lab td:before{content:attr(data-label);font:500 9.5px/1.7 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .ib-rt--lab td:first-child{display:block;font-size:15px;padding-bottom:6px}
+  .ib-rt--lab td:first-child:before{display:none}
+  .ib-rt--lab td.ib-empty{display:none}
+  .ib-rt--lab td.nowrap{white-space:normal}
+  .ib-toc-l button,.ib-toc-l button:first-child{padding:0 16px 0 0}
+}
