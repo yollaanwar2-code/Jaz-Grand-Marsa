@@ -1,0 +1,21 @@
+{
+  "default": "zoneb",
+  "levels": [
+    { "id": "zoneb", "tab": "Master plan", "title": "Master plan · Zone B", "asset": "plan-masterplan", "theme": "light",
+      "note": "Studio Five master plan Rev 01, 16 Nov 2026 · orientation not stated on the drawing",
+      "labels": [],
+      "regions": [ { "id": "to-site", "label": "The site today", "pin": { "x": 7, "y": 93 }, "to": "map/site" } ] },
+    { "id": "site", "tab": "Site today", "title": "The site today", "asset": "sat-layout", "theme": "dark",
+      "note": "Satellite image, north up (Esri World Imagery)",
+      "labels": [
+        { "x": 94, "y": 4, "text": "Red Sea", "kind": "sea" },
+        { "x": 47, "y": 30, "text": "Main building" },
+        { "x": 60, "y": 9, "text": "Operating resort · not in scope" },
+        { "x": 45, "y": 78, "text": "Zone B · 208 keys" },
+        { "x": 33, "y": 58, "text": "Entrance drive" },
+        { "x": 87, "y": 8.5, "text": "Zone A · spa plot" },
+        { "x": 11, "y": 9, "text": "Staff complex · about 1.8 km north-west, off the image" }
+      ],
+      "regions": [ { "id": "to-zoneb", "label": "Master plan of Zone B", "pin": { "x": 62, "y": 88 }, "to": "map/zoneb" } ] }
+  ]
+}

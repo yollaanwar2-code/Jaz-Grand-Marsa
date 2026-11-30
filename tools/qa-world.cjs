@@ -64,11 +64,11 @@ const slug = s => (s || 'home').replace(/[^a-z0-9]+/gi, '_').slice(0, 80);
 
 (async () => {
   const browser = await chromium.launch();
-  const profiles = QUICK ? [['desk', { viewport: { width: 1440, height: 900 } }]] : [['desk', { viewport: { width: 1440, height: 900 } }], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]];
+  const profiles = (QUICK || ONLY === 'walks') ? [['desk', { viewport: { width: 1440, height: 900 } }]] : [['desk', { viewport: { width: 1440, height: 900 } }], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]];
   for (const [pname, opts] of profiles) {
     const ctx = await browser.newContext(opts);
     // ---------- routes ----------
-    if (ONLY !== 'scenes') {
+    if (ONLY !== 'scenes' && ONLY !== 'walks') {
       console.log(`\n[${pname}] routes`);
       for (const r of routes()) {
         const page = await ctx.newPage(); const errs = []; await watch(page, errs);
@@ -101,7 +101,7 @@ const slug = s => (s || 'home').replace(/[^a-z0-9]+/gi, '_').slice(0, 80);
       await page.goto(`${BASE}/#/map`); await page.waitForTimeout(1200);
       for (const id of Object.keys(idx)) {
         const sc = files[id]; if (!sc) { fail(`${pname} scene ${id}`, 'not found in scene files'); continue; }
-        for (const v of (QUICK ? sc.views.slice(0, 1) : sc.views)) {
+        for (const v of (ONLY === 'walks' ? [] : QUICK ? sc.views.slice(0, 1) : sc.views)) {
           const where = `${pname} scene ${id} view ${v.id}`; errs.length = 0;
           try {
             await page.evaluate(([id, v]) => JGM.router.go('scene/' + id, { v }), [id, v.id]);
@@ -125,8 +125,9 @@ const slug = s => (s || 'home').replace(/[^a-z0-9]+/gi, '_').slice(0, 80);
             const where = `walk ${id} -> ${hs.to} (${hs.id})`;
             try {
               await page.evaluate(([id, v]) => JGM.router.go('scene/' + id, { v }), [id, dv.id]);
-              await page.waitForFunction(id => location.hash.includes('scene/' + id) && document.querySelector('.stage-layer.on'), id, { timeout: 15000 });
-              await page.waitForTimeout(700);
+              // wait until the place is really shown: its title in the head and its own hotspot in the layer
+              await page.waitForFunction(([title, hid]) => document.querySelector('.stage-head h1')?.textContent === title && document.querySelector(`.hs[data-id="${hid}"]`), [sc.title, hs.id], { timeout: 15000 }).catch(() => {});
+              await page.waitForTimeout(300);
               const ok = await page.evaluate(hid => { const b = document.querySelector(`.hs[data-id="${hid}"]`); if (!b) return false; b.click(); return true; }, hs.id);
               if (!ok) { fail(where, 'hotspot button not found'); continue; }
               await page.waitForFunction(to => location.hash.includes('scene/' + to), hs.to, { timeout: 8000 });

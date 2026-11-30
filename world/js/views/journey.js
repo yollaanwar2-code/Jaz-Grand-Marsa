@@ -42,6 +42,8 @@ export default {
     const webgl = supportsWebGL();
     const zero = journey.dayZero?.date || null;
     const dayOf = d => (zero && d ? dayDiff(d, zero) + 1 : null);
+    /** The calendar date of project day n (calendar arithmetic, so a DST change never shifts it a day). */
+    const dayDate = n => { const d = toDate(zero); d.setDate(d.getDate() + n - 1); return d; };
     const now0 = today();
     const todayN = dayOf(now0);
     const days = (journey.days || []).filter(d => d.date).map(d => ({ ...d, n: dayOf(d.date) })).sort((a, b) => a.date.localeCompare(b.date));
@@ -76,7 +78,7 @@ export default {
     const indexBtn = h('button.jy-btn.jy-btn--index', { type: 'button', onclick: openIndex }, icon('grid', 15), h('span', 'Chapters'));
     const exploreBtn = h('a.jy-btn.jy-btn--go', { href: app.href('map') }, icon('pin', 15), h('span.jy-go-l', 'Explore this place'), h('small'));
     const mapBtn = h('a.jy-btn', { href: app.href('map'), 'aria-label': 'Back to the Master Plan' }, icon('map', 15), h('span', 'Master Plan'));
-    const segs = film.chapters.map(c => h('span.jy-seg', { style: { '--w': c.dur.toFixed(2) } }, h('i')));
+    const segs = film.chapters.map(c => h('span.jy-seg', { style: `--w:${c.dur.toFixed(2)}` }, h('i')));
     const track = h('div.jy-track', { role: 'slider', tabindex: '0', 'aria-label': 'Film position', 'aria-valuemin': '0', 'aria-valuemax': String(Math.round(film.total)) }, segs);
     const cal = h('div.jy-cal', { 'aria-hidden': 'true' });
     const rail = h('nav.jy-rail', { 'aria-label': 'Film controls' },
@@ -222,6 +224,7 @@ export default {
       layers.forEach(L => retire(L));
       if (!sh) { set(shotBadge); shotCap.textContent = ''; capPhone.textContent = ''; set(shotGo); return; }
       const L = makeLayer(sh); layers.push(L);
+      wrap.dataset.shot = sh.asset.kind || 'still';            // drawings are paper-white: the veil deepens for them
       set(shotBadge, badge(sh.asset));
       shotCap.textContent = sh.caption || sh.asset.title || '';
       set(capPhone, badge(sh.asset, { compact: true }), h('span', sh.caption || sh.asset.title || ''));
@@ -233,7 +236,7 @@ export default {
     }
     function makeLayer(sh) {
       const a = sh.asset;
-      const el = h('div.jy-layer');
+      const el = h('div.jy-layer', { class: 'is-' + (a.kind || 'still') });
       layersEl.append(el);
       const L = { sh, el, viewer: null, img: null, dead: false, pano: !!sh.move?.pano };
       if (L.pano) {
@@ -341,7 +344,7 @@ export default {
       if (state === countState) return;
       countState = state; shownDay = n;
       const isToday = ch.at === 'today';
-      const date = new Date(toDate(zero).getTime() + (n - 1) * DAY);
+      const date = dayDate(n);
       const planned = n > todayN;
       countEl.className = 'jy-count' + (planned ? ' is-planned' : '') + (n < 1 ? ' is-before' : '');
       if (n < 1) { countLbl.textContent = 'Before Day 001'; countNum.textContent = short(date); }
@@ -366,7 +369,7 @@ export default {
       const range = p.start === p.end ? fmtDate(a) : `${short(a)}${a.getFullYear() !== b.getFullYear() ? ' ' + a.getFullYear() : ''} – ${fmtDate(b)}`;
       let rel;
       if (b < now0) rel = 'earlier';
-      else if (a > now0) { const n = Math.ceil((a - now0) / DAY); rel = `planned · starts in ${n} day${n === 1 ? '' : 's'}`; }
+      else if (a > now0) { const n = dayDiff(a, now0); rel = `planned · starts in ${n} day${n === 1 ? '' : 's'}`; }
       else rel = 'in the programme now';
       return [h('span', range), p.label ? h('span.jy-dim', p.label) : null, h('span.jy-rel', rel)];
     }
@@ -375,7 +378,10 @@ export default {
       if (p.area) {
         const a = data.area(p.area);
         if (a) return { href: app.href(a.route || 'area/' + a.id), name: a.short || a.name };
-        return { href: app.href('map'), name: 'on the Master Plan' };
+        // the area's file may not be there yet: its places still are
+        const sid = Object.keys(data.sceneIndex || {}).find(id => data.sceneMeta(id)?.area === p.area);
+        if (sid) return { href: app.href('scene/' + sid), name: p.label || data.sceneMeta(sid).title || 'This place' };
+        return { href: app.href('map'), name: 'Master Plan' };
       }
       if (p.route) return { href: app.href(p.route), name: p.label || p.route };
       return { href: app.href('map'), name: 'Master Plan' };
@@ -397,7 +403,7 @@ export default {
     }
     function computeFact(f) {
       if (f.compute === 'status') return f.ref ? entityStatus(f.ref) || null : null;
-      if (f.compute === 'daysTo') { const n = Math.ceil((toDate(f.date) - now0) / DAY); return n > 0 ? `${n} day${n === 1 ? '' : 's'} · ${fmtDate(f.date)}` : `Planned date reached · ${fmtDate(f.date)}`; }
+      if (f.compute === 'daysTo') { const n = dayDiff(f.date, now0); return n > 0 ? `${n} day${n === 1 ? '' : 's'} · ${fmtDate(f.date)}` : `Planned date reached · ${fmtDate(f.date)}`; }
       if (f.compute === 'openActions') {
         const rows = P('actions'); if (!rows.length) return null;
         const late = rows.filter(isLate).length;
@@ -504,8 +510,8 @@ export default {
           ph.map(p => { const s = phaseState(p); return h('button.jy-prog-row', { type: 'button', class: 'is-' + s, onclick: () => openRef('programmePhases:' + p.id) },
             h('span.l', p.phase), h('span.bar', h('i', { style: { left: x(p.startISO) + '%', width: Math.max(0.8, x(p.endISO) - x(p.startISO)) + '%' } })),
             h('span.d', `${short(p.startISO)} – ${short(p.endISO)}`)); }),
-          h('span.jy-prog-today', { style: { '--x': tx + '%' } }, h('em', 'Today')),
-          target ? h('span.jy-prog-mark', { style: { '--x': x(target.dateISO) + '%' } }, h('em', 'Owner target')) : null));
+          h('span.jy-prog-today', { style: `--x:${tx.toFixed(2)}%` }, h('em', 'Today')),
+          target ? h('span.jy-prog-mark', { style: `--x:${x(target.dateISO).toFixed(2)}%` }, h('em', 'Owner target')) : null));
     }
     const phaseState = p => (toDate(p.endISO) < now0 ? 'past' : toDate(p.startISO) > now0 ? 'next' : 'now');
 

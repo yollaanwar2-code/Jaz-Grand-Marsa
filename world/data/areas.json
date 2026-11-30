@@ -4503,7 +4503,7 @@
    "map": {
     "level": "site",
     "pin": {
-     "x": 6,
+     "x": 3.5,
      "y": 4
     },
     "zoom": 1.5
@@ -5974,6 +5974,413 @@
       {
        "type": "note",
        "text": "Life-safety item to keep visible: the existing building (B1) has no firefighting system according to the MEP survey, and its retrofit is outside the base scope (GCC project file, snapshot 28 Nov 2026)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "site",
+   "name": "Site Works & the Site Today",
+   "short": "Site",
+   "kicker": "Zone B as it stands · existing resort · site works",
+   "group": "site",
+   "order": 80,
+   "summary": "The site as it stands: the operating resort's entrance, the open land of Area B with the empty pool shell and the partly built guest blocks. Site works cover the master plan, landscape and external works, the entrance road and the tests of the existing structures.",
+   "entry": "site-areab",
+   "audio": "site",
+   "cover": "site-now-areab",
+   "map": {
+    "level": "site",
+    "pin": {
+     "x": 46,
+     "y": 64
+    },
+    "zoom": 2,
+    "polygon": [
+     [
+      29.5,
+      57
+     ],
+     [
+      40,
+      47.5
+     ],
+     [
+      50,
+      50.5
+     ],
+     [
+      60,
+      57
+     ],
+     [
+      50,
+      69
+     ],
+     [
+      42,
+      83
+     ],
+     [
+      40,
+      92
+     ],
+     [
+      30,
+      91
+     ],
+     [
+      28.5,
+      80
+     ],
+     [
+      31.5,
+      69
+     ]
+    ]
+   },
+   "facts": [
+    {
+     "label": "Zones",
+     "value": "A · spa plot on the beach (optional) · B · guest rooms and pool (208 keys) · C · staff accommodation, on its own plot",
+     "src": "GCC site visit report, 25 Aug 2026 (workspace: Project now)"
+    },
+    {
+     "label": "Master plan and landscape",
+     "value": "Concept masterplan in progress, due 30 Nov 2026",
+     "src": "Project zone L, workspace Project now"
+    },
+    {
+     "label": "GCC estimate · masterplan and landscape",
+     "value": "EGP 74,500,000",
+     "src": "GCC estimate OCE Rev.00, package 'Masterplan and landscape'"
+    },
+    {
+     "label": "Entrance road",
+     "value": "Re-asphalted up to the lobby and on to Area 208",
+     "src": "Agreed at the site visit (workspace site walk, Arrival)"
+    },
+    {
+     "label": "Existing structures",
+     "value": "Structural assessment report done 3 Nov; QC testing offer approved 12 Nov; site coring and lab tests (14 working days) not started",
+     "src": "Discipline status, Structure (Rigid)"
+    },
+    {
+     "label": "Structural safety certificate",
+     "value": "Requested from AICHT, not received",
+     "src": "Client action ca-mom-006-01 (MOM-06)"
+    }
+   ],
+   "status": {
+    "stage": "Concept design",
+    "text": "Concept masterplan in progress. The structural testing addendum waits for AICHT's signature and down payment; the revised testing offer (about half the cores, Rev 01, 26 Nov) is under GCC review.",
+    "src": "Project zone L; discipline status Structure; client action ca-addendum-01",
+    "asOf": "2026-11-29"
+   },
+   "links": {
+    "zones": [
+     "L",
+     "U"
+    ],
+    "estimatePackages": [
+     "gt-05-masterplan-and-landscape",
+     "gt-06-resort-utilities-and-infrastructure"
+    ],
+    "risks": [
+     "R-05",
+     "R-12"
+    ],
+    "clientActions": [
+     "ca-mom-001-07",
+     "ca-mom-006-01",
+     "ca-addendum-01"
+    ],
+    "actions": [
+     "GCC-14",
+     "GCC-16",
+     "AICHT-05",
+     "AICHT-09"
+    ],
+    "disciplines": [
+     "S"
+    ]
+   },
+   "drawings": [
+    "plan-masterplan",
+    "sat-layout"
+   ],
+   "dataRequired": [
+    "Topographic survey and site levels (not in the repository)",
+    "Results of the structural coring and lab tests (testing not started)",
+    "Contractor logistics plan and hoarding lines while the hotel stays open",
+    "Site works drawings beyond the concept master plan Rev 01"
+   ],
+   "sheets": [
+    {
+     "id": "zones",
+     "label": "Zones of the project",
+     "title": "Zones of the project",
+     "kicker": "Site",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "The project sits in three zones. Zone B is inland of the main building; Zone A is on the beach; the staff complex (Zone C) is on its own plot with independent utilities."
+      },
+      {
+       "type": "table",
+       "head": [
+        "Zone",
+        "What",
+        "Package",
+        "Status"
+       ],
+       "rows": [
+        [
+         "A",
+         "Spa plot at the south-east corner, on the beach: foundations about 20 years old to be assessed",
+         "Project C · design and build (optional)",
+         {
+          "status": "Brief: agree with AICHT"
+         }
+        ],
+        [
+         "B",
+         "208 guest rooms (partly built), pool, piazza, restaurant and kitchen, landscape",
+         "Project A · resort",
+         {
+          "status": "Concept design"
+         }
+        ],
+        [
+         "C",
+         "Staff accommodation: five buildings, two to complete now",
+         "Project B · staff accommodation",
+         {
+          "status": "Concept design"
+         }
+        ]
+       ],
+       "src": "GCC site visit report, 25 Aug 2026; project zones (workspace Project now)"
+      }
+     ]
+    },
+    {
+     "id": "structures",
+     "label": "Existing structures and tests",
+     "title": "Existing structures and tests",
+     "kicker": "Site",
+     "blocks": [
+      {
+       "type": "table",
+       "head": [
+        "Step",
+        "Date",
+        "Status"
+       ],
+       "rows": [
+        [
+         "Structural assessment report (Rigid)",
+         "3 Nov 2026",
+         {
+          "status": "Done"
+         }
+        ],
+        [
+         "QC testing offer approved",
+         "12 Nov 2026",
+         {
+          "status": "Done"
+         }
+        ],
+        [
+         "Revised offer with about half the cores (Rev 01)",
+         "received 26 Nov 2026",
+         {
+          "status": "Under GCC review"
+         }
+        ],
+        [
+         "Addendum #01: AICHT to sign and release the 50% down payment",
+         "due 3 Dec 2026",
+         {
+          "status": "Open"
+         }
+        ],
+        [
+         "Site coring and lab tests (14 working days)",
+         "",
+         {
+          "status": "Not started"
+         }
+        ],
+        [
+         "Test results into the design",
+         "",
+         {
+          "status": "Not started"
+         }
+        ]
+       ],
+       "src": "Discipline status, Structure; client action ca-addendum-01; actions GCC-14, AICHT-09"
+      },
+      {
+       "type": "records",
+       "title": "Records",
+       "refs": [
+        "risks:R-05",
+        "clientActions:ca-mom-006-01",
+        "clientActions:ca-addendum-01",
+        "actions:GCC-16",
+        "actions:AICHT-05"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "works",
+     "label": "Site works scope",
+     "title": "Site works scope",
+     "kicker": "Site",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Resort masterplan, hardscape, softscape and external works (project zone L)",
+        "Power, water, drainage and other networks for the resort (project zone U; see Technical)",
+        "Main entrance road re-asphalted up to the lobby and on to Area 208 (agreed at the site visit)",
+        "New landscape, walkways, lighting and services across the whole of Area B, following the Studio Five master plan",
+        "Construction while the hotel stays open: the staff accommodation is finished first so that the 208 site can be vacated and handed to the contractors"
+       ]
+      },
+      {
+       "type": "source",
+       "text": "Workspace: Project now, site walk (Arrival, Area B), project zones L and U"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spa",
+   "name": "Spa",
+   "short": "Spa",
+   "kicker": "Zone A · on the beach · optional package",
+   "group": "site",
+   "order": 90,
+   "summary": "An optional new spa on the beach plot at the south-east corner, with beach works, a sunbathing area and its own bar, if AICHT instructs it. Today the plot holds foundations and starter bars from a previous design.",
+   "entry": "spa-plot",
+   "audio": "sea",
+   "cover": "site-now-found",
+   "map": {
+    "level": "site",
+    "pin": {
+     "x": 86.5,
+     "y": 13
+    },
+    "zoom": 2.2
+   },
+   "facts": [
+    {
+     "label": "Package",
+     "value": "Project C · design and build · optional, needs AICHT instruction",
+     "src": "Project zone SP"
+    },
+    {
+     "label": "Plot",
+     "value": "Beach plot at the south-east corner (Area A)",
+     "src": "GCC site visit report, 25 Aug 2026"
+    },
+    {
+     "label": "Existing foundations",
+     "value": "About 20 years old; to be assessed; demolish and rebuild where needed",
+     "src": "GCC site visit report, 25 Aug 2026"
+    },
+    {
+     "label": "Soil boring",
+     "value": "Starts only after AICHT decides on the spa",
+     "src": "Client action ca-mom-003-04 (MOM-03)"
+    },
+    {
+     "label": "GCC estimate",
+     "value": "Not in the estimate (optional item)",
+     "src": "Project zone SP (no budget line)"
+    }
+   ],
+   "status": {
+    "stage": "Brief",
+    "text": "Brief and procurement route still to be agreed with AICHT.",
+    "src": "Project zone SP; risk R-15",
+    "asOf": "2026-11-29"
+   },
+   "links": {
+    "zones": [
+     "SP"
+    ],
+    "risks": [
+     "R-15"
+    ],
+    "clientActions": [
+     "ca-site-visit-01",
+     "ca-mom-003-04"
+    ]
+   },
+   "drawings": [
+    "sat-layout"
+   ],
+   "dataRequired": [
+    "AICHT instruction on the spa",
+    "Spa brief and area schedule",
+    "Soil borings (after the instruction)",
+    "Any design: none exists yet"
+   ],
+   "sheets": [
+    {
+     "id": "spa-brief",
+     "label": "Spa · where it stands",
+     "title": "Spa · where it stands",
+     "kicker": "Zone A",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "The spa is an optional item. Nothing is designed: the brief and the procurement route must first be agreed with AICHT, and soil borings wait for that decision."
+      },
+      {
+       "type": "table",
+       "head": [
+        "Step",
+        "Status"
+       ],
+       "rows": [
+        [
+         "Brief",
+         {
+          "status": "Active · agree with AICHT"
+         }
+        ],
+        [
+         "Procurement route",
+         {
+          "status": "Not started"
+         }
+        ],
+        [
+         "Design and build",
+         {
+          "status": "Not started"
+         }
+        ]
+       ],
+       "src": "Project zone SP"
+      },
+      {
+       "type": "records",
+       "title": "Records",
+       "refs": [
+        "risks:R-15",
+        "clientActions:ca-site-visit-01",
+        "clientActions:ca-mom-003-04"
+       ]
       }
      ]
     }

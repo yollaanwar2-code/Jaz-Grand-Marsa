@@ -11,13 +11,13 @@ export default {
   title: r => { const m = data.sceneMeta(r?.params?.id); return m?.title || data.area(r?.params?.area)?.name || 'Explore'; },
 
   async mount(root, route, app) {
-    let pendingFrom = null, lastArea = null, selfView = false;
+    let pendingFrom = null, lastArea = null, selfView = false, requested = null;
     const stage = createStage(root, app, {
       tools: [
         { label: 'Project control', icon: 'graph', onClick: ({ scene }) => app.openEntity('area:' + scene.area) },
       ],
       onNavigate(sceneId, viewId, hotspot) { pendingFrom = hotspot; router.go('scene/' + sceneId, viewId ? { v: viewId } : null); },
-      onView(sceneId, viewId) { selfView = true; router.go('scene/' + sceneId, { v: viewId }, { replace: true }); },
+      onView(sceneId, viewId) { selfView = true; requested = sceneId + '|' + viewId; router.go('scene/' + sceneId, { v: viewId }, { replace: true }); },
       onOpenMap(scene) { if (scene.map?.level === 'zoneb' || scene.map?.level === 'site') { router.go('map/' + scene.map.level, { at: scene.id }); return true; } return false; },
     });
     stage.on('scene', ({ scene }) => { crumbs(scene); sheets(scene); });
@@ -52,8 +52,13 @@ export default {
       }
       if (!data.sceneMeta(id)) return notHere(`There is no place called “${id}”.`);
       const from = pendingFrom; pendingFrom = null;
-      if (stage.scene?.id === id && (!query.v || stage.view?.id === query.v)) return;
-      await stage.open(id, { view: query.v, state: query.state, time: query.time, stop: query.stop, from, transition: from ? 'walk' : undefined });
+      // skip only a repeat of the request already being shown (a walk may still be in flight: compare
+      // with what was last requested, not with what the stage shows yet)
+      const key = id + '|' + (query.v || '');
+      if (requested === key || (!query.v && requested?.startsWith(id + '|'))) return;
+      requested = key;
+      const ok = await stage.open(id, { view: query.v, state: query.state, time: query.time, stop: query.stop, from, transition: from ? 'walk' : undefined });
+      if (ok === false && requested === key) requested = null;
     }
     function notHere(msg) {
       app.setCrumbs([{ label: 'Not available' }]);

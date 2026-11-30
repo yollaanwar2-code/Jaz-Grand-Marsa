@@ -1,267 +1,1490 @@
 {
-  "id": "staff",
-  "name": "Staff Accommodation",
-  "short": "Staff",
-  "kicker": "Package 2 · about 1.8 km north-west of the resort",
-  "group": "staff",
-  "order": 70,
-  "summary": "The priority package: two partly built staff buildings to complete, and utilities planned for the whole complex of five, separate from the resort. It is finished first so that the 208-key zone can be vacated and handed to the contractors.",
-  "entry": "staff-approach",
-  "audio": "staff",
-  "cover": "site-staff-block-entrance",
-  "map": { "level": "site", "pin": { "x": 6, "y": 4 }, "zoom": 1.5 },
-  "facts": [
-    { "label": "Location", "value": "About 1.8 km north-west of the resort, off the satellite image", "src": "Workspace · Site location (25.60423° N, 34.59715° E)" },
-    { "label": "Buildings", "value": "Five: B1 existing and occupied, B2 and B3 partly built, B4 and B5 on foundations only", "src": "GCC register of replies to the AICHT legal comments, 29 Nov 2026 (comment 8); GCC project file, snapshot 28 Nov 2026" },
-    { "label": "Staff to house", "value": "1,002 employees, including the 208-room operation", "src": "Operator staff housing sheet, 31 Aug 2026 (forwarding check)" },
-    { "label": "Rooms and beds", "value": "294 rooms and 1,030 beds in three buildings (Staff Complex REV 01, before the 29 Nov changes)", "src": "Studio Five, JGM - Staff Complex - REV 01, 15 Nov 2026" },
-    { "label": "GCC estimate", "value": "EGP 211,680,000 base cost: buildings B2 + B3 EGP 159,680,000, complex utilities EGP 52,000,000", "src": "GCC OCE Rev.00, 22 Nov 2026" },
-    { "label": "Studio Five estimate", "value": "EGP 130,000,000, preliminary, MEP only", "src": "Studio Five preliminary cost estimate, 27 Nov 2026" },
-    { "label": "Construction", "value": "1 Apr to 30 Nov 2027 in the GCC master schedule; 17 Mar to 15 Sep 2027 in Studio Five Rev 02", "src": "GCC A3240 PK#03; Studio Five MS-1080" },
-    { "label": "Design stage", "value": "Concept design", "src": "Project zones S and SU" }
-  ],
-  "status": {
-    "stage": "Concept design",
-    "text": "On 29 Nov GCC confirmed in writing the changes agreed with the Operator: Building 3 takes the management units, Level 0 becomes 9 units of two bedrooms and a living room, outsource staff move to the Building 2 ground floor, and every room gets a TV and a fridge. Studio Five's revised distribution and its staff and utilities masterplans are awaited.",
-    "src": "GCC email 'JGM - Staff Accommodation Clarifications', 29 Nov 2026; MOM-07 items 7-4-1 and 7-4-2; record checked 30 Nov 2026",
-    "asOf": "2026-11-30"
+ "id": "staff",
+ "name": "Staff Accommodation",
+ "short": "Staff",
+ "kicker": "Package 2 · about 1.8 km north-west of the resort",
+ "group": "staff",
+ "order": 70,
+ "summary": "The priority package: two partly built staff buildings to complete, and utilities planned for the whole complex of five, separate from the resort. It is finished first so that the 208-key zone can be vacated and handed to the contractors.",
+ "entry": "staff-approach",
+ "audio": "staff",
+ "cover": "site-staff-block-entrance",
+ "map": {
+  "level": "site",
+  "pin": {
+   "x": 3.5,
+   "y": 4
   },
-  "links": {
-    "zones": ["S", "SU"],
-    "estimatePackages": ["gt-07-staff-buildings-b2-b3", "gt-08-staff-complex-utilities"],
-    "costLines": ["ck-staff-electrical-light-current-hvac-plumbing-in-buildings", "ck-staff-generator-transformer-rmu-ats", "ck-staff-firefighting-incl-pumps-and-tanks", "ck-staff-stp-and-ro"],
-    "boqTracker": ["bq-p2-01", "bq-p2-02", "bq-p2-03"],
-    "programmePhases": ["gph-gcc-construction-staff-accommodation", "gph-sf-construction-staff-accommodation"],
-    "programmeMilestones": ["tk-staff-accommodation-complete"],
-    "p6Gcc": ["GCC.PK03", "A3340", "A3370", "A3360", "A3350", "A3300", "A3310", "A3320", "A3240"],
-    "p6Sf": ["SF-JGM-DES.P2", "SF-JGM-DES.CN.P2", "CD-1020", "CD-1080", "CD-1090", "CN-2000", "CN-2010", "CN-2030", "MS-1080", "DL-1000"],
-    "actions": ["SF-34", "SF-35", "SF-36", "SF-06", "SF-08", "SF-13", "SF-25", "GCC-01", "GCC-36"],
-    "closedActions": ["DONE-14", "DONE-19", "DONE-26"],
-    "clientActions": ["ca-mom-004-01", "ca-mom-002-01", "ca-email-01"],
-    "forwardingCheck": ["fw-2026-08-31-01", "fw-2026-11-11-02", "fw-2026-11-11-03", "fw-2026-11-25-01"],
-    "documents": ["doc-2026-08-31-01", "doc-2026-11-11-01", "doc-2026-11-23-01", "doc-2026-11-25-05", "doc-2026-11-26-02", "doc-2026-11-27-04", "doc-2026-08-23-01", "doc-2026-08-18-01", "doc-2026-08-06-02", "doc-2026-08-06-03", "doc-2026-08-06-04", "doc-2023-08-02-01"],
-    "submittals": ["sub-2026-11-03-01", "sub-2026-11-10-01", "sub-2026-11-27-02", "sub-2026-11-27-04"],
-    "transmittals": ["tx-2026-11-11-01", "tx-2026-11-23-02", "tx-2026-11-27-02"],
-    "meetings": ["MOM-07"],
-    "risks": ["R-05", "R-03", "R-04"],
-    "sfDocuments": ["st"],
-    "timelineMilestones": ["ms-2026-11-29-01"],
-    "disciplines": ["A", "M"]
+  "zoom": 1.5
+ },
+ "facts": [
+  {
+   "label": "Location",
+   "value": "About 1.8 km north-west of the resort, off the satellite image",
+   "src": "Workspace · Site location (25.60423° N, 34.59715° E)"
   },
-  "drawings": [],
-  "dataRequired": [
-    "Studio Five's revised unit distribution, plans and schedule after GCC's clarifications of 29 Nov 2026.",
-    "Studio Five's staff complex masterplan concept and zoning (MOM-07 item 7-4-1) and utilities masterplan (7-4-2), both due 30 Nov 2026.",
-    "Plans, sections or renders of the staff buildings: none is in the record yet (Missing views, item 13).",
-    "Formal issue of the Studio Five file 'Staff Accommodation Prototypes' dated 29.11.2026: found only as an upload without a transmittal, so its content is not shown here.",
-    "Which building on site carries which number: no photograph or drawing in the record marks B1 to B5.",
-    "RO and STP capacities and the space they need (7-3.2-2); transformer comparison (6-4-1); RO plant and water tank sizing (6-4-2).",
-    "GCC review of Studio Five's staff HVAC feasibility study and BODR Rev 01, received 29 Nov 2026.",
-    "Structural test results for the partly built frames (risk R-05).",
-    "AICHT inventory of the finishing materials in the JAZ stores for the staff housing (MOM-02 client action).",
-    "A decision on metal furniture for the lower-tier staff units (7-4-3)."
+  {
+   "label": "Buildings",
+   "value": "Five: B1 existing and occupied, B2 and B3 partly built, B4 and B5 on foundations only",
+   "src": "GCC register of replies to the AICHT legal comments, 29 Nov 2026 (comment 8); GCC project file, snapshot 28 Nov 2026"
+  },
+  {
+   "label": "Staff to house",
+   "value": "1,002 employees, including the 208-room operation",
+   "src": "Operator staff housing sheet, 31 Aug 2026 (forwarding check)"
+  },
+  {
+   "label": "Rooms and beds",
+   "value": "294 rooms and 1,030 beds in three buildings (Staff Complex REV 01, before the 29 Nov changes)",
+   "src": "Studio Five, JGM - Staff Complex - REV 01, 15 Nov 2026"
+  },
+  {
+   "label": "GCC estimate",
+   "value": "EGP 211,680,000 base cost: buildings B2 + B3 EGP 159,680,000, complex utilities EGP 52,000,000",
+   "src": "GCC OCE Rev.00, 22 Nov 2026"
+  },
+  {
+   "label": "Studio Five estimate",
+   "value": "EGP 130,000,000, preliminary, MEP only",
+   "src": "Studio Five preliminary cost estimate, 27 Nov 2026"
+  },
+  {
+   "label": "Construction",
+   "value": "1 Apr to 30 Nov 2027 in the GCC master schedule; 17 Mar to 15 Sep 2027 in Studio Five Rev 02",
+   "src": "GCC A3240 PK#03; Studio Five MS-1080"
+  },
+  {
+   "label": "Design stage",
+   "value": "Concept design",
+   "src": "Project zones S and SU"
+  }
+ ],
+ "status": {
+  "stage": "Concept design",
+  "text": "On 29 Nov GCC confirmed in writing the changes agreed with the Operator: Building 3 takes the management units, Level 0 becomes 9 units of two bedrooms and a living room, outsource staff move to the Building 2 ground floor, and every room gets a TV and a fridge. Studio Five's revised distribution and its staff and utilities masterplans are awaited.",
+  "src": "GCC email 'JGM - Staff Accommodation Clarifications', 29 Nov 2026; MOM-07 items 7-4-1 and 7-4-2; record checked 30 Nov 2026",
+  "asOf": "2026-11-30"
+ },
+ "links": {
+  "zones": [
+   "S",
+   "SU"
   ],
-  "sheets": [
-    {
-      "id": "staff-buildings",
-      "label": "The five buildings",
-      "kicker": "Buildings on record",
-      "title": "The five buildings",
-      "blocks": [
-        { "type": "text", "text": "The complex is five three-storey buildings of about 4,970 m² each. Two partly built buildings are designed and completed now. The existing building stays in operation and is outside the consultant's scope, and the last two stand on foundations only. Infrastructure and services are designed for all five." },
-        { "type": "table", "title": "Building by building", "head": ["Building", "State on record", "Scope", "Use as last recorded"], "rows": [
-          [{ "text": "B1", "b": true }, { "status": "Existing, occupied" }, "Outside the consultant's design and completion scope; services designed for the whole complex", "Staff Complex REV 01: the management building (Levels 0, 1 and 2). GCC, 29 Nov: keeps number 1; the management units move to Building 3"],
-          [{ "text": "B2", "b": true, "ref": "zones:S" }, { "status": "Partly built concrete frame" }, "Design and completion, current phase", "REV 01: Level 3 and Level 4/5 rooms. GCC, 29 Nov: outsource staff on the ground floor"],
-          [{ "text": "B3", "b": true, "ref": "zones:S" }, { "status": "Partly built concrete frame" }, "Design and completion, current phase", "REV 01: Level 3, Level 4/5 and outsource rooms. GCC, 29 Nov: takes the management units and types"],
-          [{ "text": "B4", "b": true }, { "status": "Foundations only" }, "Future building: outside detailed design; infrastructure designed for it", "Not allocated. The GCC project file notes the foundations are deteriorated and the structural engineer recommends rebuilding"],
-          [{ "text": "B5", "b": true }, { "status": "Foundations only" }, "Future building: outside detailed design; infrastructure designed for it", "Not allocated. Same note as B4"]
-        ], "src": "GCC register of replies to the AICHT legal comments on the consultant contract, 29 Nov 2026, comment 8 (tender clarifications 58, 27, 29 and 30); GCC email 'JGM - Staff Accommodation Clarifications', 29 Nov 2026; GCC project file, snapshot 28 Nov 2026; Studio Five Staff Complex REV 01, 15 Nov 2026." },
-        { "type": "note", "text": "Number of future buildings: the workspace (Project now) and Annex B of the consultant contract spoke of three future buildings on existing foundations, and Studio Five's programme lists a condition survey of '3 foundation sets' (CD-1020). GCC's register of 29 Nov states that the future buildings are two, not three." },
-        { "type": "note", "text": "No photograph or drawing in the record marks which building is which. In the photographs of this area, a partly built three-storey building is one of B2 and B3; which one is not identified." },
-        { "type": "facts", "items": [
-          { "label": "MEP basis, BODR Rev 01", "value": "Five buildings, built-up area 'approximately 5000m2' as written; rooms B1 95, B2 83, B3 83, B4 83, B5 95", "src": "Studio Five Staff Accommodation BODR Rev 01, received 29 Nov 2026 (a different basis from the REV 01 room count)" },
-          { "label": "Existing drawings", "value": "Staff housing architecture (buildings 3, 4, 5), structure, electrical and plumbing drawings, shared by AICHT in August 2026", "src": "Document register" },
-          { "label": "GCC estimate, B2 + B3", "value": "EGP 159,680,000, finishes and MEP together", "src": "GCC OCE Rev.00, element 2.1 (P2-43)" }
-        ] },
-        { "type": "records", "title": "Records", "refs": ["zones:S", "estimatePackages:gt-07-staff-buildings-b2-b3", "p6Sf:CD-1020", "documents:doc-2026-08-18-01", "documents:doc-2026-08-06-02", "documents:doc-2026-11-26-02", "risks:R-05"] }
-      ]
-    },
-    {
-      "id": "staff-units",
-      "label": "Unit allocation",
-      "kicker": "Staff Complex REV 01 and the 29 Nov changes",
-      "title": "Unit allocation",
-      "blocks": [
-        { "type": "kpis", "items": [
-          { "label": "Employees to house", "value": "1,002", "note": "Operator staff housing sheet, 31 Aug 2026" },
-          { "label": "Rooms, REV 01", "value": "294", "note": "Three buildings, 98 each" },
-          { "label": "Beds, REV 01", "value": "1,030", "note": "28 more than employees" },
-          { "label": "Level 0 family units", "value": "9", "note": "GCC, 29 Nov 2026 (6 drawn in REV 01)" }
-        ] },
-        { "type": "text", "text": "Studio Five's Staff Complex REV 01 (15 Nov 2026) allocates the rooms by staff level. After the meeting with the Operator on 29 Nov, GCC sent Studio Five the agreed changes in writing, shown in the last column. Studio Five's revised distribution has not been received." },
-        { "type": "table", "title": "By staff level", "head": ["Level", "Room type", "Per room", "Rooms", "Beds", "Employees", "GCC, 29 Nov 2026"], "rows": [
-          [{ "text": "Level 0", "b": true }, "Family unit", "One employee in two large rooms", "18", "9 *", "9", { "status": "Changed", "text": "9 units, each two bedrooms and a living room. If units run short: the remaining 3 may be two bedrooms without a living room, or the designed 6 lose their living rooms and the space is redesigned for all 9." }],
-          [{ "text": "Level 1", "b": true }, "Single room", "1", "26", "26", "26", { "status": "Changed", "text": "The staff rooms in the management building become Level 1." }],
-          [{ "text": "Level 2", "b": true }, "Double room", "2", "42", "84 *", "84", "No change stated"],
-          [{ "text": "Outsource", "b": true }, "Double room", "2", "13", "26", "25", { "status": "Changed", "text": "Re-allocated to the ground floor of Building 2." }],
-          [{ "text": "Level 3", "b": true }, "Triple room", "3", "77", "231", "228", "No change stated"],
-          [{ "text": "Level 4/5", "b": true }, "Large room", "6", "109", "654", "630", { "status": "Changed", "text": "The staff rooms in the other two buildings become Level 4/5." }],
-          [{ "text": "Staff rooms", "b": true }, "Former service areas", "Level to be assigned in REV 01", "9", "—", "—", { "status": "Changed", "text": "Management building: Level 1. The other two buildings: Level 4/5." }],
-          [{ "text": "Total", "b": true }, "—", "—", { "text": "294", "b": true }, { "text": "1,030", "b": true }, { "text": "1,002", "b": true }, "Building 3 takes the management units and types; the existing building keeps number 1. The Operator approved the furniture layout on condition of a TV and a fridge or mini bar in every room."]
-        ], "src": "Studio Five, JGM - Staff Complex - REV 01, 15 Nov 2026 (unit allocation client summary); GCC email 'JGM - Staff Accommodation Clarifications', 29 Nov 2026." },
-        { "type": "note", "text": "* Level 0 and Level 2 beds are worked out from the totals REV 01 states: 1,030 beds in all and 165 beds in Building 1." },
-        { "type": "table", "title": "By building · REV 01 numbering, before the 29 Nov changes", "head": ["Building", "L0", "L1", "L2", "L3", "L4/5", "Outsource", "Staff rooms", "Rooms", "Beds"], "rows": [
-          [{ "text": "Building 1, management", "b": true }, "18", "26", "42", "—", "7", "2", "3", "98", "165"],
-          [{ "text": "Building 2", "b": true }, "—", "—", "—", "44", "51", "—", "3", "98", "438"],
-          [{ "text": "Building 3", "b": true }, "—", "—", "—", "33", "51", "11", "3", "98", "427"],
-          [{ "text": "Total", "b": true }, "18", "26", "42", "77", "109", "13", "9", { "text": "294", "b": true }, { "text": "1,030", "b": true }]
-        ], "src": "Studio Five, JGM - Staff Complex - REV 01, 15 Nov 2026." },
-        { "type": "details", "summary": "Floor by floor · REV 01", "blocks": [
-          { "type": "table", "head": ["Building", "Ground floor", "First floor", "Second floor"], "rows": [
-            [{ "text": "Building 1", "b": true }, "32 rooms: L0 9, L1 6, L2 14, staff rooms 3", "33 rooms: L0 9, L1 9, L2 15", "33 rooms: L1 11, L2 13, L4/5 7, outsource 2"],
-            [{ "text": "Building 2", "b": true }, "32 rooms: L3 14, L4/5 15, staff rooms 3", "33 rooms: L3 15, L4/5 18", "33 rooms: L3 15, L4/5 18"],
-            [{ "text": "Building 3", "b": true }, "32 rooms: L3 14, L4/5 15, staff rooms 3", "33 rooms: L3 15, L4/5 18", "33 rooms: L3 4, L4/5 18, outsource 11"]
-          ], "src": "Studio Five, JGM - Staff Complex - REV 01, 15 Nov 2026." }
-        ] },
-        { "type": "heading", "level": 3, "text": "How the allocation developed" },
-        { "type": "list", "items": [
-          "31 Aug 2026 · Operator staff housing sheet: 1,002 staff, including the 208-room operation. The forwarding check finds no forward of it to Studio Five.",
-          "3 Nov 2026 · Studio Five staff accommodation schedule Rev 00: 261 units in three buildings.",
-          "10 and 11 Nov 2026 · Keys study Rev 00, with Operator comments sent to Studio Five on 11 Nov. Operator follow-up: keep the current staff building design except two ground-floor rooms with a connecting door (not forwarded).",
-          "15 Nov 2026 · Staff Complex REV 01: 294 rooms and 1,030 beds for 1,002 employees; sent to the Operator on 23 Nov.",
-          "25 Nov 2026 · Operator comments: swap Buildings 1 and 3, outsource staff on the Building 2 ground floor, the former service areas re-used by level, and Level 0 to correct (9 units listed, 6 drawn). Sent to Studio Five on 26 and 27 Nov.",
-          "29 Nov 2026 · Meeting with the Operator and Studio Five, with no minutes issued. GCC's clarifications email of the same day is the written record of the agreed changes."
-        ] },
-        { "type": "note", "text": "A Studio Five file 'Staff Accommodation Prototypes', dated 29.11.2026, was found only as an upload without a transmittal. Its content is not shown here until it is formally issued." },
-        { "type": "records", "title": "Records", "refs": ["forwardingCheck:fw-2026-08-31-01", "submittals:sub-2026-11-03-01", "submittals:sub-2026-11-10-01", "closedActions:DONE-14", "documents:doc-2026-11-25-05", "closedActions:DONE-19", "closedActions:DONE-26", "forwardingCheck:fw-2026-11-11-03", "sfDocuments:st"] }
-      ]
-    },
-    {
-      "id": "staff-services",
-      "label": "Services and utilities",
-      "kicker": "Independent utilities",
-      "title": "Services and utilities",
-      "blocks": [
-        { "type": "text", "text": "The complex runs on its own utilities, independent of the resort: its own generators, water, RO and sewage treatment, with treated water tankered away for reuse or sale. Infrastructure and services are designed for all five buildings." },
-        { "type": "table", "title": "Building services on record", "head": ["Service", "What the record holds", "State", "Source"], "rows": [
-          [{ "text": "Electrical demand", "b": true }, "Buildings 2,153 kVA connected and 1,722 kVA demand at a diversity factor of 0.80; RO and STP plants and booster pumps 300 kVA; total demand of the staff accommodation 2,022 kVA", { "status": "Proposed, not yet reviewed" }, "Studio Five BODR Rev 01, received 29 Nov 2026"],
-          [{ "text": "Supply and standby", "b": true }, "Transformers: 1 × 2,000 kVA existing, 1 × 300 kVA existing, 1 × 400 kVA new. A 400 kVA standby diesel generator. 22 kV ring main units; dry-type distribution transformers", { "status": "Proposed, not yet reviewed" }, "Studio Five BODR Rev 01"],
-          [{ "text": "Electrical load study", "b": true, "ref": "actions:SF-13" }, "Staff complex, Phase 1 and Phase 2 (MOM-06 item 6-4-4)", { "status": "To Do" }, "Action SF-13"],
-          [{ "text": "Water demand", "b": true }, "1,470 persons (870 + 600) at 250 litres per person per day: 367.5 m³ a day; two days' storage 735 m³; fire water 170 m³ (750 GPM for 60 minutes); total 905 m³", { "status": "Proposed, not yet reviewed" }, "Studio Five BODR Rev 01"],
-          [{ "text": "Plant areas", "b": true }, "Domestic and fire water tanks with pump room 400 m²; RO plant 20 × 20 m, 400 m²; treated water tank and pump room 265 m²; STP 25 × 15 m, 375 m²", { "status": "Proposed, not yet reviewed" }, "Studio Five BODR Rev 01"],
-          [{ "text": "RO and STP capacities", "b": true, "ref": "meetings:MOM-07" }, "Capacities and the space they need (MOM-07 item 7-3.2-2)", { "status": "Open" }, "MOM-07, 23 Nov 2026"],
-          [{ "text": "Utilities masterplan", "b": true, "ref": "actions:SF-35" }, "Staff complex utilities masterplan (MOM-07 item 7-4-2)", { "status": "To Do" }, "Action SF-35"],
-          [{ "text": "Transformers, RO sizing", "b": true, "ref": "disciplines:M" }, "Dry-type or oil-immersed transformer comparison (6-4-1); RO plant element and domestic water tank sizing (6-4-2)", { "status": "TBC" }, "Discipline status, MEP"],
-          [{ "text": "Hot water", "b": true }, "Thermosiphon solar water heaters on the roof of each building, each tank with an electric backup heater", { "status": "Proposed, not yet reviewed" }, "Studio Five BODR Rev 01"],
-          [{ "text": "Air conditioning", "b": true }, "BODR Rev 01: DX split units (cooling and heating) for Buildings 1 to 5. The VRF and DX comparison below recommends neither. Air-conditioning units taken out of the guest rooms are to move to the staff buildings", { "status": "Under study" }, "Studio Five, 29 Nov 2026; GCC project file, snapshot 28 Nov 2026"],
-          [{ "text": "Firefighting", "b": true }, "The existing building (B1) has no firefighting system according to the MEP survey; its retrofit sits outside the base scope", { "status": "No system in B1" }, "GCC project file, snapshot 28 Nov 2026"],
-          [{ "text": "TV and fridge in every room", "b": true }, "Power and data points coordinated with the furniture layout", { "status": "Agreed 29 Nov" }, "GCC email 29 Nov 2026; Project overview, Building services"]
-        ] },
-        { "type": "note", "text": "Two bases, not to be mixed: the architecture counts come from Staff Complex REV 01 (three buildings, 294 rooms); the MEP sizing above comes from BODR Rev 01, which is stated for five buildings." },
-        { "type": "table", "title": "HVAC feasibility, staff buildings · Studio Five, 29 Nov 2026", "head": ["Item", "VRF", "DX split"], "rows": [
-          [{ "text": "Cooling load", "b": true }, "850 TR", "850 TR"],
-          [{ "text": "Electric consumption", "b": true }, "860 kW", "1,350 kW"],
-          [{ "text": "Electricity cost per year", "b": true }, "EGP 6,811,200", "EGP 10,692,000"],
-          [{ "text": "Maintenance per year", "b": true }, "EGP 850,000", "EGP 400,000"],
-          [{ "text": "Operation and maintenance per year", "b": true }, "EGP 7,661,200", "EGP 11,092,000"],
-          [{ "text": "Initial cost", "b": true }, "EGP 153,500,000", "EGP 76,500,000"],
-          [{ "text": "Life time", "b": true }, "20 years", "15 years"],
-          [{ "text": "Running cost over 5 years", "b": true }, "EGP 38,306,000", "EGP 55,460,000"],
-          [{ "text": "Initial and running, 5 years", "b": true }, "EGP 191,806,000", "EGP 131,960,000"],
-          [{ "text": "Initial and running per year of life", "b": true }, "EGP 15,336,200", "EGP 16,192,000"],
-          [{ "text": "Outdoor plant", "b": true }, "Single outdoor unit on the building roof", "Condensing units on the building roof; about 51 outdoor units on the upper roof"]
-        ], "src": "Studio Five, HVAC Systems Feasibility Study for the Staff Buildings, basis 'JAZ Staff Accommodation (5 Buildings)': electricity at 2.75 LE per kWh, 12 hours a day, 240 days a year; amounts in LE (Egyptian pounds). Prices 'are estimated and subjected to change due to market instability'. Received 29 Nov 2026, not yet reviewed by GCC." },
-        { "type": "note", "text": "Studio Five's preliminary estimate of 27 Nov prices a 1,000 kVA generator; its BODR Rev 01 of 29 Nov calls for a 400 kVA standby diesel generator." },
-        { "type": "records", "title": "Records", "refs": ["zones:SU", "estimatePackages:gt-08-staff-complex-utilities", "actions:SF-13", "actions:SF-35", "disciplines:M", "costLines:ck-staff-generator-transformer-rmu-ats", "costLines:ck-staff-firefighting-incl-pumps-and-tanks", "costLines:ck-staff-stp-and-ro"] },
-        { "type": "source", "text": "Sources: Studio Five, Jaz Grand Staff Accommodation BODR Rev 01 and HVAC Systems Feasibility Study for the Staff Buildings, emailed 29 Nov 2026 (the BODR was read in part); MOM-07; discipline status (workspace); GCC project file, snapshot 28 Nov 2026; Project now (workspace)." }
-      ]
-    },
-    {
-      "id": "staff-cost",
-      "label": "Cost",
-      "kicker": "Package 2 · GCC estimate and Studio Five figures",
-      "title": "Cost",
-      "blocks": [
-        { "type": "kpis", "items": [
-          { "label": "GCC base cost, Package 2", "value": "EGP 211.68M", "note": "17.6% of the total budget, OCE Rev.00" },
-          { "label": "Buildings B2 + B3", "value": "EGP 159.68M", "note": "18.6% of the base cost" },
-          { "label": "Complex utilities", "value": "EGP 52M", "note": "6.1% of the base cost" },
-          { "label": "Studio Five MEP", "value": "EGP 130M", "note": "Preliminary, 27 Nov 2026" }
-        ] },
-        { "type": "table", "title": "GCC estimate by element · OCE Rev.00, base cost excluding VAT", "head": ["Element", "Amount", "Share of base cost", "Level of detail"], "rows": [
-          [{ "text": "2.1 Staff buildings B2 + B3", "b": true, "ref": "estimatePackages:gt-07-staff-buildings-b2-b3" }, "EGP 159,680,000", "18.6%", "Elemental, rate per m²; finishes and MEP together (P2-43)"],
-          [{ "text": "2.2 Staff complex utilities", "b": true, "ref": "estimatePackages:gt-08-staff-complex-utilities" }, "EGP 52,000,000", "6.1%", "Elemental; STP and RO, generator and transformer, firefighting (P2-44)"],
-          [{ "text": "Package 2", "b": true }, { "text": "EGP 211,680,000", "b": true }, "—", "Contingency (25%) and escalation (15%) are added for the whole project"]
-        ], "src": "GCC Order of Cost Estimate GCC-JGM-COST-OCE-001 Rev.00, issued to AICHT 22 Nov 2026." },
-        { "type": "table", "title": "MEP lines · GCC budget against Studio Five's preliminary estimate", "head": ["Line", "GCC budget", "Studio Five", "Variance", "Status"], "rows": [
-          [{ "text": "Electrical, light current, HVAC, plumbing in buildings", "b": true, "ref": "costLines:ck-staff-electrical-light-current-hvac-plumbing-in-buildings" }, "Inside P2-43, not split", "EGP 98M", "n/a", { "status": "Not comparable" }],
-          [{ "text": "Generator, transformer, RMU, ATS", "b": true, "ref": "costLines:ck-staff-generator-transformer-rmu-ats" }, "EGP 15M", "EGP 10M", "−5M · -33%", { "status": "Reconcile" }],
-          [{ "text": "Firefighting incl. pumps and tanks", "b": true, "ref": "costLines:ck-staff-firefighting-incl-pumps-and-tanks" }, "EGP 25M", "EGP 16.5M", "−8.5M · -34%", { "status": "Reconcile" }],
-          [{ "text": "STP and RO", "b": true, "ref": "costLines:ck-staff-stp-and-ro" }, "EGP 12M", "EGP 5.5M", "−6.5M · -54%", { "status": "Reconcile" }],
-          [{ "text": "Subtotal, items priced by both", "b": true }, "EGP 52M", "EGP 32M", "−20M · -38%", { "status": "Reconcile" }]
-        ], "src": "Cost comparison (workspace): GCC OCE Rev.00 against Studio Five's Preliminary Cost Estimate for Staff Accommodation, 27 Nov 2026. Studio Five's own total for the accommodation buildings is EGP 130M." },
-        { "type": "note", "text": "GCC prices the finishes and MEP of B2 + B3 together under P2-43, so Studio Five's EGP 98M for building MEP cannot be checked until one side splits it (PMC recommended action)." },
-        { "type": "table", "title": "Cash flow forecast, Package 2 · EGP million, including contingency and escalation", "head": ["Apr 27", "May 27", "Jun 27", "Jul 27", "Aug 27", "Sep 27", "Oct 27", "Nov 27", "Total"], "rows": [
-          ["12.34", "33.97", "46.61", "55.26", "55.26", "46.61", "33.97", "12.34", { "text": "296.36", "b": true }]
-        ], "src": "GCC construction cash flow forecast: an indicative planning forecast for funding, not a contractor payment schedule. No Package 2 spend is forecast from Dec 26 to Mar 27." },
-        { "type": "table", "title": "BOQ status, Package 2", "head": ["Item", "Studio Five", "What was submitted", "Due", "GCC"], "rows": [
-          [{ "text": "MEP", "b": true, "ref": "boqTracker:bq-p2-01" }, { "status": "Partial" }, "Preliminary estimate only (not a BOQ): 130M", "IFT: 10 Jan 2027 (SF) / 8 Feb 2027 (GCC)", "Priced · line items by system"],
-          [{ "text": "Buildings B2 + B3 (civil, arch, finishes)", "b": true, "ref": "boqTracker:bq-p2-02" }, { "status": "Not submitted" }, "–", "IFT: 10 Jan 2027 (SF) / 8 Feb 2027 (GCC)", "Priced · elemental (rate per m²)"],
-          [{ "text": "Staff complex utilities", "b": true, "ref": "boqTracker:bq-p2-03" }, { "status": "Not submitted" }, "–", "IFT: 10 Jan 2027 (SF) / 8 Feb 2027 (GCC)", "Priced · elemental"]
-        ], "src": "BOQ tracker (workspace)." },
-        { "type": "note", "text": "On 29 Nov GCC asked Studio Five to expedite the combined cost estimate for all disciplines, following MOM-07 items 7-2-2 and 7-2-3. GCC's OCE Rev.00 is unchanged." },
-        { "type": "records", "title": "Records", "refs": ["zones:S", "zones:SU", "submittals:sub-2026-11-27-04", "submittals:sub-2026-11-27-02", "actions:SF-25", "risks:R-03"] }
-      ]
-    },
-    {
-      "id": "staff-programme",
-      "label": "Programme and priority",
-      "kicker": "Why it goes first, and when",
-      "title": "Programme and priority",
-      "blocks": [
-        { "type": "text", "text": "The staff accommodation goes first. It was agreed at the site visit that it is finished first so that the 208-key site can be vacated and handed to the contractors; the client action to clear the guest rooms now used by resort managers depends on it." },
-        { "type": "facts", "items": [
-          { "label": "Why it is the priority", "value": "Staff accommodation is finished first so the 208 site can be vacated and handed to the contractors", "src": "GCC site visit report, 25 Aug 2026, as quoted in Project now (workspace)" },
-          { "label": "Execution periods", "value": "Mock-up room 2 months, staff accommodation complex 6 months, resort 8 months: separate packages run in parallel under the fast-track strategy, not one after another; total supervision eight months", "src": "GCC register of replies to the AICHT legal comments, 29 Nov 2026 (comment 5)" },
-          { "label": "Programme review", "value": "Studio Five's design-stage durations and logic accepted in principle; resubmission requested (XER file, commencement 18 Oct 2026, 3 weeks per design stage, about 1.5 months for tendering and IFC, a 6-day week for construction). GCC master schedule dates unchanged", "src": "GCC email 'JGM - Baseline & Cost Estimate Status & Reply - By GCC', 29 Nov 2026" }
-        ] },
-        { "type": "table", "title": "Dates in both schedules", "head": ["Step", "GCC master schedule", "Studio Five Rev 02"], "rows": [
-          [{ "text": "Concept design", "b": true, "ref": "p6Gcc:A3340" }, "19 Oct – 30 Nov 2026 · A3340", "18 Oct – 22 Nov 2026 · Stage I"],
-          [{ "text": "Schematic design", "b": true, "ref": "p6Gcc:A3370" }, "1 Dec 2026 – 4 Jan 2027 · A3370", "16 Nov – 23 Dec 2026 · Stage II"],
-          [{ "text": "Detailed design and IFT", "b": true, "ref": "p6Gcc:A3360" }, "5 Jan – 8 Feb 2027 · A3360", "14 Dec 2026 – 20 Jan 2027 · Stage III"],
-          [{ "text": "Design review for completeness", "b": true, "ref": "p6Gcc:A3350" }, "9 – 11 Feb 2027 · A3350", "—"],
-          [{ "text": "Tender and award", "b": true, "ref": "p6Gcc:A3260" }, "31 Jan – 31 Mar 2027 · A3250 to A3330", "17 Jan – 22 Mar 2027 · Stage IV, tender, award and IFC"],
-          [{ "text": "Site handover and mobilisation", "b": true, "ref": "p6Gcc:A3300" }, "1 – 8 Apr 2027 · A3300", "17 Mar – 1 Apr 2027 · CN-2000"],
-          [{ "text": "Construction works", "b": true, "ref": "p6Gcc:A3310" }, "11 Apr – 18 Nov 2027 · A3310, 160 working days", "3 Apr – 23 Aug 2027 · CN-2010, completion works on the 2 existing staff buildings"],
-          [{ "text": "Testing and commissioning", "b": true, "ref": "p6Gcc:A3320" }, "21 – 30 Nov 2027 · A3320", "24 Aug – 15 Sep 2027 · CN-2030"],
-          [{ "text": "Completion", "b": true, "ref": "programmeMilestones:tk-staff-accommodation-complete" }, "30 Nov 2027 · A3240, PK#03 finish", "15 Sep 2027 · MS-1080, preliminary acceptance"],
-          [{ "text": "Defects liability", "b": true, "ref": "p6Sf:DL-1000" }, "—", "16 Sep 2027 – 14 Sep 2028 · DL-1000; final acceptance DL-1030"]
-        ], "src": "GCC Project Master Schedule (Detailed), issued to AICHT 22 Nov 2026; Studio Five Baseline Programme Rev 02 (SF-JGM-PLN-001), received 27 Nov 2026. Milestone note in the record: 'SF: 6 months works. GCC: 166 days works + 8 days handover'." },
-        { "type": "records", "title": "Phases and milestones · state worked out from today's date", "refs": ["programmePhases:gph-gcc-construction-staff-accommodation", "programmePhases:gph-sf-construction-staff-accommodation", "programmeMilestones:tk-staff-accommodation-complete", "p6Gcc:GCC.PK03", "p6Sf:SF-JGM-DES.P2", "p6Sf:SF-JGM-DES.CN.P2", "clientActions:ca-mom-004-01", "timelineMilestones:ms-2026-11-29-01"] }
-      ]
-    },
-    {
-      "id": "staff-open",
-      "label": "Open points",
-      "kicker": "Actions, client items and risks",
-      "title": "Open points",
-      "blocks": [
-        { "type": "text", "text": "What is still open on the staff complex. Each row opens the record; lateness is worked out from today's date, and the status is the register's own." },
-        { "type": "records", "title": "Studio Five", "refs": ["actions:SF-34", "actions:SF-35", "actions:SF-36", "actions:SF-06", "actions:SF-08", "actions:SF-13", "actions:SF-25"] },
-        { "type": "records", "title": "GCC", "refs": ["actions:GCC-01", "actions:GCC-36"] },
-        { "type": "records", "title": "Client side", "refs": ["clientActions:ca-mom-004-01", "clientActions:ca-mom-002-01", "forwardingCheck:fw-2026-08-31-01", "forwardingCheck:fw-2026-11-11-03"] },
-        { "type": "records", "title": "Risks", "refs": ["risks:R-05", "risks:R-03", "risks:R-04"] },
-        { "type": "table", "title": "Awaited after 29 Nov · not yet in a register", "head": ["Item", "From", "Due on record", "At the 30 Nov check"], "rows": [
-          ["Revised unit distribution, plans and schedule after GCC's clarifications", "Studio Five", "Not set", { "status": "Not found" }],
-          ["Staff complex masterplan concept and zoning (7-4-1)", "Studio Five", "30 Nov 2026", { "status": "Not found" }],
-          ["Staff complex utilities masterplan (7-4-2)", "Studio Five", "30 Nov 2026", { "status": "Not found" }],
-          ["RO and STP capacities (7-3.2-2)", "Studio Five", "26 Nov 2026", { "status": "Not found" }],
-          ["Transformer comparison (6-4-1); RO plant and tank sizing (6-4-2)", "Studio Five", "TBC", { "status": "Not found" }],
-          ["Review of the staff HVAC study and BODR Rev 01", "GCC", "Not set", { "status": "Not yet reviewed", "text": "Received 29 Nov" }],
-          ["Formal issue of the 'Staff Accommodation Prototypes' file, 29.11.2026", "Studio Five", "Not set", { "status": "Transmittal not found" }]
-        ], "src": "Check of the GCC project mailbox and SharePoint, 30 Nov 2026: the latest project mail is of 29 Nov 2026; nothing from the working day of 30 Nov is in the record yet." },
-        { "type": "note", "text": "Life-safety item to keep visible: the existing building (B1) has no firefighting system according to the MEP survey, and its retrofit is outside the base scope (GCC project file, snapshot 28 Nov 2026)." }
-      ]
-    }
+  "estimatePackages": [
+   "gt-07-staff-buildings-b2-b3",
+   "gt-08-staff-complex-utilities"
+  ],
+  "costLines": [
+   "ck-staff-electrical-light-current-hvac-plumbing-in-buildings",
+   "ck-staff-generator-transformer-rmu-ats",
+   "ck-staff-firefighting-incl-pumps-and-tanks",
+   "ck-staff-stp-and-ro"
+  ],
+  "boqTracker": [
+   "bq-p2-01",
+   "bq-p2-02",
+   "bq-p2-03"
+  ],
+  "programmePhases": [
+   "gph-gcc-construction-staff-accommodation",
+   "gph-sf-construction-staff-accommodation"
+  ],
+  "programmeMilestones": [
+   "tk-staff-accommodation-complete"
+  ],
+  "p6Gcc": [
+   "GCC.PK03",
+   "A3340",
+   "A3370",
+   "A3360",
+   "A3350",
+   "A3300",
+   "A3310",
+   "A3320",
+   "A3240"
+  ],
+  "p6Sf": [
+   "SF-JGM-DES.P2",
+   "SF-JGM-DES.CN.P2",
+   "CD-1020",
+   "CD-1080",
+   "CD-1090",
+   "CN-2000",
+   "CN-2010",
+   "CN-2030",
+   "MS-1080",
+   "DL-1000"
+  ],
+  "actions": [
+   "SF-34",
+   "SF-35",
+   "SF-36",
+   "SF-06",
+   "SF-08",
+   "SF-13",
+   "SF-25",
+   "GCC-01",
+   "GCC-36"
+  ],
+  "closedActions": [
+   "DONE-14",
+   "DONE-19",
+   "DONE-26"
+  ],
+  "clientActions": [
+   "ca-mom-004-01",
+   "ca-mom-002-01",
+   "ca-email-01"
+  ],
+  "forwardingCheck": [
+   "fw-2026-08-31-01",
+   "fw-2026-11-11-02",
+   "fw-2026-11-11-03",
+   "fw-2026-11-25-01"
+  ],
+  "documents": [
+   "doc-2026-08-31-01",
+   "doc-2026-11-11-01",
+   "doc-2026-11-23-01",
+   "doc-2026-11-25-05",
+   "doc-2026-11-26-02",
+   "doc-2026-11-27-04",
+   "doc-2026-08-23-01",
+   "doc-2026-08-18-01",
+   "doc-2026-08-06-02",
+   "doc-2026-08-06-03",
+   "doc-2026-08-06-04",
+   "doc-2023-08-02-01"
+  ],
+  "submittals": [
+   "sub-2026-11-03-01",
+   "sub-2026-11-10-01",
+   "sub-2026-11-27-02",
+   "sub-2026-11-27-04"
+  ],
+  "transmittals": [
+   "tx-2026-11-11-01",
+   "tx-2026-11-23-02",
+   "tx-2026-11-27-02"
+  ],
+  "meetings": [
+   "MOM-07"
+  ],
+  "risks": [
+   "R-05",
+   "R-03",
+   "R-04"
+  ],
+  "sfDocuments": [
+   "st"
+  ],
+  "timelineMilestones": [
+   "ms-2026-11-29-01"
+  ],
+  "disciplines": [
+   "A",
+   "M"
   ]
+ },
+ "drawings": [],
+ "dataRequired": [
+  "Studio Five's revised unit distribution, plans and schedule after GCC's clarifications of 29 Nov 2026.",
+  "Studio Five's staff complex masterplan concept and zoning (MOM-07 item 7-4-1) and utilities masterplan (7-4-2), both due 30 Nov 2026.",
+  "Plans, sections or renders of the staff buildings: none is in the record yet (Missing views, item 13).",
+  "Formal issue of the Studio Five file 'Staff Accommodation Prototypes' dated 29.11.2026: found only as an upload without a transmittal, so its content is not shown here.",
+  "Which building on site carries which number: no photograph or drawing in the record marks B1 to B5.",
+  "RO and STP capacities and the space they need (7-3.2-2); transformer comparison (6-4-1); RO plant and water tank sizing (6-4-2).",
+  "GCC review of Studio Five's staff HVAC feasibility study and BODR Rev 01, received 29 Nov 2026.",
+  "Structural test results for the partly built frames (risk R-05).",
+  "AICHT inventory of the finishing materials in the JAZ stores for the staff housing (MOM-02 client action).",
+  "A decision on metal furniture for the lower-tier staff units (7-4-3)."
+ ],
+ "sheets": [
+  {
+   "id": "staff-buildings",
+   "label": "The five buildings",
+   "kicker": "Buildings on record",
+   "title": "The five buildings",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The complex is five three-storey buildings of about 4,970 m² each. Two partly built buildings are designed and completed now. The existing building stays in operation and is outside the consultant's scope, and the last two stand on foundations only. Infrastructure and services are designed for all five."
+    },
+    {
+     "type": "table",
+     "title": "Building by building",
+     "head": [
+      "Building",
+      "State on record",
+      "Scope",
+      "Use as last recorded"
+     ],
+     "rows": [
+      [
+       {
+        "text": "B1",
+        "b": true
+       },
+       {
+        "status": "Existing, occupied"
+       },
+       "Outside the consultant's design and completion scope; services designed for the whole complex",
+       "Staff Complex REV 01: the management building (Levels 0, 1 and 2). GCC, 29 Nov: keeps number 1; the management units move to Building 3"
+      ],
+      [
+       {
+        "text": "B2",
+        "b": true,
+        "ref": "zones:S"
+       },
+       {
+        "status": "Partly built concrete frame"
+       },
+       "Design and completion, current phase",
+       "REV 01: Level 3 and Level 4/5 rooms. GCC, 29 Nov: outsource staff on the ground floor"
+      ],
+      [
+       {
+        "text": "B3",
+        "b": true,
+        "ref": "zones:S"
+       },
+       {
+        "status": "Partly built concrete frame"
+       },
+       "Design and completion, current phase",
+       "REV 01: Level 3, Level 4/5 and outsource rooms. GCC, 29 Nov: takes the management units and types"
+      ],
+      [
+       {
+        "text": "B4",
+        "b": true
+       },
+       {
+        "status": "Foundations only"
+       },
+       "Future building: outside detailed design; infrastructure designed for it",
+       "Not allocated. The GCC project file notes the foundations are deteriorated and the structural engineer recommends rebuilding"
+      ],
+      [
+       {
+        "text": "B5",
+        "b": true
+       },
+       {
+        "status": "Foundations only"
+       },
+       "Future building: outside detailed design; infrastructure designed for it",
+       "Not allocated. Same note as B4"
+      ]
+     ],
+     "src": "GCC register of replies to the AICHT legal comments on the consultant contract, 29 Nov 2026, comment 8 (tender clarifications 58, 27, 29 and 30); GCC email 'JGM - Staff Accommodation Clarifications', 29 Nov 2026; GCC project file, snapshot 28 Nov 2026; Studio Five Staff Complex REV 01, 15 Nov 2026."
+    },
+    {
+     "type": "note",
+     "text": "Number of future buildings: the workspace (Project now) and Annex B of the consultant contract spoke of three future buildings on existing foundations, and Studio Five's programme lists a condition survey of '3 foundation sets' (CD-1020). GCC's register of 29 Nov states that the future buildings are two, not three."
+    },
+    {
+     "type": "note",
+     "text": "No photograph or drawing in the record marks which building is which. In the photographs of this area, a partly built three-storey building is one of B2 and B3; which one is not identified."
+    },
+    {
+     "type": "facts",
+     "items": [
+      {
+       "label": "MEP basis, BODR Rev 01",
+       "value": "Five buildings, built-up area 'approximately 5000m2' as written; rooms B1 95, B2 83, B3 83, B4 83, B5 95",
+       "src": "Studio Five Staff Accommodation BODR Rev 01, received 29 Nov 2026 (a different basis from the REV 01 room count)"
+      },
+      {
+       "label": "Existing drawings",
+       "value": "Staff housing architecture (buildings 3, 4, 5), structure, electrical and plumbing drawings, shared by AICHT in August 2026",
+       "src": "Document register"
+      },
+      {
+       "label": "GCC estimate, B2 + B3",
+       "value": "EGP 159,680,000, finishes and MEP together",
+       "src": "GCC OCE Rev.00, element 2.1 (P2-43)"
+      }
+     ]
+    },
+    {
+     "type": "records",
+     "title": "Records",
+     "refs": [
+      "zones:S",
+      "estimatePackages:gt-07-staff-buildings-b2-b3",
+      "p6Sf:CD-1020",
+      "documents:doc-2026-08-18-01",
+      "documents:doc-2026-08-06-02",
+      "documents:doc-2026-11-26-02",
+      "risks:R-05"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "staff-units",
+   "label": "Unit allocation",
+   "kicker": "Staff Complex REV 01 and the 29 Nov changes",
+   "title": "Unit allocation",
+   "blocks": [
+    {
+     "type": "kpis",
+     "items": [
+      {
+       "label": "Employees to house",
+       "value": "1,002",
+       "note": "Operator staff housing sheet, 31 Aug 2026"
+      },
+      {
+       "label": "Rooms, REV 01",
+       "value": "294",
+       "note": "Three buildings, 98 each"
+      },
+      {
+       "label": "Beds, REV 01",
+       "value": "1,030",
+       "note": "28 more than employees"
+      },
+      {
+       "label": "Level 0 family units",
+       "value": "9",
+       "note": "GCC, 29 Nov 2026 (6 drawn in REV 01)"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Studio Five's Staff Complex REV 01 (15 Nov 2026) allocates the rooms by staff level. After the meeting with the Operator on 29 Nov, GCC sent Studio Five the agreed changes in writing, shown in the last column. Studio Five's revised distribution has not been received."
+    },
+    {
+     "type": "table",
+     "title": "By staff level",
+     "head": [
+      "Level",
+      "Room type",
+      "Per room",
+      "Rooms",
+      "Beds",
+      "Employees",
+      "GCC, 29 Nov 2026"
+     ],
+     "rows": [
+      [
+       {
+        "text": "Level 0",
+        "b": true
+       },
+       "Family unit",
+       "One employee in two large rooms",
+       "18",
+       "9 *",
+       "9",
+       {
+        "status": "Changed",
+        "text": "9 units, each two bedrooms and a living room. If units run short: the remaining 3 may be two bedrooms without a living room, or the designed 6 lose their living rooms and the space is redesigned for all 9."
+       }
+      ],
+      [
+       {
+        "text": "Level 1",
+        "b": true
+       },
+       "Single room",
+       "1",
+       "26",
+       "26",
+       "26",
+       {
+        "status": "Changed",
+        "text": "The staff rooms in the management building become Level 1."
+       }
+      ],
+      [
+       {
+        "text": "Level 2",
+        "b": true
+       },
+       "Double room",
+       "2",
+       "42",
+       "84 *",
+       "84",
+       "No change stated"
+      ],
+      [
+       {
+        "text": "Outsource",
+        "b": true
+       },
+       "Double room",
+       "2",
+       "13",
+       "26",
+       "25",
+       {
+        "status": "Changed",
+        "text": "Re-allocated to the ground floor of Building 2."
+       }
+      ],
+      [
+       {
+        "text": "Level 3",
+        "b": true
+       },
+       "Triple room",
+       "3",
+       "77",
+       "231",
+       "228",
+       "No change stated"
+      ],
+      [
+       {
+        "text": "Level 4/5",
+        "b": true
+       },
+       "Large room",
+       "6",
+       "109",
+       "654",
+       "630",
+       {
+        "status": "Changed",
+        "text": "The staff rooms in the other two buildings become Level 4/5."
+       }
+      ],
+      [
+       {
+        "text": "Staff rooms",
+        "b": true
+       },
+       "Former service areas",
+       "Level to be assigned in REV 01",
+       "9",
+       "—",
+       "—",
+       {
+        "status": "Changed",
+        "text": "Management building: Level 1. The other two buildings: Level 4/5."
+       }
+      ],
+      [
+       {
+        "text": "Total",
+        "b": true
+       },
+       "—",
+       "—",
+       {
+        "text": "294",
+        "b": true
+       },
+       {
+        "text": "1,030",
+        "b": true
+       },
+       {
+        "text": "1,002",
+        "b": true
+       },
+       "Building 3 takes the management units and types; the existing building keeps number 1. The Operator approved the furniture layout on condition of a TV and a fridge or mini bar in every room."
+      ]
+     ],
+     "src": "Studio Five, JGM - Staff Complex - REV 01, 15 Nov 2026 (unit allocation client summary); GCC email 'JGM - Staff Accommodation Clarifications', 29 Nov 2026."
+    },
+    {
+     "type": "note",
+     "text": "* Level 0 and Level 2 beds are worked out from the totals REV 01 states: 1,030 beds in all and 165 beds in Building 1."
+    },
+    {
+     "type": "table",
+     "title": "By building · REV 01 numbering, before the 29 Nov changes",
+     "head": [
+      "Building",
+      "L0",
+      "L1",
+      "L2",
+      "L3",
+      "L4/5",
+      "Outsource",
+      "Staff rooms",
+      "Rooms",
+      "Beds"
+     ],
+     "rows": [
+      [
+       {
+        "text": "Building 1, management",
+        "b": true
+       },
+       "18",
+       "26",
+       "42",
+       "—",
+       "7",
+       "2",
+       "3",
+       "98",
+       "165"
+      ],
+      [
+       {
+        "text": "Building 2",
+        "b": true
+       },
+       "—",
+       "—",
+       "—",
+       "44",
+       "51",
+       "—",
+       "3",
+       "98",
+       "438"
+      ],
+      [
+       {
+        "text": "Building 3",
+        "b": true
+       },
+       "—",
+       "—",
+       "—",
+       "33",
+       "51",
+       "11",
+       "3",
+       "98",
+       "427"
+      ],
+      [
+       {
+        "text": "Total",
+        "b": true
+       },
+       "18",
+       "26",
+       "42",
+       "77",
+       "109",
+       "13",
+       "9",
+       {
+        "text": "294",
+        "b": true
+       },
+       {
+        "text": "1,030",
+        "b": true
+       }
+      ]
+     ],
+     "src": "Studio Five, JGM - Staff Complex - REV 01, 15 Nov 2026."
+    },
+    {
+     "type": "details",
+     "summary": "Floor by floor · REV 01",
+     "blocks": [
+      {
+       "type": "table",
+       "head": [
+        "Building",
+        "Ground floor",
+        "First floor",
+        "Second floor"
+       ],
+       "rows": [
+        [
+         {
+          "text": "Building 1",
+          "b": true
+         },
+         "32 rooms: L0 9, L1 6, L2 14, staff rooms 3",
+         "33 rooms: L0 9, L1 9, L2 15",
+         "33 rooms: L1 11, L2 13, L4/5 7, outsource 2"
+        ],
+        [
+         {
+          "text": "Building 2",
+          "b": true
+         },
+         "32 rooms: L3 14, L4/5 15, staff rooms 3",
+         "33 rooms: L3 15, L4/5 18",
+         "33 rooms: L3 15, L4/5 18"
+        ],
+        [
+         {
+          "text": "Building 3",
+          "b": true
+         },
+         "32 rooms: L3 14, L4/5 15, staff rooms 3",
+         "33 rooms: L3 15, L4/5 18",
+         "33 rooms: L3 4, L4/5 18, outsource 11"
+        ]
+       ],
+       "src": "Studio Five, JGM - Staff Complex - REV 01, 15 Nov 2026."
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "How the allocation developed"
+    },
+    {
+     "type": "list",
+     "items": [
+      "31 Aug 2026 · Operator staff housing sheet: 1,002 staff, including the 208-room operation. The forwarding check finds no forward of it to Studio Five.",
+      "3 Nov 2026 · Studio Five staff accommodation schedule Rev 00: 261 units in three buildings.",
+      "10 and 11 Nov 2026 · Keys study Rev 00, with Operator comments sent to Studio Five on 11 Nov. Operator follow-up: keep the current staff building design except two ground-floor rooms with a connecting door (not forwarded).",
+      "15 Nov 2026 · Staff Complex REV 01: 294 rooms and 1,030 beds for 1,002 employees; sent to the Operator on 23 Nov.",
+      "25 Nov 2026 · Operator comments: swap Buildings 1 and 3, outsource staff on the Building 2 ground floor, the former service areas re-used by level, and Level 0 to correct (9 units listed, 6 drawn). Sent to Studio Five on 26 and 27 Nov.",
+      "29 Nov 2026 · Meeting with the Operator and Studio Five, with no minutes issued. GCC's clarifications email of the same day is the written record of the agreed changes."
+     ]
+    },
+    {
+     "type": "note",
+     "text": "A Studio Five file 'Staff Accommodation Prototypes', dated 29.11.2026, was found only as an upload without a transmittal. Its content is not shown here until it is formally issued."
+    },
+    {
+     "type": "records",
+     "title": "Records",
+     "refs": [
+      "forwardingCheck:fw-2026-08-31-01",
+      "submittals:sub-2026-11-03-01",
+      "submittals:sub-2026-11-10-01",
+      "closedActions:DONE-14",
+      "documents:doc-2026-11-25-05",
+      "closedActions:DONE-19",
+      "closedActions:DONE-26",
+      "forwardingCheck:fw-2026-11-11-03",
+      "sfDocuments:st"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "staff-services",
+   "label": "Services and utilities",
+   "kicker": "Independent utilities",
+   "title": "Services and utilities",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The complex runs on its own utilities, independent of the resort: its own generators, water, RO and sewage treatment, with treated water tankered away for reuse or sale. Infrastructure and services are designed for all five buildings."
+    },
+    {
+     "type": "table",
+     "title": "Building services on record",
+     "head": [
+      "Service",
+      "What the record holds",
+      "State",
+      "Source"
+     ],
+     "rows": [
+      [
+       {
+        "text": "Electrical demand",
+        "b": true
+       },
+       "Buildings 2,153 kVA connected and 1,722 kVA demand at a diversity factor of 0.80; RO and STP plants and booster pumps 300 kVA; total demand of the staff accommodation 2,022 kVA",
+       {
+        "status": "Proposed, not yet reviewed"
+       },
+       "Studio Five BODR Rev 01, received 29 Nov 2026"
+      ],
+      [
+       {
+        "text": "Supply and standby",
+        "b": true
+       },
+       "Transformers: 1 × 2,000 kVA existing, 1 × 300 kVA existing, 1 × 400 kVA new. A 400 kVA standby diesel generator. 22 kV ring main units; dry-type distribution transformers",
+       {
+        "status": "Proposed, not yet reviewed"
+       },
+       "Studio Five BODR Rev 01"
+      ],
+      [
+       {
+        "text": "Electrical load study",
+        "b": true,
+        "ref": "actions:SF-13"
+       },
+       "Staff complex, Phase 1 and Phase 2 (MOM-06 item 6-4-4)",
+       {
+        "status": "To Do"
+       },
+       "Action SF-13"
+      ],
+      [
+       {
+        "text": "Water demand",
+        "b": true
+       },
+       "1,470 persons (870 + 600) at 250 litres per person per day: 367.5 m³ a day; two days' storage 735 m³; fire water 170 m³ (750 GPM for 60 minutes); total 905 m³",
+       {
+        "status": "Proposed, not yet reviewed"
+       },
+       "Studio Five BODR Rev 01"
+      ],
+      [
+       {
+        "text": "Plant areas",
+        "b": true
+       },
+       "Domestic and fire water tanks with pump room 400 m²; RO plant 20 × 20 m, 400 m²; treated water tank and pump room 265 m²; STP 25 × 15 m, 375 m²",
+       {
+        "status": "Proposed, not yet reviewed"
+       },
+       "Studio Five BODR Rev 01"
+      ],
+      [
+       {
+        "text": "RO and STP capacities",
+        "b": true,
+        "ref": "meetings:MOM-07"
+       },
+       "Capacities and the space they need (MOM-07 item 7-3.2-2)",
+       {
+        "status": "Open"
+       },
+       "MOM-07, 23 Nov 2026"
+      ],
+      [
+       {
+        "text": "Utilities masterplan",
+        "b": true,
+        "ref": "actions:SF-35"
+       },
+       "Staff complex utilities masterplan (MOM-07 item 7-4-2)",
+       {
+        "status": "To Do"
+       },
+       "Action SF-35"
+      ],
+      [
+       {
+        "text": "Transformers, RO sizing",
+        "b": true,
+        "ref": "disciplines:M"
+       },
+       "Dry-type or oil-immersed transformer comparison (6-4-1); RO plant element and domestic water tank sizing (6-4-2)",
+       {
+        "status": "TBC"
+       },
+       "Discipline status, MEP"
+      ],
+      [
+       {
+        "text": "Hot water",
+        "b": true
+       },
+       "Thermosiphon solar water heaters on the roof of each building, each tank with an electric backup heater",
+       {
+        "status": "Proposed, not yet reviewed"
+       },
+       "Studio Five BODR Rev 01"
+      ],
+      [
+       {
+        "text": "Air conditioning",
+        "b": true
+       },
+       "BODR Rev 01: DX split units (cooling and heating) for Buildings 1 to 5. The VRF and DX comparison below recommends neither. Air-conditioning units taken out of the guest rooms are to move to the staff buildings",
+       {
+        "status": "Under study"
+       },
+       "Studio Five, 29 Nov 2026; GCC project file, snapshot 28 Nov 2026"
+      ],
+      [
+       {
+        "text": "Firefighting",
+        "b": true
+       },
+       "The existing building (B1) has no firefighting system according to the MEP survey; its retrofit sits outside the base scope",
+       {
+        "status": "No system in B1"
+       },
+       "GCC project file, snapshot 28 Nov 2026"
+      ],
+      [
+       {
+        "text": "TV and fridge in every room",
+        "b": true
+       },
+       "Power and data points coordinated with the furniture layout",
+       {
+        "status": "Agreed 29 Nov"
+       },
+       "GCC email 29 Nov 2026; Project overview, Building services"
+      ]
+     ]
+    },
+    {
+     "type": "note",
+     "text": "Two bases, not to be mixed: the architecture counts come from Staff Complex REV 01 (three buildings, 294 rooms); the MEP sizing above comes from BODR Rev 01, which is stated for five buildings."
+    },
+    {
+     "type": "table",
+     "title": "HVAC feasibility, staff buildings · Studio Five, 29 Nov 2026",
+     "head": [
+      "Item",
+      "VRF",
+      "DX split"
+     ],
+     "rows": [
+      [
+       {
+        "text": "Cooling load",
+        "b": true
+       },
+       "850 TR",
+       "850 TR"
+      ],
+      [
+       {
+        "text": "Electric consumption",
+        "b": true
+       },
+       "860 kW",
+       "1,350 kW"
+      ],
+      [
+       {
+        "text": "Electricity cost per year",
+        "b": true
+       },
+       "EGP 6,811,200",
+       "EGP 10,692,000"
+      ],
+      [
+       {
+        "text": "Maintenance per year",
+        "b": true
+       },
+       "EGP 850,000",
+       "EGP 400,000"
+      ],
+      [
+       {
+        "text": "Operation and maintenance per year",
+        "b": true
+       },
+       "EGP 7,661,200",
+       "EGP 11,092,000"
+      ],
+      [
+       {
+        "text": "Initial cost",
+        "b": true
+       },
+       "EGP 153,500,000",
+       "EGP 76,500,000"
+      ],
+      [
+       {
+        "text": "Life time",
+        "b": true
+       },
+       "20 years",
+       "15 years"
+      ],
+      [
+       {
+        "text": "Running cost over 5 years",
+        "b": true
+       },
+       "EGP 38,306,000",
+       "EGP 55,460,000"
+      ],
+      [
+       {
+        "text": "Initial and running, 5 years",
+        "b": true
+       },
+       "EGP 191,806,000",
+       "EGP 131,960,000"
+      ],
+      [
+       {
+        "text": "Initial and running per year of life",
+        "b": true
+       },
+       "EGP 15,336,200",
+       "EGP 16,192,000"
+      ],
+      [
+       {
+        "text": "Outdoor plant",
+        "b": true
+       },
+       "Single outdoor unit on the building roof",
+       "Condensing units on the building roof; about 51 outdoor units on the upper roof"
+      ]
+     ],
+     "src": "Studio Five, HVAC Systems Feasibility Study for the Staff Buildings, basis 'JAZ Staff Accommodation (5 Buildings)': electricity at 2.75 LE per kWh, 12 hours a day, 240 days a year; amounts in LE (Egyptian pounds). Prices 'are estimated and subjected to change due to market instability'. Received 29 Nov 2026, not yet reviewed by GCC."
+    },
+    {
+     "type": "note",
+     "text": "Studio Five's preliminary estimate of 27 Nov prices a 1,000 kVA generator; its BODR Rev 01 of 29 Nov calls for a 400 kVA standby diesel generator."
+    },
+    {
+     "type": "records",
+     "title": "Records",
+     "refs": [
+      "zones:SU",
+      "estimatePackages:gt-08-staff-complex-utilities",
+      "actions:SF-13",
+      "actions:SF-35",
+      "disciplines:M",
+      "costLines:ck-staff-generator-transformer-rmu-ats",
+      "costLines:ck-staff-firefighting-incl-pumps-and-tanks",
+      "costLines:ck-staff-stp-and-ro"
+     ]
+    },
+    {
+     "type": "source",
+     "text": "Sources: Studio Five, Jaz Grand Staff Accommodation BODR Rev 01 and HVAC Systems Feasibility Study for the Staff Buildings, emailed 29 Nov 2026 (the BODR was read in part); MOM-07; discipline status (workspace); GCC project file, snapshot 28 Nov 2026; Project now (workspace)."
+    }
+   ]
+  },
+  {
+   "id": "staff-cost",
+   "label": "Cost",
+   "kicker": "Package 2 · GCC estimate and Studio Five figures",
+   "title": "Cost",
+   "blocks": [
+    {
+     "type": "kpis",
+     "items": [
+      {
+       "label": "GCC base cost, Package 2",
+       "value": "EGP 211.68M",
+       "note": "17.6% of the total budget, OCE Rev.00"
+      },
+      {
+       "label": "Buildings B2 + B3",
+       "value": "EGP 159.68M",
+       "note": "18.6% of the base cost"
+      },
+      {
+       "label": "Complex utilities",
+       "value": "EGP 52M",
+       "note": "6.1% of the base cost"
+      },
+      {
+       "label": "Studio Five MEP",
+       "value": "EGP 130M",
+       "note": "Preliminary, 27 Nov 2026"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "GCC estimate by element · OCE Rev.00, base cost excluding VAT",
+     "head": [
+      "Element",
+      "Amount",
+      "Share of base cost",
+      "Level of detail"
+     ],
+     "rows": [
+      [
+       {
+        "text": "2.1 Staff buildings B2 + B3",
+        "b": true,
+        "ref": "estimatePackages:gt-07-staff-buildings-b2-b3"
+       },
+       "EGP 159,680,000",
+       "18.6%",
+       "Elemental, rate per m²; finishes and MEP together (P2-43)"
+      ],
+      [
+       {
+        "text": "2.2 Staff complex utilities",
+        "b": true,
+        "ref": "estimatePackages:gt-08-staff-complex-utilities"
+       },
+       "EGP 52,000,000",
+       "6.1%",
+       "Elemental; STP and RO, generator and transformer, firefighting (P2-44)"
+      ],
+      [
+       {
+        "text": "Package 2",
+        "b": true
+       },
+       {
+        "text": "EGP 211,680,000",
+        "b": true
+       },
+       "—",
+       "Contingency (25%) and escalation (15%) are added for the whole project"
+      ]
+     ],
+     "src": "GCC Order of Cost Estimate GCC-JGM-COST-OCE-001 Rev.00, issued to AICHT 22 Nov 2026."
+    },
+    {
+     "type": "table",
+     "title": "MEP lines · GCC budget against Studio Five's preliminary estimate",
+     "head": [
+      "Line",
+      "GCC budget",
+      "Studio Five",
+      "Variance",
+      "Status"
+     ],
+     "rows": [
+      [
+       {
+        "text": "Electrical, light current, HVAC, plumbing in buildings",
+        "b": true,
+        "ref": "costLines:ck-staff-electrical-light-current-hvac-plumbing-in-buildings"
+       },
+       "Inside P2-43, not split",
+       "EGP 98M",
+       "n/a",
+       {
+        "status": "Not comparable"
+       }
+      ],
+      [
+       {
+        "text": "Generator, transformer, RMU, ATS",
+        "b": true,
+        "ref": "costLines:ck-staff-generator-transformer-rmu-ats"
+       },
+       "EGP 15M",
+       "EGP 10M",
+       "−5M · -33%",
+       {
+        "status": "Reconcile"
+       }
+      ],
+      [
+       {
+        "text": "Firefighting incl. pumps and tanks",
+        "b": true,
+        "ref": "costLines:ck-staff-firefighting-incl-pumps-and-tanks"
+       },
+       "EGP 25M",
+       "EGP 16.5M",
+       "−8.5M · -34%",
+       {
+        "status": "Reconcile"
+       }
+      ],
+      [
+       {
+        "text": "STP and RO",
+        "b": true,
+        "ref": "costLines:ck-staff-stp-and-ro"
+       },
+       "EGP 12M",
+       "EGP 5.5M",
+       "−6.5M · -54%",
+       {
+        "status": "Reconcile"
+       }
+      ],
+      [
+       {
+        "text": "Subtotal, items priced by both",
+        "b": true
+       },
+       "EGP 52M",
+       "EGP 32M",
+       "−20M · -38%",
+       {
+        "status": "Reconcile"
+       }
+      ]
+     ],
+     "src": "Cost comparison (workspace): GCC OCE Rev.00 against Studio Five's Preliminary Cost Estimate for Staff Accommodation, 27 Nov 2026. Studio Five's own total for the accommodation buildings is EGP 130M."
+    },
+    {
+     "type": "note",
+     "text": "GCC prices the finishes and MEP of B2 + B3 together under P2-43, so Studio Five's EGP 98M for building MEP cannot be checked until one side splits it (PMC recommended action)."
+    },
+    {
+     "type": "table",
+     "title": "Cash flow forecast, Package 2 · EGP million, including contingency and escalation",
+     "head": [
+      "Apr 27",
+      "May 27",
+      "Jun 27",
+      "Jul 27",
+      "Aug 27",
+      "Sep 27",
+      "Oct 27",
+      "Nov 27",
+      "Total"
+     ],
+     "rows": [
+      [
+       "12.34",
+       "33.97",
+       "46.61",
+       "55.26",
+       "55.26",
+       "46.61",
+       "33.97",
+       "12.34",
+       {
+        "text": "296.36",
+        "b": true
+       }
+      ]
+     ],
+     "src": "GCC construction cash flow forecast: an indicative planning forecast for funding, not a contractor payment schedule. No Package 2 spend is forecast from Dec 26 to Mar 27."
+    },
+    {
+     "type": "table",
+     "title": "BOQ status, Package 2",
+     "head": [
+      "Item",
+      "Studio Five",
+      "What was submitted",
+      "Due",
+      "GCC"
+     ],
+     "rows": [
+      [
+       {
+        "text": "MEP",
+        "b": true,
+        "ref": "boqTracker:bq-p2-01"
+       },
+       {
+        "status": "Partial"
+       },
+       "Preliminary estimate only (not a BOQ): 130M",
+       "IFT: 10 Jan 2027 (SF) / 8 Feb 2027 (GCC)",
+       "Priced · line items by system"
+      ],
+      [
+       {
+        "text": "Buildings B2 + B3 (civil, arch, finishes)",
+        "b": true,
+        "ref": "boqTracker:bq-p2-02"
+       },
+       {
+        "status": "Not submitted"
+       },
+       "–",
+       "IFT: 10 Jan 2027 (SF) / 8 Feb 2027 (GCC)",
+       "Priced · elemental (rate per m²)"
+      ],
+      [
+       {
+        "text": "Staff complex utilities",
+        "b": true,
+        "ref": "boqTracker:bq-p2-03"
+       },
+       {
+        "status": "Not submitted"
+       },
+       "–",
+       "IFT: 10 Jan 2027 (SF) / 8 Feb 2027 (GCC)",
+       "Priced · elemental"
+      ]
+     ],
+     "src": "BOQ tracker (workspace)."
+    },
+    {
+     "type": "note",
+     "text": "On 29 Nov GCC asked Studio Five to expedite the combined cost estimate for all disciplines, following MOM-07 items 7-2-2 and 7-2-3. GCC's OCE Rev.00 is unchanged."
+    },
+    {
+     "type": "records",
+     "title": "Records",
+     "refs": [
+      "zones:S",
+      "zones:SU",
+      "submittals:sub-2026-11-27-04",
+      "submittals:sub-2026-11-27-02",
+      "actions:SF-25",
+      "risks:R-03"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "staff-programme",
+   "label": "Programme and priority",
+   "kicker": "Why it goes first, and when",
+   "title": "Programme and priority",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The staff accommodation goes first. It was agreed at the site visit that it is finished first so that the 208-key site can be vacated and handed to the contractors; the client action to clear the guest rooms now used by resort managers depends on it."
+    },
+    {
+     "type": "facts",
+     "items": [
+      {
+       "label": "Why it is the priority",
+       "value": "Staff accommodation is finished first so the 208 site can be vacated and handed to the contractors",
+       "src": "GCC site visit report, 25 Aug 2026, as quoted in Project now (workspace)"
+      },
+      {
+       "label": "Execution periods",
+       "value": "Mock-up room 2 months, staff accommodation complex 6 months, resort 8 months: separate packages run in parallel under the fast-track strategy, not one after another; total supervision eight months",
+       "src": "GCC register of replies to the AICHT legal comments, 29 Nov 2026 (comment 5)"
+      },
+      {
+       "label": "Programme review",
+       "value": "Studio Five's design-stage durations and logic accepted in principle; resubmission requested (XER file, commencement 18 Oct 2026, 3 weeks per design stage, about 1.5 months for tendering and IFC, a 6-day week for construction). GCC master schedule dates unchanged",
+       "src": "GCC email 'JGM - Baseline & Cost Estimate Status & Reply - By GCC', 29 Nov 2026"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Dates in both schedules",
+     "head": [
+      "Step",
+      "GCC master schedule",
+      "Studio Five Rev 02"
+     ],
+     "rows": [
+      [
+       {
+        "text": "Concept design",
+        "b": true,
+        "ref": "p6Gcc:A3340"
+       },
+       "19 Oct – 30 Nov 2026 · A3340",
+       "18 Oct – 22 Nov 2026 · Stage I"
+      ],
+      [
+       {
+        "text": "Schematic design",
+        "b": true,
+        "ref": "p6Gcc:A3370"
+       },
+       "1 Dec 2026 – 4 Jan 2027 · A3370",
+       "16 Nov – 23 Dec 2026 · Stage II"
+      ],
+      [
+       {
+        "text": "Detailed design and IFT",
+        "b": true,
+        "ref": "p6Gcc:A3360"
+       },
+       "5 Jan – 8 Feb 2027 · A3360",
+       "14 Dec 2026 – 20 Jan 2027 · Stage III"
+      ],
+      [
+       {
+        "text": "Design review for completeness",
+        "b": true,
+        "ref": "p6Gcc:A3350"
+       },
+       "9 – 11 Feb 2027 · A3350",
+       "—"
+      ],
+      [
+       {
+        "text": "Tender and award",
+        "b": true,
+        "ref": "p6Gcc:A3260"
+       },
+       "31 Jan – 31 Mar 2027 · A3250 to A3330",
+       "17 Jan – 22 Mar 2027 · Stage IV, tender, award and IFC"
+      ],
+      [
+       {
+        "text": "Site handover and mobilisation",
+        "b": true,
+        "ref": "p6Gcc:A3300"
+       },
+       "1 – 8 Apr 2027 · A3300",
+       "17 Mar – 1 Apr 2027 · CN-2000"
+      ],
+      [
+       {
+        "text": "Construction works",
+        "b": true,
+        "ref": "p6Gcc:A3310"
+       },
+       "11 Apr – 18 Nov 2027 · A3310, 160 working days",
+       "3 Apr – 23 Aug 2027 · CN-2010, completion works on the 2 existing staff buildings"
+      ],
+      [
+       {
+        "text": "Testing and commissioning",
+        "b": true,
+        "ref": "p6Gcc:A3320"
+       },
+       "21 – 30 Nov 2027 · A3320",
+       "24 Aug – 15 Sep 2027 · CN-2030"
+      ],
+      [
+       {
+        "text": "Completion",
+        "b": true,
+        "ref": "programmeMilestones:tk-staff-accommodation-complete"
+       },
+       "30 Nov 2027 · A3240, PK#03 finish",
+       "15 Sep 2027 · MS-1080, preliminary acceptance"
+      ],
+      [
+       {
+        "text": "Defects liability",
+        "b": true,
+        "ref": "p6Sf:DL-1000"
+       },
+       "—",
+       "16 Sep 2027 – 14 Sep 2028 · DL-1000; final acceptance DL-1030"
+      ]
+     ],
+     "src": "GCC Project Master Schedule (Detailed), issued to AICHT 22 Nov 2026; Studio Five Baseline Programme Rev 02 (SF-JGM-PLN-001), received 27 Nov 2026. Milestone note in the record: 'SF: 6 months works. GCC: 166 days works + 8 days handover'."
+    },
+    {
+     "type": "records",
+     "title": "Phases and milestones · state worked out from today's date",
+     "refs": [
+      "programmePhases:gph-gcc-construction-staff-accommodation",
+      "programmePhases:gph-sf-construction-staff-accommodation",
+      "programmeMilestones:tk-staff-accommodation-complete",
+      "p6Gcc:GCC.PK03",
+      "p6Sf:SF-JGM-DES.P2",
+      "p6Sf:SF-JGM-DES.CN.P2",
+      "clientActions:ca-mom-004-01",
+      "timelineMilestones:ms-2026-11-29-01"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "staff-open",
+   "label": "Open points",
+   "kicker": "Actions, client items and risks",
+   "title": "Open points",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "What is still open on the staff complex. Each row opens the record; lateness is worked out from today's date, and the status is the register's own."
+    },
+    {
+     "type": "records",
+     "title": "Studio Five",
+     "refs": [
+      "actions:SF-34",
+      "actions:SF-35",
+      "actions:SF-36",
+      "actions:SF-06",
+      "actions:SF-08",
+      "actions:SF-13",
+      "actions:SF-25"
+     ]
+    },
+    {
+     "type": "records",
+     "title": "GCC",
+     "refs": [
+      "actions:GCC-01",
+      "actions:GCC-36"
+     ]
+    },
+    {
+     "type": "records",
+     "title": "Client side",
+     "refs": [
+      "clientActions:ca-mom-004-01",
+      "clientActions:ca-mom-002-01",
+      "forwardingCheck:fw-2026-08-31-01",
+      "forwardingCheck:fw-2026-11-11-03"
+     ]
+    },
+    {
+     "type": "records",
+     "title": "Risks",
+     "refs": [
+      "risks:R-05",
+      "risks:R-03",
+      "risks:R-04"
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Awaited after 29 Nov · not yet in a register",
+     "head": [
+      "Item",
+      "From",
+      "Due on record",
+      "At the 30 Nov check"
+     ],
+     "rows": [
+      [
+       "Revised unit distribution, plans and schedule after GCC's clarifications",
+       "Studio Five",
+       "Not set",
+       {
+        "status": "Not found"
+       }
+      ],
+      [
+       "Staff complex masterplan concept and zoning (7-4-1)",
+       "Studio Five",
+       "30 Nov 2026",
+       {
+        "status": "Not found"
+       }
+      ],
+      [
+       "Staff complex utilities masterplan (7-4-2)",
+       "Studio Five",
+       "30 Nov 2026",
+       {
+        "status": "Not found"
+       }
+      ],
+      [
+       "RO and STP capacities (7-3.2-2)",
+       "Studio Five",
+       "26 Nov 2026",
+       {
+        "status": "Not found"
+       }
+      ],
+      [
+       "Transformer comparison (6-4-1); RO plant and tank sizing (6-4-2)",
+       "Studio Five",
+       "TBC",
+       {
+        "status": "Not found"
+       }
+      ],
+      [
+       "Review of the staff HVAC study and BODR Rev 01",
+       "GCC",
+       "Not set",
+       {
+        "status": "Not yet reviewed",
+        "text": "Received 29 Nov"
+       }
+      ],
+      [
+       "Formal issue of the 'Staff Accommodation Prototypes' file, 29.11.2026",
+       "Studio Five",
+       "Not set",
+       {
+        "status": "Transmittal not found"
+       }
+      ]
+     ],
+     "src": "Check of the GCC project mailbox and SharePoint, 30 Nov 2026: the latest project mail is of 29 Nov 2026; nothing from the working day of 30 Nov is in the record yet."
+    },
+    {
+     "type": "note",
+     "text": "Life-safety item to keep visible: the existing building (B1) has no firefighting system according to the MEP survey, and its retrofit is outside the base scope (GCC project file, snapshot 28 Nov 2026)."
+    }
+   ]
+  }
+ ]
 }
