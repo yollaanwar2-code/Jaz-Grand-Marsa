@@ -276,7 +276,7 @@
 
   /* below the picture: the title and the narration, then the caption of the image */
   .jy-ui{top:var(--img-h);display:flex;flex-direction:column;padding:0;background:var(--night)}
-  .jy-main{flex:1;display:flex;flex-direction:column;align-self:stretch;max-width:none;max-height:none;padding:16px var(--gut) 22px;-webkit-overflow-scrolling:touch}
+  .jy-main{flex:1;display:flex;flex-direction:column;align-self:stretch;max-width:none;max-height:none;padding:16px var(--gut) 22px;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16px,#000 calc(100% - 10px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 16px,#000 calc(100% - 10px),transparent 100%)}
   .jy-titles{order:1}
   .jy-cap-phone{order:2;display:block;margin-top:22px;padding-top:12px;border-top:1px solid var(--rule);font:400 12px/1.5 var(--sans);color:rgba(243,238,227,.6)}
   .jy-cap-phone:empty{display:none}
@@ -304,11 +304,13 @@
 }
 /* phones: one row of quiet controls, the film and the calendar, then the way into the place */
 @media(max-width:699px){
-  .jy-rail{flex:none;grid-template-columns:auto minmax(0,1fr) 44px 44px 44px;grid-template-areas:"ctls . idx rec map" "track track track track track" "cal cal cal cal cal" "go go go go go";column-gap:4px;row-gap:0;padding:4px var(--gut) calc(10px + env(safe-area-inset-bottom));border-top:1px solid rgba(243,238,227,.12);background:var(--night)}
+  .jy-rail{flex:none;grid-template-columns:auto minmax(0,1fr) 44px 44px 44px;grid-template-areas:"ctls chap idx rec map" "track track track track track" "cal cal cal cal cal" "go go go go go";column-gap:4px;row-gap:0;padding:4px var(--gut) calc(10px + env(safe-area-inset-bottom));border-top:1px solid rgba(243,238,227,.12);background:var(--night)}
   .jy-ctl-row,.jy-acts{display:contents}
   .jy-ctls{grid-area:ctls}
   .jy-ctl--play{width:46px;height:46px;margin:0 2px}
-  .jy-chap{display:none}
+  .jy-chap{grid-area:chap;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:0 0 0 4px}
+  .jy-chap .n{font-size:9px;letter-spacing:.16em}
+  .jy-chap .t{max-width:100%;font-size:16px}
   .jy-btn--index{grid-area:idx}
   .jy-acts > button.jy-btn:not(.jy-btn--index){grid-area:rec}
   .jy-acts > a.jy-btn:not(.jy-btn--go){grid-area:map}

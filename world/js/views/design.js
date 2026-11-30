@@ -10,7 +10,7 @@
 // and the scene files (where an image is also a place in the world).
 // Routes: #/design  ·  #/design/<section>  (presentations, masterplan, spaces, rooms, bathroom,
 // materials, panoramas, gcc). Moving between sections scrolls inside the same page.
-import { h, set, icon, img, reducedMotion } from '../core/dom.js';
+import { h, set, put, icon, img, reducedMotion } from '../core/dom.js';
 import { data } from '../core/data.js';
 import { badge, credit, provenance, STATES } from '../core/labels.js';
 import { fmtDate, statusTone, toDate, today, iso, DATA_REQUIRED, NOT_AVAILABLE } from '../core/format.js';
@@ -165,7 +165,7 @@ export default {
         h('header.dg-ch-head',
           h('span.dg-ch-no.num', { 'aria-hidden': 'true' }, s.no),
           h('div.dg-ch-t',
-            h('span.dg-state', { class: 'dg-state--' + (gcc ? 'gcc' : 'sf') }, h('i'), state ? `${state.label} · ${state.hint}` : ''),
+            h('span.dg-state', { class: 'dg-state--' + (gcc ? 'gcc' : 'sf') }, h('i'), state ? (state.hint.startsWith(state.label) ? state.hint : `${state.label} · ${state.hint}`) : ''),
             h('h2.h2', { id: 'dg-h-' + id }, s.title),
             s.short ? h('p.dg-ch-short', s.short) : null)),
         kids);
@@ -288,8 +288,10 @@ export default {
         const weeks = []; const w = new Date(a); w.setDate(w.getDate() + ((8 - w.getDay()) % 7)); while (w <= b) { weeks.push(new Date(w)); w.setDate(w.getDate() + 7); }
         const now = today(), nowIn = now >= a && now <= b;
         const lanes = series.map(s => ({ label: s, items: rowsP.filter(r => r.series === s && r.dateISO) }));
+        const scroller = h('div.dg-seq-scroll');
+        requestAnimationFrame(() => { if (scroller.scrollWidth > scroller.clientWidth) scroller.scrollLeft = scroller.scrollWidth; });
         drawing = h('figure.dg-seq', { 'aria-label': 'Issue sequence of the Studio Five presentations' },
-          h('div.dg-seq-scroll', h('div.dg-seq-in',
+          put(scroller, h('div.dg-seq-in',
             h('div.dg-seq-axis', h('span.dg-seq-lab'), h('div.dg-seq-track',
               weeks.map(d => h('i.dg-seq-wk', { style: { left: x(d) } })),
               ticks.map(d => h('span.dg-seq-m', { style: { left: x(d) } }, d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }))),
@@ -435,7 +437,7 @@ export default {
             return h('figure.dg-crop', h('button', { type: 'button', 'aria-label': `${s.name}: enlarge`, onclick: () => openLightbox(group, group.indexOf(a.id)), style: { aspectRatio: String(Math.max(1.2, Math.min(ar, 3.2))), backgroundImage: `url("${srcFor(a, 1600)}")`, backgroundSize: `${(100 * 100 / w).toFixed(2)}% ${(100 * 100 / hh).toFixed(2)}%`, backgroundPosition: `${(x / (100 - w) * 100).toFixed(2)}% ${(y / (100 - hh) * 100).toFixed(2)}%` } }),
               h('figcaption', h('b', s.name), h('span', s.visible || ''))); })));
         set(cols, schemes.map(s => { const id = v.files?.[s.id]; const a = data.asset(id);
-          const hl = a && v.detail ? h('i.dg-hl', { style: { left: x + '%', top: y + '%', width: w + '%', height: hh + '%' } }, h('span', v.detailLabel || '')) : null;
+          const hl = a && v.detail ? h('i.dg-hl', { class: x + w > 60 ? 'dg-hl--r' : null, style: { left: x + '%', top: y + '%', width: w + '%', height: hh + '%' } }, h('span', v.detailLabel || '')) : null;
           return h('div.dg-scheme',
             h('h4.dg-scheme-h', h('span.kicker', 'Top option'), h('b', s.name)),
             id ? plate(id, { w: 760, cap: false, group, overlay: hl, place: true }) : h('p', na(NOT_AVAILABLE)),

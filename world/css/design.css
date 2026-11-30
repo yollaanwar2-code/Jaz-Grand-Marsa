@@ -6,7 +6,7 @@
 .dg{--dg-off:calc(var(--bar-h) + 92px);overflow-x:clip}
 /* single-column grids never take their width from their content */
 .dg :where(.dg-head,.dg-toc,.dg-body,.dg-intro,.dg-cmp,.dg-crops,.dg-mat,.dg-pg,.dg-aer,.dg-reg,.dg-reg-g,.dg-spaces,.dg-space,.dg-zones,.dg-zone,.dg-mp,.dg-gg,.dg-two,.dg-asseen,.dg-foot,.dg-space-i,.dg-space-t,.dg-zone-t,.dg-gg-t,.dg-mp-side,.dg-seq){grid-template-columns:minmax(0,1fr)}
-.dg .rel .status{white-space:normal;text-align:right}
+.dg .rel .status{white-space:normal}
 .dg,.dg :where(*){font-feature-settings:'lnum' 1}
 
 /* ---------- title page ---------- */
@@ -57,7 +57,7 @@
 .dg-index-l a[aria-current]{color:var(--fg);border-bottom-color:var(--fg)}
 .dg-index-l .dg-ix--gcc{color:var(--gcc-d)}
 @media(min-width:1180px){.dg-index-home{display:block}.dg-index-l{justify-content:flex-end}}
-@media(max-width:700px){.dg-index{padding-top:26px}}
+@media(max-width:700px){.dg-index{padding-top:26px}.dg-seq-axis,.dg-seq-lane{grid-template-columns:118px minmax(0,1fr)}.dg-seq-lab{font-size:12px}.dg-seq-lane--wait .dg-seq-lab{font-size:13.5px}.dg-seq-in{min-width:700px}}
 
 /* ---------- chapters ---------- */
 .dg-body{display:grid}
@@ -83,6 +83,9 @@
 .dg-two .dl{border-top:0}
 .dg-refs{display:grid;gap:10px}
 .dg-refs .rel > button{font-size:13.5px}
+.dg .rel > button{grid-template-columns:auto minmax(0,1fr);row-gap:4px}
+.dg .rel > button > .status,.dg .rel > button > .go{grid-column:2;justify-self:start;text-align:left}
+.dg .rel > button > .go{display:none}
 
 /* links of this view */
 .dg-ext{font:500 10.5px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--fg2);border-bottom:1px solid currentColor;white-space:nowrap;padding:3px 0}
@@ -272,6 +275,7 @@ button.dg-reg-t:hover{text-decoration:underline;text-underline-offset:4px;text-d
 .dg-scheme-h b{font:400 clamp(22px,2.2vw,28px)/1.1 var(--serif)}
 .dg-scheme-v{font-size:14px;line-height:1.55;color:var(--fg2)}
 .dg-hl{position:absolute;z-index:1;border:1px solid rgba(251,248,241,.95);box-shadow:0 0 0 1px rgba(20,19,15,.35);pointer-events:none}
+.dg-hl--r span{left:auto!important;right:-1px}
 .dg-hl span{position:absolute;left:-1px;bottom:100%;margin-bottom:4px;padding:3px 6px;background:rgba(20,19,15,.7);color:#F3EEE3;font:500 9px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
 .dg-zones{display:grid;gap:clamp(36px,5vw,64px)}
 .dg-zone{display:grid;gap:clamp(16px,2.4vw,36px);align-items:start}

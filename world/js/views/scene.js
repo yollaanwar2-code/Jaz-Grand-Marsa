@@ -20,19 +20,34 @@ export default {
       onView(sceneId, viewId) { selfView = true; requested = sceneId + '|' + viewId; router.go('scene/' + sceneId, { v: viewId }, { replace: true }); },
       onOpenMap(scene) { if (scene.map?.level === 'zoneb' || scene.map?.level === 'site') { router.go('map/' + scene.map.level, { at: scene.id }); return true; } return false; },
     });
-    stage.on('scene', ({ scene }) => { crumbs(scene); sheets(scene); });
-    stage.on('view', ({ scene }) => crumbs(scene));
+    stage.on('scene', ({ scene, view }) => { crumbs(scene); sheets(scene); theme(view); });
+    stage.on('view', ({ scene, view }) => { crumbs(scene); theme(view); placeSheets(); });
+    // drawings are shown on paper: the chrome switches to its light theme so it stays readable
+    function theme(view) { const k = data.asset(view?.asset)?.kind; app.setTheme(['plan', 'diagram'].includes(k) ? 'light' : 'dark'); }
 
     // Sheets: structured information an area or a place carries (unit schedule, operator brief ...).
     // They appear as chips on the place and open beside it.
     const sheetBar = h('div.scene-sheets');
     root.append(sheetBar);
+    let showAllSheets = false;
     function sheets(scene) {
       const area = data.area(scene.area);
       const list = [...(scene.sheets || []), ...(area?.sheets || [])];
-      sheetBar.replaceChildren(...list.map(sh => h('button.chip', { type: 'button', onclick: () => openSheet(sh, app, area?.name || '') }, sh.label)));
+      const MAX = 3, shown = showAllSheets ? list : list.slice(0, MAX);
+      sheetBar.replaceChildren(...shown.map(sh => h('button.chip', { type: 'button', onclick: () => openSheet(sh, app, area?.name || '') }, sh.label)),
+        ...(list.length > MAX ? [h('button.chip.chip--more', { type: 'button', 'aria-expanded': String(showAllSheets), onclick: () => { showAllSheets = !showAllSheets; sheets(scene); } }, showAllSheets ? 'Fewer sheets' : `All sheets (${list.length})`)] : []));
       sheetBar.hidden = !list.length;
+      placeSheets();
     }
+    // the sheets sit right under the title block, whatever its height
+    function placeSheets() {
+      requestAnimationFrame(() => {
+        const head = root.querySelector('.stage-head'); if (!head || innerWidth <= 820) { sheetBar.style.top = ''; return; }
+        const r = head.getBoundingClientRect(), base = root.getBoundingClientRect().top;
+        sheetBar.style.top = Math.round(r.bottom - base + 16) + 'px';
+      });
+    }
+    addEventListener('resize', placeSheets);
 
     function crumbs(scene) {
       const area = data.area(scene.area);
@@ -67,6 +82,6 @@ export default {
         h('a.btn', { href: app.href('map') }, 'Back to the Master Plan')));
     }
     await show(route);
-    return { update: show, unmount() { stage.destroy(); app.setAudioZone('none'); } };
+    return { update: show, unmount() { removeEventListener('resize', placeSheets); stage.destroy(); app.setAudioZone('none'); } };
   },
 };
