@@ -210,3 +210,4 @@ figcaption{display:flex;justify-content:space-between;gap:16px;padding-top:12px}
 .dsub{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:clamp(56px,7vw,88px) 0 18px;padding-top:18px;border-top:1px solid var(--line);scroll-margin-top:90px}
 .dgrid{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
 @media(min-width:900px){.dgrid{grid-template-columns:repeat(4,1fr)}}
+.walk2{grid-template-columns:repeat(2,1fr)!important}.walk2 a{aspect-ratio:16/10}
