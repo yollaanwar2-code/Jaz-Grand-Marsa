@@ -190,7 +190,7 @@ export default {
         sf: { key: 'sf', rows: p6s, coll: 'p6Sf', name: 'Studio Five Baseline Programme Rev 02 (P6 Project SF)', tab: 'Studio Five Rev 02', prefix: 'SF-JGM-DES.', src: src('sf') },
       };
       const state = { set: query?.p6 === 'sf' ? 'sf' : 'gcc', q: '', f: 'all', open: {}, branch: {} };
-      const wrap = h('div.ia-p-p6');
+      const wrap = h('div.ia-p-p6', { dataset: { set: 'gcc' } });
       const seg = h('div.seg.ia-p-seg', { role: 'group', 'aria-label': 'Schedule' });
       const summary = h('p.small.ia-p-sum'), branchBox = h('div.ia-p-branch'), treeBox = h('div.ia-p-tree'), noteBox = h('div.ia-p-p6note');
       const search = h('label.ix-search', h('input', { type: 'search', placeholder: 'Search activity ID or name', 'aria-label': 'Search the schedule', oninput: e => { state.q = e.target.value.trim().toLowerCase(); drawTree(); } }));
@@ -228,6 +228,7 @@ export default {
         const S0 = SETS[state.set], I = index(state.set);
         state.open[state.set] ||= { ...I.open };
         state.branch[state.set] ||= I.defBranch;
+        wrap.dataset.set = state.set;
         set(seg, Object.values(SETS).map(s => h('button', { type: 'button', 'aria-pressed': String(s.key === state.set), onclick: () => { if (state.set !== s.key) { state.set = s.key; drawAll(); } } }, s.tab)));
         const W = I.rows.filter(r => r.type === 'W').length, A = I.rows.filter(r => r.type !== 'W').length, M = I.rows.filter(r => r.type === 'M').length;
         set(summary, h('b', S0.name), ` · ${W} WBS elements · ${A} activities (${M} milestones) · ${p6Date(I.lo)} to ${p6Date(I.hi)}`, S0.src ? out(S0.src.emailLink, 'Open the email with the PDF') : null);
