@@ -41,7 +41,7 @@ export const caCmp = (a, b) => (CA_ORDER[caShown(a)] ?? 9) - (CA_ORDER[caShown(b
 export function dueNode(a, { compact = false } = {}) {
   const n = lateDays(a);
   if (isLate(a)) {
-    return h('span.ic-due.ic-due--late', n ? [h('b.num', String(n)), n === 1 ? ' day late' : ' days late'] : 'Overdue',
+    return h('span.ic-due.ic-due--late', h('span.ic-due-l', n ? [h('b.num', String(n)), n === 1 ? ' day late' : ' days late'] : 'Overdue'),
       !compact && (a.dueISO || a.dueText) ? h('small', a.dueISO ? 'due ' + fmtDate(a.dueISO, 'short') : a.dueText) : null);
   }
   const txt = a.dueText && a.dueText !== '—' ? a.dueText : '';
@@ -215,10 +215,10 @@ export default {
     const longest = oldest.length ? bars(oldest.map(a => ({ label: `${a.id} · ${a.shortTitle || a.task}`, value: lateDays(a), tone: 'alert', ref: 'actions:' + a.id, note: `${party(a.partyCode)} · ${a.status}` })), { app, fmt: v => `${v} d` }) : h('p.small', 'No action is overdue today.');
 
     root.append(h('div.ic.ic-bl', head, figs,
+      section('The board in figures', board, { note: 'Open actions by status, with the overdue share of each, then the closed items. Select a figure to filter the register.' }),
       h('div.ix-two.ic-bl-top',
-        section('The board in figures', board, { note: 'Open actions by status, with the overdue share of each; then the closed items. Select a figure to filter the register.' }),
-        section('By party', byParty, { note: 'Open actions only. Closed items carry no party in the record.' })),
-      section('Longest overdue', longest, { note: 'Days past the due date, counted today. Select one to open its record.' }),
+        section('By party', byParty, { note: 'Open actions only. Closed items carry no party in the record.' }),
+        section('Longest overdue', h('div.ic-bl-long', longest), { note: 'Days past the due date, counted today.' })),
       regSec));
 
     // presets from the query (?party=G&status=Waiting&due=late) and the focused record

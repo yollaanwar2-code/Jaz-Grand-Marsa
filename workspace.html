@@ -808,14 +808,17 @@ const SUB=[
 ['2026-11-10','Staff keys study','Staff accommodation number of keys study','A','00','Commented','Operator comments 11 Nov, sent to SF'],
 ['2026-11-20','Mock-up IFT','Mock-up room IFT package','A','00','Under review','Email not found in Outlook; referenced in the TP01 email of 22 Nov. Update with rate-only alternatives (MOM-07)'],
 ['2026-10-19','SF-JGM-PLN-001','Design programme','A','01','Not found','No email with Rev 01 found in Outlook; superseded by Rev 02'],
-['2026-11-27','SF-JGM-PLN-001','Baseline design programme (file dated 26 Nov)','A','02','Under review','Received 27 Nov'],
-['2026-11-27','Cost estimate','Preliminary cost estimates, resort and staff accommodation','A','00','Under review','All-discipline estimate still to follow'],
+['2026-11-27','SF-JGM-PLN-001','Baseline design programme (file dated 26 Nov)','A','02','Commented','Received 27 Nov. GCC 29 Nov: durations and logic accepted in principle; resubmit after 8 points (XER file, commencement 18 Oct 2026, 3 weeks per design stage, about 1.5 months for tendering and IFC, mock-up IFT finish 29 Nov, 6-day week, logic and float, no lags on the critical path)'],
+['2026-11-27','Cost estimate','Preliminary cost estimates, resort and staff accommodation','A','00','Under review','All-discipline estimate still to follow; GCC asked SF on 29 Nov to expedite it as per MOM-07 7-2-2 and 7-2-3'],
 ['2026-10-21','SF-JGM-LTR-001','Letter on contractual and commercial basis','A','00','Responded','GCC reply 22 Oct'],
 ['2026-11-03','Structural Assessment','Structural assessment report and proposed core locations','S','00','Accepted','Reviewed by AICHT 12 Nov'],
 ['2026-11-03','2026-BID123 QC','Quality control testing proposal (Rigid)','S','00','Approved','AICHT approved EGP 541,500 on 12 Nov'],
 ['2026-11-26','2026-BID123 QC','Revised quotation for the structural tests','S','01','Under review','MOM-07 7-5-3: about half the cores'],
 ['2026-11-27','MEP budget','Preliminary MEP budget by discipline (Excel)','M','00','Missing','SF email says the Excel is attached, but it is not. Ask SF to resend (MOM-07 7-2-3)'],
-['2026-11-27','MEP estimates','Preliminary MEP estimates: resort 215M, staff 130M','M','00','Under review','Compared on the Cost tab']
+['2026-11-27','MEP estimates','Preliminary MEP estimates: resort 215M, staff 130M','M','00','Under review','Compared on the Cost tab'],
+['2026-11-29','HVAC study, Resort','HVAC systems feasibility study, resort typical building: VRF vs DX','M','—','Received','Received 29 Nov, not yet reviewed (MOM-06 6-3.1-1). No recommendation stated'],
+['2026-11-29','HVAC study, Staff','HVAC systems feasibility study, staff accommodation (5 buildings): VRF vs DX','M','—','Received','Received 29 Nov, not yet reviewed (MOM-06 6-3.1-1). No recommendation stated'],
+['2026-11-29','Staff BODR','Staff accommodation electromechanical Basis of Design Report','M','01','Received','Received 29 Nov, not yet reviewed (MOM-06 6-4-3). Proposes DX split units for Buildings 1 to 5']
 ];
 // ---------- RFI log ----------
 // [no, subject, discipline, raised, raised by, answered, status, note]
@@ -823,9 +826,9 @@ const RFIL=["https://outlook.office365.com/owa/?ItemID=AAMkADE4ZjkxMTk3LWZmYWItN
 const RFI=[
 ['SF-JGM-RFI-002 Rev 00','Kitchen consultant queries','A','2026-10-07','S','2026-10-13','Closed','Operator answers 12 Oct; GCC reply RFI-01 13 Oct'],
 ['JGM-RFI Rev 000','Structural and MEP queries from Rigid and Emdeg','S','2026-10-12','S','2026-10-18','Closed','GCC reply RFI-03 18 Oct'],
-['JGM-RFI-002 Rev 000','Mock-up items (Sec A) and 208-key guestroom mix (Sec B)','A','2026-11-12','S','2026-11-23','Partly open','Bed mix sent 23 Nov; connecting rooms still open (7-3.1-2)'],
+['JGM-RFI-002 Rev 000','Mock-up items (Sec A) and 208-key guestroom mix (Sec B)','A','2026-11-12','S','2026-11-23','Partly open','Bed mix sent 23 Nov; existing connecting rooms sent 29 Nov for reference (24, ground floor only); required number still open (7-3.1-2)'],
 ['JGM-RFI-003','MEP queries (fillable PDF)','M','','S','2026-11-22','Closed','AICHT verified; item 3 to be re-answered'],
-['JGM-SF-RFI-004 Rev 000','Rooftop bar (area, dumbwaiter, back of house)','A','2026-11-25','S','2026-11-27','Answered, transmittal pending','Operator answer sent 27 Nov; numbered transmittal still a draft']
+['JGM-SF-RFI-004 Rev 000','Rooftop bar (area, dumbwaiter, back of house)','A','2026-11-25','S','2026-11-29','Answered, reply Rev 00 issued for review','Operator answer sent 27 Nov; formal reply GCC-JGM-SF-RFI-004-REPLY Rev 00 emailed to SF 29 Nov. Option A / B not selected; equipment list after the approved layout; no numbered transmittal issued']
 ];
 // ---------- MOM log ----------
 // [no, meeting date, issued, status, focus]
@@ -851,7 +854,7 @@ const FW=[
 ['2026-11-11','Points from the 9 Nov meeting (truck height 3 m, bathroom floor drain)','O','Not yet sent','No forward found'],
 ['2026-11-11','Staff keys study comments and room distribution','O','Reached SF','Sent 11 Nov'],
 ['2026-11-11','Keep the current staff building design except 2 ground-floor rooms with a connecting door','O','Not yet sent','Follow-up clarification, not forwarded'],
-['2026-11-13','208 guestroom open items: bed mix, connecting rooms, accessible rooms','O','Partly','Bed mix sent 23 Nov; connecting rooms not sent; accessible rooms in MOM-07'],
+['2026-11-13','208 guestroom open items: bed mix, connecting rooms, accessible rooms','O','Partly','Bed mix sent 23 Nov; existing connecting rooms sent 29 Nov for reference, required number not yet given; accessible rooms in MOM-07'],
 ['2026-11-13','Recap of Family Rev 03 comments','O','Not yet sent','No forward found'],
 ['2026-11-13','Still waiting for 3D of family and standard rooms','O','Reached SF','SF was copied'],
 ['2026-11-15','Family Rev 03 comments and request for 3D and MEP','O','Not yet sent','No forward found'],
@@ -860,8 +863,9 @@ const FW=[
 ['2026-11-22','Contractor contacts for the tender list (Conserve, Joe-D)','A','Not for SF','For the TP01 tender list'],
 ['2026-11-25','Staff complex unit distribution comments','O','Reached SF','Sent 27 Nov as PDF'],
 ['2026-11-25','Answers to MEP questions (no hot water gauges, laundry estimates)','O','Not yet sent','SF needs this for VRF vs DX and hot water'],
-['2026-11-25','Existing items data: boilers and generator, with attachments','O','Not yet sent','SF asked for existing unit data on 27 Nov'],
-['2026-11-27','RFI-004 rooftop bar answers (600 sqm bar)','O','Reached SF','Sent 27 Nov 15:34']
+['2026-11-25','Existing items data: boilers and generator, with attachments','O','Not yet sent','SF asked for existing unit data on 27 Nov, and on 29 Nov again for the list of fixtures on the existing boilers'],
+['2026-11-27','RFI-004 rooftop bar answers (600 sqm bar)','O','Reached SF','Sent 27 Nov 15:34'],
+['2026-11-29','Points agreed with the operator in the 29 Nov meeting: rooftop bar brief, staff building allocation, furniture layout approved with a TV and fridge in every room','O','Reached SF','SF attended; written in the GCC RFI-004 reply and staff accommodation clarifications of 29 Nov']
 ];
 
 // ---------- Client action items (from MOM-001 to MOM-007) ----------
@@ -891,18 +895,20 @@ const CA=[
 ['MOM-006','16 Nov','Use of treated STP water','AICHT','','Decided','Tankered for reuse in the resort or sale'],
 ['MOM-006','16 Nov','Status of the two new boilers','AICHT','','Decided','Not available; design ignores them'],
 ['MOM-007','23 Nov','Accessible rooms','Operator','','Decided','4 keys on the ground floor: 1 family, 3 standard near the restaurant'],
-['MOM-007','23 Nov','Operator input on the restaurant rooftop (RFI-004)','Operator','2026-11-26','Delivered','Answered 27 Nov (rooftop bar about 600 sqm)'],
-['MOM-007','23 Nov','Confirm the connecting rooms per building are enough','AICHT / Operator','','Waiting','Waiting for SF as-built connecting rooms (item 7-3.1-2)'],
+['MOM-007','23 Nov','Operator input on the restaurant rooftop (RFI-004)','Operator','2026-11-26','Delivered','Answered 27 Nov (rooftop bar about 600 sqm); GCC formal reply to SF 29 Nov'],
+['MOM-007','23 Nov','Confirm the connecting rooms per building are enough','AICHT / Operator','','Open','Existing arrangement (24 connecting rooms, ground floor only) sent to SF for reference 29 Nov; the required number and distribution not yet confirmed (item 7-3.1-2)'],
 ['Site visit','25 Aug','Instruction on the spa (optional item)','AICHT','','Open','Needed before any spa design or soil tests'],
 ['Email','25 Nov','Staff complex unit distribution comments','Operator','','Delivered','Received 25 Nov; sent to SF 27 Nov'],
 ['Email','25 Nov','Answers to MEP questions and data on existing boilers and generator','Operator','','Delivered','Received 25 Nov'],
-['Addendum','26 Nov','Sign the structural testing addendum and release the down payment','AICHT','2026-12-03','Open','Revised offer received 26 Nov, under GCC review']];
+['Addendum','26 Nov','Sign the structural testing addendum and release the down payment','AICHT','2026-12-03','Open','Revised offer received 26 Nov, under GCC review'],
+['Email','29 Nov','Bar photographs or references and the bar operating requirements (RFI-004)','Operator','','Open','GCC RFI-004 reply 29 Nov: the Operator will provide them; the equipment list follows the approved layout'],
+['Email','29 Nov','Staff room furniture layout','Operator','','Decided','Approved by the Operator, on condition of a TV and fridge/mini bar in all rooms (GCC email 29 Nov)']];
 let caf='';
 const caS=r=>r[5]==='Open'&&r[4]&&new Date(r[4]+'T00:00:00')<today?'Overdue':r[5];
 function caT(){const n=k=>CA.filter(r=>caS(r)===k).length;const rs=CA.filter(r=>!caf||caS(r)===caf||(caf==='Done'&&/Delivered|Decided|Closed/.test(r[5])));
  const chips=[['','All',CA.length],['Overdue','Overdue',n('Overdue')],['Open','Open',n('Open')],['Partly','Partly',n('Partly')],['Waiting','Waiting',n('Waiting')],['Done','Delivered or decided',CA.filter(r=>/Delivered|Decided|Closed/.test(r[5])).length]].map(([k,l,c])=>`<button class="f" data-caf="${k}" aria-pressed="${caf===k}">${l}<small>${c}</small></button>`).join('');
  const col=s=>s==='Overdue'?'w':s==='Open'||s==='Partly'||s==='Waiting'?'p':'d';
- return `<p class="nt">Every point the client side (AICHT and the Operator, JAZ) must give, taken from MOM-001 to MOM-007, the site visit report and the latest emails. Status as of 27 Nov 2026. Items owned by GCC are what GCC collects for the client.</p>
+ return `<p class="nt">Every point the client side (AICHT and the Operator, JAZ) must give, taken from MOM-001 to MOM-007, the site visit report and the latest emails. Status as of 29 Nov 2026. Items owned by GCC are what GCC collects for the client.</p>
  <div class="kpis"><div class="hmc" style="border-left-color:#DE350B"><small>Overdue</small><b>${n('Overdue')}</b><span>Past the MOM due date</span></div><div class="hmc" style="border-left-color:#FF991F"><small>Open, partly or waiting</small><b>${n('Open')+n('Partly')+n('Waiting')}</b><span>No due date yet, or depends on another party</span></div><div class="hmc"><small>Delivered or decided</small><b>${CA.filter(r=>/Delivered|Decided|Closed/.test(r[5])).length}</b><span>Closed in a meeting, email or file</span></div><div class="hmc"><small>Sources</small><b>7 MOMs</b><span>Plus site visit report and emails</span></div></div>
  <div class="filters" style="margin:10px 0">${chips}</div>`+
  tbl(['Source','Item the client gives','Owner','Due','Status','Evidence'],rs.sort((a,b)=>({Overdue:0,Open:1,Partly:2,Waiting:3}[caS(a)]??4)-({Overdue:0,Open:1,Partly:2,Waiting:3}[caS(b)]??4)).map(r=>tr([`<b style="color:#5E6C84" class="nw">${r[0]}</b><br><small style="color:#6B778C">${r[1]}</small>`,`<b>${esc(r[2])}</b>`,esc(r[3]),`<span class="nw">${r[4]?FDL(r[4]):'—'}</span>`,LZ(caS(r)==='Done'?'Done':caS(r),col(caS(r))),`<span style="color:#6B778C;font-size:12.5px">${esc(r[6])}</span>`])))+
@@ -1170,7 +1176,7 @@ const LA=[
 {d:'13 to 17 Dec',tag:'Sprint 2',t:[
 ['Sprint 2','GCC-21','One RFI log with one numbering system','Review',[],''],
 ['Sprint 2','GCC-22','Transmittal log for every SF submittal','Review',[],'']]}];
-const FWL=['31 Aug staff housing','12 Oct kitchen','24 Oct restaurant Rev 02','28 Oct family concept','1 Nov Extension 208','9 Nov Family Rev 02','11 Nov meeting points','11 Nov keys study','11 Nov staff building','13 Nov 208 rooms','13 Nov Family Rev 03 recap','13 Nov 3D','15 Nov Family Rev 03','22 Nov RFI-003','22 Nov legal','22 Nov contractors','25 Nov staff complex','25 Nov MEP answers','25 Nov boilers & generator','27 Nov RFI-004'];
+const FWL=['31 Aug staff housing','12 Oct kitchen','24 Oct restaurant Rev 02','28 Oct family concept','1 Nov Extension 208','9 Nov Family Rev 02','11 Nov meeting points','11 Nov keys study','11 Nov staff building','13 Nov 208 rooms','13 Nov Family Rev 03 recap','13 Nov 3D','15 Nov Family Rev 03','22 Nov RFI-003','22 Nov legal','22 Nov contractors','25 Nov staff complex','25 Nov MEP answers','25 Nov boilers & generator','27 Nov RFI-004','29 Nov meeting'];
 function laT(){let h=`<p class="nt">GCC's plan for the next working days (Sunday to Thursday), with a time slot for each action. Click a row to open the item with its source; the links open the source emails.</p>`;
  for(const D0 of LA){h+=`<div class="la-d"><div class="la-h"><b>${esc(D0.d)}</b><span class="loz">${esc(D0.tag)}</span></div><table><tbody>`+D0.t.map(([tm,id,ti,k,fw,no])=>{const it=items.find(x=>x.id===id);const lk=[...(it?[refLinks(it.ref)]:[]),...fw.map(i=>LK.FW&&LK.FW[i]?lnk(LK.FW[i],esc(FWL[i])+' ↗'):'')].filter(Boolean).join(' ');
   return `<tr ${it?`data-id="${esc(id)}"`:'style="cursor:default"'}><td class="nw" style="width:110px;font-weight:600;color:#1C5425">${esc(tm)}</td><td class="k nw" style="width:70px">${esc(id)}</td><td>${esc(ti)}${no?`<div style="font-size:12px;color:#6B778C">${esc(no)}</div>`:''}${lk?`<div class="lk" style="font-size:12px;margin-top:2px">${lk}</div>`:''}</td><td class="nw" style="width:90px"><span class="loz">${esc(k)}</span></td><td class="nw" style="width:110px">${it?(it.late?'<span class="loz r">Overdue</span>':loz(it.st)):''}</td></tr>`}).join('')+`</tbody></table></div>`}
