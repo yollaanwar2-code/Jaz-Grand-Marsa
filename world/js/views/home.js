@@ -17,8 +17,8 @@ export default {
   async mount(root, route, app) {
     app.setCrumbs([]);
     app.setAudioZone('sea');
-    const [home, journey, cal, tours] = await Promise.all([
-      data.loadOptional('overview'), data.loadOptional('journey'), data.loadOptional('calendar', { events: [] }), data.loadOptional('tours', { tours: [] })]);
+    const [home, journey, cal, tours, upd] = await Promise.all([
+      data.loadOptional('overview'), data.loadOptional('journey'), data.loadOptional('calendar', { events: [] }), data.loadOptional('tours', { tours: [] }), data.loadOptional('updates')]);
     await data.project().catch(() => null);
     const phases = (await data.collection('programmePhases').catch(() => [])).filter(p => p.party === 'gcc');
     const now = today();
@@ -67,6 +67,19 @@ export default {
         cell('Next milestone', nextEv ? fmtDate(nextEv.date, 'short') : null, nextEv ? nextEv.title : NOT_AVAILABLE, true)));
     function cell(label, value, note, wide) { return h('a.hm-cell', { class: wide ? 'hm-cell--wide' : '', href: app.href(label === 'Project' ? 'overview' : 'journey') }, h('span.kicker', label), value ? h('b.num', value) : h('b.na', DATA_REQUIRED), h('small', note || '')); }
 
+    /* ---------- latest on record ---------- */
+    const latest = (upd?.items || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 4);
+    const news = latest.length ? h('section.sec.sec--tight.hm-news',
+      h('div.wrap',
+        h('div.hm-news-head', h('span.kicker', 'Latest on record'), upd.note ? h('span.small', upd.note) : null),
+        h('ol.hm-news-list', latest.map(it => h('li',
+          h('span.hm-news-date.num', fmtDate(it.date, 'short')),
+          h('div', h('b', it.title), h('p', it.text),
+            h('div.hm-news-foot', it.kind ? h('span.status.status--' + (it.kind === 'written record' ? 'done' : 'wait'), it.kind) : null,
+              (it.areas || []).slice(0, 3).map(a => data.area(a) ? h('a.more', { href: app.href('area/' + a) }, data.area(a).short || data.area(a).name) : null),
+              (it.refs || []).slice(0, 1).map(r => h('button.more', { type: 'button', onclick: () => app.openEntity(r) }, 'Record'))))))),
+        h('p', h('a.more', { href: app.href('timeline') }, 'The project timeline')))) : null;
+
     /* ---------- the doors ---------- */
     const areas = data.areas;
     const door = (a, i) => { const c = data.asset(a.cover); const st = progress.stats(a.id);
@@ -108,7 +121,7 @@ export default {
         h('nav.hm-foot-nav', h('a', { href: 'resort/calendar.html' }, 'Project calendar'), h('a', { href: 'workspace.html' }, 'Document workspace'), h('a', { href: 'lite/index.html' }, 'Light version'), h('a', { href: app.href('map') }, 'Master Plan'))));
     function party(role, name, full) { return h('div', h('span.kicker', role), h('b', name), h('span.small', full)); }
 
-    root.append(hero, id, doors, about, parties);
+    for (const el of [hero, id, news, doors, about, parties]) if (el) root.append(el);
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
     root.querySelectorAll('.hm-door,.tile,.facts > div,.hm-cell').forEach((el, i) => { el.classList.add('rv'); el.style.transitionDelay = (i % 6) * 60 + 'ms'; io.observe(el); });
     return { unmount() { clearTimeout(timer); io.disconnect(); } };

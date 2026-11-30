@@ -75,7 +75,7 @@ export function createPano(container, opts = {}) {
   let fade = 0, fadeTarget = 1;
   let tex = null, hasTex = false, isFull = false;
   let vel = { yaw: 0, pitch: 0 }, dragging = false, lastMove = performance.now(), idle = false, idleOn = !!opts.idleMotion;
-  let anim = null;
+  let anim = null, lastDraw = 0;
   let resolveReady, resolveFull;
   const ready = new Promise(r => (resolveReady = r));
   const full = new Promise(r => (resolveFull = r));
@@ -185,7 +185,10 @@ export function createPano(container, opts = {}) {
     if (idle) { view.yaw = wrap(view.yaw + 0.022); moving = true; }
     if (fade !== fadeTarget) { fade = Math.abs(fadeTarget - fade) < 0.02 ? fadeTarget : lerp(fade, fadeTarget, 0.09); moving = true; }
     const animated = (water && water.length && !reducedMotion());
-    if ((dirty || moving || animated) && hasTex) {
+    // water alone (nothing else moving) is drawn at ~30 fps to spare phones and laptops
+    const waterOnly = animated && !dirty && !moving;
+    if ((dirty || moving || (animated && (!waterOnly || now - lastDraw > 33))) && hasTex) {
+      lastDraw = now;
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.useProgram(prog);
       gl.uniformMatrix4fv(loc.m, false, matrix());
