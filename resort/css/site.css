@@ -204,3 +204,9 @@ figcaption{display:flex;justify-content:space-between;gap:16px;padding-top:12px}
 .walk a:after{content:'360°';position:absolute;right:10px;top:10px;font:500 10px/1 var(--sans);letter-spacing:.16em;border:1px solid rgba(255,255,255,.6);padding:6px 7px}
 .walk a>span{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 12px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.6));font:400 20px/1.1 var(--serif)}
 .walk em{display:block;font:500 10px/1 var(--sans);font-style:normal;letter-spacing:.18em;opacity:.75;margin-bottom:6px}
+
+.pair3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.pair3{grid-template-columns:repeat(3,1fr)}}
+.dsub{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:clamp(56px,7vw,88px) 0 18px;padding-top:18px;border-top:1px solid var(--line);scroll-margin-top:90px}
+.dgrid{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.dgrid{grid-template-columns:repeat(4,1fr)}}
