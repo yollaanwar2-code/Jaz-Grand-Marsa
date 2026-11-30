@@ -56,7 +56,8 @@
 .dg-index-l a:hover{color:var(--fg)}
 .dg-index-l a[aria-current]{color:var(--fg);border-bottom-color:var(--fg)}
 .dg-index-l .dg-ix--gcc{color:var(--gcc-d)}
-@media(min-width:1180px){.dg-index-home{display:block}.dg-index-l{justify-content:flex-end}}
+@media(min-width:1180px){.dg-index-l{justify-content:space-between;gap:2px 12px}.dg-index-l a{letter-spacing:.1em}}
+@media(min-width:1400px){.dg-index-home{display:block}.dg-index-l{justify-content:flex-end;gap:2px 18px}}
 @media(max-width:700px){.dg-index{padding-top:26px}.dg-seq-axis,.dg-seq-lane{grid-template-columns:118px minmax(0,1fr)}.dg-seq-lab{font-size:12px}.dg-seq-lane--wait .dg-seq-lab{font-size:13.5px}.dg-seq-in{min-width:700px}}
 
 /* ---------- chapters ---------- */
@@ -115,7 +116,8 @@
 
 /* ---------- lightbox ---------- */
 body.dg-lb-open{overflow:hidden}
-.dg-lb{position:fixed;inset:0;z-index:110;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:rgba(20,19,15,.97);opacity:0;transition:opacity .3s var(--ease)}
+.dg-lb,.dg-lb :where(*){font-feature-settings:'lnum' 1}
+.dg-lb{position:fixed;inset:0;z-index:110;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--night);opacity:0;transition:opacity .3s var(--ease)}
 .dg-lb.on{opacity:1}
 .dg-lb-top{display:flex;align-items:center;gap:16px;padding:12px var(--gut)}
 .dg-lb-top .kicker{color:rgba(243,238,227,.62)}
@@ -156,12 +158,13 @@ body.dg-lb-open{overflow:hidden}
 .dg-seq-line{position:absolute;top:50%;height:1px;background:var(--fg);opacity:.45}
 .dg-iss{position:absolute;top:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:3px;min-width:44px;min-height:44px;align-content:center;z-index:2}
 .dg-iss i{display:block;width:12px;height:12px;transform:rotate(45deg);background:var(--bg);border:1.5px solid var(--mut);transition:transform .2s var(--ease)}
+.dg-iss--up span{top:auto!important;bottom:calc(50% + 10px)}
 .dg-iss span{position:absolute;top:calc(50% + 10px);font:500 9.5px/1 var(--sans);letter-spacing:.06em;color:var(--fg2);white-space:nowrap}
 .dg-iss:hover i,.dg-iss:focus-visible i{transform:rotate(45deg) scale(1.35)}
 .dg-iss--now i{background:var(--sea);border-color:var(--sea)}
 .dg-iss--done i{background:var(--gcc);border-color:var(--gcc)}
 .dg-iss--wait i{border:1.5px dashed var(--brass);background:transparent}
-.dg-iss--wait span{color:var(--brass)}
+.dg-iss--wait span{color:var(--brass);top:50%!important;right:calc(50% + 12px);transform:translateY(-50%)}
 .dg-seq-lane--wait .dg-seq-lab{color:var(--dim);font-style:italic;font-family:var(--serif);font-size:15px}
 .dg-seq-leg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;font-size:12.5px;color:var(--fg2)}
 .dg-seq-leg > span{display:inline-flex;align-items:center;gap:8px}
@@ -293,7 +296,8 @@ button.dg-reg-t:hover{text-decoration:underline;text-underline-offset:4px;text-d
 /* ---------- 05 bathroom ---------- */
 .dg-bath-w{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,2.4vw,32px);align-items:start}
 @media(min-width:1100px){.dg-bath-w{grid-template-columns:minmax(0,2.4fr) minmax(250px,1fr)}.dg-bath-side{position:sticky;top:calc(var(--dg-off) + 10px)}}
-.dg-bath{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,28px)}
+.dg-bath{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;gap:10px clamp(10px,2vw,28px)}
+.dg-bath > .dg-bath-c{grid-row:span 2;grid-template-rows:subgrid;row-gap:10px}
 .dg-bath-side{display:grid;gap:12px;align-content:start}
 .dg-bath-c{display:grid;gap:10px;align-content:start;min-width:0}
 .dg-bath-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.2vw,14px)}
@@ -369,3 +373,12 @@ a.dg-pano:hover b{text-decoration:underline;text-underline-offset:4px;text-decor
 .dg-foot > .small{max-width:80ch;margin-top:8px}
 
 @media(prefers-reduced-motion:reduce){.dg-fig-btn > img,.dg-pano-i img{transition:none}.dg-index{transition:none}}
+
+/* touch: every control of this view is at least 40 px to the finger */
+@media(pointer:coarse){
+  .dg-chip{min-height:40px}
+  .dg-in,.dg-ext{min-height:40px;display:inline-flex;align-items:center}
+  .dg-reg-t,.dg-leg-b{min-height:40px}
+  .dg-legend li{min-height:40px}
+  .dg .more{min-height:40px;padding-bottom:0}
+}

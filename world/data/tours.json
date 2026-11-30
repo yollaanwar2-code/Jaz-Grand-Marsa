@@ -1,0 +1,79 @@
+{
+  "schema": "tours/1",
+  "asOf": "2026-11-30",
+  "note": "Guided tours through the project world (engine: world/js/engine/tour.js). Every step names a scene and view of world/data/scenes/*.json or a route of the app. Captions restate the scene files, the area files and journey.json, which come from the project record; images keep their own provenance labels on screen.",
+  "tours": [
+    {
+      "id": "grand",
+      "title": "The whole project",
+      "summary": "From the Master Plan through the proposed pool court, the piazza, the restaurant terrace and the rooftop bar, into a family room, out to the staff accommodation and the site as it stands, and on to the construction journey.",
+      "minutes": 6,
+      "steps": [
+        { "route": "map/zoneb", "caption": "The Master Plan: Zone B, the 208-key area of the operating resort, on Studio Five's master plan Rev 01 of 16 Nov 2026.", "seconds": 17 },
+        { "scene": "landscape-overview", "view": "sf-night", "caption": "The pool court from above at dusk, as Studio Five proposes it: the two-lobe pool, its pavilions, the piazza and the restaurant.", "seconds": 17 },
+        { "scene": "pool-main", "view": "sf-day", "caption": "The main pool. The existing concrete pool keeps its layout and becomes an overflow pool, as decided in MOM-03 and MOM-05.", "seconds": 18 },
+        { "scene": "pool-main", "view": "sf-day", "look": { "yaw": -58, "pitch": -18, "fov": 72 }, "caption": "A glass-sided footbridge crosses to a planted island. Proposed design, concept stage.", "seconds": 14 },
+        { "scene": "pool-main", "view": "current", "caption": "The same pool today: an empty concrete shell, photographed on GCC's site visit in August 2026.", "seconds": 15 },
+        { "scene": "landscape-gardens", "view": "sf-day", "caption": "Lawns and garden paths towards the pool, as proposed by Studio Five. The GCC estimate carries EGP 74,500,000 for masterplan and landscape.", "seconds": 15 },
+        { "scene": "landscape-piazza", "view": "sf-day", "caption": "The main piazza between the pool and the restaurant, with the water feature at its centre: master plan element 07.", "seconds": 17 },
+        { "scene": "restaurant-terrace", "view": "sf-day", "caption": "The restaurant terrace under its timber pergola, facing the piazza. The Operator's brief is 500 covers seated at the same time.", "seconds": 18 },
+        { "scene": "restaurant-terrace", "view": "sf-night", "caption": "The terrace at dusk, in Studio Five's render set of November 2026.", "seconds": 13 },
+        { "scene": "rooftop-bar", "view": "gcc", "caption": "The rooftop bar on the restaurant roof. GCC's reply to RFI-004 of 29 Nov sets about 600 m² of guest area and recommends 400 seats.", "seconds": 19 },
+        { "scene": "rooftop-island", "view": "gcc", "caption": "An island bar, which the reply allows. A GCC concept for discussion: Option A or B is not chosen and Studio Five's proposal was due on 30 Nov.", "seconds": 18 },
+        { "scene": "room-family-entrance", "view": "sf-360", "caption": "Inside a family room, as Studio Five designs it for the mock-up: the entrance corridor, with full-height wardrobes.", "seconds": 16 },
+        { "scene": "room-family-bedroom", "view": "sf-360", "caption": "The bedroom: the bed wall ahead, lounge chairs and the terrace glazing to the right.", "seconds": 16 },
+        { "scene": "room-family-bathroom", "view": "sf-360", "caption": "The bathroom off the corridor: vanity, walk-in shower behind glass and a wall-hung WC.", "seconds": 15 },
+        { "scene": "rooms-balcony", "view": "sf-360", "caption": "From an upper-floor balcony over the fountain court. The record does not say which block or room type.", "seconds": 16 },
+        { "scene": "staff-approach", "view": "current", "caption": "The staff accommodation, about 1.8 km north-west of the resort: five buildings, one operating, two partly built, two on foundations only.", "seconds": 18 },
+        { "scene": "staff-inside", "view": "current", "caption": "Inside a partly built staff building: no finishes and no services. Construction is planned from 1 Apr 2027 in the GCC master schedule.", "seconds": 16 },
+        { "scene": "site-areab", "view": "current", "caption": "Area B today, from a guest block: the empty pool shell, the room blocks all around and the sea on the horizon.", "seconds": 16 },
+        { "scene": "site-pool-shell", "view": "current", "caption": "The pool shell, cast but empty. It is kept and rehabilitated, not rebuilt; the structural tests come before the pool design is fixed.", "seconds": 17 },
+        { "route": "journey", "caption": "The construction journey: the project film, chapter by chapter, from Day 001 to where the project stands today.", "seconds": 19 }
+      ]
+    },
+    {
+      "id": "rooms",
+      "title": "A guest room",
+      "summary": "The family room in detail, from the plan to the terrace: entrance, wardrobe, bathroom, sofa-bed zone, bedroom, desk and balcony, then the standard room.",
+      "minutes": 4,
+      "steps": [
+        { "scene": "room-family-plan", "view": "sf", "caption": "The family room on Studio Five's plan, Rev 01 of 16 Nov 2026: bathroom and wardrobe at the entrance, two sofa beds, the bedroom and the terrace.", "seconds": 17 },
+        { "scene": "room-family-entrance", "view": "sf-360", "caption": "The entrance corridor: full-height wardrobes on one side, the bathroom door and a tall mirror on the other.", "seconds": 14 },
+        { "scene": "room-family-entrance", "view": "sf-360", "look": { "yaw": 9, "pitch": -3, "fov": 64 }, "caption": "The entrance door, its lock and the switch plates beside it.", "seconds": 12 },
+        { "scene": "room-family-door", "view": "lock", "caption": "The lock and the room controls. The Operator's electromechanical review of the mock-up is awaited.", "seconds": 14 },
+        { "scene": "room-family-wardrobe", "view": "open", "caption": "The wardrobe run, open: hanging rail, shelves, drawers and the safe.", "seconds": 13 },
+        { "scene": "room-family-bathroom", "view": "sf-360", "caption": "The bathroom in the cool stone scheme: vanity, walk-in shower behind glass and a wall-hung WC.", "seconds": 14 },
+        { "scene": "room-family-vanity", "view": "warm", "caption": "The vanity in the warm scheme, with cream marble. No choice between the two schemes is on record.", "seconds": 14 },
+        { "scene": "room-family-shower", "view": "cool", "caption": "Inside the walk-in shower: an overhead rain head, three round controls and a hand shower.", "seconds": 12 },
+        { "scene": "room-family-sofabeds", "view": "sf-360", "caption": "The second zone of the family room: two sofa beds under woven wall lights.", "seconds": 13 },
+        { "scene": "room-family-bedroom", "view": "sf-360", "look": { "yaw": 0, "pitch": -6, "fov": 80 }, "caption": "The bedroom: a king bed against the bed wall, with a reading light and the bedside telephone.", "seconds": 14 },
+        { "scene": "room-family-bed-wall", "view": "crema", "caption": "The bed wall: a terracotta headboard between oak-look panels. Crema, Carrara or glass tops: no selection is on record.", "seconds": 15 },
+        { "scene": "room-family-desk", "view": "sf-360", "caption": "The desk side: mirror, TV and coffee corner. The mini-bar sits inside the joinery, as the Owner and the Operator directed.", "seconds": 14 },
+        { "scene": "room-family-terrace", "view": "light", "caption": "The terrace: metal furniture, as the Operator asked on 9 Nov 2026, in light or dark frames; no selection is on record.", "seconds": 14 },
+        { "scene": "rooms-balcony", "view": "sf-360", "caption": "The view from an upper-floor balcony over the fountain court.", "seconds": 13 },
+        { "scene": "room-standard-bedroom", "view": "bed-wall", "caption": "The standard room: the same frontage without the second zone. 172 keys, 62 with a large bed and 110 twin.", "seconds": 15 }
+      ]
+    },
+    {
+      "id": "today",
+      "title": "The site today",
+      "summary": "The site as it stands, in GCC's site visit photographs of August 2026: the entrance, Area B and the empty pool, the guest blocks, the spa plot and the staff complex.",
+      "minutes": 3,
+      "steps": [
+        { "route": "map/site", "caption": "The site today. Every stop of this tour is a GCC site photograph of August 2026: nothing is under construction yet.", "seconds": 12 },
+        { "scene": "site-arrival", "view": "current", "caption": "The main entrance of the operating resort. Guests of the 208 new rooms will check in through the existing reception.", "seconds": 12 },
+        { "scene": "site-areab", "view": "current", "caption": "Area B, the 208-key zone, from a guest block: the empty pool shell in the middle, the room blocks all around, the sea beyond.", "seconds": 13 },
+        { "scene": "site-land-path", "view": "current", "caption": "A paved path through bare sand towards the long three-storey blocks.", "seconds": 10 },
+        { "scene": "site-block-facade", "view": "current", "caption": "A guest block: built and closed, unfinished inside. Its structure is still to be confirmed by tests (risk R-05).", "seconds": 12 },
+        { "scene": "site-pool-bridge", "view": "current", "caption": "Bare sand up to the paved edge of the empty pool, with its timber footbridges.", "seconds": 10 },
+        { "scene": "site-pool-shell", "view": "current", "caption": "The pool shell, cast but empty: kept and rehabilitated, not rebuilt.", "seconds": 11 },
+        { "scene": "site-garden-edge", "view": "paths", "caption": "Where the dry land of Area B meets the irrigated lawns: valve chambers and pipe ends.", "seconds": 10 },
+        { "scene": "spa-plot", "view": "current", "caption": "The spa plot on the beach: foundations about 20 years old. The spa is optional and needs an AICHT instruction.", "seconds": 13 },
+        { "scene": "staff-approach", "view": "current", "caption": "The staff complex, about 1.8 km north-west of the resort: a bare frame, a block-walled building and a rendered one.", "seconds": 12 },
+        { "scene": "staff-entrance", "view": "current", "caption": "A partly built staff building: block walls and an arched opening, the open frame above.", "seconds": 10 },
+        { "scene": "staff-inside", "view": "current", "caption": "The ground floor: columns as cast, no finishes, no services.", "seconds": 10 },
+        { "scene": "staff-roof", "view": "current", "caption": "The bare roof slab and its stair head, with the coast on the horizon.", "seconds": 10 }
+      ]
+    }
+  ]
+}

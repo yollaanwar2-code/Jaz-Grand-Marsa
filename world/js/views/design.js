@@ -132,8 +132,8 @@ export default {
         if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
         else if (e.key === 'ArrowLeft' && list.length > 1) { e.preventDefault(); show(i - 1); }
         else if (e.key === 'ArrowRight' && list.length > 1) { e.preventDefault(); show(i + 1); }
-        else if (e.key === 'Tab') { const f = [...el.querySelectorAll('button,a[href],[tabindex="0"]')].filter(x => x.offsetParent !== null); if (!f.length) return; const first = f[0], last = f[f.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } return; }
-        else return;
+        else if (e.key === 'Tab') { const f = [...el.querySelectorAll('button,a[href],[tabindex="0"]')].filter(x => x.offsetParent !== null); if (f.length) { const first = f[0], last = f[f.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } } }
+        // the viewer is modal: no key reaches the page or the shell (the shell's "m" would leave for the map)
         e.stopPropagation();
       }
       addEventListener('keydown', key, true);
@@ -225,7 +225,7 @@ export default {
     }
     let raf = 0;
     const barH = () => document.getElementById('bar')?.offsetHeight || 64;
-    const onScroll = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; index.classList.toggle('on', toc.getBoundingClientRect().bottom < barH()); }); };
+    const onScroll = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; index.classList.toggle('on', toc.getBoundingClientRect().bottom < barH() + 80); }); };
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     const ioCh = new IntersectionObserver(es => {
@@ -298,10 +298,10 @@ export default {
               nowIn ? h('span.dg-seq-today', { style: { left: x(now) } }, h('em', 'Today')) : null)),
             lanes.map(l => h('div.dg-seq-lane', h('span.dg-seq-lab', l.label), h('div.dg-seq-track',
               h('i.dg-seq-line', { style: { left: x(l.items[0]?.dateISO || dates[0]), width: `calc(${x(l.items[l.items.length - 1]?.dateISO || dates[0])} - ${x(l.items[0]?.dateISO || dates[0])})` } }),
-              l.items.map(r => h('button.dg-iss', { type: 'button', class: 'dg-iss--' + statusTone(r.status), style: { left: x(r.dateISO) }, title: `${r.title} · ${r.dateText} · ${r.status}`, 'aria-label': `${r.title}, ${r.dateText}, ${r.status}`, onclick: () => (r.doc ? app.openEntity('sfDocuments:' + r.doc) : null) },
+              l.items.map((r, k) => h('button.dg-iss', { type: 'button', class: 'dg-iss--' + statusTone(r.status) + (k % 2 ? ' dg-iss--up' : ''), style: { left: x(r.dateISO) }, title: `${r.title} · ${r.dateText} · ${r.status}`, 'aria-label': `${r.title}, ${r.dateText}, ${r.status}`, onclick: () => (r.doc ? app.openEntity('sfDocuments:' + r.doc) : null) },
                 h('i'), h('span', r.rev || r.title)))))),
-            pendDue ? h('div.dg-seq-lane.dg-seq-lane--wait', h('span.dg-seq-lab', 'Rooftop bar proposal'), h('div.dg-seq-track',
-              h('button.dg-iss.dg-iss--wait', { type: 'button', style: { left: x(pendDue) }, title: P.pending?.text || '', 'aria-label': P.pending?.text || 'Awaited', onclick: () => app.openEntity(pendRefs[0]) }, h('i'), h('span', 'Due ' + fmtDate(pendDue, 'short'))))) : null)),
+            pendDue ? h('div.dg-seq-lane.dg-seq-lane--wait', h('span.dg-seq-lab', data.entity(pendRefs[0])?.shortTitle || 'Awaited'), h('div.dg-seq-track',
+              h('button.dg-iss.dg-iss--wait', { type: 'button', style: { left: x(pendDue) }, title: P.pending?.text || '', 'aria-label': P.pending?.text || 'Awaited', onclick: () => app.openEntity(pendRefs[0]) }, h('i'), h('span', 'Awaited')))) : null)),
           h('figcaption.dg-seq-leg',
             h('span', h('i.dg-k.dg-k--now'), 'Current'), h('span', h('i.dg-k.dg-k--done'), 'Approved'), h('span', h('i.dg-k.dg-k--none'), 'Superseded'),
             pendDue ? h('span', h('i.dg-k.dg-k--wait'), 'Awaited, not in the record') : null,
@@ -379,7 +379,7 @@ export default {
       const planFig = plan ? h('figure.dg-plan',
         h('div.dg-plan-in', { style: { aspectRatio: ratioOf(plan) } }, img(srcFor(plan, 1400), plan.title), zones.length ? svg : null, badge(plan, { compact: true }), enlarge),
         h('figcaption.dg-cap', h('span.dg-cap-t', h('b', plan.title), h('span', credit(plan))),
-          h('span.dg-plan-go', h('a.dg-chip', { href: app.href('drawings/plan-masterplan') }, 'Open the drawing'), h('a.dg-chip', { href: app.href('map/zoneb') }, 'Master Plan of the world')))) : h('p', na(NOT_AVAILABLE));
+          h('span.dg-plan-go', h('a.dg-chip', { href: app.href('drawings/plan-masterplan') }, 'Open the drawing'), h('a.dg-chip', { href: app.href('map/zoneb') }, 'The world map')))) : h('p', na(NOT_AVAILABLE));
       const aer = M.aerials || [];
       const group = aer.map(x => x.asset);
       return chapter('masterplan',

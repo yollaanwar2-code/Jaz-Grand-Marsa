@@ -187,7 +187,8 @@ export default {
           h('span', x.short || x.name), x.keys != null ? h('small', String(x.keys)) : null))),
         h('label.rm-pick', h('span.rm-pick-k', 'Room'),
           h('select', { 'aria-label': 'Room type', onchange: e => router.go(tabPath(e.target.value, tab)) },
-            types.map(x => h('option', { value: x.id, selected: x.id === t.id }, x.name + (x.keys != null ? ` · ${plural(x.keys, 'key', 'keys')}` : ''))))),
+            types.map(x => { const k = x.keys != null ? ` · ${plural(x.keys, 'key', 'keys')}` : ''; const full = x.name + k;
+              return h('option', { value: x.id, selected: x.id === t.id }, full.length > 25 && x.short ? x.short + k : full); }))),
         h('nav.rm-tabs', { 'aria-label': `${t.name}: views` }, TABS.map(([id, label]) => h('a', { href: app.href(tabPath(t.id, id)), 'aria-current': id === tab ? 'page' : null }, label)))));
       bar.hidden = false;
     }
@@ -337,7 +338,7 @@ export default {
       const inset = h('div.rm-inset', { hidden: true });
       xp.append(stageBox, h('div.rm-xp-shade'), side, inset);
       body.append(xp);
-      let pendingFrom = null, walkNext = false, selfView = false, offViewer = null, insetOpen = !phone();
+      let pendingFrom = null, walkNext = false, selfView = false, offViewer = null, insetOpen = !phone() && innerHeight > 500;
 
       const stage = createStage(stageBox, app, {
         hud: { title: false, minimap: false },
@@ -366,6 +367,9 @@ export default {
       const sceneFor = id => (id && data.sceneMeta(id)?.area === 'rooms' ? id : null);
       async function go(query) {
         const want = sceneFor(query.scene) || t.entry;
+        // a place of another room type that this one does not borrow: show it with its own type
+        const tid = typeFor(want, t);
+        if (tid !== t.id) { router.go(`rooms/${tid}`, query, { replace: true }); return; }
         if (selfView) { selfView = false; if (stage.scene?.id === want) return; }
         if (stage.scene?.id === want && (!query.v || stage.view?.id === query.v)) { sync(); return; }
         const from = pendingFrom, walk = walkNext; pendingFrom = null; walkNext = false;
@@ -376,6 +380,9 @@ export default {
       function sync() {
         const sc = stage.scene, v = stage.view;
         if (!sc) return;
+        const light = stage.el.classList.contains('is-light');
+        xp.classList.toggle('is-light', light); wrap.classList.toggle('rm--light', light); app.setTheme(light ? 'light' : 'dark');
+        xp.classList.toggle('has-rail', !!stage.el.querySelector('.stage-rail:not([hidden])'));
         drawTitle(sc, v); drawZones(sc); drawInset(sc);
         crumbs(sc.zone === 'plan' ? 'Plan' : (ZONE_LABEL[sc.zone] || sc.title));
         app.setAudioZone(sc.audio || (BATH.has(sc.zone) ? 'bathroom' : 'room'));
@@ -389,6 +396,7 @@ export default {
           h('h1', sc.title),
           (v?.caption || sc.summary) ? h('p.rm-xp-sum', v?.caption || sc.summary) : null,
           other ? h('p.rm-xp-shared', h('b', `${other.name} view`), note ? ` · ${note.value}` : '') : null);
+        requestAnimationFrame(() => xp.style.setProperty('--rm-th', titleEl.offsetHeight + 'px'));
       }
 
       /* the zone strip */
@@ -425,9 +433,9 @@ export default {
               h('button.rm-z-b', { type: 'button', disabled: main.kind === 'none', 'aria-label': `${main.z.label}${main.kind === 'none' ? ': ' + NOT_AVAILABLE.toLowerCase() : ''}`, onclick: main.act },
                 h('span.rm-z-n', pad(i + 1)), h('span.rm-z-l', main.z.label), main.meta()),
               subs.length ? h('div.rm-z-subs',
-                onSubs.map(s => h('button.rm-zs', { type: 'button', 'data-kind': s.kind, 'aria-current': s.isCur ? 'true' : null, onclick: s.act }, s.z.label, s.kind === 'shared' ? h('small', `${typeById(data.sceneMeta(s.target)?.room)?.short || 'Shared'} view`) : null)),
+                onSubs.map(s => h('button.rm-zs', { type: 'button', 'data-kind': s.kind, 'aria-current': s.isCur ? 'true' : null, onclick: s.act }, s.z.label, s.kind === 'shared' && main.kind !== 'shared' ? h('small', `${typeById(data.sceneMeta(s.target)?.room)?.short || 'Shared'} view`) : null)),
                 offSubs.length ? h('span.rm-zs-off', offSubs.map(s => s.z.label).join(' · '), ' ', na(NOT_AVAILABLE)) : null) : null,
-              here ? h('ol.rm-z-here', here.map(id => h('li', h('button', { type: 'button', 'aria-current': id === sc.id ? 'true' : null, onclick: () => navigate(id) },
+              here ? h('ol.rm-z-here', { 'aria-label': `Views in the ${main.z.label.toLowerCase()}` }, here.map(id => h('li', h('button', { type: 'button', 'aria-current': id === sc.id ? 'true' : null, onclick: () => navigate(id) },
                 data.sceneMeta(id)?.title || id, isPanoPlace(id) ? h('small', '360°') : null)))) : null);
           })));
         // keep the current zone in view where the strip scrolls sideways (phones), without moving anything else
@@ -477,7 +485,7 @@ export default {
         ready,
         update: go,
         async retype(nt, q) { t = nt; crumbs('Experience'); await go(q); sync(); },
-        destroy() { offViewer?.(); stage.destroy(); },
+        destroy() { offViewer?.(); stage.destroy(); wrap.classList.remove('rm--light'); },
       };
     }
 
@@ -558,7 +566,7 @@ export default {
           return { it, node };
         });
         set(pinLayer, ...pins.map(p => p.node));
-        set(foot, badge(a), h('span', [a.title, credit(a)].filter(Boolean).join(' · ')));
+        set(foot, lightBadge(a));
         offPlace = viewer.onChange(placePins); placePins();
         drawSide();
         viewer.full.then(() => selectFrom(q));
@@ -593,7 +601,7 @@ export default {
         svgEl?.querySelectorAll('polygon').forEach(p => p.classList.toggle('on', zs.includes(p.dataset.zone)));
         if (fly) viewer.lookAt({ x: it.x, y: it.y, zoom: Math.max(viewer.getView().zoom, phone() ? 2.4 : 2) }, 800);
         set(selEl, ...detail(it, zs));
-        if (phone()) selEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        if (phone()) side.scrollTo({ top: Math.max(0, selEl.offsetTop - 12), behavior: 'smooth' });
         if (url) router.go(`rooms/${t.id}/plan`, { pv: view && view !== defView ? view.id : null, at: it.id }, { replace: true });
       }
       function detail(it, zs) {
@@ -608,8 +616,9 @@ export default {
         const see = seeItFor(it), sm = see ? data.sceneMeta(see) : null, target = see ? byId.get(see) : null;
         const isPlanTarget = sm?.zone === 'plan';
         const kicker = it.type === 'nav' ? (isPlanTarget ? 'Another plan' : `Viewpoint${see && isPanoPlace(see) ? ' · 360°' : ''}`) : (it.topic ? String(it.topic) : 'On the drawing');
+        const where = zoneNames.filter(n => n.toLowerCase() !== kicker.toLowerCase());
         return [close,
-          h('span.kicker', kicker + (zoneNames.length ? ` · ${zoneNames.join(', ')}` : '')),
+          h('span.kicker', kicker + (where.length ? ` · ${where.join(', ')}` : '')),
           h('h3', it.type === 'info' ? it.title : (it.label || target?.title || '')),
           it.type === 'info' && it.text ? h('p', it.text) : target?.summary ? h('p', target.summary) : null,
           it.src ? src(it.src) : null,
@@ -628,7 +637,7 @@ export default {
         const label = it.type === 'info' ? it.title : it.label || it.title || '';
         const see = it.type === 'nav' ? it.to : null;
         return h('li', h('button', { type: 'button', 'data-item': it.id, 'aria-pressed': 'false', onclick: () => select(it) },
-          h('span.rm-pl-n', it.type === 'info' ? pad(it._n) : h('i.rm-pl-eye')), h('span', label), see && isPanoPlace(see) ? h('small', '360°') : null));
+          h('span.rm-pl-n', it.type === 'info' ? pad(it._n) : h('i.rm-pl-eye')), h('span', label), see && isPanoPlace(see) && !/360/.test(label) ? h('small', '360°') : null));
       }
       function drawSide() {
         const a = asset || data.asset(t.plan), dr = a ? drawingOf(a.id) : null;
@@ -643,6 +652,7 @@ export default {
             h('span.kicker', [a ? provenance(a).short : null, dr?.number ? `Sheet ${dr.number}` : null, dr?.rev, dr?.date ? fmtDate(dr.date) : null].filter(Boolean).join(' · ')),
             h('h2', a?.title || t.name),
             (dr?.summary || place?.summary) ? h('p', dr?.summary || place.summary) : null,
+            a && credit(a) ? h('p.src', credit(a)) : null,
             views.length > 1 ? h('div.seg.rm-pl-views', { role: 'group', 'aria-label': 'Drawing' }, views.map(v => h('button', { type: 'button', 'aria-pressed': String(v === view), onclick: () => router.go(`rooms/${t.id}/plan`, v !== defView ? { pv: v.id } : null, { replace: true }) }, provenance(data.asset(v.asset)).short))) : null),
           selEl,
           access.length ? h('section.rm-pl-sec', h('h3', `Accessibility features · ${access.length}`), h('ol.rm-pl-list', access.map(row))) : null,
@@ -670,7 +680,10 @@ export default {
       const page = h('div.rm-page.rm-dt', { tabindex: '-1' });
       const ps = placesOf(t);
       const walk = ps.filter(s => s.zone !== 'plan');
-      const panos = walk.filter(s => isPanoPlace(s.id));
+      // a place belongs to the room when it stands on the room's own plan (or has no position); others are nearby
+      const inRoom = s => !s.map || s.map.asset === t.plan;
+      const panos = walk.filter(s => inRoom(s) && isPanoPlace(s.id));
+      const nearPanos = walk.filter(s => !inRoom(s) && isPanoPlace(s.id));
       const dr = drawingOf(t.plan), plan = data.asset(t.plan);
       const sheets = (t.sheets || []).map(id => sheetsById.get(id)).filter(Boolean);
       const mockZone = (area.links?.zones || []).map(id => data.entity('zones:' + id)).find(z => z && /mock-up/i.test(z.name || ''));
@@ -681,8 +694,9 @@ export default {
 
       const figures = h('div.facts.rm-dt-figs',
         h('div', t.keys != null ? h('b.num', String(t.keys)) : h('b', na()), h('span.kicker', 'Keys'), t.keysNote ? h('span.small', t.keysNote) : null),
-        h('div', h('b.num', String(walk.length)), h('span.kicker', 'Places to explore'), h('span.small', walk.length ? `${plural(panos.length, 'Studio Five 360° view', 'Studio Five 360° views')}; the rest are still renders` : 'Plan only')),
-        h('div', panos.length ? h('b.num', String(panos.length)) : h('b', na(NOT_AVAILABLE)), h('span.kicker', '360° views'), h('span.small', panos.length ? panos.map(s => s.title).join(' · ') : 'No panorama of this room type on record')),
+        h('div', h('b.num', String(walk.length)), h('span.kicker', 'Places to explore'), h('span.small', walk.length ? `${plural(panos.length + nearPanos.length, 'Studio Five 360° view', 'Studio Five 360° views')}; the rest are still renders` : 'Plan only: renders and 360° views are not available yet')),
+        h('div', panos.length ? h('b.num', String(panos.length)) : h('b', na(NOT_AVAILABLE)), h('span.kicker', '360° views in the room'),
+          h('span.small', panos.length ? panos.map(s => s.title).join(' · ') : 'No panorama of this room type on record', nearPanos.length ? `. Also ${nearPanos.map(s => s.title.toLowerCase()).join(', ')}, placed on the master plan, not on the room plan` : '')),
         h('div', dr?.rev ? h('b.num', dr.rev.replace(/^Rev\s*/i, 'Rev ')) : h('b', na()), h('span.kicker', 'Plan revision'), h('span.small', [dr?.source || (plan ? credit(plan) : ''), dr?.date ? fmtDate(dr.date) : null].filter(Boolean).join(' · '))));
 
       const factsEl = sec('facts', 'Facts on record', h('dl.dl.rm-dt-dl', (t.facts || []).flatMap(f => [h('dt', f.label), h('dd', val(f.value), f.src ? h('div.src', f.src) : null)])), src(t.src));
@@ -784,10 +798,11 @@ export default {
             ? 'Each finish option is shown from the same viewpoints, side by side, with what changes as seen in the renders.'
             : stills.length ? 'The renders Studio Five has made of this room. No finish options are rendered for this room type.' : 'Studio Five has drawn this room on plan. Renders and 360° views are not available yet.'),
           own.length && sel ? h('p.rm-de-sel', h('span.status.status--wait', sel)) : null),
-        ...groups.map(g => compareBlock(t, g)),
+        ...groups.filter(g => !g.from).map(g => compareBlock(t, g)),
         !own.length && stills.length ? h('section.rm-de-sec', h('header.rm-sec-head', h('h2.kicker', `Renders · ${stills.length}`), h('p', 'Select a render to see it in the room.')),
           h('div.rm-gal', stills.map(id => { const a = data.asset(id), w = whereShown(id); return h('a.rm-cell', { href: w ? xpHref(typeFor(w.scene.id, t), w.scene.id, w.view.id) : '#' },
             h('figure', h('div.rm-cell-img', picture(a, { width: 700, sizes: '(min-width: 1000px) 33vw, 100vw' }), badge(a, { compact: true })), h('figcaption', h('span', w?.scene.title || a.title)))); }))) : null,
+        ...groups.filter(g => g.from).map(g => compareBlock(t, g)),
         !stills.length && !own.length ? h('section.rm-de-sec', h('header.rm-sec-head', h('h2.kicker', 'The plan'), h('p', 'Renders: ', na(NOT_AVAILABLE))),
           h('a.rm-de-plan', { href: app.href(`rooms/${t.id}/plan`) }, h('div.rm-de-plan-img', plan ? img(pickSrc(plan, 1600), plan.title) : na(NOT_AVAILABLE), plan ? lightBadge(plan) : null),
             h('span.rm-de-plan-cap', plan?.title || '', h('em', 'Open the plan')))) : null,
@@ -803,21 +818,25 @@ export default {
     function compareBlock(t, g) {
       const n = g.schemes.length;
       const rows = Math.max(...g.schemes.map(s => (s.assets || []).length), 0);
+      const first = data.asset(g.schemes[0]?.assets?.[0]);
+      // tall renders read better with the options as rows and the viewpoints as columns
+      const tall = !!first && first.h > first.w;
+      const place = (c, r) => (tall ? `grid-column:${r + 2};grid-row:${c + 1}` : `grid-column:${c + 1};grid-row:${r + 2}`);
       const cells = [];
       g.schemes.forEach((s, c) => {
         const tid = typeFor(s.scene, t);
-        cells.push(h('div.rm-cmp-hd', { style: `grid-column:${c + 1};grid-row:1` },
+        cells.push(h('div.rm-cmp-hd', { style: tall ? `grid-column:1;grid-row:${c + 1}` : `grid-column:${c + 1};grid-row:1` }, h('div.rm-cmp-hd-in',
           h('span.rm-n', String.fromCharCode(65 + c)), h('h3', s.label), s.visible ? h('p', s.visible) : null,
-          s.scene ? h('a.more', { href: xpHref(tid, s.scene, s.view) }, 'See it in the room') : null));
+          s.scene ? h('a.more', { href: xpHref(tid, s.scene, s.view) }, 'See it in the room') : null)));
         (s.assets || []).forEach((id, r) => {
           const a = data.asset(id), w = whereShown(id);
-          cells.push(h('a.rm-cell', { href: w ? xpHref(typeFor(w.scene.id, t), w.scene.id, w.view.id) : xpHref(tid, s.scene, s.view), style: `grid-column:${c + 1};grid-row:${r + 2}` },
-            h('figure', h('div.rm-cell-img', picture(a, { width: 640, sizes: `(min-width: 1000px) ${Math.round(80 / n)}vw, 80vw` }), a ? badge(a, { compact: true }) : null),
-              h('figcaption', h('span', w?.scene.title || a?.title || ''), h('small', s.label)))));
+          cells.push(h('a.rm-cell', { href: w ? xpHref(typeFor(w.scene.id, t), w.scene.id, w.view.id) : xpHref(tid, s.scene, s.view), style: place(c, r) },
+            h('figure', h('div.rm-cell-img', picture(a, { width: tall ? 520 : 640, sizes: tall ? `(min-width: 1000px) ${Math.round(80 / (rows + 1))}vw, 60vw` : `(min-width: 1000px) ${Math.round(80 / n)}vw, 80vw` }), a ? badge(a, { compact: true }) : null),
+              h('figcaption', h('span', w?.scene.title || a?.title || ''), tall ? null : h('small', s.label)))));
         });
       });
       // detail crops of what changes (design.json), when every option of the group has one
-      const crops = (design?.rooms?.views || []).filter(v => v.detail && g.schemes.every(s => (s.assets || []).includes(v.files?.[s.id])));
+      const crops = tall ? [] : (design?.rooms?.views || []).filter(v => v.detail && g.schemes.every(s => (s.assets || []).includes(v.files?.[s.id])));
       crops.forEach((v, k) => {
         g.schemes.forEach((s, c) => {
           const a = data.asset(v.files[s.id]); if (!a) return;
@@ -830,8 +849,8 @@ export default {
       const same = /bath/i.test(g.name) ? design?.bathroom?.same : /bed/i.test(g.name) ? design?.rooms?.same : null;
       return h('section.rm-de-sec.rm-cmp',
         h('header.rm-sec-head', h('h2.kicker', `${g.name} · ${plural(n, 'option', 'options')}`),
-          g.from ? h('p', `Shown with the ${g.from.name.toLowerCase()} renders. `, g.fact.value, src(g.fact.src)) : h('p', 'Same viewpoints in every column; only the finish changes.')),
-        h('div.rm-cmp-scroll', h('div.rm-cmp-grid', { style: `--n:${n}` }, cells)),
+          g.from ? h('p', `Shown with the ${g.from.name.toLowerCase()} renders. `, g.fact.value, src(g.fact.src)) : h('p', tall ? 'The same viewpoints in every row; only the finish changes.' : 'The same viewpoints in every column; only the finish changes.')),
+        h('div.rm-cmp-scroll', h('div.rm-cmp-grid', { class: tall ? 'rm-cmp-grid--t' : '', style: `--n:${n};--m:${rows}` }, cells)),
         same?.length ? h('div.rm-cmp-same', h('span.kicker', 'The same in every option'), h('ul.bullets', same.map(x => h('li', x)))) : null);
     }
     function paletteBlock(pal, lead) {

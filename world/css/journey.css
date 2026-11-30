@@ -32,6 +32,7 @@
     radial-gradient(120% 90% at 58% 46%,rgba(var(--shade),0) 52%,rgba(var(--shade),.42) 100%),
     linear-gradient(180deg,rgba(var(--shade),.64) 0,rgba(var(--shade),.14) 16%,rgba(var(--shade),0) 30%),
     linear-gradient(0deg,rgba(var(--shade),.95) 0,rgba(var(--shade),.7) 20%,rgba(var(--shade),.2) 44%,rgba(var(--shade),0) 62%),
+    radial-gradient(64% 58% at 0% 74%,rgba(var(--shade),.5) 0,rgba(var(--shade),.22) 55%,rgba(var(--shade),0) 100%),
     linear-gradient(90deg,rgba(var(--shade),.6) 0,rgba(var(--shade),.18) 36%,rgba(var(--shade),0) 58%)}
 .jy-veil:before,.jy-veil:after{content:'';position:absolute;inset:0;opacity:0;transition:opacity .9s var(--ease)}
 .jy-veil:after{background:linear-gradient(270deg,rgba(var(--shade),.88) 0,rgba(var(--shade),.74) calc(var(--led) + var(--gut)),rgba(var(--shade),0) calc(var(--led) + var(--gut) + 260px))}
@@ -56,7 +57,7 @@
 .jy-count.is-planned b{font-style:italic;color:var(--brass-t)}
 .jy-count.is-planned small{color:var(--brass-t)}
 .jy-count.is-before b{font-size:clamp(40px,4.2vw,64px);font-style:italic}
-.jy-count.is-none b{color:rgba(243,238,227,.36)}
+.jy-count.is-none b{font-size:clamp(28px,2.6vw,38px);line-height:1.05;font-style:italic;color:rgba(243,238,227,.62)}
 
 /* ---------- the words and the controls ---------- */
 .jy-ui{position:absolute;inset:0;z-index:3;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;column-gap:var(--gut);padding:calc(var(--bar-h) + 40px) var(--gut) 0;pointer-events:none}
@@ -67,7 +68,7 @@
 
 /* title block: chapter number and kicker, the title, its period, the recorded status, the narration */
 .jy-titles{display:grid;justify-items:start}
-.jy-kicker{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 0;font:500 11px/1.35 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:rgba(243,238,227,.76);text-shadow:0 1px 14px rgba(0,0,0,.5)}
+.jy-kicker{display:block;font:500 11px/1.5 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:rgba(243,238,227,.76);text-shadow:0 1px 14px rgba(0,0,0,.5)}
 .jy-kicker span{font:400 17px/1 var(--serif);letter-spacing:.08em;color:var(--title);margin-right:2px}
 .jy-h{margin-top:14px;font:400 clamp(58px,7.6vw,124px)/.9 var(--serif);letter-spacing:-.012em;color:var(--title);text-shadow:0 2px 44px rgba(0,0,0,.38);overflow-wrap:break-word;max-width:100%}
 .jy-when{margin-top:20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 0;font:400 13px/1.55 var(--sans);color:rgba(243,238,227,.88);text-shadow:0 1px 14px rgba(0,0,0,.5)}
@@ -89,7 +90,9 @@
 .jy-say{position:relative;margin-top:28px;max-width:44ch;min-height:calc(4 * 1.34em + 18px);padding-top:18px;font:400 clamp(21px,1.75vw,27px)/1.34 var(--serif);color:var(--title);text-shadow:0 1px 22px rgba(0,0,0,.6);opacity:0;transform:translateY(6px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .jy-say:before{content:'';position:absolute;left:0;top:0;width:38px;height:1px;background:rgba(243,238,227,.55)}
 .jy-say.on{opacity:1;transform:none}
-.jy-say.is-full{max-width:58ch;min-height:0;font-size:clamp(18px,1.4vw,21px);line-height:1.5}
+.jy-say.is-full{max-width:62ch;min-height:0;font-size:clamp(17px,1.3vw,19.5px);line-height:1.52}
+.jy.is-still .jy-h{font-size:clamp(48px,5.8vw,96px)}
+.jy.is-still .jy-say{margin-top:22px}
 .jy-titles.jy-in > .jy-kicker{animation:jyUp .9s var(--ease) .05s both}
 .jy-titles.jy-in > .jy-h{animation:jyTitle 1.7s var(--ease) .12s both}
 .jy-titles.jy-in > .jy-when{animation:jyUp 1s var(--ease) .6s both}
@@ -231,6 +234,11 @@
 .jy-end-act .btn:last-child{background:#F3EEE3;color:var(--ink);border-color:#F3EEE3}
 .jy-end-act .btn:last-child:hover{background:transparent;color:#F3EEE3}
 
+/* the end on a screen without the side column: one sheet that scrolls under the counter */
+.jy.is-end .jy-ui{padding-top:calc(var(--bar-h) + 156px)}
+.jy.is-end .jy-main{align-self:stretch;max-width:none;max-height:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24px,#000 calc(100% - 14px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 24px,#000 calc(100% - 14px),transparent 100%);padding-top:18px}
+.jy.is-end .jy-end{margin-top:34px}
+
 /* ---------- wide screens: the record of the chapter beside the picture ---------- */
 @media(min-width:1100px) and (min-aspect-ratio:1/1){
   .jy-ui{grid-template-columns:minmax(0,1fr) var(--led)}
@@ -238,11 +246,12 @@
   .jy.has-ledger .jy-veil:after{opacity:1}
   .jy.has-ledger .jy-shot{right:calc(var(--led) + 2 * var(--gut))}
   /* the end: the title on the left, where the project stands on the right */
-  .jy.is-end .jy-ui{padding-top:calc(var(--bar-h) + 40px)}
-  .jy.is-end .jy-main{grid-column:1/-1;align-self:stretch;max-width:none;max-height:none;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(36px,5vw,96px);overflow:hidden;padding:0}
+  .jy.is-end .jy-ui{padding-top:calc(var(--bar-h) + 92px)}
+  .jy.is-end .jy-main{grid-column:1/-1;align-self:stretch;max-width:none;max-height:none;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(36px,5vw,96px);overflow:hidden;padding:0;-webkit-mask-image:none;mask-image:none}
+  .jy.is-end .jy-end{margin-top:0}
   .jy.is-end .jy-titles{align-self:end;padding-bottom:clamp(16px,2.6vh,30px)}
   .jy.is-end .jy-h{font-size:clamp(56px,6vw,104px)}
-  .jy.is-end .jy-end{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(243,238,227,.22) transparent;padding:clamp(70px,10vh,110px) 6px 30px 0}
+  .jy.is-end .jy-end{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(243,238,227,.22) transparent;padding:clamp(10px,3vh,40px) 6px 30px 0;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 26px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 26px,#000 calc(100% - 18px),transparent 100%)}
   .jy.is-end .jy-shot-cap{display:none}
   .jy-end-cols{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,2.6vw,40px)}
   .jy-end-cols > section:first-child{grid-column:1/-1}
@@ -293,14 +302,18 @@
   .jy-when > .jy-rel{order:2;flex-basis:100%}
   .jy-when > .jy-rel:before{content:none}
   .jy-when > .jy-dim:not(:last-child){font-size:11.5px}
+  .jy-when > .jy-dim:last-child{flex-basis:100%;margin-left:0}
   .jy-status{margin-top:10px}
   .jy-status .status{font-size:11.5px}
   .jy-say{margin-top:18px;padding-top:14px;max-width:none;min-height:0;font-size:clamp(19px,5.2vw,23px);line-height:1.38}
   .jy-say.is-full{font-size:17.5px;line-height:1.5}
   .jy.is-end .jy-count{display:none}
+  .jy.is-end .jy-ui{padding:0}
+  .jy.is-end .jy-main{padding-top:16px}
   .jy.is-end .jy-end{margin-top:30px}
 
   .jy-end-head{grid-template-columns:minmax(0,1fr)}
+  .jy-end-act .btn{flex:1 1 100%}
   .jy-prog{--l:7.4rem;--d:5.6rem;--g:10px}
   .jy-prog-row .l{font-size:12px}
   .jy-prog-row .d{font-size:10.5px}
@@ -324,8 +337,8 @@
   .jy-track{grid-area:track;height:32px}
   .jy-cal{grid-area:cal;height:27px}
   .jy-btn--go{grid-area:go;margin-top:6px;min-height:46px;min-width:0;padding:0 14px}
-  .jy-go-l{overflow:hidden;text-overflow:ellipsis}
-  .jy-btn--go small{font-size:16px;padding-left:10px;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .jy-go-l{flex:none}
+  .jy-btn--go small{flex:0 1 auto;font-size:16px;padding-left:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
   .jy-ctl--sound{display:none}
 }
 @media(max-width:380px){
@@ -337,6 +350,7 @@
   .jy{--img-h:50dvh}
   .jy-main{padding:26px var(--gut) 22px}
   .jy-rail{padding:8px var(--gut) calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(243,238,227,.12);background:var(--night)}
+  .jy-chap{display:none}
   .jy-acts .jy-btn:not(.jy-btn--go){padding:0;width:44px}
   .jy-acts .jy-btn:not(.jy-btn--go) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
   .jy-end-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -344,8 +358,8 @@
 }
 
 /* while a guided tour runs, its bar sits at the foot of the screen: the controls step up */
-.touring .jy-rail{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
-@media(max-width:640px){.touring .jy-rail{padding-bottom:calc(128px + env(safe-area-inset-bottom))}}
+.touring .jy-rail{padding-bottom:calc(146px + env(safe-area-inset-bottom))}
+@media(max-width:640px){.touring .jy-rail{padding-bottom:calc(178px + env(safe-area-inset-bottom))}}
 
 /* reduced motion: a still sequence, nothing moves on its own */
 .jy.is-still .jy-layer,.jy.is-still .jy-layer.off,.jy.is-still .jy-say,.jy.is-still .jy-fact,.jy.is-still .jy-img{transition:none}
@@ -356,7 +370,7 @@
 }
 
 /* ---------- inside the panel (light paper): the record of a chapter, the list of chapters ---------- */
-.jy-p-when{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 0;font-size:13px;line-height:1.55;color:var(--ink2)}
+.jy-p-when{font-size:13px;line-height:1.7;color:var(--ink2)}
 .jy-p-when .jy-dim{color:var(--mut)}
 .jy-p-when .jy-rel{font:500 10.5px/1.6 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
 .jy-p-src{display:block;margin-top:8px}

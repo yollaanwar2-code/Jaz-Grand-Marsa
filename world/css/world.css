@@ -354,3 +354,5 @@ body:not(.immersive) .home-pin{padding:6px;gap:0}
 body:not(.immersive) .home-pin-txt{max-width:0;overflow:hidden;opacity:0;transition:max-width .35s var(--ease),opacity .25s,margin .35s var(--ease)}
 body:not(.immersive) .home-pin:hover .home-pin-txt,body:not(.immersive) .home-pin:focus-visible .home-pin-txt{max-width:200px;opacity:1;margin:0 12px 0 10px}
 @media(min-width:1180px){body:not(.immersive) .home-pin{left:auto;right:var(--gut)}}
+
+@media(max-width:640px){.touring .home-pin{bottom:calc(176px + env(safe-area-inset-bottom))}}

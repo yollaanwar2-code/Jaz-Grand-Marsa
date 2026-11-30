@@ -117,7 +117,8 @@ export default {
 
     function frame(now) {
       raf = 0; if (!playing) return;
-      const dt = Math.min(0.1, (now - last) / 1000); last = now;
+      // a frame's timestamp can precede the performance.now() taken in play(): never let time run backwards
+      const dt = clamp((now - last) / 1000, 0, 0.1); last = Math.max(last, now);
       t += dt;
       if (t >= film.total - 0.01) { t = film.total - 0.01; render(); pause(); ended = true; syncPlay(); return; }
       render();
@@ -339,7 +340,7 @@ export default {
       const target = ch.at === 'today' ? now0 : ch.at ? toDate(ch.at) : null;
       if (!zero) { countEl.hidden = true; return; }
       if (!target) {
-        if (countState !== 'none') { countState = 'none'; shownDay = countFrom; countEl.className = 'jy-count is-none'; countLbl.textContent = 'Project day'; countNum.textContent = '—'; countTxt.textContent = 'Not in either programme'; countEl.setAttribute('aria-label', 'No date on record for this chapter'); }
+        if (countState !== 'none') { countState = 'none'; shownDay = countFrom; countEl.className = 'jy-count is-none'; countLbl.textContent = 'Project day'; countNum.textContent = 'No date on record'; countTxt.textContent = 'Not in either programme'; countEl.setAttribute('aria-label', 'No date on record for this chapter'); }
         return;
       }
       const to = dayOf(target);
@@ -372,12 +373,18 @@ export default {
       const p = ch.period;
       if (!p) return [h('span.na', 'No date on record')];
       const a = toDate(p.start), b = toDate(p.end);
-      const range = p.start === p.end ? fmtDate(a) : `${short(a)}${a.getFullYear() !== b.getFullYear() ? ' ' + a.getFullYear() : ''} – ${fmtDate(b)}`;
+      const range = rangeText(p);
       let rel;
       if (b < now0) rel = 'earlier';
       else if (a > now0) { const n = dayDiff(a, now0); rel = `planned · starts in ${n} day${n === 1 ? '' : 's'}`; }
       else rel = 'in the programme now';
       return [h('span', range), p.label ? h('span.jy-dim', p.label) : null, h('span.jy-rel', rel)];
+    }
+    /** "18 Oct 2026", "19 Oct – 30 Nov 2026", "23 Aug 2026 – 30 Nov 2027" */
+    function rangeText(p) {
+      const a = toDate(p.start), b = toDate(p.end);
+      if (p.start === p.end) return fmtDate(a);
+      return `${short(a)}${a.getFullYear() !== b.getFullYear() ? ' ' + a.getFullYear() : ''} – ${fmtDate(b)}`;
     }
     function placeOf(ch) {
       const p = ch.place || {};
@@ -578,7 +585,7 @@ export default {
           const st = c.pending ? phaseNow() : c.status;
           return h('li', h('button', { type: 'button', 'aria-current': i === cur ? 'true' : null, onclick: () => { resumeAfterPanel = false; app.panel.close(); seekChapter(i, true); } },
             h('span.n', String(i + 1).padStart(2, '0')),
-            h('span.b', h('b', c.title), h('small', c.period ? `${short(c.period.start)} – ${fmtDate(c.period.end)}` : c.pending ? 'Today' : 'No date on record')),
+            h('span.b', h('b', c.title), h('small', c.period ? rangeText(c.period) : c.pending || c.decisions ? `Today · ${fmtDate(now0)}` : 'No date on record')),
             st ? h('span.status.wrap-ok.status--' + statusTone(st), st) : null));
         })),
       });

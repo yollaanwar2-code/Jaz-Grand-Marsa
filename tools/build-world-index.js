@@ -131,6 +131,20 @@ for (const a of areas) {
   if (a.map && a.map.pin && !(a.map.pin.x >= 0 && a.map.pin.x <= 100 && a.map.pin.y >= 0 && a.map.pin.y <= 100)) err(w, 'map pin must be 0..100 percent');
 }
 
+/* ---------- guided tours ---------- */
+if (fs.existsSync(`${D}/tours.json`)) {
+  const t = readJson(`${D}/tours.json`);
+  for (const tour of t?.tours || []) {
+    if (!tour.id || !tour.title) err('tours.json', 'tour without id or title');
+    (tour.steps || []).forEach((st, i) => {
+      const w = `tour ${tour.id} step ${i + 1}`;
+      if (st.scene) { if (!scenes[st.scene]) err(w, `scene "${st.scene}" does not exist`); else if (st.view && !scenes[st.scene].views?.some(v => v.id === st.view)) err(w, `view "${st.view}" does not exist in ${st.scene}`); }
+      else if (!st.route) err(w, 'needs a scene or a route');
+      if (!st.caption) warn(w, 'no caption');
+    });
+  }
+}
+
 /* ---------- write ---------- */
 const index = {};
 for (const [id, s] of Object.entries(scenes)) {
