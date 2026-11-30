@@ -1,0 +1,92 @@
+{
+  "note": "Staff accommodation (area staff): titles and captions of the GCC site-visit photographs of the staff complex. The 04-* files are the originals at full size; site-dv-staff, site-dv-staff2, site-now-staff and site-now-staff-site are smaller copies or crops of them and are marked as such so the originals are used.",
+  "assets": {
+    "site-staff-site-from-road": {
+      "title": "Staff complex from the road",
+      "caption": "The staff complex across open desert: a bare concrete frame, a block-walled building and a rendered building with trees. Buildings not identified on the photograph.",
+      "area": "staff",
+      "time": "day",
+      "related": ["zones:S", "zones:SU"]
+    },
+    "site-staff-block-entrance": {
+      "title": "Arched entrance of a partly built staff building",
+      "caption": "Block walls and an arched opening at ground level, an open concrete frame above. One of the two partly built buildings (B2 or B3); which one is not identified.",
+      "area": "staff",
+      "time": "day",
+      "related": ["zones:S", "actions:SF-34"]
+    },
+    "site-staff-block-stairs": {
+      "title": "Concrete stair in the open frame",
+      "caption": "A reinforced concrete stair climbing the open frame, with block walls at ground level.",
+      "area": "staff",
+      "time": "day",
+      "related": ["zones:S", "risks:R-05"]
+    },
+    "site-staff-block-structure": {
+      "title": "Concrete frame over block walls",
+      "caption": "Looking up at a concrete column and slabs above block walls with open window openings.",
+      "area": "staff",
+      "time": "day",
+      "related": ["zones:S", "estimatePackages:gt-07-staff-buildings-b2-b3", "p6Sf:CD-1020"]
+    },
+    "site-staff-block-courtyard": {
+      "title": "Courtyard seen from roof level",
+      "caption": "A narrow courtyard open to the sky, seen over the roof parapet, with window openings on every floor.",
+      "area": "staff",
+      "time": "day",
+      "related": ["zones:S", "forwardingCheck:fw-2026-11-11-03"]
+    },
+    "site-staff-roof-view": {
+      "title": "Roof level and stair head",
+      "caption": "The bare roof slab of an open frame, a stair head standing on it, the built-up coast on the horizon.",
+      "area": "staff",
+      "time": "day",
+      "related": ["zones:S", "costLines:ck-staff-electrical-light-current-hvac-plumbing-in-buildings"]
+    },
+    "site-staff-frame-sea-view": {
+      "title": "Open frame with the sea beyond",
+      "caption": "From an upper level: a neighbouring open frame, then the road, the coastal buildings and the sea.",
+      "area": "staff",
+      "time": "day",
+      "related": ["zones:S", "programmePhases:gph-gcc-construction-staff-accommodation"]
+    },
+    "site-staff-ground-floor-inside": {
+      "title": "Ground floor inside, column lines",
+      "caption": "Inside the ground floor of a partly built staff building: pairs of columns along a corridor, block walls, no finishes.",
+      "area": "staff",
+      "time": "day",
+      "related": ["zones:S", "actions:SF-06", "actions:SF-36"]
+    },
+    "site-staff-site-surroundings": {
+      "title": "Desert around the staff complex",
+      "caption": "Looking inland from a height: open desert, low brick and block structures, mountains on the horizon.",
+      "area": "staff",
+      "time": "day",
+      "related": ["zones:SU", "actions:SF-35"]
+    },
+    "site-dv-staff": {
+      "title": "Courtyard seen from roof level (smaller copy)",
+      "caption": "Smaller copy of the photograph registered as site-staff-block-courtyard; the world uses that file.",
+      "area": "staff",
+      "time": "day"
+    },
+    "site-dv-staff2": {
+      "title": "Ground floor inside (smaller copy)",
+      "caption": "Copy of the photograph registered as site-staff-ground-floor-inside; the world uses that file.",
+      "area": "staff",
+      "time": "day"
+    },
+    "site-now-staff": {
+      "title": "Arched entrance of a partly built staff building (crop)",
+      "caption": "Crop of the photograph registered as site-staff-block-entrance; the world uses that file.",
+      "area": "staff",
+      "time": "day"
+    },
+    "site-now-staff-site": {
+      "title": "Staff complex from the road (crop)",
+      "caption": "Crop of the photograph registered as site-staff-site-from-road; the world uses that file.",
+      "area": "staff",
+      "time": "day"
+    }
+  }
+}
