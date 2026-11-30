@@ -357,3 +357,8 @@
 
 @media(prefers-reduced-motion:reduce){.tech-line,.tech-zone,.tech-item,.tech-cmp-bar i{transition:none}}
 @media print{.tech-inset-col,.tech-aside,.tech-head-act,.tech-snav{display:none}}
+
+/* linked-record rows (core entityRow) inside the sheets: long statuses wrap instead of widening the page */
+.tech .rel > button,.tech .rel > a{grid-template-columns:auto minmax(0,1fr) auto}
+.tech .rel .status{white-space:normal;max-width:38ch;text-align:left}
+@media(max-width:620px){.tech .rel > button,.tech .rel > a{grid-template-columns:auto minmax(0,1fr)}.tech .rel > button .status,.tech .rel > button .go{grid-column:2;max-width:none}}

@@ -97,7 +97,7 @@
           "asset": "plan-restaurant",
           "label": "Layout plan",
           "caption": "Studio Five layout Rev 01. The kitchen is drawn without its layout; no render exists.",
-          "initial": {"x":70,"y":42,"zoom":1.25},
+          "initial": {"x":57,"y":50,"zoom":1},
           "hotspots": [
             {"id":"kitchen","type":"info","x":80.7,"y":36,"topic":"Layout","title":"Back kitchen · 05","text":"The kitchen block behind the restaurant, joined to the hall by the service bridge. No kitchen layout is drawn on this Rev 01 plan.","src":"Master plan element 09; Studio Five layout Rev 01, 16 Nov 2026"},
             {"id":"brief","type":"info","x":85,"y":53,"topic":"Operator brief","title":"The Operator's kitchen brief","text":"A satellite kitchen with its own cold, freezer and dry stores; butchery and bakery come from the main kitchen, and every buffet station needs chilled, heated and holding support.","src":"Operator answers to SF-JGM-RFI-002, 12 Oct 2026; GCC reply RFI-01, 13 Oct 2026 (GCC project file, 28 Nov 2026)","ref":"rfis:SF-JGM-RFI-002"},
@@ -113,7 +113,7 @@
             {"id":"rec-rfi2","type":"data","ref":"rfis:SF-JGM-RFI-002","x":91,"y":28,"label":"RFI · kitchen queries"},
             {"id":"rec-budget","type":"data","ref":"actions:GCC-23","x":91,"y":38,"label":"Kitchen and bar budget"},
             {"id":"rec-hvac","type":"data","ref":"costLines:ck-resort-hvac-kitchen-and-restaurant","x":91,"y":46,"label":"Cost line · kitchen HVAC"},
-            {"id":"on-master","type":"plan","asset":"plan-masterplan","at":{"x":95,"y":40},"x":88,"y":85,"label":"On the master plan"}
+            {"id":"on-master","type":"plan","asset":"plan-masterplan","at":{"x":95,"y":40},"x":90,"y":75,"label":"On the master plan"}
           ]
         }
       ],

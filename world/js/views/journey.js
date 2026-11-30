@@ -11,7 +11,7 @@ import { h, set, $, icon, clamp, lerp, reducedMotion, loadImage } from '../core/
 import { data } from '../core/data.js';
 import { router } from '../core/router.js';
 import { badge, credit } from '../core/labels.js';
-import { fmtDate, statusTone, today, toDate, dayDiff, DATA_REQUIRED, NOT_AVAILABLE } from '../core/format.js';
+import { fmtDate, statusTone, today, toDate, dayDiff, iso, DATA_REQUIRED, NOT_AVAILABLE } from '../core/format.js';
 import { entityRow, entityStatus } from '../core/entity.js';
 import { createPano, supportsWebGL } from '../engine/pano.js';
 import { pickSrc } from '../engine/stage.js';
@@ -66,9 +66,10 @@ export default {
     const main = h('div.jy-main', capPhone, titles, endEl);
     const ledger = h('aside.jy-ledger', { 'aria-label': 'On the record' });
 
-    const prevBtn = ctl('back', 'Previous chapter', () => step(-1));
+    const prevBtn = ctl('back', RM ? 'Previous image' : 'Previous chapter', () => step(-1));
     const playBtn = ctl('play', 'Play', () => toggle(), 'jy-ctl--play');
-    const nextBtn = ctl('arrow', 'Next chapter', () => step(1));
+    const nextBtn = ctl('arrow', RM ? 'Next image' : 'Next chapter', () => step(1));
+    playBtn.hidden = RM;
     const soundBtn = ctl('mute', 'Ambient sound: off', () => $('#soundBtn')?.click(), 'jy-ctl--sound');
     const chapLbl = h('button.jy-chap', { type: 'button', onclick: openIndex, 'aria-label': 'All chapters' });
     const recordBtn = h('button.jy-btn', { type: 'button', onclick: () => openRecord(film.chapters[cur]) }, icon('doc', 15), h('span', 'The record'));
@@ -125,7 +126,7 @@ export default {
       if (ended || t >= film.total - 0.05) { ended = false; t = 0; }
       if (playing) return;
       playing = true; last = performance.now();
-      layers.forEach(L => { if (L.viewer?.setInteractive) { L.viewer.setInteractive(false); if (L.viewer.getView) blend = { L, from: L.viewer.getView(), t0: performance.now() }; } });
+      layers.forEach(L => { if (L.viewer?.setInteractive) { L.viewer.setInteractive(false); if (L.userMoved && L.viewer.getView) blend = { L, from: L.viewer.getView(), t0: performance.now() }; L.userMoved = false; } });
       syncPlay(); raf = requestAnimationFrame(frame);
     }
     function pause() {
@@ -134,7 +135,7 @@ export default {
       syncPlay();
     }
     function toggle() { playing ? pause() : play(); }
-    function seek(x, { keep = true } = {}) { t = clamp(x, 0, film.total - 0.01); ended = false; render(); if (!keep) pause(); }
+    function seek(x, { keep = true } = {}) { t = clamp(x, 0, film.total - 0.01); ended = false; layers.forEach(L => (L.userMoved = false)); render(); if (!keep) pause(); }
     function seekChapter(i, autoplay) { i = clamp(i, 0, N - 1); seek(film.chapters[i].t0 + 0.001); if (autoplay && !RM) play(); }
     /** Prev / next: chapters while the film runs; shots in the still sequence of reduced motion. */
     function step(dir, fromPlay = false) {
@@ -147,13 +148,14 @@ export default {
       }
       const ch = film.chapters[cur];
       if (dir < 0 && ch && t - ch.t0 > 3) return seekChapter(cur, playing);
-      seekChapter(cur + dir, playing || dir > 0);
+      seekChapter(cur + dir, playing);
     }
     function syncPlay() {
       const lbl = RM ? 'Next shot' : playing ? 'Pause' : ended ? 'Play again' : 'Play';
       set(playBtn, icon(RM ? 'arrow' : playing ? 'pause' : 'play', 18));
       playBtn.setAttribute('aria-label', lbl); playBtn.title = lbl;
       wrap.classList.toggle('is-playing', playing);
+      if (cur >= 0) reveal(film.chapters[cur]);
     }
 
     /* ---------- render at time t ---------- */
@@ -208,7 +210,8 @@ export default {
       main.scrollTop = 0;
 
       // counter runs from what it shows now to the chapter's day
-      countFrom = prev < 0 ? (ch.at && ch.at !== 'today' ? dayOf(ch.at) : todayN) : (countFrom == null ? null : shownDay);
+      const here = ch.at === 'today' ? todayN : ch.at ? dayOf(ch.at) : null;
+      countFrom = prev < 0 || shownDay == null ? here : shownDay;
       countState = '';
       drawCal();
     }
@@ -270,7 +273,7 @@ export default {
       let k = (t - sh.t0) / Math.max(0.1, sh.t1 - sh.t0);
       k = RM ? 1 : clamp(k, 0, L.dead ? 1.1 : 1);
       if (L.pano) {
-        if (!L.viewer?.setView || (!playing && !L.dead && cur >= 0 && L.userMoved)) return;
+        if (!L.viewer?.setView || (!playing && L.userMoved)) return;
         const m = sh.move;
         let yaw = RM ? (m.yawFrom + m.yawTo) / 2 : lerp(m.yawFrom, m.yawTo, easeSine(k));
         let pitch = m.pitch ?? 0, fov = m.fov ?? 90;
@@ -280,7 +283,6 @@ export default {
           yaw = blend.from.yaw + dy * e; pitch = lerp(blend.from.pitch, pitch, e); fov = lerp(blend.from.fov, fov, e);
           if (b >= 1) blend = null;
         }
-        if (!playing && !RM && !L.dead) { if (L.parked) return; L.parked = true; } else L.parked = false;
         L.viewer.setView({ yaw, pitch, fov });
         return;
       }
@@ -319,7 +321,7 @@ export default {
     function reveal(ch) {
       if (!factEls.length) return;
       const span = Math.max(4, ch.dur * 0.55), step = Math.min(2.2, span / factEls.length);
-      factEls.forEach((el, i) => { const on = RM || !playing && ch === film.chapters[cur] && t - ch.t0 < 0.01 ? true : t >= ch.t0 + TITLE_HOLD * 0.7 + i * step; if (el._on !== on) { el._on = on; el.classList.toggle('on', on); } });
+      factEls.forEach((el, i) => { const on = RM || !playing || t >= ch.t0 + TITLE_HOLD * 0.7 + i * step; if (el._on !== on) { el._on = on; el.classList.toggle('on', on); } });
     }
 
     /* ---------- the project-day counter ---------- */
@@ -344,18 +346,16 @@ export default {
       countEl.className = 'jy-count' + (planned ? ' is-planned' : '') + (n < 1 ? ' is-before' : '');
       if (n < 1) { countLbl.textContent = 'Before Day 001'; countNum.textContent = short(date); }
       else { countLbl.textContent = isToday && k >= 1 ? 'Project day · today' : planned ? 'Planned · project day' : 'Project day'; countNum.textContent = pad3(n); }
-      const ev = eventNear(from, n, k >= 1 ? target : null);
+      const ev = k >= 1 ? days.find(d => d.date === iso(target)) || null : eventNear(from, n);
       countTxt.textContent = [fmtDate(date), ev?.title].filter(Boolean).join(' · ');
       if (k >= 1) countEl.setAttribute('aria-label', `${n < 1 ? 'Before Day 001' : (planned ? 'Planned, project day ' : 'Project day ') + n}, ${fmtDate(date)}${ev ? ', ' + ev.title : ''}`);
     }
-    function eventNear(from, n, exact) {
-      if (exact) { const e = days.find(d => d.date === exactIso(exact)); if (e) return e; }
+    function eventNear(from, n) {
       const lo = Math.min(from, n), hi = Math.max(from, n);
       let best = null;
       for (const d of days) if (d.n != null && d.n >= lo && d.n <= hi && (from <= n ? d.n <= n : d.n >= n)) best = from <= n ? d : best || d;
       return best;
     }
-    const exactIso = d => { const x = toDate(d); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
 
     /* ---------- what a chapter says: period, place, facts, records ---------- */
     function whenLine(ch) {
@@ -431,7 +431,7 @@ export default {
       return [...ids].map(id => data.area(id)).filter(Boolean);
     }
     function recordRows(refs, limit) {
-      const rows = (refs || []).map(r => entityRow(r, { ...app, openEntity: app.openEntity }, { showType: true })).filter(Boolean);
+      const rows = (refs || []).map(r => entityRow(r, app, { showType: true })).filter(Boolean);
       return limit ? rows.slice(0, limit) : rows;
     }
     function buildLedger(ch) {
@@ -516,7 +516,14 @@ export default {
       const x = d => clamp((+toDate(d) - A) / (B - A) * 100, 0, 100);
       const ticks = [];
       const d = new Date(A); d.setDate(1);
-      while (+d <= B) { const m = d.getMonth(); ticks.push(h('span.jy-tick', { class: m % 3 === 0 ? 'q' : '', style: { left: x(d) + '%' } }, m % 3 === 0 ? h('em', d.toLocaleDateString('en-GB', { month: 'short', year: m === 0 || +d === A ? 'numeric' : undefined })) : null)); d.setMonth(m + 1); }
+      let first = true;
+      while (+d <= B) {
+        const m = d.getMonth(), q = m % 3 === 0;
+        const lbl = q ? d.toLocaleDateString('en-GB', first || m === 0 ? { month: 'short', year: 'numeric' } : { month: 'short' }) : null;
+        if (q) first = false;
+        ticks.push(h('span.jy-tick', { class: q ? 'q' + (m === 0 ? ' y' : '') : '', style: { left: x(d) + '%' } }, lbl ? h('em', lbl) : null));
+        d.setMonth(m + 1);
+      }
       const ch = film.chapters[cur];
       const p = ch?.period;
       const at = ch?.at === 'today' ? now0 : ch?.at;
@@ -529,17 +536,16 @@ export default {
     }
 
     /* ---------- panels: the record of a chapter, the list of chapters ---------- */
-    function openRef(ref) { if (playing) { pause(); resumeAfterPanel = true; } app.openEntity(ref); }
+    function openRef(ref) { app.openEntity(ref); }
     function openRecord(ch) {
       if (!ch) return;
-      if (playing) { pause(); resumeAfterPanel = true; }
       const pl = placeOf(ch), places = placesOf(ch);
       const nn = String(ch.index + 1).padStart(2, '0');
       const st = ch.pending ? phaseNow() : ch.status;
       app.panel.open({
         kicker: `Construction journey · ${nn} / ${N}`, title: ch.title, wide: true,
         body: [
-          h('p.jy-p-when', ...whenLine(ch).flatMap((n, i) => (i ? [' · ', n] : [n]))),
+          h('p.jy-p-when', ...whenLine(ch).filter(Boolean).flatMap((n, i) => (i ? [' · ', n] : [n]))),
           st ? h('p', h('span.status.wrap-ok.status--' + statusTone(st), st), ch.statusSrc ? h('span.src.jy-p-src', ch.statusSrc) : null) : null,
           h('p', ch.text),
           (ch.facts || []).length ? h('section', h('h3', 'Facts on record'), h('dl.dl', ch.facts.flatMap(f => { const v = factValue(f); return [h('dt', f.label), h('dd', v == null || v === '' ? h('span.na', f.missing === 'na' ? NOT_AVAILABLE : DATA_REQUIRED) : String(v), f.src ? h('div.src', f.src) : null)]; }))) : null,
@@ -554,7 +560,6 @@ export default {
       });
     }
     function openIndex() {
-      if (playing) { pause(); resumeAfterPanel = true; }
       app.panel.open({
         kicker: 'Construction journey', title: 'Chapters',
         body: h('ol.jy-index', film.chapters.map((c, i) => {
@@ -595,7 +600,11 @@ export default {
     addEventListener('keydown', onKey);
     // a visitor who drags a paused panorama keeps their view until the film plays again
     stage.addEventListener('pointerdown', () => { if (!playing) layers.forEach(L => { if (L.pano && !L.dead) L.userMoved = true; }); });
-    const offPanel = app.bus.on('panel', ({ open }) => { if (!open && resumeAfterPanel) { resumeAfterPanel = false; play(); } });
+    // any panel (a record, the chapter list) pauses the film; closing it lets the film go on
+    const offPanel = app.bus.on('panel', ({ open }) => {
+      if (open) { if (playing) { pause(); resumeAfterPanel = true; } }
+      else if (resumeAfterPanel) { resumeAfterPanel = false; play(); }
+    });
     function onVis() { if (document.hidden && playing) { resumeAfterHide = true; pause(); } else if (!document.hidden && resumeAfterHide) { resumeAfterHide = false; play(); } }
     document.addEventListener('visibilitychange', onVis);
     // the sound button mirrors the shell's, which owns the audio engine
@@ -617,7 +626,7 @@ export default {
     { const r = stage.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height); }
     startFrom(route.params);
     syncPlay();
-    if (!RM) setTimeout(() => { if (!playing && cur >= 0 && !app.panel.isOpen) play(); }, 900);
+    let autoTimer = RM ? 0 : setTimeout(() => { autoTimer = 0; if (!playing && cur >= 0 && !app.panel.isOpen) play(); }, 900);
 
     return {
       update({ params }) {
@@ -628,7 +637,7 @@ export default {
         if (!RM && !playing) play();
       },
       unmount() {
-        pause(); clearTimeout(narrate.tm);
+        clearTimeout(autoTimer); pause(); clearTimeout(narrate.tm);
         removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', onVis);
         offPanel?.(); mo?.disconnect(); ro.disconnect();
         layers.forEach(L => { L.dead = true; L.viewer?.destroy?.(); });

@@ -962,8 +962,8 @@
               "id": "fw-keep-design",
               "type": "data",
               "ref": "forwardingCheck:fw-2026-11-11-03",
-              "x": 72,
-              "y": 38,
+              "x": 70,
+              "y": 44,
               "label": "Operator: keep the building design"
             }
           ]
