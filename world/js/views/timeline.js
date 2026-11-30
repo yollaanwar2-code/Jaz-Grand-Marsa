@@ -11,7 +11,6 @@
 //        world/data/updates.json and world/data/journey.json (dayZero) when present.
 import { h, set, icon, clamp, reducedMotion } from '../core/dom.js';
 import { data } from '../core/data.js';
-import { collectionLabel } from '../core/entity.js';
 import { fmtDate, today, toDate, iso, dayDiff, statusTone, phaseOf, NOT_AVAILABLE } from '../core/format.js';
 
 const SVGNS = 'http://www.w3.org/2000/svg';
@@ -130,18 +129,18 @@ function buildModel(src, now) {
         src: sched === 'gcc' ? 'GCC Project Master Schedule (Detailed)' : 'Studio Five Baseline Programme Rev 02', planned: !actual });
     }
   }
-  for (const r of C('timelineMilestones')) {
-    const meeting = /meeting/i.test(r.label);
-    const mom = [...tokens(r.label)].find(t => t.startsWith('MOM-'));
-    add({ id: 'tm-' + r.id, lane: meeting ? 'mt' : 'ms', date: r.dateISO, title: r.label, state: r.status, ref: r.ref, entity: 'timelineMilestones:' + r.id, key: mom || null, src: 'Timeline milestones', planned: true });
-  }
-
   /* meetings and minutes */
   for (const r of C('meetings')) {
     const ent = 'meetings:' + r.id;
     if (r.meetingDateISO) add({ id: 'mt-' + r.id, lane: 'mt', date: r.meetingDateISO, title: `${r.id} · ${r.focus}`, short: `${r.id} ${r.focus}`, state: r.status, ref: r.id, entity: ent, key: r.id, src: 'Meetings (MOM) log', planned: /planned/i.test(r.status || ''), first: true });
     else undated.push({ ref: ent, label: r.id, why: 'meeting date not confirmed by an email' });
     if (r.issuedISO) add({ id: 'mtm-' + r.id, lane: 'mt', date: r.issuedISO, title: `${r.id} minutes issued`, state: r.status, ref: r.id, parties: ['G'], entity: ent, key: r.id + '-minutes', src: 'Meetings (MOM) log' });
+  }
+
+  for (const r of C('timelineMilestones')) {
+    const meeting = /meeting/i.test(r.label);
+    const mom = [...tokens(r.label)].find(t => t.startsWith('MOM-'));
+    add({ id: 'tm-' + r.id, lane: meeting ? 'mt' : 'ms', date: r.dateISO, title: r.label, state: r.status, ref: r.ref, entity: 'timelineMilestones:' + r.id, key: meeting ? mom || null : null, src: 'Timeline milestones', planned: true });
   }
 
   /* design submissions, RFIs, decisions */
@@ -214,7 +213,6 @@ function buildModel(src, now) {
     const areas = new Set(it.areas || []);
     for (const r of refs) for (const x of data.related(r)) if (x.ref.startsWith('area:')) areas.add(x.ref.slice(5));
     it.areas = [...areas];
-    it.x = 0;
   }
   merged.sort((a, b) => a.date.localeCompare(b.date) || LANE_ORDER[a.lane] - LANE_ORDER[b.lane]);
 
@@ -247,8 +245,8 @@ function mergeTwins(items) {
     if (it.key) twin = same.find(o => o.lane === it.lane && o.key === it.key);
     if (!twin && it.entity) twin = same.find(o => o.entity === it.entity && o.lane === it.lane);
     if (!twin && (!it.entity || it.fromUpdates)) {
-      twin = same.find(o => o.lane === it.lane && o.entity && (norm(o.title) === norm(it.title) || shares(o.tok, it.tok) || it.lane === 'mt'))
-        || same.find(o => o.entity && [...it.tok].some(t => (t.startsWith('RFI-') || t === 'RFP') && o.tok.has(t)));
+      twin = same.find(o => o.lane === it.lane && o.entity && (norm(o.title) === norm(it.title) || shares(o.tok, it.tok) || it.lane === 'mt'));
+      if (!twin && it.calendar) twin = same.find(o => o.entity && [...it.tok].some(t => (t.startsWith('RFI-') || t === 'RFP') && o.tok.has(t)));
     }
     if (twin) { absorb(twin, it); continue; }
     same.push(it); byDate.set(it.date, same); out.push(it);
@@ -369,7 +367,7 @@ export default {
     function drawControls() {
       const c = counts(), mode = vertical();
       const nFilters = (st.party ? 1 : 0) + (st.area ? 1 : 0) + (LANES.length - st.lanes.size ? 1 : 0);
-      const chip = (label, pressed, onclick, extra = null, attrs = {}) => h('button.chip', { type: 'button', 'aria-pressed': String(pressed), onclick, ...attrs }, extra, label);
+      const chip = (label, pressed, onclick) => h('button.chip', { type: 'button', 'aria-pressed': String(pressed), onclick }, label);
       set(ctl,
         h('div.tl-ctl-bar',
           h('div.tl-ctl-g.tl-jump', { role: 'group', 'aria-label': 'Go to' }, h('span.kicker', 'Go to'),
@@ -384,7 +382,8 @@ export default {
             h('span', 'Filters'), nFilters ? h('b.num', String(nFilters)) : null, icon(st.filtersOpen ? 'minus' : 'plus', 14))),
         h('div.tl-ctl-panel#tl-filters', { class: st.filtersOpen ? 'is-open' : '' },
           h('div.tl-ctl-g', { role: 'group', 'aria-label': 'Lanes' }, h('span.kicker', 'Show'),
-            h('div.chips.tl-chips', LANES.map(l => chip(l.label, st.lanes.has(l.id), () => toggleLane(l.id), glyph(l.id), { 'aria-label': `${l.label}: ${c[l.id] || 0} on record` }).appendChild(h('em.num', String(c[l.id] || 0))).parentNode))),
+            h('div.chips.tl-chips', LANES.map(l => h('button.chip.tl-lane-chip', { type: 'button', 'aria-pressed': String(st.lanes.has(l.id)), onclick: () => toggleLane(l.id), 'aria-label': `${l.label}: ${c[l.id] || 0} on record` },
+              glyph(l.id), h('span', l.label), h('em.num', String(c[l.id] || 0)))))),
           h('div.tl-ctl-g', { role: 'group', 'aria-label': 'Party' }, h('span.kicker', 'Party'),
             h('div.chips.tl-chips', chip('All parties', !st.party, () => setParty('')), Object.entries(model.partyNames).map(([code, name]) => chip(name, st.party === code, () => setParty(code))))),
           areasPresent.length ? h('div.tl-ctl-g', { role: 'group', 'aria-label': 'Area' }, h('span.kicker', 'Area'),
@@ -454,7 +453,7 @@ export default {
             const label = t === 'current' ? `${p.name} · day ${d.n} of ${d.len}` : p.name;
             const btn = h('button.tl-ph', { type: 'button', class: `is-${t} ${r.sched === 'gcc' ? 'is-up' : 'is-down'}`, style: { left: a + 'px', width: Math.max(3, b - a) + 'px', top: top + 'px' },
               'aria-label': `${SCHED[r.sched]}: ${p.name}, ${fmtDate(p.start)} to ${fmtDate(p.end)}, ${t === 'current' ? 'current, day ' + d.n + ' of ' + d.len : t}.`, title: `${p.name} · ${fmtDate(p.start)} – ${fmtDate(p.end)}`,
-              onclick: e => openCard({ phase: p }, e.currentTarget) },
+              onclick: e => { if (dragMoved) return; if (st.card?.anchor === e.currentTarget) { closeCard(); return; } openCard({ phase: p }, e.currentTarget); } },
               h('i.tl-ph-bar'), h('span.tl-ph-t', label));
             el.append(btn);
           }
@@ -556,10 +555,10 @@ export default {
       const cls = ['is-' + c.time, c.alert ? 'is-alert' : '', c.planned ? 'is-plan' : 'is-rec', c.sched ? 'c-' + c.sched : '', c.textW ? '' : 'is-bare', st.focus && c.items.some(i => i.date === st.focus) ? 'is-focus' : ''].filter(Boolean).join(' ');
       const aria = `${n > 1 ? plural(n, lane.one, lane.many) : LANE[lane.id].one.replace(/^./, s => s.toUpperCase())}, ${fmtDate(first.date)}${n === 1 ? ': ' + first.title : ''}${first.state && n === 1 ? '. ' + first.state : ''}. ${whenText(first.date, now)}.`;
       const b = h('button.tl-mk', { type: 'button', class: cls, style: { left: (c.x - 7) + 'px', top: top + 'px' }, 'aria-label': aria, title: n === 1 ? `${fmtDate(first.date)} · ${first.title}` : `${fmtDate(first.date)} · ${c.label}`,
-        onclick: e => { if (dragMoved) return; openCard({ cluster: c, lane }, e.currentTarget); }, onfocus: () => showGuide(c.x, first.date), onblur: hideGuide, onmouseenter: () => showGuide(c.x, first.date), onmouseleave: hideGuide },
+        onclick: e => { if (dragMoved) return; if (st.card?.anchor === e.currentTarget) { closeCard(); return; } openCard({ cluster: c, lane }, e.currentTarget); }, onfocus: () => showGuide(c.x, first.date), onblur: hideGuide, onmouseenter: () => showGuide(c.x, first.date), onmouseleave: hideGuide },
         glyph(lane.id), n > 1 ? h('span.tl-mk-n.num', String(n)) : null,
         c.textW ? h('span.tl-mk-t', { style: { maxWidth: c.textW + 'px' } }, c.label, c.tag ? h('em', c.tag) : null) : null);
-      c.el = b;
+      b._cluster = c; b._items = c.items;
       return b;
     }
     function showGuide(x, d) { if (!H) return; H.guide.hidden = false; H.guide.style.left = x + 'px'; H.guide.firstChild.textContent = fmtDate(d, 'short'); }
@@ -620,7 +619,7 @@ export default {
         it.parties.length ? [it.lane === 'act' ? 'Owed by' : it.from ? 'From → to' : 'Party', it.from ? [it.from, it.to].filter(Boolean).map(partyName).join(' → ') : it.parties.map(partyName).join(', ')] : null,
         it.note ? ['Note', it.note] : null,
         it.text && !compact ? ['Summary', it.text] : null,
-        ['Source', it.entity ? `${it.src} · ${collectionLabel(it.entity.split(':')[0])} ${it.entity.split(':').slice(1).join(':')}` : it.src],
+        ['Source', it.entity ? `${it.src} · ${it.entity.split(':').slice(1).join(':')}` : it.src],
         it.alsoTitles.length && !compact ? ['Also on record', it.alsoTitles.map(a => `${a.title} (${a.src})`).join(' · ')] : null,
       ].filter(Boolean);
       const places = it.areas.filter(a => data.area(a));
@@ -885,16 +884,13 @@ export default {
     function drawBoard() {
       const keep = H ? H.scroller.scrollLeft : null;
       closeCard(); H = null; V = null;
-      if (vertical()) set(board, drawVertical());
+      if (vertical()) set(board, drawVertical(), legend());
       else {
         set(board, drawSheet(), legend());
-        for (const mk of H.canvas.querySelectorAll('.tl-mk')) { /* link marks back to their items for locate() */ }
         if (keep != null) H.scroller.scrollLeft = keep;
+        updateRange();
       }
-      if (vertical()) put2(board, legendPhone());
     }
-    function legendPhone() { return h('div.tl-legend.tl-legend--v', undatedNote()); }
-    function put2(el, node) { if (node) el.append(node); }
     function redraw() {
       const c = vertical() ? null : centreISO();
       drawControls(); drawBoard(); drawGlance();
