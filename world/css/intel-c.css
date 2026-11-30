@@ -1,0 +1,140 @@
+/* Project Intelligence · Meetings and Control registers (mom, backlog, checklists, risks, decisions).
+   Built on world.css and intel.css; only what is specific to these sheets is here. Prefix: ic-.
+   The look is a sheet of a drawing set: hairlines, serif numerals, small capitals, no boxes. */
+
+/* ---------- shared ---------- */
+.ic{min-width:0}
+.ic .ix-head .lead{max-width:66ch}
+.ic-jumps{display:flex;flex-wrap:wrap;gap:0 22px;margin:calc(-1 * clamp(14px,2vw,26px)) 0 clamp(30px,4vw,52px);border-bottom:1px solid var(--rule)}
+.ic-jumps button{min-height:42px;font:500 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid transparent;margin-bottom:-1px}
+.ic-jumps button:hover{color:var(--fg);border-bottom-color:var(--fg)}
+.ic .ix-sec-head .small{max-width:64ch}
+.ic .ix-two > .ix-sec{margin-bottom:clamp(36px,5vw,64px)}
+.ic-alert{color:var(--brick)}
+.ic-note{font-size:13px;line-height:1.55;color:var(--dim);max-width:70ch;padding-left:14px;border-left:1px solid var(--rule)}
+.ic-empty{font:italic 400 18px/1.4 var(--serif);color:var(--dim);padding:18px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+
+/* tones (fills of strips, keys, dots) */
+.ic-t--next{background:var(--brass)}
+.ic-t--now{background:var(--sea)}
+.ic-t--done{background:var(--gcc)}
+.ic-t--alert{background:var(--brick)}
+.ic-t--none{background:var(--ink)}
+.ic-t--mute{background:var(--line2)}
+.ic-t--wait{background:repeating-linear-gradient(135deg,var(--mut2) 0 1.5px,transparent 1.5px 5px);box-shadow:inset 0 0 0 1px var(--mut2)}
+.ic-t--sea{background:var(--sea-d)}
+
+/* status strip with a legend of figures */
+.ic-scale{display:grid;gap:18px}
+.ic-scale-bar{display:flex;gap:3px;height:12px}
+.ic-scale-bar i{display:block;min-width:3px;height:100%}
+.ic-scale-leg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule)}
+@media(min-width:620px){.ic-scale-leg{grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}}
+.ic-scale-k{display:grid;align-content:start;gap:6px;text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--rule);min-height:40px;min-width:0}
+.ic-scale-key{display:flex;align-items:center;gap:8px}
+.ic-scale-key i{width:9px;height:9px;flex:none}
+.ic-scale-key .kicker{letter-spacing:.14em}
+.ic-scale-k b{font:400 clamp(32px,3.4vw,44px)/1 var(--serif)}
+.ic-scale-k .small{font-size:12px}
+button.ic-scale-k:hover b,button.ic-scale-k:focus-visible b{font-style:italic}
+.ic-scale-k.is-on{border-bottom-color:var(--fg)}
+
+/* places of the world a record concerns */
+.ic-places{display:flex;flex-wrap:wrap;gap:2px 12px}
+.ic-place{display:inline-flex;align-items:center;gap:6px;min-height:26px;font:500 10px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--fg2);white-space:nowrap}
+.ic-place:before{content:'';width:5px;height:5px;border-radius:50%;background:var(--land);flex:none}
+.ic-place:hover{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.ic-tally{display:grid;gap:10px}
+.ic-tally-list{display:flex;flex-wrap:wrap;border-top:1px solid var(--rule)}
+.ic-tally-k{display:inline-flex;align-items:baseline;gap:10px;min-height:42px;padding:10px 18px 8px 0;margin-right:18px;border-bottom:1px solid var(--rule);font:500 10.5px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--fg2)}
+.ic-tally-k:before{content:'';width:6px;height:6px;border-radius:50%;background:var(--land);align-self:center}
+.ic-tally-k b{font:400 20px/1 var(--serif);letter-spacing:0}
+.ic-tally-k:hover{color:var(--fg)}
+.ic-tally-k:hover span{text-decoration:underline;text-underline-offset:3px}
+
+/* cells shared by the registers */
+.ic-act{display:grid;gap:3px;min-width:0}
+.ic-act b{font-weight:500;font-size:14px;line-height:1.4;color:var(--fg)}
+.ic-act small{font-size:12.5px;line-height:1.45;color:var(--dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ic-who{display:grid;gap:2px;white-space:nowrap}
+.ic-who small{font-size:12px;color:var(--dim)}
+.ic-pri{font:500 10.5px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.ic-pri--P1{color:var(--fg)}
+.ic-due{display:grid;gap:2px;font-size:13px;line-height:1.35;white-space:nowrap}
+.ic-due small{font-size:11.5px;color:var(--dim)}
+.ic-due--late{color:var(--brick)}
+.ic-due--late b{font:400 22px/1 var(--serif);margin-right:3px}
+.ic-src{display:grid;gap:3px;font-size:12.5px;line-height:1.4;color:var(--fg2)}
+.ic-src .blk-link{margin-left:0;justify-self:start}
+.ic-src small{font-size:11.5px;color:var(--dim)}
+.ic-key{display:grid;gap:5px;justify-items:start}
+.ic-act .ic-places{margin-top:5px}
+.ic .reg td.ic-col-key{width:92px}
+.ic .reg td.ic-col-act{min-width:280px}
+.ic .reg td.ic-col-due{width:118px}
+.ic .reg td.ic-col-st{width:118px}
+.ic .reg td.ic-col-src{min-width:150px;max-width:210px}
+.ic-due--ev{white-space:normal;color:var(--fg2);font-size:12.5px}
+.ic-src .blk-link{white-space:normal;line-height:1.35}
+.ic .reg tr.ic-focus{background:color-mix(in srgb,var(--brass) 13%,transparent);box-shadow:inset 2px 0 0 var(--brick)}
+.ic .reg tr[tabindex]:focus-visible{outline:1.5px solid var(--fg);outline-offset:-1.5px}
+
+/* filters of a register: a visible label before each group */
+.ic .ix-table-tools{gap:12px 22px;padding-bottom:6px}
+.ic-filter{display:flex;align-items:center;gap:12px;min-width:0;max-width:100%}
+.ic-filter > .kicker{flex:none;letter-spacing:.16em;font-size:10px}
+.ic-filter .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0;padding:2px 0}
+.ic-filter .chips::-webkit-scrollbar{display:none}
+@media(min-width:900px){.ic-filter .chips{flex-wrap:wrap;overflow:visible}}
+@media(pointer:coarse){.ic .chip{min-height:40px;padding:0 15px}.ic .ix-search{min-height:44px}.ic-place{min-height:40px}}
+@media(max-width:899px){.ic .ix-table-tools{display:grid;grid-template-columns:minmax(0,1fr)}.ic-filter > .kicker{min-width:68px}.ic .ix-search{min-width:0;width:100%}}
+
+/* phones: register rows become stacked entries (no sideways scroll, no header row) */
+@media(max-width:700px){
+  .ic-stack .reg-scroll{overflow:visible}
+  .ic-stack .reg-scroll .reg{min-width:0;display:block}
+  .ic-stack .reg thead{display:none}
+  .ic-stack .reg tbody{display:block;border-top:1px solid var(--fg)}
+  .ic-stack .reg tr{display:grid;gap:7px 14px;padding:15px 0 16px;border-bottom:1px solid var(--rule);align-items:baseline}
+  .ic-stack .reg td{display:block;padding:0;border:0;min-width:0!important;max-width:none!important}
+  .ic-stack .reg td:has(> .na:empty){display:none}
+  .ic-stack .reg td[colspan]{padding:12px 0}
+  .ic-stack .ic-act b{font-size:15px}
+  .ic-stack .ic-act small{-webkit-line-clamp:3}
+  .ic-stack .ic-who{display:flex;gap:8px;align-items:baseline;white-space:normal}
+  .ic-stack .ic-due{display:flex;gap:6px;align-items:baseline;justify-content:flex-end;white-space:normal;text-align:right}
+  .ic-stack .ic-src{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+  .ic-stack .status{white-space:normal}
+}
+@media(max-width:700px){
+  .ic-stack--bl .reg tr{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"key due" "act act" "who st" "src src"}
+  .ic-stack--bl td:nth-child(1){grid-area:key}.ic-stack--bl td:nth-child(2){grid-area:act}.ic-stack--bl td:nth-child(3){grid-area:who}
+  .ic-stack--bl td:nth-child(4){grid-area:due}.ic-stack--bl td:nth-child(5){grid-area:st;justify-self:end;text-align:right}.ic-stack--bl td:nth-child(6){grid-area:src}
+  .ic-stack .ic-key{display:flex;gap:12px;align-items:baseline}
+  .ic-stack .ic-due--ev{justify-content:flex-start;text-align:left}
+}
+
+/* ---------- backlog ---------- */
+.ic-bl-top{align-items:start}
+.ic-pt{display:grid;border-top:1px solid var(--fg)}
+.ic-pt-row{display:grid;grid-template-columns:minmax(120px,1.7fr) repeat(5,minmax(0,1fr));gap:10px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--rule);text-align:left;width:100%;min-height:44px}
+.ic-pt-head{padding:10px 0 9px}
+.ic-pt-head .kicker{font-size:9.5px;letter-spacing:.14em;line-height:1.3}
+.ic-pt-name{display:grid;gap:2px}
+.ic-pt-name b{font:400 21px/1.1 var(--serif)}
+.ic-pt-name small{font-size:11.5px;color:var(--dim)}
+.ic-pt-row > b.num{font:400 24px/1 var(--serif)}
+button.ic-pt-row:hover .ic-pt-name b{font-style:italic}
+button.ic-pt-row:hover{background:color-mix(in srgb,var(--fg) 3%,transparent)}
+.ic-pt-foot{margin-top:12px}
+.ic-pt-foot a{border-bottom:1px solid currentColor}
+@media(max-width:560px){
+  .ic-pt-head{display:none}
+  .ic-pt-row{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 6px;padding:14px 0}
+  .ic-pt-name{grid-column:1/-1;display:flex;align-items:baseline;gap:10px}
+  .ic-pt-row > b.num{display:grid;gap:5px;font-size:22px}
+  .ic-pt-row > b.num:before{content:attr(data-l);font:500 9px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+}
+.ic-bl .ix-bar-l{font-size:13.5px}
+.ic-bl .ix-bar-n{grid-column:1;margin-top:-4px}
+@media(max-width:620px){.ic-bl .ix-bar{grid-template-columns:minmax(0,1fr) auto}.ic-bl .ix-bar-t{grid-column:1/-1;grid-row:3}.ic-bl .ix-bar-n{grid-column:1/-1;grid-row:2;margin:0}}
