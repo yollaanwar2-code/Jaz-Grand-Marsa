@@ -451,7 +451,7 @@ export default {
         let cone = null;
         const dots = onThis.map(s => {
           const isHere = s.id === sc.id;
-          if (isHere) cone = stage.viewer?.kind === 'pano' && typeof s.map.bearing0 === 'number' ? h('i.rm-cone') : null;
+          if (isHere) cone = stage.viewer?.kind === 'pano' && typeof s.map.bearing0 === 'number' ? h('span.rm-cone') : null;
           return h('button.rm-dot', { type: 'button', class: (isHere ? 'is-here' : '') + (firstOfMain.has(s.id) || isHere ? '' : ' rm-dot--minor'), style: { left: s.map.x + '%', top: s.map.y + '%' },
             'aria-label': isHere ? `You are here: ${s.title}` : `Go to ${s.title}`, 'aria-current': isHere ? 'location' : null, title: s.title, onclick: () => { if (!isHere) navigate(s.id); } }, isHere ? cone : null, h('i'));
         });

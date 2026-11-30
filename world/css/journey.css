@@ -75,6 +75,9 @@
 /* the period's source label takes its own line under the dates */
 .jy-when > .jy-dim:not(:last-child){order:3;flex-basis:100%}
 .jy-when > .jy-dim:not(:last-child):before{content:none}
+/* a computed date says so, quietly, without a separator that could start a line */
+.jy-when > .jy-dim:last-child{margin-left:14px;font:500 9.5px/1.9 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.jy-when > .jy-dim:last-child:before{content:none}
 .jy-when .jy-dim{color:rgba(243,238,227,.62)}
 .jy-when .jy-rel{font:500 10.5px/1.6 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--brass-t)}
 .jy-status{margin-top:12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
@@ -252,7 +255,7 @@
 
 /* ---------- phones and portrait screens: vertical framing, the words below the image ---------- */
 @media(max-width:699px),(max-width:1099px) and (orientation:portrait){
-  .jy{--img-h:min(43dvh,calc(100vw * 1.1))}
+  .jy{--img-h:min(41dvh,calc(100vw * 1.1))}
   .jy-stage{bottom:auto;height:var(--img-h)}
   .jy-veil{background:
     linear-gradient(180deg,rgba(var(--shade),.72) 0,rgba(var(--shade),.14) 28%,rgba(var(--shade),0) 42%),
@@ -276,7 +279,7 @@
 
   /* below the picture: the title and the narration, then the caption of the image */
   .jy-ui{top:var(--img-h);display:flex;flex-direction:column;padding:0;background:var(--night)}
-  .jy-main{flex:1;display:flex;flex-direction:column;align-self:stretch;max-width:none;max-height:none;padding:16px var(--gut) 22px;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16px,#000 calc(100% - 10px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 16px,#000 calc(100% - 10px),transparent 100%)}
+  .jy-main{flex:1;display:flex;flex-direction:column;align-self:stretch;max-width:none;max-height:none;padding:16px var(--gut) 22px;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 34px,#000 calc(100% - 12px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 34px,#000 calc(100% - 12px),transparent 100%)}
   .jy-titles{order:1}
   .jy-cap-phone{order:2;display:block;margin-top:22px;padding-top:12px;border-top:1px solid var(--rule);font:400 12px/1.5 var(--sans);color:rgba(243,238,227,.6)}
   .jy-cap-phone:empty{display:none}
