@@ -63,7 +63,6 @@ function makeMaterials(){
  MAT.glass=new T.MeshStandardMaterial({color:'#cfe3ea',roughness:.04,metalness:.7,transparent:true,opacity:.22,envMapIntensity:1.4,depthWrite:false});
  MAT.white=M({color:'#f3f0ea',roughness:.6});MAT.terra=M({color:'#d6a882',roughness:.85});MAT.tile=M({color:'#a5603c',roughness:.75});MAT.sandst=M({color:'#e6d2b5',roughness:.8});MAT.iron=M({color:'#3a2a22',roughness:.6,metalness:.3});MAT.timber=M({color:'#7a5536',roughness:.7});MAT.steel=M({color:'#b9bcbf',metalness:.9,roughness:.25});MAT.dark=M({color:'#2a2a2a',roughness:.5});
  MAT.roof=(()=>{const N=256,H=fbm(N,4,24);return M({map:tex(paint(H,N,['#bb9675','#c6a281','#d0ad8e']),[1/4,1/4]),roughness:.95})})();
- MAT.oak=M({color:'#b88a5c',roughness:.6});MAT.oakD=M({color:'#5c3f2a',roughness:.6});MAT.blackM=M({color:'#1f1f1f',roughness:.5,metalness:.4});
  MAT.gravel=(()=>{const N=256,H=fbm(N,4,32);return M({map:tex(paint(H,N,['#a9a59e','#c2beb6','#d6d2ca']),[1/3,1/3]),roughness:1})})();
  MAT.leafTex=(()=>{const N=512,c=cnv(N,N),x=c.getContext('2d');for(let i=0;i<1400;i++){const px=N/2+(rnd()-.5)*N*.9*Math.sqrt(rnd()),py=N/2+(rnd()-.5)*N*.9*Math.sqrt(rnd());if(Math.hypot(px-N/2,py-N/2)>N*.46)continue;const l=10+rnd()*16;x.save();x.translate(px,py);x.rotate(rnd()*6.28);
   const shade=py/N;x.fillStyle=`hsl(${85+rnd()*35},${38+rnd()*25}%,${36-shade*16+rnd()*14}%)`;x.beginPath();x.ellipse(0,0,l,l*.42,0,0,6.28);x.fill();x.restore()}const t=tex(c);t.wrapS=t.wrapT=T.ClampToEdgeWrapping;return t})();
@@ -118,11 +117,11 @@ const FUR={umb:[],lou:[]};
 function umbrella(x,z,grp,r){r=r||0;FUR.umb.push([x,0,z,r]);const a=r+.4;FUR.lou.push([x+Math.cos(a)*1,0,z-Math.sin(a)*1,a+1.57]);FUR.lou.push([x+Math.cos(a+3.14)*1,0,z-Math.sin(a+3.14)*1,a+1.57])}
 function buildFur(){
  const BGU=T.BGU;const pole=new T.CylinderGeometry(.04,.04,2.5,6);pole.translate(0,1.25,0);
- const can=new T.ConeGeometry(1.55,.42,4,1,true);can.rotateY(Math.PI/4);can.translate(0,2.55,0);const fin=new T.SphereGeometry(.06,6,4);fin.translate(0,2.82,0);
+ const can=new T.ConeGeometry(1.35,.5,16,1,true);can.translate(0,2.55,0);const fin=new T.SphereGeometry(.06,6,4);fin.translate(0,2.82,0);
  inst(BGU.mergeGeometries([pole,fin]),MAT.timber,FUR.umb,A,{noShadow:true});inst(can,M({color:'#2f4a35',side:T.DoubleSide,roughness:.95}),FUR.umb,A);
  const seat=new T.BoxGeometry(.62,.08,1.25);seat.translate(0,.36,.25);const back=new T.BoxGeometry(.62,.08,.7);back.rotateX(-.75);back.translate(0,.58,-.55);
  const frame=new T.BoxGeometry(.66,.06,1.95);frame.translate(0,.28,0);const legs=[];[[-.3,-.85],[.3,-.85],[-.3,.85],[.3,.85]].forEach(c=>{const l=new T.BoxGeometry(.05,.28,.05);l.translate(c[0],.14,c[1]);legs.push(l)});
- inst(BGU.mergeGeometries([frame,...legs]),M({color:'#b88a5c',roughness:.55}),FUR.lou,A);inst(BGU.mergeGeometries([seat,back]),M({color:'#b4643f',roughness:.85}),FUR.lou,A);
+ inst(BGU.mergeGeometries([frame,...legs]),M({color:'#4e3626',roughness:.6}),FUR.lou,A);inst(BGU.mergeGeometries([seat,back]),M({color:'#a88e74',roughness:.9}),FUR.lou,A);
 }
 // ---------- facades: plaster, framed glass reflecting the sky, balconies as geometry ----------
 const FAC={};
@@ -239,9 +238,9 @@ function build(){
   const kept=[];for(const q of pts)if(kept.every(k=>Math.hypot(k[0]-q[0],k[1]-q[1])>7.5))kept.push(q);kept.forEach(q=>umbrella(q[0],q[1],A,rnd()*6))}
  // 03 kids' water games: splash pad on its own paved circle, sun-lounger sets either side
  flat(ellShape(-4,-33.6,8,8),MAT.paveLight,.07,A);
- {const c=cnv(512,512),x=c.getContext('2d');x.fillStyle='#8fc3dd';x.fillRect(0,0,512,512);const cols=['#b6dbea','#f3d98b','#a8d5b5','#f2b38f','#7fb2cf'];for(let i=0;i<9;i++){x.strokeStyle=cols[i%5];x.lineWidth=26;x.beginPath();x.arc(256,256,20+i*26,i,i+2.5);x.stroke()}
+ {const c=cnv(512,512),x=c.getContext('2d');x.fillStyle='#3d8fb8';x.fillRect(0,0,512,512);const cols=['#5fb6d9','#f2c14e','#7bc24b','#ef7b45','#2f6f99'];for(let i=0;i<9;i++){x.strokeStyle=cols[i%5];x.lineWidth=26;x.beginPath();x.arc(256,256,20+i*26,i,i+2.5);x.stroke()}
   const t=tex(c);t.wrapS=t.wrapT=T.ClampToEdgeWrapping;t.repeat.set(1/11.2,1/11.2);t.offset.set(.5+4/11.2,.5-33.6/11.2);flat(ellShape(-4,-33.6,5.6,5.6),M({map:t,roughness:.9}),.08,A)}
- [[0,0,'#f2b38f',2.6],[2.2,1.5,'#f3d98b',1.8],[-2.3,1.3,'#9ccbe0',2],[1.4,-2.2,'#7bc24b',1.6],[-1.8,-2,'#f2c14e',2.2]].forEach(p=>{const X=-4+p[0],Z=-33.6+p[1];mesh(new T.CylinderGeometry(.12,.15,p[3],10),M({color:p[2],roughness:.4}),X,p[3]/2,Z,A);mesh(new T.SphereGeometry(.75,16,8,0,6.28,0,1.4),M({color:p[2],roughness:.4,side:T.DoubleSide}),X,p[3],Z,A);
+ [[0,0,'#ef7b45',2.6],[2.2,1.5,'#f2c14e',1.8],[-2.3,1.3,'#5fb6d9',2],[1.4,-2.2,'#7bc24b',1.6],[-1.8,-2,'#f2c14e',2.2]].forEach(p=>{const X=-4+p[0],Z=-33.6+p[1];mesh(new T.CylinderGeometry(.12,.15,p[3],10),M({color:p[2],roughness:.4}),X,p[3]/2,Z,A);mesh(new T.SphereGeometry(.75,16,8,0,6.28,0,1.4),M({color:p[2],roughness:.4,side:T.DoubleSide}),X,p[3],Z,A);
   const sp=mesh(new T.ConeGeometry(.7,p[3]*.9,12,1,true),M({color:'#ffffff',transparent:true,opacity:.28,side:T.DoubleSide}),X,p[3]*.45,Z,A);sp.castShadow=false});
  [[-1,.6,'#5fb6d9'],[1,-.4,'#ef7b45']].forEach(a=>{const t=mesh(new T.TorusGeometry(1.4,.1,8,24,Math.PI),M({color:a[2],roughness:.4}),-4+a[0]*3.8,0,-33.6+a[1]*3.5,A);t.rotation.y=a[0]*.8});
  mesh(new T.BoxGeometry(.15,3.4,.15),MAT.white,-4,1.7,-37.2,A);mesh(new T.CylinderGeometry(.55,.35,.6,14,1,true),M({color:'#f2c14e',side:T.DoubleSide}),-4,3.3,-37.2,A);
@@ -255,15 +254,15 @@ function build(){
   inst(new T.BoxGeometry(.46,.07,.46),M({color:'#c9b08c'}),cc,A);inst(new T.BoxGeometry(.46,.5,.05),M({color:'#c9b08c'}),cb,A)}
  // 04 pool restrooms: two pavilions north and south of the deck (women / men / accessible WC + janitor)
  function pavilion(x,z,w,d,face){flat(rectShape(x-w/2-1.5,z-d/2-1.5,x+w/2+1.5,z+d/2+1.5),MAT.paveLight,.07,A);
-  mesh(new T.BoxGeometry(w,3,d),MAT.terra,x,1.5,z,A);mesh(new T.BoxGeometry(w+.4,.14,d+.4),MAT.sandst,x,3.07,z,A);{const lv=[];for(let i=0;i<Math.round((w+2)/.45);i++)lv.push([x-(w+2)/2+.2+i*.45,3.3,z]);inst(new T.BoxGeometry(.12,.32,d+2.2),MAT.oak,lv,A);[-1,1].forEach(q=>mesh(new T.BoxGeometry(w+2.2,.22,.18),MAT.blackM,x,3.3,z+q*(d/2+1.05),A))}
+  mesh(new T.BoxGeometry(w,3,d),MAT.plaster,x,1.5,z,A);mesh(new T.BoxGeometry(w+1.6,.3,d+1.6),MAT.white,x,3.15,z,A);mesh(new T.BoxGeometry(w+1.62,.12,d+1.62),MAT.timber,x,3.0,z,A);
   const fz=z+face*(d/2+.02);const sl=[];for(let i=0;i<Math.round(w/.18);i++)sl.push([x-w/2+.2+i*.18,1.4,fz+face*.06]);inst(new T.BoxGeometry(.06,2.6,.06),MAT.timber,sl,A);
   ['WOMEN','MEN','ACCESSIBLE WC'].forEach((l,i)=>{const dx=x-w/2+w*(i+.5)/3;mesh(new T.BoxGeometry(1,2.2,.06),MAT.dark,dx,1.1,fz+face*.12,A);const s=sign(l,'#1c5425','#ffffff',1,.25);s.position.set(dx,2.45,fz+face*.16);s.rotation.y=face>0?0:Math.PI;A.add(s)})}
  pavilion(-38.6,-32.4,9,5.5,1);pavilion(7,10,7,4.5,-1);
  // 05 open-air showers (one at each pavilion, one between on the south side)
- [[-33,-29.4],[11.5,8],[-9.6,13.4]].forEach(p=>{mesh(new T.BoxGeometry(1.8,.08,1.8),MAT.oak,p[0],.1,p[1],A);mesh(new T.BoxGeometry(.14,2.6,.14),MAT.blackM,p[0],1.35,p[1],A);mesh(new T.BoxGeometry(.6,.05,.05),MAT.blackM,p[0]+.3,2.6,p[1],A);mesh(new T.CylinderGeometry(.16,.16,.03,16),MAT.blackM,p[0]+.55,2.56,p[1],A)});
+ [[-33,-29.4],[11.5,8],[-9.6,13.4]].forEach(p=>{flat(ellShape(p[0],p[1],1,1),MAT.deck,.11,A);mesh(new T.CylinderGeometry(.06,.06,2.6,10),MAT.steel,p[0],1.3,p[1],A);mesh(new T.CylinderGeometry(.18,.12,.05,14),MAT.steel,p[0]+.25,2.55,p[1],A);mesh(new T.BoxGeometry(.5,.05,.05),MAT.steel,p[0]+.12,2.6,p[1],A)});
  // 06 towel kiosk & medical aid station
- flat(ellShape(-22.4,-32,4.3,4.3),MAT.paveLight,.07,A);mesh(new T.CylinderGeometry(2.4,2.4,2.8,24,1,false,.5,5.3),MAT.terra,-22.4,1.4,-32,A);mesh(new T.CylinderGeometry(2.38,2.38,1,24),MAT.timber,-22.4,.5,-32,A);
- mesh(new T.ConeGeometry(3.7,1.7,32,1,true),MAT.oak,-22.4,3.65,-32,A);mesh(new T.CylinderGeometry(3.72,3.72,.14,32),MAT.blackM,-22.4,2.82,-32,A);mesh(new T.ConeGeometry(.8,.6,24),MAT.terra,-22.4,4.65,-32,A);
+ flat(ellShape(-22.4,-32,4.3,4.3),MAT.paveLight,.07,A);mesh(new T.CylinderGeometry(2.4,2.4,2.8,24,1,false,.5,5.3),MAT.plaster,-22.4,1.4,-32,A);mesh(new T.CylinderGeometry(2.38,2.38,1,24),MAT.timber,-22.4,.5,-32,A);
+ mesh(new T.CylinderGeometry(3.4,3.4,.3,32),MAT.white,-22.4,2.95,-32,A);mesh(new T.CylinderGeometry(3.42,3.42,.12,32),MAT.timber,-22.4,2.8,-32,A);
  {const s=sign('TOWELS · FIRST AID','#ffffff','#1c5425',2.2,.5);s.position.set(-22.4,2.95,-28.58);A.add(s);const cr=sign('+','#c0392b','#ffffff',.5,.5);cr.position.set(-21.1,2.95,-28.56);A.add(cr)}
  // guest room blocks
  BLK.forEach(b=>block(b[2],b[3],10.5,b[0],b[1],b[4],3));
@@ -275,7 +274,7 @@ function build(){
  mesh(new T.BoxGeometry(12,.3,48),MAT.deck,88,.15,-8,A);
  mesh(new T.BoxGeometry(12,4,5),cream,88,2,-29.5,A);mesh(new T.BoxGeometry(12,4,9),cream,88,2,11.5,A);
  for(let i=0;i<6;i++)for(let j=0;j<2;j++)mesh(new T.BoxGeometry(.25,4,.25),MAT.timber,82.4+j*11.2,2,-26+i*6.4,A);
- for(let i=0;i<16;i++)for(const o of[-.22,.22])mesh(new T.BoxGeometry(12.4,.34,.14),MAT.oakD,88,4.15,-26.5+i*2.1+o,A);
+ for(let i=0;i<16;i++)mesh(new T.BoxGeometry(12,.18,.3),MAT.timber,88,4.1,-26.5+i*2.1,A);
  const dt=[];for(let i=0;i<5;i++)for(let j=0;j<2;j++)dt.push([85+j*5,.75,-23+i*6]);inst(new T.CylinderGeometry(.6,.6,.05,20),M({color:'#efe8dc',roughness:.5}),dt,A);inst(new T.CylinderGeometry(.05,.05,.7,6).translate(0,-.36,0),MAT.dark,dt,A);
  const ch=[];dt.forEach(t=>{for(let k=0;k<4;k++){const a=k*1.57+.4;ch.push([t[0]+Math.cos(a)*1,.45,t[2]+Math.sin(a)*1,-a])}});inst(new T.BoxGeometry(.45,.06,.45),M({color:'#c9b08c'}),ch,A);
  mesh(new T.BoxGeometry(22,6,48),cream,105,3,-8,A);mesh(new T.BoxGeometry(.2,4.4,32),MAT.glass,93.9,2.6,-10,A);for(let i=0;i<=10;i++)mesh(new T.BoxGeometry(.12,4.4,.1),MAT.dark,93.85,2.6,-26+i*3.2,A);
