@@ -209,6 +209,24 @@
    ],
    "media": [
     {
+     "asset": "gcc-aerial-golden",
+     "move": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       16,
+       22,
+       64,
+       64
+      ]
+     },
+     "caption": "The resort from above: the main building, the operating resort and the new pool court of Zone B. GCC concept image, for discussion."
+    },
+    {
      "asset": "plan-masterplan-hq",
      "move": {
       "from": [
