@@ -402,7 +402,7 @@ function collection(name, spec, rows) {
     fields: {
       id: 'Discipline code A, S or M (DSC.k)', name: 'Discipline name (DSC.n)', firm: 'Firm responsible (DSC.f)',
       stages: '[{name, dateISO|null, status}] from DSC.stage; status is Done, In progress, Late or Not started',
-      lateItems: '[{ref, item, dueISO}] from DSC.late: items past their due date in MOM-06 / MOM-07 or GCC instructions, as of 27 Nov per the page note',
+      lateItems: '[{ref, item, dueISO}] from DSC.late: items past their due date in MOM-06 / MOM-07 or GCC instructions, as of the date in the page note',
       nextItems: '[{ref, item, dueISO|null, dueText}] from DSC.next: still to submit. dueISO is set when the source holds a date; dueText keeps the source text when it is not a date (e.g. "TBC") and is empty otherwise',
       submittalIds: 'submittals.id rows of this discipline (same join as the page)',
     },
