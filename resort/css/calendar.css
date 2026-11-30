@@ -93,3 +93,8 @@
   .mo .lines em{font-style:normal;font-size:11px;color:var(--mut)}
 }
 .wk .more2{font-size:12px;color:var(--mut);padding-top:4px}
+
+/* today, in the warm grey */
+.wk .col.today{background:#f2f0ec!important}
+.mo .c.today{background:#f2f0ec!important}
+.day-h .tag{background:var(--ink);color:#fff;border-color:var(--ink)}

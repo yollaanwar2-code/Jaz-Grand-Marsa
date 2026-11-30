@@ -157,3 +157,22 @@ figcaption{display:flex;justify-content:space-between;gap:16px;padding-top:12px}
 @media(min-width:900px){.ftr .wrap{grid-template-columns:1fr auto;align-items:end}}
 
 /* reveal: none (static by design) */
+
+/* warm grey: second signature colour (calendar, programme, rooms) */
+:root{--stone:#f2f0ec;--stone2:#e8e4dd}
+.nav .nav-cal{border:1px solid currentColor;padding:9px 14px;margin-left:6px}
+.nav .nav-cal:hover{background:currentColor}
+.hdr.solid .nav .nav-cal:hover{color:#fff;background:var(--ink)}
+.week-band{background:var(--stone);padding:clamp(36px,5vw,56px) 0}
+.wb-head{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.wb-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--stone2);border-left:1px solid var(--stone2)}
+.wb-days a{display:flex;flex-direction:column;gap:6px;min-height:118px;padding:12px;border-right:1px solid var(--stone2);border-bottom:1px solid var(--stone2);background:#fff}
+.wb-days a.we{background:#faf9f7}
+.wb-days a.today{background:var(--ink);color:#fff}
+.wb-days a.today .label,.wb-days a.today .small{color:rgba(255,255,255,.7)}
+.wb-days .n{font:400 32px/1 var(--serif)}
+.wb-days .c{margin-top:auto;font-size:12.5px;line-height:1.35}
+.wb-days a:hover .n{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+@media(max-width:700px){.wb-days{grid-template-columns:repeat(7,minmax(64px,1fr));overflow-x:auto}.wb-days a{min-height:104px;padding:10px 8px}.wb-days .n{font-size:26px}.wb-days .c{font-size:11px}}
+.wb-days .cs{display:none}
+@media(max-width:700px){.wb-days .cl{display:none}.wb-days .cs{display:inline}}
