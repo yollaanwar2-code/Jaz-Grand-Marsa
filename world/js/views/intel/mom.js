@@ -64,8 +64,8 @@ export default {
       lead: 'The weekly progress meetings: when each was held, when its minutes were issued, what it raised and what is still open, and what the client side must give.',
       asOf: asOfLine(project) });
     const figs = kpis([
-      { label: 'Meetings on record', value: meetings.length, note: meetNote ? meetNote.split('.')[0] : `${meetings.filter(m => m.issuedISO).length} with minutes issued` },
-      { label: 'Open actions from the minutes', value: openFromMinutes.length, note: `${openFromMinutes.filter(isLate).length} overdue today`, href: app.href('intel/backlog') },
+      { label: 'Meetings', value: meetings.length, note: meetNote ? meetNote.split('.')[0] : `${meetings.filter(m => m.issuedISO).length} with minutes issued` },
+      { label: 'Open from the minutes', value: openFromMinutes.length, note: `${openFromMinutes.filter(isLate).length} overdue today`, href: app.href('intel/backlog') },
       { label: 'Client items open', value: caOpen.length, note: `${caOver.length} overdue · ${client.length - caOpen.length} delivered or decided`, tone: caOver.length ? 'alert' : null },
       { label: 'Next meeting', value: next ? fmtDate(next.m.meetingDateISO, 'short') : null, note: next ? `${next.m.id} · ${next.rel === 'today' ? 'today' : 'in ' + Math.round((toDate(next.m.meetingDateISO) - now) / 864e5) + ' days'} · ${next.m.status}` : NOT_AVAILABLE },
     ]);

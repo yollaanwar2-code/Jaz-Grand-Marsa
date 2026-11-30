@@ -3,7 +3,9 @@
    Only what is specific to these registers; the frame and the shared kit are in intel.css.
    Prefix: .ib-  */
 
-.ib{font-feature-settings:'lnum' 1}
+/* lining figures everywhere (codes such as TP01 read wrongly in old-style figures); `font` shorthands reset the feature, hence the descendant rule */
+.ib,.ib :where(*){font-feature-settings:'lnum' 1}
+.ib .num{font-feature-settings:'lnum' 1,'tnum' 1}
 /* kit KPIs that link (rendered as <a>) get the same box as the others */
 .ib .ix-kpis > a{display:block;padding:22px 16px 20px 0;border-bottom:1px solid var(--rule)}
 .ib .ix-kpis > a .small{color:var(--dim)}
@@ -279,3 +281,91 @@ a.ib-reg:hover .ib-reg-n{text-decoration:underline;text-underline-offset:4px;tex
 .ib-chart-in{overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media(max-width:700px){.ib-chart-in .ix-fig{min-width:640px}.ib-chart-in .ix-legend{position:sticky;left:0}}
 .ib-cost .reg td.r .num{font-size:17px}
+
+/* ---------- Procurement ---------- */
+.ib-prog{display:grid;gap:10px}
+.ib-prog-t{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
+.ib-prog-t i{display:block;height:6px;background:color-mix(in srgb,var(--fg) 9%,transparent)}
+.ib-prog-t i.is-done{background:var(--gcc)}
+.ib-prog-t i.is-next{background:repeating-linear-gradient(135deg,var(--brass) 0 2px,transparent 2px 5px);outline:1px solid var(--brass);outline-offset:-1px}
+.ib-prog-l{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:13.5px;color:var(--fg2)}
+.ib-prog-l b{font-size:24px;font-weight:400;color:var(--fg)}
+.ib-split{display:grid;gap:clamp(28px,4vw,56px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:1100px){.ib-split{grid-template-columns:minmax(0,1fr) minmax(250px,300px)}}
+.ib-aside{display:grid;gap:14px;align-content:start}
+.ib-aside .ib-grp{margin-top:8px}
+.ib-aside .ib-grp small{font:400 12px/1.3 var(--sans);letter-spacing:0;text-transform:none;color:var(--dim)}
+.ib-aside .ib-names{grid-template-columns:minmax(0,1fr)}
+.ib-aside .ib-rec{gap:8px}
+.ib-tl--plain li{grid-template-columns:minmax(0,1fr) auto}
+.ib-tl-row--static{cursor:default}
+.ib-tl-row--static:hover .ib-tl-e{text-decoration:none}
+.ib-tick{font:400 18px/1 var(--serif);color:var(--line2)}
+.ib-tick.is-y{color:var(--gcc)}
+.ib-n{font-size:16px;color:var(--dim)}
+
+/* issue matrix */
+.ib-mx{display:grid;gap:12px;margin:0}
+.ib-mx-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ib-mx-g{display:grid;grid-template-columns:96px repeat(var(--cols),minmax(26px,1fr));min-width:calc(96px + var(--cols) * 26px);border-top:1px solid var(--fg);border-bottom:1px solid var(--fg)}
+.ib-mx-pk{padding:10px 6px 6px;border-left:1px solid var(--rule);font:500 10px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--fg2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ib-mx-n{padding:2px 0 8px;text-align:center;font-size:14px;color:var(--dim);border-bottom:1px solid var(--rule)}
+.ib-mx-h{border-bottom:0}
+.ib-mx-h + .ib-mx-n{border-left:0}
+.ib-mx-rh{display:flex;align-items:center;font:500 10.5px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--fg2);min-height:52px;border-bottom:1px solid var(--rule)}
+.ib-mx-g > .ib-mx-rh:last-of-type,.ib-mx-g > .ib-mx-c:nth-last-child(-n+13){border-bottom:0}
+.ib-mx-c{display:grid;place-items:center;min-height:52px;border-bottom:1px solid var(--rule)}
+.ib-mx-c:hover,.ib-mx-c:focus-visible{background:color-mix(in srgb,var(--fg) 5%,transparent)}
+.ib-mx-c i,.ib-mx-leg i{display:block;width:14px;height:14px;border:1.5px solid var(--ink)}
+.ib-g--full{background:var(--ink)}
+.ib-g--half{background:linear-gradient(135deg,var(--ink) 50%,transparent 50%)}
+.ib-g--ring{border-radius:50%;border-color:var(--brass)!important}
+.ib-g--empty{border-color:var(--mut2)!important;border-style:solid}
+.ib-g--dash{border:0!important;height:1.5px!important;background:var(--mut)}
+.ib-mx-leg{display:flex!important;flex-wrap:wrap;justify-content:flex-start!important;gap:8px 20px!important;padding-top:0!important}
+.ib-mx-leg > span{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--fg2)}
+.ib-mx-leg > .small{flex-basis:100%;color:var(--dim)}
+
+/* the consultant tender as a score */
+.ib-score{display:grid;gap:12px;margin:0}
+.ib-score-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-top:1px solid var(--fg);border-bottom:1px solid var(--fg)}
+.ib-score-in{min-width:760px;position:relative}
+.ib-score-r{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;min-height:40px;border-bottom:1px solid var(--rule)}
+.ib-score-r:last-child{border-bottom:0}
+.ib-score-l{position:sticky;left:0;z-index:2;background:var(--bg);padding:6px 10px 6px 0;font-size:13px;line-height:1.25;color:var(--fg)}
+.ib-score-l small{display:block;font:500 9.5px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gcc)}
+.ib-score-t{position:relative;height:40px;background-image:linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:calc(100% / 7) 100%}
+.ib-score-ax .ib-score-t{height:30px;background:none}
+.ib-score-ax .ib-score-t span{position:absolute;bottom:6px;transform:translateX(-50%);font:500 9.5px/1 var(--sans);letter-spacing:.06em;color:var(--dim);white-space:nowrap}
+.ib-score-ax .ib-score-t span.is-m{color:var(--fg);letter-spacing:.12em;text-transform:uppercase}
+.ib-score-ax .ib-score-l{font:500 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.ib-score-st .ib-score-t{height:34px;background:none}
+.ib-score-st .ib-score-l{font:500 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.ib-stage{position:absolute;top:7px;height:20px;border-left:1px solid var(--fg);border-right:1px solid var(--fg);background:color-mix(in srgb,var(--brass) 14%,transparent);display:flex;align-items:center;overflow:visible}
+.ib-stage em{font:500 9.5px/1 var(--sans);font-style:normal;letter-spacing:.04em;color:var(--fg2);white-space:nowrap;padding:0 5px;position:relative;z-index:1}
+.ib-score-r.is-award{background:color-mix(in srgb,var(--gcc) 7%,transparent)}
+.ib-score-r.is-award .ib-score-l{background:color-mix(in srgb,var(--gcc) 7%,var(--bg));font-weight:500}
+.ib-mark{position:absolute;top:50%;width:26px;height:30px;margin:-15px 0 0 -13px;display:grid;place-items:center;color:var(--ink);z-index:1}
+.ib-mark.is-out{color:var(--gcc)}
+.ib-mark i{display:block;width:10px;height:10px;box-sizing:border-box;transition:transform .2s var(--ease)}
+.ib-mark:hover i,.ib-mark:focus-visible i{transform:scale(1.5)}
+.ib-m--dot i{border-radius:50%;background:currentColor}
+.ib-m--o i{border-radius:50%;border:1.5px solid currentColor}
+.ib-m--sq i{background:currentColor}
+.ib-m--sqo i{border:1.5px solid currentColor}
+.ib-m--dia i{background:currentColor;transform:rotate(45deg)}
+.ib-m--diao i{border:1.5px solid currentColor;transform:rotate(45deg)}
+.ib-m--dia:hover i,.ib-m--diao:hover i{transform:rotate(45deg) scale(1.5)}
+.ib-m--tri i{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:10px solid currentColor}
+.ib-m--cross i{background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat}
+.ib-m--ring2 i{border-radius:50%;border:3px double currentColor;width:12px;height:12px}
+.ib-score-leg{display:flex!important;flex-wrap:wrap;justify-content:flex-start!important;gap:6px 18px!important;padding-top:0!important}
+.ib-score-leg > span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--fg2)}
+.ib-score-leg .ib-mark{position:static;margin:0;width:16px;height:16px}
+.ib-score-leg > .small{flex-basis:100%;color:var(--dim)}
+.ib-score-dir i{display:inline-block;width:18px;height:2px;background:var(--ink)}
+.ib-score-dir i.is-out{background:var(--gcc)}
+.ib-ct .ib-rk b{color:var(--fg)}
+.ib-aside,.ib-split > *{min-width:0}
+.ib-aside .rel > button,.ib-aside .rel > a{grid-template-columns:minmax(0,1fr);gap:3px}
+.ib-aside .rel .status{white-space:normal}

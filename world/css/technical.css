@@ -21,8 +21,17 @@
 .tech-kpis .small{display:block;margin-top:6px;max-width:30ch}
 .tech-kpi--alert b{color:var(--brick)}
 
+/* ---------- sticky band: sections of the page / systems (sits under the breadcrumb) ---------- */
+.tech-band,.tech-snav{position:sticky;top:var(--bar-h);z-index:20;background:var(--bg);padding-top:26px}
+.tech-band{margin-top:clamp(28px,4vw,48px)}
+.tech-band-in{gap:clamp(18px,2.4vw,32px);align-items:center}
+.tech-band-in button{min-height:44px;padding:0}
+.tech-band-map{margin-left:auto;font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--fg)!important;white-space:nowrap;padding:14px 0 13px}
+.tech-band-map:after{content:' \2192'}
+
 /* ---------- sections ---------- */
-.tech-sec{margin-top:clamp(48px,6.4vw,96px);display:grid;gap:20px;min-width:0}
+.tech-sec{margin-top:clamp(48px,6.4vw,96px);display:grid;gap:20px;min-width:0;scroll-margin-top:calc(var(--bar-h) + 96px)}
+.tech-band + .tech-sec{margin-top:clamp(32px,4vw,56px)}
 .tech-main .tech-sec:first-child{margin-top:0}
 .tech-sec-head{display:grid;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--fg)}
 .tech-sec-head .small{max-width:72ch}
@@ -35,7 +44,7 @@
 /* ---------- the system diagram ---------- */
 .tech-dia-grid{display:grid;gap:var(--tech-gap);min-width:0}
 .tech-dia-col{min-width:0;display:grid;gap:26px;align-content:start}
-@media(min-width:1180px){.tech-dia-grid{grid-template-columns:minmax(0,1fr) minmax(360px,32%)}.tech-inset-col{position:sticky;top:calc(var(--bar-h) + 52px);align-self:start}}
+@media(min-width:1180px){.tech-dia-grid{grid-template-columns:minmax(0,1fr) minmax(360px,32%)}.tech-inset-col{position:sticky;top:calc(var(--bar-h) + 110px);align-self:start}}
 .tech-dia{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
 .tech-dia-lines{display:none;position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
 .tech-dia-gap{display:none}
@@ -94,6 +103,7 @@
 .tech-card-list a{display:inline-flex;align-items:center;gap:8px;font:500 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--fg);min-height:30px}
 .tech-card-list a:hover{text-decoration:underline;text-underline-offset:4px}
 .tech-card-list p{font-size:14px;line-height:1.55;color:var(--fg2);max-width:76ch}
+.tech-card-list p.src{font-size:12px;color:var(--dim)}
 .tech-card-act{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding-top:4px}
 .tech-card-act .btn{min-height:42px}
 
@@ -113,6 +123,8 @@
 .tech-zone:hover,.tech-zone:focus-visible{fill-opacity:.42;stroke-width:2.2}
 .tech-zone.is-hi{fill-opacity:.5;stroke-width:2.4}
 .tech-zone.is-dim{opacity:.35}
+.tech-zone--outline,.tech-plan .tech-zone--outline{fill-opacity:.035;stroke-width:1.6;stroke-dasharray:6 4}
+.tech-zone--outline:hover,.tech-zone--outline:focus-visible,.tech-zone--outline.is-hi{fill-opacity:.1}
 .tech-zone--shared{fill-opacity:.12;stroke-opacity:.7;stroke-dasharray:3 2}
 .tech-plan[data-level=site] .tech-zone--shared{fill:#F3EEE3;stroke:#F3EEE3;fill-opacity:.16}
 .tech-plan-pts{position:absolute;inset:0;pointer-events:none}
@@ -155,6 +167,17 @@
 .tech-sched-n b{font:400 20px/1.2 var(--serif)}
 .tech-sched-serves{color:var(--fg2);font-size:13.5px;min-width:260px}
 .tech-sched tbody tr[tabindex]:focus-visible{outline:1.5px solid var(--fg);outline-offset:-1px}
+@media(max-width:620px){
+  .reg-scroll .tech-sched{min-width:0}
+  .tech-sched thead{display:none}
+  .tech-sched tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+  .tech-sched tbody td{border:0;padding:2px 0}
+  .tech-sched tbody td:nth-child(1){grid-column:1/-1}
+  .tech-sched tbody td:nth-child(3){grid-column:1/-1;grid-row:3;min-width:0;font-size:13px;color:var(--dim)}
+  .tech-sched tbody td:nth-child(5){display:none}
+  .tech-sched-g{padding:18px 0 6px!important;border-bottom:1px solid var(--fg)!important}
+  .tech-sched-g td{padding:0!important;border:0!important}
+}
 
 /* ---------- row lists (studies, drawings) ---------- */
 .tech-rows{display:grid;border-top:1px solid var(--rule)}
@@ -174,13 +197,14 @@
 .tech-req li:before{content:'\2014';position:absolute;left:0;color:var(--dim);font-style:normal}
 
 /* ---------- system sheet ---------- */
-.tech-snav{display:flex;align-items:center;gap:24px;min-width:0;padding-top:4px}
+.tech-snav{display:flex;align-items:center;gap:24px;min-width:0;border-bottom:1px solid var(--rule)}
+.tech-snav .tech-tabs{border-bottom:0}
 .tech-snav-all{display:inline-flex;align-items:center;gap:8px;flex:none;min-height:40px;font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--fg)}
 .tech-snav-all:hover{text-decoration:underline;text-underline-offset:4px}
 .tech-tabs{flex:1;min-width:0;gap:clamp(14px,2vw,26px)}
 .tech-tabs a{padding:13px 0 12px}
 .tech-tabs a[aria-current]{border-bottom-color:var(--c)}
-@media(max-width:700px){.tech-snav{flex-direction:column;align-items:stretch;gap:2px}}
+@media(max-width:700px){.tech-snav{gap:16px;padding-top:30px}.tech-snav-all span{display:none}.tech-band-map{display:none}}
 .tech-status{display:grid;gap:12px;margin-top:10px;padding-top:16px;border-top:1px solid var(--rule)}
 .tech-status-l{display:grid;gap:10px;align-content:start}
 .tech-status-l .status{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg)}
@@ -191,7 +215,7 @@
 .tech-main{min-width:0}
 .tech-aside{min-width:0}
 @media(max-width:1079px){.tech-body{grid-template-columns:minmax(0,1fr)}.tech-aside{order:-1}}
-@media(min-width:1080px){.tech-body{grid-template-columns:minmax(0,1fr) minmax(340px,30%);align-items:start}.tech-aside{position:sticky;top:calc(var(--bar-h) + 52px)}}
+@media(min-width:1080px){.tech-body{grid-template-columns:minmax(0,1fr) minmax(340px,30%);align-items:start}.tech-aside{position:sticky;top:calc(var(--bar-h) + 110px)}}
 
 .tech-serves{display:grid;border-top:1px solid var(--rule)}
 .tech-serves li{padding:14px 0 14px;border-bottom:1px solid var(--rule);display:grid;gap:6px;transition:background .3s,padding .3s var(--ease)}
@@ -203,7 +227,7 @@
 
 /* items */
 .tech-items{display:grid}
-.tech-item{padding:24px 0 26px;border-bottom:1px solid var(--rule);display:grid;gap:12px;scroll-margin-top:calc(var(--bar-h) + 60px);transition:background .5s,box-shadow .5s,padding .4s var(--ease)}
+.tech-item{padding:24px 0 26px;border-bottom:1px solid var(--rule);display:grid;gap:12px;scroll-margin-top:calc(var(--bar-h) + 110px);transition:background .5s,box-shadow .5s,padding .4s var(--ease)}
 .tech-item:first-child{padding-top:6px}
 .tech-item.is-focus{background:color-mix(in srgb,var(--c) 7%,transparent);box-shadow:inset 3px 0 0 var(--c);padding-left:18px;padding-right:12px}
 .tech-item-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:baseline}
@@ -222,7 +246,7 @@
 @media(min-width:700px){.tech-figs{grid-template-columns:minmax(150px,34%) minmax(0,1fr)}.tech-figs dt{padding:13px 16px 13px 0;border-bottom:1px solid var(--rule)}.tech-figs dd{padding:11px 0}}
 
 /* studies */
-.tech-study{display:grid;gap:14px;padding:6px 0 30px;scroll-margin-top:calc(var(--bar-h) + 60px)}
+.tech-study{display:grid;gap:14px;padding:6px 0 30px;scroll-margin-top:calc(var(--bar-h) + 110px)}
 .tech-study + .tech-study{border-top:1px solid var(--rule);padding-top:26px}
 .tech-study-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
 .tech-study-head h3{font:400 clamp(24px,2.4vw,31px)/1.1 var(--serif);margin-top:8px}
@@ -291,8 +315,9 @@
 .tech-cost-l small{font-size:12px;color:var(--dim);line-height:1.45}
 .tech-cost-b{display:grid;gap:6px}
 .tech-cost-t{display:flex;align-items:center;gap:10px}
-.tech-cost-t i{display:block;height:8px;min-width:2px;flex:none}
-.tech-cost-t em{font:400 16px/1 var(--serif);font-style:normal;white-space:nowrap}
+.tech-cost-track{flex:1;min-width:0;display:block}
+.tech-cost-t i{display:block;height:8px;min-width:2px}
+.tech-cost-t em{flex:none;min-width:84px;font:400 16px/1 var(--serif);font-style:normal;white-space:nowrap}
 .tech-cost-v{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
 .tech-cost-v b{font:400 22px/1 var(--serif)}
 .tech-cost-n{grid-column:1/-1}

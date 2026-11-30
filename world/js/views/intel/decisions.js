@@ -53,18 +53,25 @@ export default {
       const last = toDate(dates[dates.length - 1]) > now ? toDate(dates[dates.length - 1]) : now; const t1 = new Date(last); t1.setDate(t1.getDate() + 6);
       const x = d => clamp((toDate(d) - t0) / (t1 - t0) * 100, 0, 100);
       const months = []; const c = new Date(t0.getFullYear(), t0.getMonth() + 1, 1); while (c < t1) { months.push(new Date(c)); c.setMonth(c.getMonth() + 1); }
-      const placed = []; // stack marks that would touch
-      const marks = [...dated].sort((a, b) => a.dateISO.localeCompare(b.dateISO)).map(d => {
-        const px = x(d.dateISO); let lvl = 0; while (placed.some(p => p.lvl === lvl && Math.abs(p.px - px) < 6)) lvl++; placed.push({ px, lvl });
-        return h('button.ic-dc-mk', { type: 'button', style: { left: px + '%' }, onclick: () => app.openEntity('decisions:' + d.id), 'aria-label': `${d.id}, ${fmtDate(d.dateISO)}: ${d.decision}` },
-          h('span', d.id), h('i.ic-dc-stem', { style: { height: (12 + lvl * 28) + 'px' } }), h('i.ic-dc-dia'));
-      });
+      // one mark per date; marks whose labels would touch are lifted onto a higher level (measured in pixels)
+      const W = Math.max(280, root.clientWidth || innerWidth - 36);
+      const byDate = new Map(); for (const d of [...dated].sort((a, b) => a.dateISO.localeCompare(b.dateISO) || a.id.localeCompare(b.id))) (byDate.get(d.dateISO) || byDate.set(d.dateISO, []).get(d.dateISO)).push(d);
+      const placed = [];
+      const marks = [...byDate].map(([iso, list]) => {
+        const pct = x(iso), px = pct / 100 * W, half = list.length * 23 + 4; let lvl = 0;
+        while (placed.some(p => p.lvl === lvl && px - half < p.px + p.half && px + half > p.px - p.half)) lvl++;
+        placed.push({ px, half, lvl });
+        const edge = pct > 88 ? ' is-end' : pct < 6 ? ' is-start' : '';
+        return { lvl, el: h('div.ic-dc-mk' + edge, { style: { left: pct + '%' } },
+          h('span.ic-dc-lbls', list.map(d => h('button', { type: 'button', onclick: () => app.openEntity('decisions:' + d.id), 'aria-label': `${d.id}, ${fmtDate(d.dateISO)}: ${d.decision}. Open the record` }, d.id))),
+          h('i.ic-dc-stem', { style: { height: (12 + lvl * 30) + 'px' } }), h('i.ic-dc-dia', { title: fmtDate(iso) })) };
+      }).sort((a, b) => b.lvl - a.lvl).map(m => m.el); // higher marks first, so lower labels paint over their leader lines
       const ticks = meetings.filter(m => m.meetingDateISO).map(m => h('button.ic-dc-mt', { type: 'button', class: toDate(m.meetingDateISO) > now ? 'is-next' : '', style: { left: x(m.meetingDateISO) + '%' }, onclick: () => app.go('intel/mom/' + m.id), 'aria-label': `${m.id}, ${fmtDate(m.meetingDateISO)}. Open the meeting` }, h('i'), h('span', m.id.replace(/^MOM-0?/, ''))));
-      const height = 150 + Math.max(0, ...placed.map(p => p.lvl)) * 28;
+      const height = 156 + Math.max(0, ...placed.map(p => p.lvl)) * 30;
       chrono = h('figure.ic-dc-chrono', { style: { height: height + 'px' }, 'aria-label': 'Chronology of decisions and meetings' },
         h('div.ic-dc-axis'),
-        months.map(m => h('span.ic-dc-month', { style: { left: x(m) + '%' } }, m.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }))),
-        now >= t0 && now <= t1 ? h('span.ic-dc-today', { style: { left: x(now) + '%' } }, h('em', 'Today')) : null,
+        [t0, ...months].map((m, k) => { const p = k ? x(m) : 0; return h('span.ic-dc-month', { class: p > 86 ? 'is-end' : null, style: { left: p + '%' } }, m.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })); }),
+        now >= t0 && now <= t1 ? h('span.ic-dc-today', { class: x(now) > 80 ? 'is-end' : null, style: { left: x(now) + '%' } }, h('em', 'Today')) : null,
         marks, ticks,
         h('figcaption.ic-dc-cap', h('span', h('i.d'), 'Decision'), h('span', h('i.m'), 'Weekly meeting (number)'), undated.length ? h('span', `Not dated in the record: ${undated.map(d => d.id).join(', ')}`) : null));
     }

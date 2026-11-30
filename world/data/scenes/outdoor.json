@@ -179,8 +179,8 @@
        "id": "to-piazza",
        "type": "nav",
        "to": "landscape-piazza",
-       "x": 62,
-       "y": 14,
+       "x": 67,
+       "y": 17,
        "label": "To the fountain piazza"
       }
      ]
@@ -886,8 +886,8 @@
       {
        "id": "lawn",
        "type": "info",
-       "x": 70,
-       "y": 43,
+       "x": 64,
+       "y": 35,
        "title": "Watered lawn beyond",
        "text": "Beyond the hedge line, a watered lawn with flower beds is kept green.",
        "topic": "planting"

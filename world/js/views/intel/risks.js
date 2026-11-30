@@ -21,20 +21,22 @@ const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** The 5 × 5 matrix. onPick(L, I) when a cell with risks is chosen. */
 function matrix(risks, onPick) {
-  const LX = 92, TY = 26, CW = 66, CH = 58, W = LX + CW * 5 + 6, H = TY + CH * 5 + 62;
+  const LX = 76, TY = 26, CW = 68, CH = 60, W = LX + CW * 5 + 6, H = TY + CH * 5 + 62;
   const at = (L, I) => risks.filter(r => r.likelihood === L && r.impact === I);
   const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'ic-rk-svg', role: 'group', 'aria-label': 'Risk matrix: rows are likelihood, columns are impact. Each cell lists the risk ids; choose a cell to read its risks.' });
   svg.append(s('text', { x: LX - 12, y: 14, 'text-anchor': 'end', class: 'ic-rk-ax' }, 'Likelihood'), s('text', { x: W - 6, y: H - 6, 'text-anchor': 'end', class: 'ic-rk-ax' }, 'Impact →'));
   const cells = new Map();
   for (let L = 5; L >= 1; L--) {
     const y = TY + (5 - L) * CH;
-    svg.append(s('text', { x: LX - 12, y: y + CH / 2 - 2, 'text-anchor': 'end', class: 'ic-rk-n' }, String(L)), s('text', { x: LX - 12, y: y + CH / 2 + 13, 'text-anchor': 'end', class: 'ic-rk-w' }, L_WORD[L]));
+    const words = L_WORD[L].split(' ');
+    svg.append(s('text', { x: LX - 10, y: y + CH / 2 - (words.length > 1 ? 7 : 2), 'text-anchor': 'end', class: 'ic-rk-n' }, String(L)),
+      words.map((w, k) => s('text', { x: LX - 10, y: y + CH / 2 + 12 + k * 11 - (words.length > 1 ? 5 : 0), 'text-anchor': 'end', class: 'ic-rk-w' }, w)));
     for (let I = 1; I <= 5; I++) {
       const x = LX + (I - 1) * CW, sc = L * I, list = at(L, I), p = Math.round(4 + (sc / 25) * 50);
       const g = s('g', list.length ? { class: 'ic-rk-cell has-risks', tabindex: '0', role: 'button', 'aria-pressed': 'false', 'aria-label': `Likelihood ${L} ${L_WORD[L]}, impact ${I} ${I_WORD[I]}, score ${sc}: ${list.map(r => r.id).join(', ')}` } : { class: 'ic-rk-cell', 'aria-hidden': 'true' },
         s('rect', { x: x + 0.5, y: y + 0.5, width: CW - 1, height: CH - 1, style: `fill:color-mix(in srgb,var(--brick) ${p}%,var(--paper))`, class: 'ic-rk-rect' }),
         s('text', { x: x + CW - 6, y: y + 13, 'text-anchor': 'end', class: 'ic-rk-sc' }, String(sc)),
-        list.map((r, k) => s('text', { x: x + 8 + (k % 2) * 29, y: y + 27 + Math.floor(k / 2) * 13, class: 'ic-rk-id' + (p > 40 ? ' on-dark' : '') }, r.id)));
+        list.map((r, k) => s('text', { x: x + 7 + (k % 2) * 30, y: y + 29 + Math.floor(k / 2) * 13.5, class: 'ic-rk-id' + (p > 40 ? ' on-dark' : '') }, r.id)));
       if (list.length) { const go = () => onPick(L, I); g.addEventListener('click', go); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); }
       cells.set(`${L}-${I}`, g); svg.append(g);
     }
@@ -128,10 +130,10 @@ export default {
 
     /* ---------- who owns what, by category ---------- */
     const own = g => risks.filter(r => (g === 'GCC' ? /GCC/.test(r.owner) : g === 'Studio Five' ? /Studio Five/.test(r.owner) : ownerGroup(r.owner) === g));
-    const ownFigs = h('div.ic-rk-own', [['GCC', 'GCC owns'], ['Studio Five', 'Studio Five owns'], ['Shared', 'Shared'], ['Others', 'Others']].map(([g, label]) => {
+    const ownFigs = h('div.ic-rk-own', [['GCC', 'GCC'], ['Studio Five', 'Studio Five'], ['Shared', 'Both'], ['Others', 'Others']].map(([g, label]) => {
       const l = own(g), hi = l.filter(r => r.rating === 'High').length;
       return h('button.ic-rk-ownk', { type: 'button', onclick: () => { pressFilter(reg, 'Owner', g); document.getElementById('ic-rk-register')?.scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth' }); }, 'aria-label': `${label}: ${l.length} risks, ${hi} high. Show them in the register` },
-        h('span.kicker', label), h('b.num', String(l.length)), h('span.small', g === 'Shared' ? 'Owned by GCC and Studio Five' : g === 'Others' ? (l.map(r => r.owner).join(', ') || 'None') : `${hi} high`));
+        h('span.kicker', label), h('b.num', String(l.length)), h('span.small', g === 'Shared' ? 'GCC with Studio Five' : g === 'Others' ? (l.map(r => r.owner).join(', ') || 'None') : `owns · ${hi} high`));
     }));
     const highest = l => (l.some(r => r.rating === 'High') ? 'High' : l.some(r => r.rating === 'Medium') ? 'Medium' : l.length ? 'Low' : '');
     const catRows = cats.map(c => { const l = risks.filter(r => r.category === c); const g = l.filter(r => /GCC/.test(r.owner)), f = l.filter(r => /Studio Five/.test(r.owner)); return { c, l, g, f }; });
@@ -140,7 +142,8 @@ export default {
       h('tbody', catRows.map(x => h('tr', { tabindex: '0', onclick: () => { pressFilter(reg, 'Category', x.c); document.getElementById('ic-rk-register')?.scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth' }); }, onkeydown: e => { if (e.key === 'Enter') e.currentTarget.click(); }, 'aria-label': `${x.c}: ${x.l.length} risks. Show them in the register` },
         h('td', x.c), h('td.r', h('b.num', String(x.l.length))), h('td', status(highest(x.l))),
         h('td.r', x.g.length ? `${x.g.length} · ${highest(x.g)}` : '–'), h('td.r', x.f.length ? `${x.f.length} · ${highest(x.f)}` : '–'))))));
-    const ownSec = section('Who owns what', ownFigs, catTable, { id: 'ic-rk-own', note: 'GCC owns a risk when its owner names GCC, Studio Five when it names Studio Five; shared when both. Select a figure or a category to filter the register.' });
+    const tally = placeTally(sorted.map(r => 'risks:' + r.id).concat(issues.map(i => 'issues:' + i.id)), app, { title: 'Places the risks and issues concern' });
+    const ownSec = section('Who owns what', h('div.ix-two.ic-rk-ownw', h('div.ic-rk-ownl', ownFigs, tally), catTable), { id: 'ic-rk-own', note: 'GCC owns a risk when its owner names GCC, Studio Five when it names Studio Five; shared when both. Select a figure or a category to filter the register.' });
 
     /* ---------- mitigation plan ---------- */
     const responses = [...new Set(sorted.map(r => r.response))];
@@ -151,7 +154,7 @@ export default {
           h('span.ic-key', h('span.id', r.id), h('span.ic-pri', r.rating)),
           h('span.ic-act', h('b', r.action || DATA_REQUIRED), h('small', r.risk)),
           h('span.ic-who', r.owner))))));
-    })), h('p.ic-note', 'Target date and progress: ', na(DATA_REQUIRED), ' The workspace leaves both to be filled in at the weekly review; neither is on record yet.'),
+    })), h('p.ic-note', 'Target date and progress: ', na(DATA_REQUIRED), '. The workspace leaves both to be filled in at the weekly review; neither is on record yet.'),
     { id: 'ic-rk-plan', note: 'Response and action for each risk, grouped by response, highest score first.' });
 
     /* ---------- issues ---------- */
@@ -174,7 +177,7 @@ export default {
     root.append(h('div.ic.ic-rk', head, figs,
       jumps([['The matrix', 'ic-rk-matrix'], ['Register', 'ic-rk-register'], ['Who owns what', 'ic-rk-own'], ['Mitigation plan', 'ic-rk-plan'], ['Issues', 'ic-rk-issues']]),
       matrixSec, regSec,
-      h('div.ix-two', ownSec, h('div', placeTally(sorted.map(r => 'risks:' + r.id).concat(issues.map(i => 'issues:' + i.id)), app, { title: 'Places the risks and issues concern' }) || h('span'))),
+      ownSec,
       planSec, issSec));
 
     /* ---------- focus ---------- */

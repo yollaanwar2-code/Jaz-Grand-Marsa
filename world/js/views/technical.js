@@ -133,7 +133,7 @@ export default {
       const card = h('div.tech-card', { 'aria-live': 'polite' });
       const inset = planInset({ systems: T.systems.map(s => s.id), manager: true, onPick: pickPlace });
       const dia = diagram({ onSystem: selectSystem, onPlace: pickPlace });
-      const diaSec = h('section.tech-sec.wrap', { id: 'systems' },
+      const diaSec = h('section.tech-sec.wrap', { id: 'tech-systems' },
         secHead('Systems and the places they serve', 'Every system is drawn as a line of equal weight into each place the record says it serves. Select a system to light its lines and its layer on the plan; select a place to see what each system does there.'),
         h('div.tech-dia-grid', h('div.tech-dia-col', dia.el, card), h('aside.tech-inset-col', inset.el)));
 
@@ -174,7 +174,7 @@ export default {
       drawCard(null);
 
       // schedule of systems (the register of this module)
-      const sched = h('section.tech-sec.wrap', { id: 'schedule' }, secHead('Schedule of systems', 'One line per system. The status is the record’s own wording; open points and lateness are worked out today from the due dates.'),
+      const sched = h('section.tech-sec.wrap', { id: 'tech-schedule' }, secHead('Schedule of systems', 'One line per system. The status is the record’s own wording; open points and lateness are worked out today from the due dates.'),
         h('div.reg-scroll', h('table.reg.tech-sched',
           h('thead', h('tr', h('th', 'System'), h('th', 'Status on record'), h('th', 'Serves'), h('th.r', 'Open points'), h('th.r', 'Cost lines'))),
           h('tbody', groupsOf().flatMap(([gid, gname, list]) => [
@@ -189,7 +189,7 @@ export default {
           ])))));
 
       // studies received and awaited
-      const studies = h('section.tech-sec.wrap', secHead('Studies', 'What Studio Five has sent for the building services, and what it still owes.'),
+      const studies = h('section.tech-sec.wrap', { id: 'tech-studies' }, secHead('Studies', 'What Studio Five has sent for the building services, and what it still owes.'),
         h('div.cols-2',
           h('div', h('h3.tech-sub', 'Received 29 Nov 2026 · not yet reviewed'),
             h('ul.tech-rows', (T.received || []).map(r => h('li', h('a', { href: app.href('technical/' + r.system), onclick: () => { pendingStudy = r.study; } },
@@ -200,10 +200,14 @@ export default {
                 L ? h('span', { class: 'small' + (L.late ? ' tech-late' : '') }, L.due) : null, icon('arrow', 14))); })))));
 
       const drw = drawingsSection(null);
-      const req = (T.dataRequired || []).length ? h('section.tech-sec.wrap', secHead('Data required', 'Facts someone must still supply before these sheets can be complete.'),
+      const req = (T.dataRequired || []).length ? h('section.tech-sec.wrap', { id: 'tech-required' }, secHead('Data required', 'Facts someone must still supply before these sheets can be complete.'),
         h('ul.tech-req', T.dataRequired.map(t => h('li', t)))) : null;
       const foot = footer(null);
-      set(root, h('div.tech', head, kp, diaSec, sched, studies, drw, req, foot));
+      const band = h('nav.tech-band.wrap', { 'aria-label': 'On this page' }, h('div.tabs.tech-band-in',
+        [['systems', 'Systems'], ['schedule', 'Schedule'], ['studies', 'Studies'], ['drawings', 'Drawings'], req ? ['required', 'Data required'] : null].filter(Boolean)
+          .map(([id, label]) => h('button', { type: 'button', onclick: () => root.querySelector('#tech-' + id)?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }) }, label)),
+        h('a.tech-band-map', { href: app.href('map/site', { area: 'utilities' }) }, 'On the map')));
+      set(root, h('div.tech', head, kp, band, diaSec, sched, studies, drw, req, foot));
       requestAnimationFrame(() => dia.layout());
       cleanups.push(dia.destroy);
     }
@@ -296,7 +300,7 @@ export default {
             if (sh.kind === 'zone') {
               for (const poly of sh.polygons || (sh.points ? [sh.points] : [])) {
                 const key = poly.map(p => p.join(',')).join(' ');
-                const z = zones.get(key) || { key, place: sh.place, label: sh.label, sys: [] };
+                const z = zones.get(key) || { key, place: sh.place, label: sh.label, outline: !!sh.outline, sys: [] };
                 if (!z.sys.includes(s)) z.sys.push(s); zones.set(key, z);
               }
             } else {
@@ -311,7 +315,7 @@ export default {
         for (const z of zones.values()) {
           const one = z.sys.length === 1, colour = one ? z.sys[0].colour : 'var(--ink)', names = z.sys.map(x => x.name).join(', ');
           if (!one) shared = true;
-          const pg = svg('polygon', { points: z.key, class: 'tech-zone' + (one ? '' : ' tech-zone--shared'), fill: colour, stroke: colour, 'vector-effect': 'non-scaling-stroke', tabindex: '0', role: 'button', 'aria-label': `${z.label}: ${names}` });
+          const pg = svg('polygon', { points: z.key, class: 'tech-zone' + (one ? '' : ' tech-zone--shared') + (z.outline ? ' tech-zone--outline' : ''), fill: colour, stroke: colour, 'vector-effect': 'non-scaling-stroke', tabindex: '0', role: 'button', 'aria-label': `${z.label}: ${names}` });
           pg.dataset.place = z.place;
           const t = svg('title'); t.textContent = `${z.label} \u00b7 ${names}`; pg.append(t);
           pg.addEventListener('click', () => pick(z.place)); pg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(z.place); } });
@@ -322,7 +326,7 @@ export default {
           pts.append(h('button', { type: 'button', class: 'tech-pt' + (m.kind === 'edge' ? ' tech-pt--edge' : ''), dataset: { place: m.place }, style: { left: m.x + '%', top: m.y + '%' }, title: `${m.label} · ${names}`, 'aria-label': `${m.label}: ${names}`, onclick: () => pick(m.place) },
             m.kind === 'edge' ? h('span.tech-pt-edge', h('i', '↖'), h('span', m.label)) : h('span.tech-pt-dots', m.sys.map(s => h('i', { style: { background: s.colour } })))));
         }
-        const image = a ? img(pickSrc(a, 900), a.title || LEVELS[level].title, { class: 'tech-plan-img' }) : h('div.img-missing', h('span', NOT_AVAILABLE));
+        const image = a ? img(pickSrc(a, 900), a.title || LEVELS[level].title, { class: 'tech-plan-img', loading: 'eager' }) : h('div.img-missing', h('span', NOT_AVAILABLE));
         set(fig, h('div.tech-plan-box', { style: a ? { aspectRatio: `${a.w} / ${a.h}` } : null }, image, over, pts), a ? badge(a, { compact: true }) : null);
         fig.dataset.level = level;
         set(capt, h('span.tech-plan-schem', h('i'), (PROVENANCE['gcc-diagram'] ? 'Schematic overlay' : '') + ' · where the system serves, from the record, not a design drawing'),
@@ -354,7 +358,7 @@ export default {
     function renderSystem(s, itemId) {
       crumbsFor(s, itemId);
       const idx = T.systems.indexOf(s), prev = T.systems[(idx - 1 + T.systems.length) % T.systems.length], next = T.systems[(idx + 1) % T.systems.length];
-      const nav = h('nav.tech-snav.wrap', { 'aria-label': 'Systems' }, h('a.tech-snav-all', { href: app.href('technical') }, icon('back', 14), 'All systems'),
+      const nav = h('nav.tech-snav.wrap', { 'aria-label': 'Systems' }, h('a.tech-snav-all', { href: app.href('technical'), 'aria-label': 'All systems' }, icon('back', 14), h('span', 'All systems')),
         h('div.tabs.tech-tabs', T.systems.map(x => h('a', { href: app.href('technical/' + x.id), 'aria-current': x.id === s.id ? 'page' : null, style: '--c:' + x.colour }, x.short || x.name))));
       const head = h('header.tech-head.tech-head--sheet.wrap', { style: '--c:' + s.colour },
         h('span.kicker', `${(T.groups || []).find(g => g.id === s.group)?.name || s.group} · System sheet`),
@@ -407,9 +411,17 @@ export default {
             h('h3', h('a', { href: app.href(`technical/${s.id}/${it.id}`) }, it.name)), status(it.status)),
           (it.places || []).length ? h('div.tech-item-places', it.places.map(pid => { const p = placeById[pid]; return p ? h('a.chip', { href: areaHref(p) }, p.label) : null; })) : null,
           h('p.tech-item-text', it.text),
-          (it.figures || []).length ? h('dl.tech-figs', it.figures.flatMap(f => [h('dt', f.label), h('dd', h('span.tech-fig-v', val(f.value)), f.src ? h('span.src', f.src) : null)])) : null,
+          (it.figures || []).length ? figs(it.figures, it.src) : null,
           src(it.src),
           (it.refs || []).length ? h('div.rel.tech-item-refs', it.refs.map(r => entityRow(r, app))) : null))));
+    }
+
+    /** Figures as definition rows. A source is printed once for a run of figures from the same document, and not at all when the item's own source line says it. */
+    function figs(list, itemSrc = '') {
+      return h('dl.tech-figs', list.flatMap((f, i) => {
+        const nextSame = list[i + 1]?.src === f.src, show = f.src && f.src !== itemSrc && !nextSame;
+        return [h('dt', f.label), h('dd', h('span.tech-fig-v', val(f.value)), show ? h('span.src', f.src) : null)];
+      }));
     }
 
     function studiesSection(s) {
@@ -445,10 +457,10 @@ export default {
         h('div.tech-load', { role: 'img', 'aria-label': `${ch.total?.label}: ${ch.total?.value}` },
           h('div.tech-load-bar', loads.filter(l => l.value).map((l, i) => h('i', { style: { width: (l.value / sum * 100).toFixed(2) + '%' }, class: 'tech-load-' + i, title: `${l.label}: ${l.text}` }))),
           h('ul.tech-load-leg', loads.filter(l => l.value).map((l, i) => h('li', h('i', { class: 'tech-load-' + i }), l.label, h('b.num', l.text))))),
-        h('div.tech-pc-standby', h('span.kicker', 'Standby'), h('dl.tech-figs', (ch.standby || []).flatMap(f => [h('dt', f.label), h('dd', h('span.tech-fig-v', val(f.value)), f.src ? h('span.src', f.src) : null)]))));
+        h('div.tech-pc-standby', h('span.kicker', 'Standby'), figs(ch.standby || [])));
       const resort = ch.resort ? h('div.tech-pc-col',
         h('h3.tech-sub', 'Resort'),
-        h('dl.tech-figs', ch.resort.rows.flatMap(f => [h('dt', f.label), h('dd', h('span.tech-fig-v', val(f.value)), f.src ? h('span.src', f.src) : null)])),
+        figs(ch.resort.rows),
         (ch.resort.refs || []).length ? h('div.rel', ch.resort.refs.map(r => entityRow(r, app))) : null) : null;
       return h('section.tech-sec.tech-power', { id: 'power' }, secHead('Power, from the supply to the loads', ch.title),
         h('div.tech-pc-grid', staff, resort),
@@ -459,7 +471,7 @@ export default {
     function costSection(s) {
       const rows = (s.cost || []).map(c => ({ c, e: ent(c.ref) })).filter(x => x.e);
       const max = Math.max(1, ...rows.flatMap(x => [x.e.gccEGP || 0, x.e.sfEGP || 0]));
-      const bar = (v, cls) => h('span.tech-cost-t', h('i', { class: cls, style: { width: ((v || 0) / max * 100).toFixed(2) + '%' } }), h('em.num', v == null ? 'Not priced' : 'EGP ' + fmtM(v)));
+      const bar = (v, cls) => h('span.tech-cost-t', h('span.tech-cost-track', h('i', { class: cls, style: { width: ((v || 0) / max * 100).toFixed(2) + '%' } })), h('em.num', v == null ? 'Not priced' : 'EGP ' + fmtM(v)));
       return h('section.tech-sec', { id: 'cost' }, secHead('Cost: GCC budget vs Studio Five estimate', 'GCC Order of Cost Estimate Rev.00 against Studio Five’s preliminary estimates of 27 Nov 2026, EGP excluding VAT. The variance is worked out from the two figures.'),
         h('div.tech-cost-leg', h('span', h('i.tech-cost-g'), 'GCC budget'), h('span', h('i.tech-cost-s'), 'Studio Five estimate')),
         h('div.tech-cost', rows.map(({ c, e }) => { const V = variance(e);
@@ -494,7 +506,7 @@ export default {
         h('div', h('h3.tech-sub', 'On file'), ex.length ? h('ul.tech-rows', ex.map(d => row(d, 'ex'))) : h('p.small', 'No drawing for this system is on file.')),
         h('div', h('h3.tech-sub', 'Not issued yet'), ny.length ? h('ul.tech-rows.tech-rows--ny', ny.map(d => row(d, 'ny'))) : h('p.small', 'Nothing listed.')));
       return s ? h('section.tech-sec', { id: 'drawings' }, secHead('Drawings', 'Existing-condition drawings are on file; no MEP, electrical or utilities design drawing has been issued yet.'), inner)
-        : h('section.tech-sec.wrap', { id: 'drawings' }, secHead('Drawings', 'Existing-condition drawings are on file from the Owner’s folder. No MEP, electrical or utilities design drawing by Studio Five has been issued yet, and the master plan Rev 01 shows no plant.'), inner);
+        : h('section.tech-sec.wrap', { id: 'tech-drawings' }, secHead('Drawings', 'Existing-condition drawings are on file from the Owner’s folder. No MEP, electrical or utilities design drawing by Studio Five has been issued yet, and the master plan Rev 01 shows no plant.'), inner);
     }
 
     function recordsSection(s) {

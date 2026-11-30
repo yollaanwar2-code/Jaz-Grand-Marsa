@@ -5,8 +5,8 @@
 // Days are dated from their own text ("Sun 29 Nov", "6 to 10 Dec") in the year of the record.
 import { h, set } from '../../core/dom.js';
 import { data } from '../../core/data.js';
-import { fmtDate, today, toDate, dayDiff, DATA_REQUIRED } from '../../core/format.js';
-import { pageHead, section, kpis, narrative, status, out } from './kit.js';
+import { fmtDate, today, toDate, dayDiff } from '../../core/format.js';
+import { pageHead, section, kpis, status, out } from './kit.js';
 import { areasOf, places, isLate, lateDays, safe, asOfLine, scrollToEl, areaHref, areaName } from './index.js';
 
 const MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
@@ -39,7 +39,7 @@ export default {
   async render(root, { id, query }, app) {
     const project = await data.project();
     const C = n => data.collection(n).catch(() => []);
-    const [look, actions, fw, parties] = await Promise.all(['lookAhead', 'actions', 'forwardingCheck', 'parties'].map(C));
+    const [look, actions, fw] = await Promise.all(['lookAhead', 'actions', 'forwardingCheck'].map(C));
     const rec = await data.loadOptional('record');
     const ref = toDate(project.generated) || today(), t = today();
     const A = new Map(actions.map(a => [a.id, a])), F = new Map(fw.map(f => [f.id, f]));
@@ -64,6 +64,7 @@ export default {
     }));
 
     const filter = { kind: '' };
+    const opened = new Set(days.filter(d => d.state !== 'past').map(d => d.n));
     const agenda = h('div.ia-l-agenda');
     root.append(safe('Look-ahead figures', () => figures()), safe('The days', () => week()), safe('Agenda', () => section('Day by day', kindChips(), agenda, { id: 'ia-l-agenda', note: 'Select a step for its action and source; the links open the source emails. Days already past are folded.' })));
     drawAgenda();
@@ -108,7 +109,6 @@ export default {
     }
 
     /* ---------- the agenda ---------- */
-    const opened = new Set(days.filter(d => d.state !== 'past').map(d => d.n));
     function openDay(n) { if (!opened.has(n)) { opened.add(n); drawAgenda(); } }
     function drawAgenda() {
       set(agenda, days.map(d => {
@@ -117,7 +117,7 @@ export default {
         const isOpen = opened.has(d.n);
         const when = d.state === 'past' ? 'Past' : d.state === 'now' ? (single ? 'Today' : 'This week') : r ? `In ${dayDiff(r[0], t)} day${dayDiff(r[0], t) === 1 ? '' : 's'}` : '';
         const dayAreas = areasOf(d.slots.flatMap(l => ['lookAhead:' + l.id, l.actionId && 'actions:' + l.actionId]));
-        return h('section.ia-l-day', { id: 'ia-l-day-' + d.n, class: 'is-' + d.state },
+        return h('section.ia-l-day', { id: 'ia-l-day-' + d.n, class: 'is-' + d.state + (isOpen ? '' : ' is-folded') },
           h('header.ia-l-dh',
             h('div.ia-l-date', h('span.ia-l-date-w', r ? (single ? r[0].toLocaleDateString('en-GB', { weekday: 'long' }) : `${wd(r[0])} to ${wd(r[1])}`) : ''),
               h('b.num', r ? (single ? String(r[0].getDate()) : `${r[0].getDate()}–${r[1].getDate()}`) : d.text), h('span.ia-l-date-m', r ? r[0].toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) : '')),
@@ -177,9 +177,6 @@ export default {
         setTimeout(() => { const el = root.querySelector('#ia-l-slot-' + CSS.escape(target.id)); if (el) { el.classList.add('is-focus'); scrollToEl(el); } }, 80);
         app.openEntity(target.actionId ? 'actions:' + target.actionId : 'lookAhead:' + target.id);
       }
-    } else {
-      const now = days.find(d => d.state === 'now');
-      if (now && days.indexOf(now) > 0 && query?.today !== '0') { /* the first day ahead stays where it is: the page opens at the top */ }
     }
   },
 };

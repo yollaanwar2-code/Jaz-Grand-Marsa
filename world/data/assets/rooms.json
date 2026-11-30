@@ -1,0 +1,705 @@
+{
+ "assets": {
+  "sf360-room-corridor": {
+   "area": "rooms",
+   "title": "Family room: entrance corridor, 360°",
+   "caption": "Wardrobe run, entrance door, bathroom door and mirror; the sofa-bed zone beyond the opening.",
+   "related": [
+    "zones:P0",
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf360-room-sofabeds": {
+   "area": "rooms",
+   "title": "Family room: sofa-bed zone, 360°",
+   "caption": "Two sofa beds under woven wall lights, the luggage bench opposite, the bedroom door to one side.",
+   "related": [
+    "zones:P0",
+    "sfDocuments:fr4",
+    "forwardingCheck:fw-2026-11-09-01"
+   ]
+  },
+  "sf360-room-bedroom": {
+   "area": "rooms",
+   "title": "Family room: bedroom, 360°",
+   "caption": "From the desk edge: bed wall, lounge chairs and terrace glazing; this view shows a woven desk-wall panel with a round mirror.",
+   "related": [
+    "zones:P0",
+    "sfDocuments:fr4",
+    "actions:SF-14"
+   ]
+  },
+  "sf360-room-desk": {
+   "area": "rooms",
+   "title": "Family room: bedroom, desk side, 360°",
+   "caption": "From the foot of the bed: desk with mirror, TV and coffee corner; the terrace door behind.",
+   "related": [
+    "zones:P0",
+    "sfDocuments:fr4",
+    "actions:SF-14"
+   ]
+  },
+  "sf360-room-bathroom": {
+   "area": "rooms",
+   "title": "Family room: bathroom, 360°",
+   "caption": "Vanity, walk-in shower behind glass and wall-hung WC, in the cool stone tone.",
+   "related": [
+    "zones:P0",
+    "sfDocuments:fr4",
+    "decisions:D-03",
+    "clientActions:ca-mom-005-01"
+   ]
+  },
+  "sf360-balcony": {
+   "area": "rooms",
+   "title": "Guest-room balcony, 360°",
+   "caption": "An upper-floor balcony over the fountain court; which block and room type is not on record.",
+   "related": [
+    "clientActions:ca-mom-005-01"
+   ]
+  },
+  "sf-int-corridor-1": {
+   "area": "rooms",
+   "title": "Family room: corridor to the entrance door",
+   "caption": "Wardrobe on the left, bathroom door on the right, entrance door ahead.",
+   "related": [
+    "zones:P0",
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-corridor-2": {
+   "area": "rooms",
+   "title": "Family room: down the corridor",
+   "caption": "The corridor from the room side: wardrobe, bathroom door, entrance door and the edge of the mirror.",
+   "related": [
+    "zones:P0",
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-entry-door": {
+   "area": "rooms",
+   "title": "Family room: door wall",
+   "caption": "Entrance door with lock and switch plates, the bathroom door, a full-height mirror and the opening to the sofa beds.",
+   "related": [
+    "zones:P0",
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-entry-lock": {
+   "area": "rooms",
+   "title": "Family room: door lock and controls",
+   "caption": "Keypad lock and lever handle with a do-not-disturb sign; two dark wall panels beside the door.",
+   "related": [
+    "zones:P0",
+    "sfDocuments:fr4",
+    "actions:GCC-17"
+   ]
+  },
+  "sf-int-wardrobe": {
+   "area": "rooms",
+   "title": "Family room: wardrobe, closed",
+   "caption": "Six full-height oak-look doors with long pulls and fluted bases.",
+   "related": [
+    "zones:P0",
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-wardrobe-open": {
+   "area": "rooms",
+   "title": "Family room: wardrobe, open",
+   "caption": "Hanging rail with robes, shelves, drawers, a folding luggage rack and a safe.",
+   "related": [
+    "zones:P0",
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-sofabeds": {
+   "area": "rooms",
+   "title": "Family room: sofa-bed zone",
+   "caption": "Two sofa beds and a side table under woven wall lights; the internal window and bedroom door to the right.",
+   "related": [
+    "zones:P0",
+    "sfDocuments:fr4",
+    "forwardingCheck:fw-2026-11-09-01"
+   ]
+  },
+  "sf-int-sofabeds-bench": {
+   "area": "rooms",
+   "title": "Family room: luggage bench",
+   "caption": "The luggage bench and artwork seen from between the sofa beds.",
+   "related": [
+    "zones:P0",
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-bed-crema-1": {
+   "area": "rooms",
+   "title": "Family room: bed wall, crema marble tops",
+   "caption": "Terracotta headboard between oak-look panels, the internal window to the left, the round table at the window.",
+   "related": [
+    "zones:P0",
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-bed-crema-2": {
+   "area": "rooms",
+   "title": "Family room: bedroom toward the terrace, crema marble tops",
+   "caption": "Bed, lounge chairs at the glazing and the desk run; the render shows a pool beyond the terrace.",
+   "related": [
+    "zones:P0",
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-bed-crema-3": {
+   "area": "rooms",
+   "title": "Family room: desk wall, crema marble tops",
+   "caption": "Mirror and TV on an oak-look panel, the desk and the coffee corner on a fluted cabinet.",
+   "related": [
+    "zones:P0",
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-bed-carrara-1": {
+   "area": "rooms",
+   "title": "Family room: bed wall, carrara marble tops",
+   "caption": "Terracotta headboard between oak-look panels, the internal window to the left, the round table at the window.",
+   "related": [
+    "zones:P0",
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-bed-carrara-2": {
+   "area": "rooms",
+   "title": "Family room: bedroom toward the terrace, carrara marble tops",
+   "caption": "Bed, lounge chairs at the glazing and the desk run; the render shows a pool beyond the terrace.",
+   "related": [
+    "zones:P0",
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-bed-carrara-3": {
+   "area": "rooms",
+   "title": "Family room: desk wall, carrara marble tops",
+   "caption": "Mirror and TV on an oak-look panel, the desk and the coffee corner on a fluted cabinet.",
+   "related": [
+    "zones:P0",
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-bed-glass-1": {
+   "area": "rooms",
+   "title": "Family room: bed wall, glass tops",
+   "caption": "Terracotta headboard between oak-look panels, the internal window to the left, the round table at the window.",
+   "related": [
+    "zones:P0",
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-bed-glass-2": {
+   "area": "rooms",
+   "title": "Family room: bedroom toward the terrace, glass tops",
+   "caption": "Bed, lounge chairs at the glazing and the desk run; the render shows a pool beyond the terrace.",
+   "related": [
+    "zones:P0",
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-bed-glass-3": {
+   "area": "rooms",
+   "title": "Family room: desk wall, glass tops",
+   "caption": "Mirror and TV on an oak-look panel, the desk and the coffee corner on a fluted cabinet.",
+   "related": [
+    "zones:P0",
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-bath-p1-1": {
+   "area": "rooms",
+   "title": "Bathroom: vanity, cool stone and white marble",
+   "caption": "Stone vanity top, framed mirror, lit niche shelves and the shower glass.",
+   "related": [
+    "decisions:D-03",
+    "clientActions:ca-mom-005-01"
+   ]
+  },
+  "sf-int-bath-p2-1": {
+   "area": "rooms",
+   "title": "Bathroom: vanity, warm stone and cream marble",
+   "caption": "Stone vanity top, framed mirror, lit niche shelves and the shower glass.",
+   "related": [
+    "decisions:D-03",
+    "clientActions:ca-mom-005-01"
+   ]
+  },
+  "sf-int-bath-p1-2": {
+   "area": "rooms",
+   "title": "Bathroom: along the vanity to the shower, cool stone and white marble",
+   "caption": "The vanity seen along its length, the glass screen, the open shower entry and the towel shelf.",
+   "related": [
+    "decisions:D-03",
+    "clientActions:ca-mom-005-01"
+   ]
+  },
+  "sf-int-bath-p2-2": {
+   "area": "rooms",
+   "title": "Bathroom: along the vanity to the shower, warm stone and cream marble",
+   "caption": "The vanity seen along its length, the glass screen, the open shower entry and the towel shelf.",
+   "related": [
+    "decisions:D-03",
+    "clientActions:ca-mom-005-01"
+   ]
+  },
+  "sf-int-bath-p1-3": {
+   "area": "rooms",
+   "title": "Bathroom: WC, cool stone and white marble",
+   "caption": "Wall-hung WC, flush plate, wall telephone and the bathroom door.",
+   "related": [
+    "decisions:D-03",
+    "clientActions:ca-mom-005-01"
+   ]
+  },
+  "sf-int-bath-p2-3": {
+   "area": "rooms",
+   "title": "Bathroom: WC, warm stone and cream marble",
+   "caption": "Wall-hung WC, flush plate, wall telephone and the bathroom door.",
+   "related": [
+    "decisions:D-03",
+    "clientActions:ca-mom-005-01"
+   ]
+  },
+  "sf-int-bath-p1-4": {
+   "area": "rooms",
+   "title": "Bathroom: walk-in shower, cool stone and white marble",
+   "caption": "Overhead rain head, three round controls and a hand shower, seen from inside the shower.",
+   "related": [
+    "decisions:D-03",
+    "clientActions:ca-mom-005-01"
+   ]
+  },
+  "sf-int-bath-p2-4": {
+   "area": "rooms",
+   "title": "Bathroom: walk-in shower, warm stone and cream marble",
+   "caption": "Overhead rain head, three round controls and a hand shower, seen from inside the shower.",
+   "related": [
+    "decisions:D-03",
+    "clientActions:ca-mom-005-01"
+   ]
+  },
+  "sf-int-terrace-p1": {
+   "area": "rooms",
+   "title": "Family room terrace, light frames",
+   "caption": "Lounge chair, side table and a table for four, looking back at the sliding door.",
+   "related": [
+    "clientActions:ca-mom-005-01"
+   ]
+  },
+  "sf-int-terrace-p2": {
+   "area": "rooms",
+   "title": "Family room terrace, dark frames",
+   "caption": "The same terrace with dark-framed furniture and a dark table.",
+   "related": [
+    "clientActions:ca-mom-005-01"
+   ]
+  },
+  "sf-day-balcony": {
+   "area": "rooms",
+   "title": "View from a guest-room balcony",
+   "caption": "Lawns, curving paths, the fountain and a pergola terrace, with two-storey blocks beyond.",
+   "related": []
+  },
+  "sf-int-std-bed-1": {
+   "area": "rooms",
+   "title": "Standard room: bed wall",
+   "caption": "A large bed with a terracotta headboard; round glass-topped table and lounge chair at the window.",
+   "related": [
+    "zones:G"
+   ]
+  },
+  "sf-int-std-bed-2": {
+   "area": "rooms",
+   "title": "Standard room: toward the terrace",
+   "caption": "Bed, lounge chairs at the glazing and the desk run with TV and coffee corner.",
+   "related": [
+    "zones:G"
+   ]
+  },
+  "sf-int-std-bed-3": {
+   "area": "rooms",
+   "title": "Standard room: toward the entrance",
+   "caption": "Desk on the left, the corridor to the entrance door, the bed on the right.",
+   "related": [
+    "zones:G"
+   ]
+  },
+  "sf-int-std-bed-4": {
+   "area": "rooms",
+   "title": "Standard room: desk wall",
+   "caption": "Mirror and TV on an oak-look panel, desk and coffee corner; the wardrobe through the opening.",
+   "related": [
+    "zones:G"
+   ]
+  },
+  "sf-int-std-terrace": {
+   "area": "rooms",
+   "title": "Standard room terrace",
+   "caption": "Lounge chair, side table and a table for two, looking back at the sliding door.",
+   "related": [
+    "clientActions:ca-mom-005-01"
+   ]
+  },
+  "plan-family": {
+   "area": "rooms",
+   "title": "Family room plan",
+   "caption": "Entrance with bathroom and wardrobe, sofa-bed zone, bedroom and terrace, with FF&E tags. No dimensions.",
+   "related": [
+    "zones:P0",
+    "sfDocuments:mp"
+   ]
+  },
+  "plan-standard": {
+   "area": "rooms",
+   "title": "Standard room plan",
+   "caption": "Entrance with bathroom and wardrobe, bedroom with a large bed, terrace. No dimensions.",
+   "related": [
+    "zones:G",
+    "sfDocuments:mp"
+   ]
+  },
+  "plan-accessible-family": {
+   "area": "rooms",
+   "title": "Accessible family room plan",
+   "caption": "Turning circles, roll-in shower with seat and grab bars, outward-opening bathroom door.",
+   "related": [
+    "clientActions:ca-mom-007-01",
+    "actions:SF-41"
+   ]
+  },
+  "plan-accessible-standard": {
+   "area": "rooms",
+   "title": "Accessible standard room plan",
+   "caption": "Turning circles, roll-in shower with seat and grab bars, wardrobe moved into the bedroom.",
+   "related": [
+    "clientActions:ca-mom-007-01",
+    "actions:SF-41"
+   ]
+  },
+  "plan-connecting": {
+   "area": "rooms",
+   "title": "Connecting standard rooms plan",
+   "caption": "Two standard rooms mirrored about the party wall, with a pair of connecting doors.",
+   "related": [
+    "actions:GCC-13",
+    "clientActions:ca-mom-007-03"
+   ]
+  },
+  "sf-int-m-01": {
+   "area": "rooms",
+   "title": "M-01 Floor: rough-finish anti-slip porcelain, matt",
+   "caption": "Studio Five material board, family room mock-up Rev 04.",
+   "related": [
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-m-02": {
+   "area": "rooms",
+   "title": "M-02 Walls: warm ivory washable paint, plaster effect",
+   "caption": "Studio Five material board, family room mock-up Rev 04.",
+   "related": [
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-m-03": {
+   "area": "rooms",
+   "title": "M-03 Joinery: oak-look HPL, matt",
+   "caption": "Studio Five material board, family room mock-up Rev 04.",
+   "related": [
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-m-04": {
+   "area": "rooms",
+   "title": "M-04 Bathroom walls: rough-finish porcelain, matt",
+   "caption": "Studio Five material board, family room mock-up Rev 04.",
+   "related": [
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-m-05": {
+   "area": "rooms",
+   "title": "M-05 Tops: beige Crema Marfil marble, 20 mm, honed",
+   "caption": "Studio Five material board, family room mock-up Rev 04.",
+   "related": [
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-m-06": {
+   "area": "rooms",
+   "title": "M-06 Headboard: terracotta leather, FR",
+   "caption": "Studio Five material board, family room mock-up Rev 04.",
+   "related": [
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-m-07-sheer": {
+   "area": "rooms",
+   "title": "M-07 Sheer: ivory voile curtain",
+   "caption": "Studio Five material board, family room mock-up Rev 04.",
+   "related": [
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-m-07-drapery": {
+   "area": "rooms",
+   "title": "M-07 Drapery: warm taupe linen-look curtain",
+   "caption": "Studio Five material board, family room mock-up Rev 04.",
+   "related": [
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-m-07-blackout": {
+   "area": "rooms",
+   "title": "M-07 Blackout: ivory 3-pass, white backing",
+   "caption": "Studio Five material board, family room mock-up Rev 04.",
+   "related": [
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-m-08": {
+   "area": "rooms",
+   "title": "M-08 Accent metal: matt black aluminium, PVD steel",
+   "caption": "Studio Five material board, family room mock-up Rev 04.",
+   "related": [
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-m-09": {
+   "area": "rooms",
+   "title": "M-09 Hardware: chrome stainless 316",
+   "caption": "Studio Five material board, family room mock-up Rev 04.",
+   "related": [
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-m-ceiling": {
+   "area": "rooms",
+   "title": "Ceiling: white matt paint on gypsum board",
+   "caption": "Studio Five material board, family room mock-up Rev 04.",
+   "related": [
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-pal-1": {
+   "area": "rooms",
+   "title": "Colour: oak (joinery, headboard, furniture)",
+   "caption": "Studio Five palette, family room mock-up Rev 04.",
+   "related": [
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-pal-2": {
+   "area": "rooms",
+   "title": "Colour: warm ivory (walls)",
+   "caption": "Studio Five palette, family room mock-up Rev 04.",
+   "related": [
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-pal-3": {
+   "area": "rooms",
+   "title": "Colour: terracotta (headboard leather)",
+   "caption": "Studio Five palette, family room mock-up Rev 04.",
+   "related": [
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-pal-4": {
+   "area": "rooms",
+   "title": "Colour: warm stone (anti-slip porcelain floors)",
+   "caption": "Studio Five palette, family room mock-up Rev 04.",
+   "related": [
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-pal-5": {
+   "area": "rooms",
+   "title": "Colour: black (metal accents)",
+   "caption": "Studio Five palette, family room mock-up Rev 04.",
+   "related": [
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-ff-1": {
+   "area": "rooms",
+   "title": "FF&E concept 1",
+   "caption": "Studio Five FF&E concept image, family room mock-up presentation.",
+   "related": [
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-ff-2": {
+   "area": "rooms",
+   "title": "FF&E concept 2",
+   "caption": "Studio Five FF&E concept image, family room mock-up presentation.",
+   "related": [
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-ff-3": {
+   "area": "rooms",
+   "title": "FF&E concept 3",
+   "caption": "Studio Five FF&E concept image, family room mock-up presentation.",
+   "related": [
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-ff-4": {
+   "area": "rooms",
+   "title": "FF&E concept 4",
+   "caption": "Studio Five FF&E concept image, family room mock-up presentation.",
+   "related": [
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-ff-5": {
+   "area": "rooms",
+   "title": "FF&E concept 5",
+   "caption": "Studio Five FF&E concept image, family room mock-up presentation.",
+   "related": [
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-ff-6": {
+   "area": "rooms",
+   "title": "FF&E concept 6",
+   "caption": "Studio Five FF&E concept image, family room mock-up presentation.",
+   "related": [
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-ff-7": {
+   "area": "rooms",
+   "title": "FF&E concept 7",
+   "caption": "Studio Five FF&E concept image, family room mock-up presentation.",
+   "related": [
+    "sfDocuments:fr4"
+   ]
+  },
+  "sf-int-ff-8": {
+   "area": "rooms",
+   "title": "FF&E concept 8",
+   "caption": "Studio Five FF&E concept image, family room mock-up presentation.",
+   "related": [
+    "sfDocuments:fr4"
+   ]
+  },
+  "gcc-room-arrival": {
+   "area": "rooms",
+   "title": "Guest room toward the terrace",
+   "caption": "GCC concept of a guest room: bed, lounge chairs at the glazing, desk and coffee corner, a pool court outside.",
+   "related": []
+  },
+  "gcc-room-types": {
+   "area": "rooms",
+   "title": "Guest room, alternative concept",
+   "caption": "GCC alternative with a beamed reed ceiling, jute rug and a terrace under a pergola.",
+   "related": []
+  },
+  "gcc-room-window": {
+   "area": "rooms",
+   "title": "Guest room: by the window",
+   "caption": "GCC concept: lounge chairs and a round table at the glazing, a terrace door open.",
+   "related": []
+  },
+  "gcc-room-wide": {
+   "area": "rooms",
+   "title": "Guest room: wide concept view",
+   "caption": "GCC concept: corridor, bathroom door, bed, window corner and desk in one wide view.",
+   "related": []
+  },
+  "gcc-cv-bedroom": {
+   "area": "rooms",
+   "title": "Guest room: bed and desk",
+   "caption": "GCC concept of a guest room with a dark-topped desk and a terrace beyond.",
+   "related": []
+  },
+  "gcc-cv-bath": {
+   "area": "rooms",
+   "title": "Guest bathroom: vanity and shower",
+   "caption": "GCC concept: floating stone vanity, lit niche, full-height glass and a linear shower drain.",
+   "related": [
+    "clientActions:ca-mom-005-01"
+   ]
+  },
+  "gcc-cv-balcony": {
+   "area": "rooms",
+   "title": "Balcony at dusk",
+   "caption": "GCC concept: a balcony with woven chairs above a pool court at dusk.",
+   "time": "sunset",
+   "related": []
+  },
+  "gcc-plan2d-family": {
+   "area": "rooms",
+   "title": "Family room: GCC schematic plan",
+   "caption": "Schematic, not to scale, drawn from the room design Rev 04 and the layouts Rev 01.",
+   "related": [
+    "zones:P0"
+   ]
+  },
+  "gcc-plan2d-standard": {
+   "area": "rooms",
+   "title": "Standard room: GCC schematic plan",
+   "caption": "Schematic, not to scale, drawn from the room design Rev 04 and the layouts Rev 01.",
+   "related": [
+    "zones:G"
+   ]
+  },
+  "site-room-block-facade": {
+   "area": "rooms",
+   "title": "Room block today: arcade and balconies",
+   "caption": "A three-storey room block in terracotta render, an arched arcade on the ground floor and balconies above.",
+   "related": [
+    "zones:G"
+   ]
+  },
+  "site-sv208-block": {
+   "area": "rooms",
+   "title": "Room block today, closer",
+   "caption": "The same type of block: an arched arcade on the ground floor, balconies above.",
+   "related": [
+    "zones:G"
+   ]
+  },
+  "site-room-blocks-and-path": {
+   "area": "rooms",
+   "title": "Room blocks across open ground",
+   "caption": "Long room blocks beyond bare ground, palms and a paved path.",
+   "related": [
+    "zones:G"
+   ]
+  },
+  "site-dv-rooms": {
+   "area": "rooms",
+   "title": "Room blocks across open ground",
+   "caption": "Room blocks and palms beyond bare ground, a paved path on the right.",
+   "related": [
+    "zones:G"
+   ]
+  },
+  "site-room-blocks-and-pergola": {
+   "area": "rooms",
+   "title": "Room blocks and a pergola",
+   "caption": "Room blocks with palms and a pergola beyond bare ground.",
+   "related": [
+    "zones:G"
+   ]
+  },
+  "site-now-blocks": {
+   "area": "rooms",
+   "title": "Room blocks today",
+   "caption": "Room blocks, palms and a pergola beyond bare ground.",
+   "related": [
+    "zones:G"
+   ]
+  }
+ }
+}

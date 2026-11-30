@@ -94,7 +94,8 @@ body:has(.view--overview) .crumbs{top:var(--bar-h);left:0;right:0;padding:7px va
 .ov-pts{border-top:1px solid var(--fg)}
 .ov-pt{padding:16px 0 10px;border-bottom:1px solid var(--rule)}
 .ov-pt-t{display:block;width:100%;text-align:left;font:400 15.5px/1.55 var(--sans);color:var(--fg)}
-button.ov-pt-t{cursor:pointer}
+button.ov-pt-t{cursor:pointer;min-height:40px}
+.ov .more{min-height:40px;align-items:flex-end}
 button.ov-pt-t:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--dim)}
 .ov-pt .src{margin-top:7px}
 .ov-pt-links{display:flex;flex-wrap:wrap;column-gap:18px;margin-top:2px}
@@ -153,7 +154,6 @@ button.ov-pt-t:hover{text-decoration:underline;text-decoration-thickness:1px;tex
 .ov-seg--now{background:var(--sea);box-shadow:0 0 0 3px color-mix(in srgb,var(--sea) 22%,transparent)}
 .ov-seg--next{border:1px solid var(--brass);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--brass) 34%,transparent) 0 2px,transparent 2px 6px)}
 .ov-seg--next b{color:var(--ink)}
-.ov-seg:hover{filter:brightness(1.08)}
 .ov-seg + .ov-seg{box-shadow:inset 1px 0 0 var(--surface)}
 .ov-seg--now + .ov-seg{box-shadow:inset 1px 0 0 var(--surface)}
 .ov-today{position:absolute;top:4px;bottom:26px;width:0;border-left:1.5px solid var(--brick);z-index:3;pointer-events:none}

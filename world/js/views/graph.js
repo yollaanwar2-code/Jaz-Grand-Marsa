@@ -181,7 +181,7 @@ export default {
 
   async mount(root, route, app) {
     let pending = null, drawEl = null, focusEl = null, gridEl = null, svgEl = null, ro = null, raf = 0, reveal = null, ghostT = null, alive = true;
-    let clip = null, clipBox = null, revealK = 1;
+    let clip = null, clipBox = null, revealK = 1, edge = null;
     const page = h('div.gr');
     const headEl = h('header.gr-head');
     const bodyEl = h('div.gr-body');
@@ -233,7 +233,7 @@ export default {
         if (!toks.every(t => x.text.includes(t))) return -1;
         // the record's own number first, then the reference it carries, then its words
         let s = 0;
-        if (x.id === q) s += 1000; else if (x.id.startsWith(q)) s += 700; else if (x.id.includes(q)) s += 450;
+        if (x.id === q) s += 1000; else if (x.id.endsWith(q)) s += 800; else if (x.id.startsWith(q)) s += 700; else if (x.id.includes(q)) s += 450;
         else if (x.code === q) s += 600; else if (x.code.startsWith(q)) s += 400; else if (x.code.includes(q)) s += 250;
         if (x.title.startsWith(q)) s += 120;
         if (toks.every(t => x.words.some(w => compact(w).startsWith(t)))) s += 80;
@@ -298,7 +298,7 @@ export default {
           h('span.kicker', 'Project Intelligence · Project graph'),
           h('h1.gr-h1', 'Project Graph'),
           h('p.lead.gr-lead', 'Every RFI, submittal, cost line, programme activity, minute and action is tied to the places it concerns; each number below counts the records that connect one area of the world to one kind of record.')),
-        h('div.gr-head-s', search.el,
+        h('div.gr-head-s', h('div.gr-sr-wrap', h('span.kicker.gr-sr-label', { 'aria-hidden': 'true' }, 'Find any record or area'), search.el),
           h('p.small.gr-asof', nLinks ? `${nLinks.toLocaleString('en-GB')} relations worked out from the project record${g.generated ? ' of ' + fmtDate(g.generated) : ''}.` : 'The relations file is not available yet: the counts below stay empty until it is.')));
 
       // the matrix
@@ -357,9 +357,13 @@ export default {
       const kinds = LINK_ORDER.filter(k => areaRel[k]);
       const nByKind = k => areaRel[k] || 0;
 
+      const scroller = h('div.gr-mx-scroll', mx), mxWrap = h('div.gr-mx-wrap', scroller);
+      edge = () => mxWrap.classList.toggle('can-r', scroller.scrollWidth - scroller.clientWidth - scroller.scrollLeft > 4);
+      scroller.addEventListener('scroll', edge, { passive: true });
+      requestAnimationFrame(() => edge?.());
       set(bodyEl,
         h('section.gr-sheet', { 'aria-label': 'Areas against kinds of record' },
-          h('div.gr-mx-scroll', mx),
+          mxWrap,
           h('div.gr-key',
             h('div.gr-key-g', h('span.kicker', 'Reading the sheet'),
               h('ul.gr-key-l',
@@ -429,7 +433,7 @@ export default {
         paint(!direct.length || picked);
         far = h('div.gr-far', tog, farList);
       }
-      return h('section.gr-col', { class: picked ? 'is-picked' : '', dataset: { kind: k.id }, style: { '--i': i }, 'aria-label': `${k.label}: ${plural(direct.length, 'linked record', 'linked records')}${further.length ? ', ' + further.length + ' one step further' : ''}` },
+      return h('section.gr-col', { class: picked ? 'is-picked' : '', tabindex: picked ? '-1' : null, dataset: { kind: k.id }, style: { '--i': i }, 'aria-label': `${k.label}: ${plural(direct.length, 'linked record', 'linked records')}${further.length ? ', ' + further.length + ' one step further' : ''}` },
         h('header.gr-col-h', h('h2.gr-col-k', k.label), h('b.gr-col-n.num', direct.length ? String(direct.length) : '—'),
           counts.length ? h('p.gr-col-sub', counts.join(' · ')) : null),
         list, far);
@@ -509,7 +513,7 @@ export default {
         if (!kind && (top < 0 || top > innerHeight * 0.55)) scrollTo({ top: 0, behavior: 'auto' });
         drawLines(true);
         const picked = kind && gridEl.querySelector(`.gr-col[data-kind="${kind}"]`);
-        const toPicked = () => { if (picked && alive) { const r = picked.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * 0.6) picked.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' }); picked.querySelector('button')?.focus({ preventScroll: true }); } };
+        const toPicked = () => { if (picked && alive) { const r = picked.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * 0.6) picked.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' }); picked.focus({ preventScroll: true }); } };
         if (from && !reducedMotion()) ghost(from, focusEl).then(toPicked); else toPicked();
       });
     }
@@ -611,12 +615,12 @@ export default {
 
     /* ---------- routing ---------- */
     function show({ params, query }) {
-      ro?.disconnect(); ro = null; reveal?.cancel?.(); revealK = 1; clip = null; clipBox = null;
+      ro?.disconnect(); ro = null; reveal?.cancel?.(); revealK = 1; clip = null; clipBox = null; edge = null;
       const ref = params.ref || null;
       if (ref) renderFocus(ref, query.kind || null);
       else { drawEl = null; pending = null; saveTrail([]); bodyEl.classList.remove('is-leaving'); renderOverview(); scrollTo({ top: 0, behavior: 'auto' }); }
     }
-    const onResize = () => schedule();
+    const onResize = () => { schedule(); edge?.(); };
     addEventListener('resize', onResize);
     document.fonts?.ready?.then(() => schedule());
     show(route);

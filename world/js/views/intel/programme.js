@@ -278,7 +278,7 @@ export default {
             ? h('span.ia-p-nm', { style: { paddingLeft: (r.level - 1) * 16 + 'px' } },
               kids && !filtering ? h('button.ia-p-tog', { type: 'button', 'aria-expanded': String(!!open[r.id]), 'aria-label': (open[r.id] ? 'Collapse ' : 'Expand ') + r.name, onclick: e => { e.stopPropagation(); open[r.id] = !open[r.id]; drawTree(); } }) : h('span.ia-p-tog.is-leaf'),
               h('button.ia-p-wb', { type: 'button', title: 'Draw this branch as a Gantt', onclick: e => { e.stopPropagation(); state.branch[state.set] = r.id; drawBranch(); scrollToEl(branchBox); } }, r.name))
-            : h('span.ia-p-nm', { style: { paddingLeft: (r.level - 1) * 16 + 22 + 'px' } }, h('button.ia-p-ab', { type: 'button', onclick: e => { e.stopPropagation(); app.openEntity(ref); } }, r.type === 'M' ? '◆ ' : '', r.name));
+            : h('span.ia-p-nm', { style: { paddingLeft: (r.level - 1) * 16 + 22 + 'px' } }, h('button.ia-p-ab', { type: 'button', onclick: e => { e.stopPropagation(); app.openEntity(ref); } }, r.type === 'M' ? '◆ ' : '', r.name, h('span.ia-p-nid', r.id)));
           return h('tr', { class: [isW ? 'is-wbs is-l' + r.level : '', I.isNow(r) ? 'is-now' : '', crit(r) ? 'is-crit' : ''].join(' ').trim() || null, dataset: { id: r.id } },
             h('td.id', shortId(r, S0)), h('td.ia-p-name', name), h('td.r', String(r.originalDuration ?? '')),
             h('td.ia-p-dt', p6Date(r.startISO, r.startActual)), h('td.ia-p-dt', r.type === 'M' ? '' : p6Date(r.finishISO, r.finishActual)),

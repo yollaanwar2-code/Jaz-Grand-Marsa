@@ -113,7 +113,7 @@
    "status": {
     "label": "Under study",
     "text": "VRF or DX for the guest rooms: feasibility study by Studio Five, using the data of the existing units. The comparison sheets for the resort and the staff buildings were received on 29 Nov 2026; they do not state a recommendation and are not yet reviewed by GCC.",
-    "src": "Project overview, chapter \"Building services\" (workspace); Studio Five email \"Re: JGM- MOM#007\", 29 Nov 2026 (22:01 UTC)",
+    "src": "Project overview, chapter \"Building services\" (workspace); Studio Five email of 29 Nov 2026, 22:01 UTC (\"Re: JGM- MOM#007\")",
     "asOf": "2026-11-30"
    },
    "serves": [
@@ -121,31 +121,31 @@
      "place": "rooms",
      "area": "rooms",
      "what": "VRF or DX for the 208 guest rooms is under study. GCC prices VRF for 35 family keys and DX for 171 standard keys; Studio Five prices 36 family rooms on VRF and 172 rooms on DX. The existing units are in the rooms today.",
-     "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate); Project overview, chapter \"Building services\" (workspace)"
+     "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026; Project overview, chapter \"Building services\" (workspace)"
     },
     {
      "place": "restaurant",
      "area": "restaurant",
      "what": "Studio Five prices restaurant and kitchen air conditioning on its own line (EGP 14,500,000). GCC carries it inside the restaurant and kitchen building rates.",
-     "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+     "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
     },
     {
      "place": "kitchen",
      "area": "kitchen",
      "what": "Kitchen air conditioning sits in the same Studio Five line as the restaurant; GCC carries it in the building rates (P1-23, P1-24).",
-     "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+     "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
     },
     {
      "place": "rooftop",
      "area": "rooftop",
      "what": "No cooking on the roof. Studio Five develops the MEP design and load calculations from the confirmed brief and the bar equipment schedule, which is still to come.",
-     "src": "Operator answer to RFI-004 (27 Nov 2026); GCC reply GCC-JGM-SF-RFI-004-REPLY Rev 00 and cover email (29 Nov 2026)"
+     "src": "Operator answer to RFI-004 (27 Nov 2026); GCC reply to RFI-004, GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026"
     },
     {
      "place": "staff-buildings",
      "area": "staff",
      "what": "DX split units (cooling and heating) for Buildings 1 to 5 in Studio Five’s basis of design. The VRF vs DX sheet for the five staff buildings gives 850 TR of cooling load. The snapshot records that the existing guest-room AC units move to the staff buildings.",
-     "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026); Studio Five, HVAC Systems Feasibility Study for the Staff Buildings (email 29 Nov 2026); GCC project file snapshot, 28 Nov 2026"
+     "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026; Studio Five, HVAC Systems Feasibility Study for the Staff Buildings, 29 Nov 2026; GCC project file snapshot, 28 Nov 2026"
     }
    ],
    "items": [
@@ -160,22 +160,22 @@
       {
        "label": "GCC budget, family keys on VRF",
        "value": "EGP 13.65M for 35 keys (OCE P1-15)",
-       "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+       "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
       },
       {
        "label": "GCC budget, standard keys on DX",
        "value": "EGP 41.04M for 171 keys (OCE P1-16)",
-       "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+       "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
       },
       {
        "label": "Studio Five estimate",
        "value": "“HVAC Resort (172 Room)” EGP 17.5M + “36 Family Room VRF” EGP 13M",
-       "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+       "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
       },
       {
        "label": "Cooling load, typical building",
        "value": "65.00 TR (both systems)",
-       "src": "Studio Five, HVAC Systems Feasibility Study for the Resort (email 29 Nov 2026)"
+       "src": "Studio Five, HVAC Systems Feasibility Study for the Resort, 29 Nov 2026"
       }
      ],
      "status": "Under study",
@@ -230,16 +230,16 @@
       {
        "label": "Studio Five",
        "value": "EGP 14,500,000 (“HVAC Kitchen & Restaurent”)",
-       "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+       "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
       },
       {
        "label": "GCC",
        "value": "Inside the P1-23 and P1-24 building rates",
-       "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+       "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
       }
      ],
      "status": "Not comparable",
-     "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)",
+     "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026",
      "refs": [
       "costLines:ck-resort-hvac-kitchen-and-restaurant"
      ]
@@ -255,16 +255,16 @@
       {
        "label": "System in BODR Rev 01",
        "value": "DX split units, Buildings 1 to 5",
-       "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+       "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
       },
       {
        "label": "Cooling load, five buildings",
        "value": "850.00 TR",
-       "src": "Studio Five, HVAC Systems Feasibility Study for the Staff Buildings (email 29 Nov 2026)"
+       "src": "Studio Five, HVAC Systems Feasibility Study for the Staff Buildings, 29 Nov 2026"
       }
      ],
      "status": "Proposed",
-     "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)",
+     "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026",
      "refs": [
       "costLines:ck-staff-electrical-light-current-hvac-plumbing-in-buildings"
      ]
@@ -277,7 +277,7 @@
      "by": "Studio Five",
      "date": "2026-11-29",
      "status": "Received, not yet reviewed",
-     "src": "Studio Five, HVAC Systems Feasibility Study for the Resort (email 29 Nov 2026)",
+     "src": "Studio Five, HVAC Systems Feasibility Study for the Resort, 29 Nov 2026",
      "answers": "MOM-06 item 6-3.1-1",
      "compare": {
       "basis": "JAZ Resort Buildings (Typical Building)",
@@ -420,7 +420,7 @@
      "by": "Studio Five",
      "date": "2026-11-29",
      "status": "Received, not yet reviewed",
-     "src": "Studio Five, HVAC Systems Feasibility Study for the Staff Buildings (email 29 Nov 2026)",
+     "src": "Studio Five, HVAC Systems Feasibility Study for the Staff Buildings, 29 Nov 2026",
      "answers": "MOM-06 item 6-3.1-1",
      "compare": {
       "basis": "JAZ Staff Accommodation (5 Buildings)",
@@ -556,7 +556,7 @@
      "by": "Studio Five",
      "date": "2026-11-27",
      "status": "Priced in the preliminary estimate",
-     "src": "Workspace cost table (legacy cost view), Studio Five staff estimate of 27 Nov 2026",
+     "src": "Studio Five staff estimate of 27 Nov 2026, as noted in the workspace cost table",
      "compare": {
       "basis": "Studio Five preliminary estimate, staff accommodation",
       "columns": [
@@ -615,7 +615,7 @@
     {
      "text": "GCC review of the two HVAC feasibility sheets and of BODR Rev 01, received 29 Nov 2026 (22:01 UTC).",
      "status": "Not yet reviewed",
-     "src": "Studio Five email \"Re: JGM- MOM#007\", 29 Nov 2026 (22:01 UTC)"
+     "src": "Studio Five email of 29 Nov 2026, 22:01 UTC (\"Re: JGM- MOM#007\")"
     }
    ],
    "records": [
@@ -649,7 +649,7 @@
      "place": "rooms",
      "area": "rooms",
      "what": "GCC prices solar hot water for the resort (OCE P1-20, EGP 12,360,000); Studio Five’s estimate excludes the main hot water equipment. Operator clearance on solar is open: the resort General Manager replied on 25 Nov that solar is only at Neo Reef.",
-     "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate); action AICHT-07"
+     "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026; action AICHT-07"
     },
     {
      "place": "pool",
@@ -661,7 +661,7 @@
      "place": "staff-buildings",
      "area": "staff",
      "what": "Thermosiphon solar water heaters on the roof of each building, each tank with an electric backup heater (BODR Rev 01).",
-     "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+     "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
     }
    ],
    "items": [
@@ -676,16 +676,16 @@
       {
        "label": "GCC budget",
        "value": "EGP 12,360,000 (OCE P1-20, solar hot water)",
-       "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+       "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
       },
       {
        "label": "Studio Five estimate",
        "value": "Not priced",
-       "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+       "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
       }
      ],
      "status": "In Progress",
-     "src": "Action AICHT-07; Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)",
+     "src": "Action AICHT-07; Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026",
      "refs": [
       "actions:AICHT-07",
       "documents:doc-2026-11-25-04",
@@ -707,7 +707,7 @@
       }
      ],
      "status": "In Progress",
-     "src": "Action SF-05; Studio Five email \"Re: JGM- MOM#007\", 29 Nov 2026 (22:01 UTC)",
+     "src": "Action SF-05; Studio Five email of 29 Nov 2026, 22:01 UTC (\"Re: JGM- MOM#007\")",
      "refs": [
       "actions:SF-05",
       "clientActions:ca-mom-006-03",
@@ -742,11 +742,11 @@
       {
        "label": "System",
        "value": "Thermosiphon solar heaters with electric backup, one set per building",
-       "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+       "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
       }
      ],
      "status": "Proposed",
-     "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)",
+     "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026",
      "refs": []
     }
    ],
@@ -804,13 +804,13 @@
      "place": "restaurant",
      "area": "restaurant",
      "what": "One toilet block serves the restaurant, its terrace and the rooftop; the guest stair is placed beside the existing restaurant toilets, potentially avoiding rooftop toilets.",
-     "src": "Operator answer to RFI-004 (27 Nov 2026); GCC reply GCC-JGM-SF-RFI-004-REPLY Rev 00 and cover email (29 Nov 2026)"
+     "src": "Operator answer to RFI-004 (27 Nov 2026); GCC reply to RFI-004, GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026"
     },
     {
      "place": "rooftop",
      "area": "rooftop",
      "what": "No new guest toilets planned on the roof if the guest stair sits beside the restaurant toilets (GCC reply, 29 Nov).",
-     "src": "GCC reply GCC-JGM-SF-RFI-004-REPLY Rev 00 and cover email (29 Nov 2026)"
+     "src": "GCC reply to RFI-004, GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026"
     },
     {
      "place": "pool",
@@ -822,7 +822,7 @@
      "place": "staff-buildings",
      "area": "staff",
      "what": "Studio Five prices staff building plumbing at EGP 13M inside its EGP 98M building MEP. Existing staff housing plumbing drawings are on file.",
-     "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+     "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
     }
    ],
    "items": [
@@ -837,12 +837,12 @@
       {
        "label": "GCC budget, resort plumbing",
        "value": "EGP 32,136,000 (OCE P1-11; site networks P1-40 excluded)",
-       "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+       "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
       },
       {
        "label": "Studio Five estimate",
        "value": "EGP 40,000,000 (“Plumbing System”)",
-       "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+       "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
       }
      ],
      "status": "Delivered",
@@ -863,7 +863,7 @@
      "text": "The Operator asked for one toilet block serving the restaurant, its terrace and the rooftop, shown on the master plan. GCC’s reply of 29 Nov: guest stair positioning should consider proximity to the existing restaurant toilets, potentially avoiding additional rooftop guest toilets.",
      "figures": [],
      "status": "Answered",
-     "src": "Operator answer to RFI-004 (27 Nov 2026); GCC reply GCC-JGM-SF-RFI-004-REPLY Rev 00 and cover email (29 Nov 2026)",
+     "src": "Operator answer to RFI-004 (27 Nov 2026); GCC reply to RFI-004, GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026",
      "refs": [
       "rfis:JGM-SF-RFI-004"
      ]
@@ -942,13 +942,13 @@
      "place": "site",
      "area": "site",
      "what": "RO plant and tanks for the resort: GCC prices a 600 m³/day RO unit (P1-38) and tanks and pumps (P1-37). RO capacity rises to 1,500 m³/day once the unused 500 m³/day plant is commissioned. Location and space not yet set (MOM-07 item 7-3.2-2).",
-     "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate); MOM-06 Rev.01, 16 Nov 2026; MOM-07, 23 Nov 2026"
+     "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026; MOM-06 Rev.01, 16 Nov 2026; MOM-07, 23 Nov 2026"
     },
     {
      "place": "staff-plant",
      "area": "staff",
      "what": "Own water and RO plant. BODR Rev 01 sizes the domestic water for 1,470 persons with two days of storage, plus fire water.",
-     "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026); GCC project file snapshot, 28 Nov 2026"
+     "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026; GCC project file snapshot, 28 Nov 2026"
     }
    ],
    "items": [
@@ -1004,21 +1004,21 @@
       {
        "label": "GCC budget",
        "value": "EGP 8,000,000 for a 600 m³/day unit (OCE P1-38)",
-       "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+       "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
       },
       {
        "label": "GCC tanks and pumps",
        "value": "EGP 7M (OCE P1-37, not in the comparison)",
-       "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+       "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
       },
       {
        "label": "Studio Five estimate",
        "value": "EGP 1,000,000 (“RO Plant”)",
-       "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+       "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
       }
      ],
      "status": "To Do",
-     "src": "MOM-06 Rev.01, 16 Nov 2026; Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)",
+     "src": "MOM-06 Rev.01, 16 Nov 2026; Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026",
      "refs": [
       "actions:SF-21",
       "actions:SF-32",
@@ -1037,46 +1037,46 @@
       {
        "label": "Persons",
        "value": "870 + 600 = 1,470",
-       "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+       "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
       },
       {
        "label": "Daily demand",
        "value": "250 l/person/day gives 367.5 m³",
-       "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+       "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
       },
       {
        "label": "Storage, two days",
        "value": "735 m³",
-       "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+       "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
       },
       {
        "label": "Fire water storage",
        "value": "170 m³ (750 GPM for 60 minutes)",
-       "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+       "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
       },
       {
        "label": "Total water storage",
        "value": "905 m³",
-       "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+       "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
       },
       {
        "label": "Domestic and firefighting tank and pump room",
        "value": "400 m²",
-       "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+       "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
       },
       {
        "label": "RO plant footprint",
        "value": "20 × 20 = 400 m²",
-       "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+       "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
       },
       {
        "label": "Treated water tank and pump room",
        "value": "265 m²",
-       "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+       "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
       }
      ],
      "status": "Proposed",
-     "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)",
+     "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026",
      "refs": [
       "costLines:ck-staff-stp-and-ro"
      ]
@@ -1109,7 +1109,7 @@
     {
      "text": "RO and STP capacity, and the space they need (MOM-07 item 7-3.2-2): not in Studio Five’s 29 Nov email.",
      "status": "Open",
-     "src": "MOM-07, 23 Nov 2026; Studio Five email \"Re: JGM- MOM#007\", 29 Nov 2026 (22:01 UTC)"
+     "src": "MOM-07, 23 Nov 2026; Studio Five email of 29 Nov 2026, 22:01 UTC (\"Re: JGM- MOM#007\")"
     }
    ],
    "records": [
@@ -1145,7 +1145,7 @@
      "place": "staff-plant",
      "area": "staff",
      "what": "Own sewage treatment; treated water is tankered away for reuse or sale. BODR Rev 01 gives the STP plant a footprint of 25 × 15 = 375 m².",
-     "src": "GCC project file snapshot, 28 Nov 2026; Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+     "src": "GCC project file snapshot, 28 Nov 2026; Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
     }
    ],
    "items": [
@@ -1165,12 +1165,12 @@
       {
        "label": "GCC budget",
        "value": "EGP 35,000,000 (OCE P1-36)",
-       "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+       "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
       },
       {
        "label": "Studio Five estimate",
        "value": "EGP 15,000,000 (“STP PLANT”)",
-       "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+       "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
       }
      ],
      "status": "In Progress",
@@ -1212,11 +1212,11 @@
       {
        "label": "STP footprint (BODR Rev 01)",
        "value": "25 × 15 = 375 m²",
-       "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+       "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
       }
      ],
      "status": "Proposed",
-     "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate); Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)",
+     "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026; Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026",
      "refs": [
       "costLines:ck-staff-stp-and-ro"
      ]
@@ -1270,31 +1270,31 @@
      "place": "rooms",
      "area": "rooms",
      "what": "Firefighting in the rooms (GCC P1-14); smoke detectors shown in the room model (indicative).",
-     "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate); Project overview, chapter \"Building services\" (workspace)"
+     "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026; Project overview, chapter \"Building services\" (workspace)"
     },
     {
      "place": "rooftop",
      "area": "rooftop",
      "what": "Stairs and exits to be checked against Civil Defense and Tourism requirements before the layout is fixed; whether one or two guest stairs are needed is open.",
-     "src": "GCC reply GCC-JGM-SF-RFI-004-REPLY Rev 00 and cover email (29 Nov 2026)"
+     "src": "GCC reply to RFI-004, GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026"
     },
     {
      "place": "site",
      "area": "site",
      "what": "Resort fire network (GCC P1-41, EGP 5M).",
-     "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+     "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
     },
     {
      "place": "staff-buildings",
      "area": "staff",
      "what": "Firefighting including pumps and tanks (GCC P2-44.3 + P2-44.4). Building 1 has no firefighting system according to the MEP survey, and its retrofit is outside the base scope.",
-     "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate); GCC project file snapshot, 28 Nov 2026"
+     "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026; GCC project file snapshot, 28 Nov 2026"
     },
     {
      "place": "staff-plant",
      "area": "staff",
      "what": "Fire water storage of 170 m³ (750 GPM for 60 minutes) in BODR Rev 01.",
-     "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+     "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
     }
    ],
    "items": [
@@ -1311,11 +1311,11 @@
       {
        "label": "Code",
        "value": "Civil Defense code 2026 + MOT specification",
-       "src": "Operator answer to RFI-004 (27 Nov 2026); GCC reply GCC-JGM-SF-RFI-004-REPLY Rev 00 and cover email (29 Nov 2026)"
+       "src": "Operator answer to RFI-004 (27 Nov 2026); GCC reply to RFI-004, GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026"
       }
      ],
      "status": "Applies",
-     "src": "Operator email, points from the 9 Nov meeting (11 Nov 2026); Operator answer to RFI-004 (27 Nov 2026); GCC reply GCC-JGM-SF-RFI-004-REPLY Rev 00 and cover email (29 Nov 2026)",
+     "src": "Operator email, points from the 9 Nov meeting (11 Nov 2026); Operator answer to RFI-004 (27 Nov 2026); GCC reply to RFI-004, GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026",
      "refs": [
       "rfis:JGM-SF-RFI-004"
      ]
@@ -1332,16 +1332,16 @@
       {
        "label": "GCC budget",
        "value": "EGP 6,648,000 = P1-14 (1.648M) + P1-41 (5M)",
-       "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+       "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
       },
       {
        "label": "Studio Five estimate",
        "value": "EGP 9,000,000 (“Fire Fighting System”)",
-       "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+       "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
       }
      ],
      "status": "Reconcile",
-     "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)",
+     "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026",
      "refs": [
       "costLines:ck-resort-firefighting"
      ]
@@ -1358,21 +1358,21 @@
       {
        "label": "GCC budget",
        "value": "EGP 25,000,000 = P2-44.3 (15M) + P2-44.4 (10M)",
-       "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+       "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
       },
       {
        "label": "Studio Five estimate",
        "value": "EGP 16,500,000 = Fire Fighting 13M + Fire Pump Room 3.5M",
-       "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+       "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
       },
       {
        "label": "Fire water storage (BODR Rev 01)",
        "value": "170 m³ (750 GPM for 60 minutes)",
-       "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+       "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
       }
      ],
      "status": "Reconcile",
-     "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate); GCC project file snapshot, 28 Nov 2026",
+     "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026; GCC project file snapshot, 28 Nov 2026",
      "refs": [
       "costLines:ck-staff-firefighting-incl-pumps-and-tanks"
      ]
@@ -1410,7 +1410,7 @@
     {
      "text": "Whether one guest stair is enough on the rooftop or two independent escape stairs are needed under the codes.",
      "status": "Open",
-     "src": "GCC reply GCC-JGM-SF-RFI-004-REPLY Rev 00 and cover email (29 Nov 2026)"
+     "src": "GCC reply to RFI-004, GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026"
     }
    ],
    "records": [
@@ -1525,7 +1525,7 @@
    "status": {
     "label": "To be studied",
     "text": "A service-lift solution is required to be studied because heavy beverage and operational supplies cannot practically depend on stair movement. A goods lift shall be considered.",
-    "src": "GCC reply GCC-JGM-SF-RFI-004-REPLY Rev 00 and cover email (29 Nov 2026)",
+    "src": "GCC reply to RFI-004, GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026",
     "asOf": "2026-11-29"
    },
    "serves": [
@@ -1539,13 +1539,13 @@
      "place": "rooftop",
      "area": "rooftop",
      "what": "Dumbwaiter of 450 kg with a car of about 150 × 150 cm; staff staircase on the north elevation and a goods lift to be considered; guest staircase on the south elevation beside the toilets. A direct connection between the rooftop and the kitchen is not required.",
-     "src": "GCC reply GCC-JGM-SF-RFI-004-REPLY Rev 00 and cover email (29 Nov 2026)"
+     "src": "GCC reply to RFI-004, GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026"
     },
     {
      "place": "restaurant",
      "area": "restaurant",
      "what": "Guest and staff routes kept apart; the service access visually separated from guest areas.",
-     "src": "GCC reply GCC-JGM-SF-RFI-004-REPLY Rev 00 and cover email (29 Nov 2026)"
+     "src": "GCC reply to RFI-004, GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026"
     }
    ],
    "items": [
@@ -1561,16 +1561,16 @@
       {
        "label": "Dumbwaiter load",
        "value": "450 kg",
-       "src": "GCC reply GCC-JGM-SF-RFI-004-REPLY Rev 00 and cover email (29 Nov 2026)"
+       "src": "GCC reply to RFI-004, GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026"
       },
       {
        "label": "Car, internal",
        "value": "150 × 150 cm (preferred)",
-       "src": "GCC reply GCC-JGM-SF-RFI-004-REPLY Rev 00 and cover email (29 Nov 2026)"
+       "src": "GCC reply to RFI-004, GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026"
       }
      ],
      "status": "To be studied",
-     "src": "GCC reply GCC-JGM-SF-RFI-004-REPLY Rev 00 and cover email (29 Nov 2026)",
+     "src": "GCC reply to RFI-004, GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026",
      "refs": [
       "rfis:JGM-SF-RFI-004"
      ]
@@ -1654,42 +1654,42 @@
      "place": "site",
      "area": "site",
      "what": "Ring main unit, feeders and main distribution board upgrade for the resort (GCC P1-39, EGP 12M). Existing Phase 2 site networks drawings (LV, external lighting, substations) are on file.",
-     "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate); Project registers (workspace)"
+     "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026; Project registers (workspace)"
     },
     {
      "place": "rooms",
      "area": "rooms",
      "what": "Electrical installation of the guest rooms (GCC P1-18, EGP 35.02M); existing guest-room electrical drawings by room type are on file.",
-     "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate); Project registers (workspace)"
+     "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026; Project registers (workspace)"
     },
     {
      "place": "rooftop",
      "area": "rooftop",
      "what": "Bar equipment: beer dispensing, post-mix, ice machine, coffee, cocktail unit. Studio Five develops MEP design and load calculations from the confirmed brief and the equipment schedule (still to come).",
-     "src": "Operator answer to RFI-004 (27 Nov 2026); GCC reply GCC-JGM-SF-RFI-004-REPLY Rev 00 and cover email (29 Nov 2026)"
+     "src": "Operator answer to RFI-004 (27 Nov 2026); GCC reply to RFI-004, GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026"
     },
     {
      "place": "staff-buildings",
      "area": "staff",
      "what": "Buildings: connected load 2,153 kVA, diversity 0.80, demand 1,722 kVA. Every staff room gets a television and a small fridge, so power points follow the furniture layout.",
-     "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026); GCC email \"JGM - Staff Accommodation Clarifications\" (29 Nov 2026)"
+     "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026; GCC email \"JGM - Staff Accommodation Clarifications\" (29 Nov 2026)"
     },
     {
      "place": "staff-plant",
      "area": "staff",
      "what": "Ring main units 22 kV; transformers 2,000 kVA and 300 kVA existing, 400 kVA new, dry type; standby diesel generator 400 kVA required; RO, STP and booster pumps 300 kVA.",
-     "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+     "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
     }
    ],
    "chain": {
     "title": "Staff complex power, as Studio Five’s basis of design Rev 01 states it",
-    "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)",
+    "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026",
     "note": "Received 29 Nov 2026 and not yet reviewed by GCC. MEP sizing is stated for five buildings. This is a reading of the report, not a single-line diagram: the single-line schematic is activity SD-1050 of Studio Five’s programme.",
     "supply": [
      {
       "label": "Ring main units",
       "value": "22 kV",
-      "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+      "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
      }
     ],
     "transformers": [
@@ -1697,25 +1697,25 @@
       "label": "Transformer",
       "value": "2,000 kVA",
       "state": "Existing",
-      "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+      "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
      },
      {
       "label": "Transformer",
       "value": "300 kVA",
       "state": "Existing",
-      "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+      "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
      },
      {
       "label": "Transformer",
       "value": "400 kVA",
       "state": "New",
-      "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+      "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
      }
     ],
     "transformerType": {
      "label": "Distribution transformers",
      "value": "Dry type",
-     "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+     "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
     },
     "loads": [
      {
@@ -1723,33 +1723,33 @@
       "value": 1722,
       "text": "1,722 kVA",
       "detail": "Connected 2,153 kVA × diversity 0.80",
-      "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+      "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
      },
      {
       "label": "RO and STP plants and booster pumps",
       "value": 300,
       "text": "300 kVA",
       "detail": "",
-      "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+      "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
      },
      {
       "label": "Other loads",
       "value": 0,
       "text": "0",
       "detail": "",
-      "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+      "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
      }
     ],
     "total": {
      "label": "Staff accommodation total demand load",
      "value": "2,022 kVA",
-     "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+     "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
     },
     "standby": [
      {
       "label": "Standby diesel generator",
       "value": "400 kVA, required",
-      "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+      "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
      },
      {
       "label": "What it backs up (MOM-06)",
@@ -1759,22 +1759,22 @@
      {
       "label": "ATS",
       "value": "In the GCC budget line “Generator, transformer, RMU, ATS” (P2-44.2)",
-      "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+      "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
      }
     ],
     "resort": {
      "title": "Resort power, as far as the record goes",
-     "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate); Project registers (workspace)",
+     "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026; Project registers (workspace)",
      "rows": [
       {
        "label": "Ring main unit, feeders and main distribution board",
        "value": "Upgrade, EGP 12M (OCE P1-39)",
-       "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+       "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
       },
       {
        "label": "Guest-room electrical",
        "value": "EGP 35.02M (OCE P1-18)",
-       "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+       "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
       },
       {
        "label": "Transformer ratings",
@@ -1799,7 +1799,7 @@
     },
     "differs": {
      "text": "Two Studio Five documents give different generator ratings for the staff complex: “Generator (1000KVA)” in the preliminary estimate of 27 Nov and a 400 kVA standby diesel generator in BODR Rev 01 of 29 Nov. GCC has not yet reviewed the BODR.",
-     "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate); Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+     "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026; Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
     }
    },
    "items": [
@@ -1815,12 +1815,12 @@
       {
        "label": "Resort RMU, feeders and MDB upgrade",
        "value": "EGP 12M (OCE P1-39)",
-       "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+       "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
       },
       {
        "label": "Staff complex RMUs",
        "value": "22 kV",
-       "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+       "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
       },
       {
        "label": "Resort supply rating",
@@ -1829,7 +1829,7 @@
       }
      ],
      "status": "Under study",
-     "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate); Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)",
+     "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026; Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026",
      "refs": [
       "costLines:ck-resort-electrical",
       "costLines:ck-staff-generator-transformer-rmu-ats"
@@ -1847,17 +1847,17 @@
       {
        "label": "Existing",
        "value": "1 × 2,000 kVA and 1 × 300 kVA",
-       "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+       "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
       },
       {
        "label": "New",
        "value": "1 × 400 kVA",
-       "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+       "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
       },
       {
        "label": "Type",
        "value": "Dry type",
-       "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+       "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
       },
       {
        "label": "Resort transformers",
@@ -1866,7 +1866,7 @@
       }
      ],
      "status": "To Do",
-     "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026); action SF-20",
+     "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026; action SF-20",
      "refs": [
       "actions:SF-20"
      ]
@@ -1884,12 +1884,12 @@
       {
        "label": "Guest rooms, GCC",
        "value": "EGP 35.02M (OCE P1-18)",
-       "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+       "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
       },
       {
        "label": "Resort electrical, Studio Five",
        "value": "EGP 55,000,000 (“Electrical”)",
-       "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+       "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
       }
      ],
      "status": "Reference",
@@ -1912,21 +1912,21 @@
       {
        "label": "Standby generator (BODR Rev 01)",
        "value": "400 kVA, required",
-       "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+       "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
       },
       {
        "label": "Generator priced by Studio Five",
        "value": "1000 kVA, EGP 10,000,000",
-       "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+       "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
       },
       {
        "label": "GCC budget",
        "value": "EGP 15,000,000 generator, transformer, RMU, ATS (P2-44.2)",
-       "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+       "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
       }
      ],
      "status": "To Do",
-     "src": "MOM-06 Rev.01, 16 Nov 2026 item 6-4-5; Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)",
+     "src": "MOM-06 Rev.01, 16 Nov 2026 item 6-4-5; Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026",
      "refs": [
       "actions:SF-44",
       "costLines:ck-staff-generator-transformer-rmu-ats",
@@ -1947,27 +1947,27 @@
       {
        "label": "Buildings, connected",
        "value": "2,153 kVA",
-       "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+       "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
       },
       {
        "label": "Diversity factor",
        "value": "0.80",
-       "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+       "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
       },
       {
        "label": "Buildings, demand",
        "value": "1,722 kVA",
-       "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+       "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
       },
       {
        "label": "RO, STP and booster pumps",
        "value": "300 kVA",
-       "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+       "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
       },
       {
        "label": "Total demand, staff accommodation",
        "value": "2,022 kVA",
-       "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)"
+       "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026"
       },
       {
        "label": "Resort loads",
@@ -1976,7 +1976,7 @@
       }
      ],
      "status": "To Do",
-     "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026); actions SF-13, SF-40",
+     "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026; actions SF-13, SF-40",
      "refs": [
       "actions:SF-13",
       "actions:SF-40"
@@ -2005,9 +2005,9 @@
      "by": "Studio Five",
      "date": "2026-11-29",
      "status": "Received, not yet reviewed",
-     "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)",
+     "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026",
      "answers": "MOM-06 item 6-4-3",
-     "text": "Five buildings of about 5,000 m² built-up area; rooms per building 95, 83, 83, 83, 95. Electrical load, supply, water, plant footprints, hot water and HVAC."
+     "text": "Staff Accommodation Electromechanical Basis of Design Report Rev. 01, Nov 2026. Five buildings of about 5,000 m² built-up area; rooms per building 95, 83, 83, 83, 95. Electrical load, supply, water, plant footprints, hot water and HVAC."
     },
     {
      "id": "transformer-comparison",
@@ -2015,7 +2015,7 @@
      "by": "Studio Five",
      "date": null,
      "status": "Awaited",
-     "src": "Action SF-20; Studio Five email \"Re: JGM- MOM#007\", 29 Nov 2026 (22:01 UTC)",
+     "src": "Action SF-20; Studio Five email of 29 Nov 2026, 22:01 UTC (\"Re: JGM- MOM#007\")",
      "answers": "MOM-06 item 6-4-1",
      "text": "Promised before MOM-08; not in the 29 Nov email."
     },
@@ -2198,13 +2198,13 @@
      "place": "site",
      "area": "site",
      "what": "Light current backbone of the resort (GCC P1-42, EGP 3M).",
-     "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+     "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
     },
     {
      "place": "staff-buildings",
      "area": "staff",
      "what": "A television in every staff room with the data points to match; Studio Five prices staff light current at EGP 30M. Existing staff electrical drawings include the fire alarm.",
-     "src": "GCC email \"JGM - Staff Accommodation Clarifications\" (29 Nov 2026); Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate); Project registers (workspace)"
+     "src": "GCC email \"JGM - Staff Accommodation Clarifications\" (29 Nov 2026); Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026; Project registers (workspace)"
     }
    ],
    "items": [
@@ -2240,16 +2240,16 @@
       {
        "label": "GCC budget",
        "value": "EGP 25,660,000 = P1-19 (22.66M) + P1-42 (3M)",
-       "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+       "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
       },
       {
        "label": "Studio Five estimate",
        "value": "EGP 50,000,000 (“Light Current”)",
-       "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+       "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
       }
      ],
      "status": "Reconcile",
-     "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)",
+     "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026",
      "refs": [
       "costLines:ck-resort-light-current-elv"
      ]
@@ -4120,7 +4120,7 @@
        ]
       ]
      ],
-     "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+     "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
     },
     {
      "kind": "edge",
@@ -4751,7 +4751,7 @@
        ]
       ]
      ],
-     "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+     "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
     },
     {
      "kind": "edge",
@@ -4808,7 +4808,8 @@
        ]
       ]
      ],
-     "src": "Site walk, stop \"Area B\" (workspace)"
+     "src": "Site walk, stop \"Area B\" (workspace)",
+     "outline": true
     },
     {
      "kind": "zone",
@@ -5426,7 +5427,7 @@
        ]
       ]
      ],
-     "src": "Cost comparison: GCC OCE Rev.00 vs Studio Five preliminary estimates of 27 Nov 2026 (workspace, Cost estimate)"
+     "src": "Cost comparison, GCC OCE Rev.00 vs Studio Five estimates of 27 Nov 2026"
     },
     {
      "kind": "edge",
@@ -6042,7 +6043,7 @@
     ],
     "why": "MOM-06 item 6-4-1; not in the 29 Nov email",
     "ref": "actions:SF-20",
-    "src": "Studio Five email \"Re: JGM- MOM#007\", 29 Nov 2026 (22:01 UTC)"
+    "src": "Studio Five email of 29 Nov 2026, 22:01 UTC (\"Re: JGM- MOM#007\")"
    },
    {
     "title": "RO plant element and water tank sizing",
@@ -6051,7 +6052,7 @@
     ],
     "why": "MOM-06 item 6-4-2; not in the 29 Nov email",
     "ref": "actions:SF-21",
-    "src": "Studio Five email \"Re: JGM- MOM#007\", 29 Nov 2026 (22:01 UTC)"
+    "src": "Studio Five email of 29 Nov 2026, 22:01 UTC (\"Re: JGM- MOM#007\")"
    },
    {
     "title": "RO and STP capacities and their space",
@@ -6061,7 +6062,7 @@
     ],
     "why": "MOM-07 item 7-3.2-2; not in the 29 Nov email",
     "ref": "actions:SF-32",
-    "src": "Studio Five email \"Re: JGM- MOM#007\", 29 Nov 2026 (22:01 UTC)"
+    "src": "Studio Five email of 29 Nov 2026, 22:01 UTC (\"Re: JGM- MOM#007\")"
    },
    {
     "title": "MEP detailed design: HVAC, plumbing, drainage and fire protection",
@@ -6140,21 +6141,21 @@
   {
    "title": "HVAC feasibility study, resort",
    "date": "2026-11-29",
-   "src": "Studio Five, HVAC Systems Feasibility Study for the Resort (email 29 Nov 2026)",
+   "src": "Studio Five, HVAC Systems Feasibility Study for the Resort, 29 Nov 2026",
    "system": "hvac",
    "study": "vrf-dx-resort"
   },
   {
    "title": "HVAC feasibility study, staff buildings",
    "date": "2026-11-29",
-   "src": "Studio Five, HVAC Systems Feasibility Study for the Staff Buildings (email 29 Nov 2026)",
+   "src": "Studio Five, HVAC Systems Feasibility Study for the Staff Buildings, 29 Nov 2026",
    "system": "hvac",
    "study": "vrf-dx-staff"
   },
   {
    "title": "Staff accommodation BODR Rev 01",
    "date": "2026-11-29",
-   "src": "Studio Five, Staff Accommodation Electromechanical BODR Rev. 01, Nov 2026 (email 29 Nov 2026)",
+   "src": "Studio Five, staff accommodation BODR Rev. 01, 29 Nov 2026",
    "system": "electrical",
    "study": "bodr"
   }
