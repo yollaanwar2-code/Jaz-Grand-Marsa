@@ -1,0 +1,18 @@
+{
+ "project": {
+  "name": "JAZ Grand Marsa",
+  "place": "Marsa Alam · Red Sea · Egypt",
+  "line": "Completing a Red Sea resort: 208 guest rooms around a new pool landscape, a fountain piazza, a restaurant with a rooftop bar, staff accommodation and an optional spa.",
+  "credits": "Project management: Greenfield Consulting Corporation (GCC) · Client: AICHT · Design: Studio Five · Operator: JAZ"
+ },
+ "areas": ["guest-rooms", "restaurant", "kitchen", "rooftop-bar", "pool", "kids", "piazza", "landscape", "spa", "staff", "site-works", "utilities", "main-building"],
+ "masterPlan": { "drawing": "dwg-master-plan" },
+ "assets": {
+  "s5-plan-plan1-masterplan": { "id": "s5-plan-plan1-masterplan", "src": "assets/sf/plan/plan1_masterplan.jpg", "w": 2000, "h": 1135, "type": "plan", "state": "proposed", "source": "Studio Five", "status": "Concept design · as submitted", "time": null, "area": null, "title": "Resort master plan, Rev 01", "date": "2026-11-16", "people": false, "note": "Zone B master plan: pool, piazza, restaurant, room blocks" },
+  "gcc-aerial": { "id": "gcc-aerial", "src": "resort/img/gcc-aerial-1600.jpg", "w": 1536, "h": 1024, "type": "render", "state": "concept", "source": "GCC", "status": "GCC concept · for discussion", "time": "day", "area": null, "title": "The resort from above, concept", "date": null, "people": false, "note": "Concept image, not the approved layout" },
+  "site-now-areab": { "id": "site-now-areab", "src": "assets/now-areab.jpg", "w": 1600, "h": 1200, "type": "photo", "state": "existing", "source": "Site visit · GCC", "status": "Site record", "time": "day", "area": "site-works", "title": "Zone B today: room blocks around the empty pool", "date": null, "people": false, "note": "" }
+ },
+ "drawings": [
+  { "id": "dwg-master-plan", "title": "Resort master plan", "asset": "s5-plan-plan1-masterplan", "rev": "Rev 01", "date": "2026-11-16", "source": "Studio Five", "markers": [] }
+ ]
+}

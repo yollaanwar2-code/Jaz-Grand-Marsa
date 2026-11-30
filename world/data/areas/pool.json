@@ -1,0 +1,573 @@
+{
+ "id": "pool",
+ "name": "Swimming pool and deck",
+ "short": "Pool",
+ "kicker": "Zone B · Project A",
+ "summary": "A free-form lagoon pool in two lobes with planted islands and a footbridge, timber and stone deck terraces, loungers, two restroom pavilions, three shower points and a towel kiosk.",
+ "map": {
+  "x": 28,
+  "y": 46,
+  "ref": "01"
+ },
+ "zn": "PL",
+ "facts": [
+  {
+   "k": "Scope",
+   "v": "Swimming pool, pool deck and amenities.",
+   "src": "workspace · zone PL"
+  },
+  {
+   "k": "Master plan items",
+   "v": "01 main pool, 02 kids' pool, 04 pool restrooms (two pavilions: male, female, accessible toilet, janitor's closet), 05 showers (three points), 06 towel kiosk and first aid.",
+   "src": "workspace · master plan legend"
+  },
+  {
+   "k": "Direction given",
+   "v": "Amphitheatre, overflow pool and splash zone (MOM-005, 6 Oct).",
+   "src": "workspace · client actions, MOM-001 item"
+  },
+  {
+   "k": "Open action SF-12",
+   "v": "Replace palm reed matting on the toilets and the pool kiosk (Studio Five, in progress).",
+   "src": "workspace · action register SF-12"
+  }
+ ],
+ "status": {
+  "text": "Concept design in progress, due 30 Nov 2026.",
+  "asOf": "2026-11-30",
+  "src": "workspace · zone PL"
+ },
+ "match": [
+  "pool",
+  "overflow",
+  "lounger",
+  "deck",
+  "kiosk",
+  "restroom",
+  "shower",
+  "sun deck",
+  "water feature"
+ ],
+ "links": {},
+ "entry": "pool-main",
+ "scenes": [
+  {
+   "id": "pool-main",
+   "title": "Main pool",
+   "caption": "The lagoon pool in two lobes, planted islands and in-water loungers.",
+   "plan": {
+    "drawing": "dwg-master-plan",
+    "x": 28,
+    "y": 46,
+    "dir": 0
+   },
+   "views": [
+    {
+     "id": "proposed",
+     "state": "proposed",
+     "time": "day",
+     "mode": "pano",
+     "asset": "s5-360-out-mainpool",
+     "yaw": 0,
+     "pitch": 2,
+     "fov": 82
+    },
+    {
+     "id": "proposed-dusk",
+     "state": "proposed",
+     "time": "dusk",
+     "mode": "still",
+     "asset": "s5-ext-night-lagoon-pool"
+    },
+    {
+     "id": "existing",
+     "state": "existing",
+     "time": "day",
+     "mode": "still",
+     "asset": "site-before-01-02-pool-shell-close"
+    }
+   ],
+   "default": "proposed",
+   "audio": "pool",
+   "hotspots": [
+    {
+     "id": "to-poolside",
+     "view": "proposed",
+     "type": "move",
+     "to": "pool-poolside",
+     "label": "Sun deck",
+     "yaw": -150,
+     "pitch": -20
+    },
+    {
+     "id": "to-kiosk",
+     "view": "proposed",
+     "type": "move",
+     "to": "pool-kiosk",
+     "label": "Pool kiosk",
+     "yaw": 113,
+     "pitch": 1
+    },
+    {
+     "id": "to-splash",
+     "view": "proposed",
+     "type": "move",
+     "to": "kids-splash",
+     "label": "Splash pad",
+     "yaw": 131,
+     "pitch": -1
+    },
+    {
+     "id": "to-balcony",
+     "view": "proposed",
+     "type": "move",
+     "to": "room-family-balcony",
+     "label": "Guest rooms",
+     "yaw": 55,
+     "pitch": 7
+    },
+    {
+     "id": "i-bridge",
+     "view": "proposed",
+     "type": "info",
+     "label": "Footbridge",
+     "text": "A footbridge crosses the lagoon to the planted island, as drawn on the Studio Five master plan.",
+     "yaw": -65,
+     "pitch": -30
+    },
+    {
+     "id": "i-island",
+     "view": "proposed",
+     "type": "info",
+     "label": "Planted island",
+     "text": "Planted island inside the lagoon. Pool layout: Studio Five master plan Rev 01 · 16 Nov 2026.",
+     "yaw": -37,
+     "pitch": -12
+    },
+    {
+     "id": "d-poolside",
+     "view": "proposed-dusk",
+     "type": "move",
+     "to": "pool-poolside",
+     "label": "Sun deck",
+     "x": 18,
+     "y": 70
+    },
+    {
+     "id": "e-next",
+     "view": "existing",
+     "type": "move",
+     "to": "pool-poolside",
+     "label": "Next: Sun deck",
+     "x": 86,
+     "y": 84
+    }
+   ]
+  },
+  {
+   "id": "pool-poolside",
+   "title": "Sun deck",
+   "caption": "Timber and stone deck terraces with sun loungers, looking onto the lagoon.",
+   "plan": {
+    "drawing": "dwg-master-plan",
+    "x": 24,
+    "y": 52,
+    "dir": 90
+   },
+   "views": [
+    {
+     "id": "proposed",
+     "state": "proposed",
+     "time": "day",
+     "mode": "pano",
+     "asset": "s5-360-out-poolside",
+     "yaw": 60,
+     "pitch": 0,
+     "fov": 80
+    },
+    {
+     "id": "proposed-day",
+     "state": "proposed",
+     "time": "day",
+     "mode": "still",
+     "asset": "s5-day-poolside"
+    },
+    {
+     "id": "existing",
+     "state": "existing",
+     "time": "day",
+     "mode": "still",
+     "asset": "site-before-01-04-pool-wall"
+    }
+   ],
+   "default": "proposed",
+   "audio": "pool",
+   "hotspots": [
+    {
+     "id": "to-main",
+     "view": "proposed",
+     "type": "move",
+     "to": "pool-main",
+     "label": "Lagoon pool",
+     "yaw": 90,
+     "pitch": -8
+    },
+    {
+     "id": "to-kiosk",
+     "view": "proposed",
+     "type": "move",
+     "to": "pool-kiosk",
+     "label": "Pool kiosk",
+     "yaw": 3,
+     "pitch": 4
+    },
+    {
+     "id": "to-balcony",
+     "view": "proposed",
+     "type": "move",
+     "to": "room-family-balcony",
+     "label": "Guest rooms",
+     "yaw": -80,
+     "pitch": 9
+    },
+    {
+     "id": "e-next",
+     "view": "existing",
+     "type": "move",
+     "to": "pool-kiosk",
+     "label": "Next: Pool kiosk",
+     "x": 86,
+     "y": 84
+    }
+   ]
+  },
+  {
+   "id": "pool-kiosk",
+   "title": "Pool kiosk",
+   "caption": "The towel kiosk on the north side of the deck, with the restroom pavilion beside it.",
+   "plan": {
+    "drawing": "dwg-master-plan",
+    "x": 42.8,
+    "y": 32,
+    "dir": 0
+   },
+   "views": [
+    {
+     "id": "proposed",
+     "state": "proposed",
+     "time": "day",
+     "mode": "pano",
+     "asset": "s5-360-out-kiosk",
+     "yaw": 0,
+     "pitch": 2,
+     "fov": 80
+    },
+    {
+     "id": "existing",
+     "state": "existing",
+     "time": "day",
+     "mode": "still",
+     "asset": "site-before-01-05-room-blocks-and-path"
+    }
+   ],
+   "default": "proposed",
+   "audio": "pool",
+   "hotspots": [
+    {
+     "id": "i-kiosk",
+     "view": "proposed",
+     "type": "info",
+     "label": "Towel kiosk",
+     "text": "Towel kiosk and medical aid: a small service pavilion on the north side of the deck (Studio Five master plan, item 06).",
+     "yaw": 12,
+     "pitch": 3
+    },
+    {
+     "id": "to-restrooms",
+     "view": "proposed",
+     "type": "move",
+     "to": "pool-showers",
+     "label": "Restrooms",
+     "yaw": -72,
+     "pitch": 2
+    },
+    {
+     "id": "to-main",
+     "view": "proposed",
+     "type": "move",
+     "to": "pool-main",
+     "label": "Lagoon pool",
+     "yaw": 110,
+     "pitch": -2
+    },
+    {
+     "id": "to-poolside",
+     "view": "proposed",
+     "type": "move",
+     "to": "pool-poolside",
+     "label": "Sun deck",
+     "yaw": -170,
+     "pitch": -18
+    },
+    {
+     "id": "to-splash",
+     "view": "proposed",
+     "type": "move",
+     "to": "kids-splash",
+     "label": "Splash pad",
+     "yaw": 63,
+     "pitch": 1
+    },
+    {
+     "id": "e-next",
+     "view": "existing",
+     "type": "move",
+     "to": "kids-splash",
+     "label": "Next: Splash pad zone",
+     "x": 86,
+     "y": 84
+    }
+   ]
+  },
+  {
+   "id": "pool-showers",
+   "title": "Pool restrooms",
+   "caption": "Inside a pool restroom pavilion: washbasins, bench and the shaded circulation. Open-air showers are drawn on the plan.",
+   "plan": {
+    "drawing": "dwg-master-plan",
+    "x": 37.5,
+    "y": 31.8,
+    "dir": 0
+   },
+   "views": [
+    {
+     "id": "proposed",
+     "state": "proposed",
+     "time": "day",
+     "mode": "pano",
+     "asset": "s5-360-toilets-showers",
+     "yaw": 10,
+     "pitch": 0,
+     "fov": 80
+    }
+   ],
+   "default": "proposed",
+   "audio": "bathroom",
+   "hotspots": [
+    {
+     "id": "to-kiosk",
+     "view": "proposed",
+     "type": "move",
+     "to": "pool-kiosk",
+     "label": "Back outside",
+     "yaw": -14,
+     "pitch": 4
+    },
+    {
+     "id": "i-basins",
+     "view": "proposed",
+     "type": "info",
+     "label": "Washbasins",
+     "text": "Vessel basins on a timber vanity, with round mirrors and woven pendant lights, as rendered by Studio Five.",
+     "yaw": 22,
+     "pitch": 6
+    },
+    {
+     "id": "i-timber",
+     "view": "proposed",
+     "type": "info",
+     "label": "Timber-clad volume",
+     "text": "A curved timber-clad volume forms the end of the washing area in the Studio Five render.",
+     "yaw": 62,
+     "pitch": -5
+    },
+    {
+     "id": "i-bench",
+     "view": "proposed",
+     "type": "info",
+     "label": "Bench and artwork",
+     "text": "A timber bench and framed artwork in the circulation, in the Studio Five render.",
+     "yaw": -83,
+     "pitch": 5
+    }
+   ]
+  }
+ ],
+ "assets": {
+  "s5-360-out-mainpool": {
+   "id": "s5-360-out-mainpool",
+   "src": "assets/sf/360/out-mainpool.jpg",
+   "w": 4096,
+   "h": 2048,
+   "type": "pano360",
+   "state": "proposed",
+   "source": "Studio Five",
+   "status": "Concept design · as submitted",
+   "time": "day",
+   "area": "pool",
+   "title": "Main pool, proposed 360°",
+   "date": null,
+   "people": false,
+   "note": ""
+  },
+  "s5-360-out-poolside": {
+   "id": "s5-360-out-poolside",
+   "src": "assets/sf/360/out-poolside.jpg",
+   "w": 4096,
+   "h": 2048,
+   "type": "pano360",
+   "state": "proposed",
+   "source": "Studio Five",
+   "status": "Concept design · as submitted",
+   "time": "day",
+   "area": "pool",
+   "title": "Poolside, proposed 360°",
+   "date": null,
+   "people": false,
+   "note": ""
+  },
+  "s5-360-out-kiosk": {
+   "id": "s5-360-out-kiosk",
+   "src": "assets/sf/360/out-kiosk.jpg",
+   "w": 4096,
+   "h": 2048,
+   "type": "pano360",
+   "state": "proposed",
+   "source": "Studio Five",
+   "status": "Concept design · as submitted",
+   "time": "day",
+   "area": "pool",
+   "title": "Pool kiosk, proposed 360°",
+   "date": null,
+   "people": false,
+   "note": ""
+  },
+  "s5-360-toilets-showers": {
+   "id": "s5-360-toilets-showers",
+   "src": "assets/sf/360/toilets-showers.jpg",
+   "w": 4096,
+   "h": 2048,
+   "type": "pano360",
+   "state": "proposed",
+   "source": "Studio Five",
+   "status": "Concept design · as submitted",
+   "time": "day",
+   "area": "pool",
+   "title": "Pool restrooms, proposed 360°",
+   "date": null,
+   "people": false,
+   "note": ""
+  },
+  "s5-ext-night-lagoon-pool": {
+   "id": "s5-ext-night-lagoon-pool",
+   "src": "assets/sf/ext/night-lagoon-pool.jpg",
+   "w": 2560,
+   "h": 1440,
+   "type": "render",
+   "state": "proposed",
+   "source": "Studio Five",
+   "status": "Concept design · as submitted",
+   "time": "dusk",
+   "area": "pool",
+   "title": "Lagoon pool at dusk",
+   "date": null,
+   "people": false,
+   "note": ""
+  },
+  "s5-ext-night-pool-courtyard": {
+   "id": "s5-ext-night-pool-courtyard",
+   "src": "assets/sf/ext/night-pool-courtyard.jpg",
+   "w": 2560,
+   "h": 1440,
+   "type": "render",
+   "state": "proposed",
+   "source": "Studio Five",
+   "status": "Concept design · as submitted",
+   "time": "dusk",
+   "area": "pool",
+   "title": "Pool courtyard at dusk",
+   "date": null,
+   "people": false,
+   "note": ""
+  },
+  "s5-day-poolside": {
+   "id": "s5-day-poolside",
+   "src": "assets/sf/day/poolside.jpg",
+   "w": 1920,
+   "h": 1080,
+   "type": "render",
+   "state": "proposed",
+   "source": "Studio Five",
+   "status": "Concept design · as submitted",
+   "time": "day",
+   "area": "pool",
+   "title": "Poolside loungers",
+   "date": null,
+   "people": false,
+   "note": ""
+  },
+  "site-before-01-02-pool-shell-close": {
+   "id": "site-before-01-02-pool-shell-close",
+   "src": "assets/before/01-02-pool-shell-close.jpg",
+   "w": 1440,
+   "h": 1920,
+   "type": "photo",
+   "state": "existing",
+   "source": "Site visit · GCC",
+   "status": "Site record",
+   "time": "day",
+   "area": "pool",
+   "title": "The pool shell today",
+   "date": null,
+   "people": false,
+   "note": ""
+  },
+  "site-before-01-04-pool-wall": {
+   "id": "site-before-01-04-pool-wall",
+   "src": "assets/before/01-04-pool-wall.jpg",
+   "w": 1920,
+   "h": 1440,
+   "type": "photo",
+   "state": "existing",
+   "source": "Site visit · GCC",
+   "status": "Site record",
+   "time": "day",
+   "area": "pool",
+   "title": "Pool wall today",
+   "date": null,
+   "people": false,
+   "note": ""
+  },
+  "site-before-01-05-room-blocks-and-path": {
+   "id": "site-before-01-05-room-blocks-and-path",
+   "src": "assets/before/01-05-room-blocks-and-path.jpg",
+   "w": 1920,
+   "h": 1440,
+   "type": "photo",
+   "state": "existing",
+   "source": "Site visit · GCC",
+   "status": "Site record",
+   "time": "day",
+   "area": "pool",
+   "title": "Path and room blocks today",
+   "date": null,
+   "people": false,
+   "note": ""
+  }
+ },
+ "drawings": [],
+ "missing": [
+  {
+   "what": "Open-air shower points: a dedicated view",
+   "note": "Not Available Yet"
+  },
+  {
+   "what": "Night 360° of the pool",
+   "note": "Not Available Yet: Studio Five has dusk renders only"
+  },
+  {
+   "what": "Existing restrooms and kiosk",
+   "note": "Not built; no site photo"
+  }
+ ]
+}

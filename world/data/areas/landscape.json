@@ -1,0 +1,194 @@
+{
+ "id": "landscape",
+ "name": "Landscape and gardens",
+ "short": "Gardens",
+ "kicker": "Zone B · Project A",
+ "summary": "Resort masterplan, hardscape, softscape and external works: curving paths through lawns and palm groves linking the room blocks, pool and piazza.",
+ "map": {
+  "x": 62,
+  "y": 24,
+  "ref": "·"
+ },
+ "zn": "L",
+ "facts": [
+  {
+   "k": "Scope",
+   "v": "Resort masterplan, hardscape, softscape and external works.",
+   "src": "workspace · zone L"
+  }
+ ],
+ "status": {
+  "text": "Concept masterplan in progress, due 30 Nov 2026.",
+  "asOf": "2026-11-30",
+  "src": "workspace · zone L"
+ },
+ "match": [
+  "landscape",
+  "garden",
+  "planting",
+  "softscape",
+  "hardscape",
+  "external works"
+ ],
+ "links": {},
+ "entry": "landscape-paths",
+ "scenes": [
+  {
+   "id": "landscape-paths",
+   "title": "Garden paths",
+   "caption": "Paths between the room blocks lead down to the pool.",
+   "plan": {
+    "drawing": "dwg-master-plan",
+    "x": 62,
+    "y": 24,
+    "dir": 0
+   },
+   "views": [
+    {
+     "id": "proposed",
+     "state": "proposed",
+     "time": "day",
+     "mode": "pano",
+     "asset": "s5-360-out-lawnpaths",
+     "yaw": 0,
+     "pitch": 2,
+     "fov": 80
+    },
+    {
+     "id": "proposed-day",
+     "state": "proposed",
+     "time": "day",
+     "mode": "still",
+     "asset": "s5-day-lawnpaths"
+    },
+    {
+     "id": "proposed-dusk",
+     "state": "proposed",
+     "time": "dusk",
+     "mode": "still",
+     "asset": "s5-ext-night-pool-gardens"
+    },
+    {
+     "id": "existing",
+     "state": "existing",
+     "time": "day",
+     "mode": "still",
+     "asset": "site-before-03-02-dry-garden-edge"
+    }
+   ],
+   "default": "proposed",
+   "audio": "garden",
+   "hotspots": [
+    {
+     "id": "to-pool",
+     "view": "proposed",
+     "type": "move",
+     "to": "pool-main",
+     "label": "Pool",
+     "yaw": 0,
+     "pitch": 3
+    },
+    {
+     "id": "to-balcony",
+     "view": "proposed",
+     "type": "move",
+     "to": "room-family-balcony",
+     "label": "Garden balcony",
+     "yaw": 100,
+     "pitch": 12
+    },
+    {
+     "id": "d-pool",
+     "view": "proposed-dusk",
+     "type": "move",
+     "to": "pool-main",
+     "label": "Pool",
+     "x": 50,
+     "y": 62
+    },
+    {
+     "id": "e-next",
+     "view": "existing",
+     "type": "move",
+     "to": "rooms-block-exterior",
+     "label": "Next: Room blocks",
+     "x": 86,
+     "y": 84
+    }
+   ]
+  }
+ ],
+ "assets": {
+  "s5-360-out-lawnpaths": {
+   "id": "s5-360-out-lawnpaths",
+   "src": "assets/sf/360/out-lawnpaths.jpg",
+   "w": 4096,
+   "h": 2048,
+   "type": "pano360",
+   "state": "proposed",
+   "source": "Studio Five",
+   "status": "Concept design · as submitted",
+   "time": "day",
+   "area": "landscape",
+   "title": "Garden paths, proposed 360°",
+   "date": null,
+   "people": false,
+   "note": ""
+  },
+  "s5-day-lawnpaths": {
+   "id": "s5-day-lawnpaths",
+   "src": "assets/sf/day/lawnpaths.jpg",
+   "w": 1920,
+   "h": 1080,
+   "type": "render",
+   "state": "proposed",
+   "source": "Studio Five",
+   "status": "Concept design · as submitted",
+   "time": "day",
+   "area": "landscape",
+   "title": "Lawns and garden paths",
+   "date": null,
+   "people": false,
+   "note": ""
+  },
+  "s5-ext-night-pool-gardens": {
+   "id": "s5-ext-night-pool-gardens",
+   "src": "assets/sf/ext/night-pool-gardens.jpg",
+   "w": 2560,
+   "h": 1440,
+   "type": "render",
+   "state": "proposed",
+   "source": "Studio Five",
+   "status": "Concept design · as submitted",
+   "time": "dusk",
+   "area": "landscape",
+   "title": "Pool gardens at dusk",
+   "date": null,
+   "people": false,
+   "note": ""
+  },
+  "site-before-03-02-dry-garden-edge": {
+   "id": "site-before-03-02-dry-garden-edge",
+   "src": "assets/before/03-02-dry-garden-edge.jpg",
+   "w": 1280,
+   "h": 960,
+   "type": "photo",
+   "state": "existing",
+   "source": "Site visit · GCC",
+   "status": "Site record",
+   "time": "day",
+   "area": "landscape",
+   "title": "The dry garden edge today",
+   "date": null,
+   "people": false,
+   "note": ""
+  }
+ },
+ "drawings": [],
+ "missing": [
+  {
+   "what": "Planting schedule and species",
+   "note": "Data Required"
+  }
+ ]
+}

@@ -1,0 +1,230 @@
+{
+ "id": "piazza",
+ "name": "Fountain piazza",
+ "short": "Piazza",
+ "kicker": "Zone B · Project A",
+ "summary": "A circular plaza between the pool and the restaurant with the water feature at its centre. Studio Five is turning the water feature into a carved void and showing a night terrace around it.",
+ "map": {
+  "x": 66,
+  "y": 44.5,
+  "ref": "07"
+ },
+ "zn": "L",
+ "facts": [
+  {
+   "k": "Master plan item",
+   "v": "07 water feature and main piazza: circular plaza between the pool and the restaurant, the water feature at its centre.",
+   "src": "workspace · master plan legend"
+  },
+  {
+   "k": "Open action SF-10",
+   "v": "Turn the water feature into a carved void (Studio Five, in progress).",
+   "src": "workspace · action register SF-10"
+  },
+  {
+   "k": "Open action SF-18",
+   "v": "Night terrace around the water feature: seating and shaded split (item 6-3.2-1, Studio Five, to do).",
+   "src": "workspace · action register SF-18"
+  }
+ ],
+ "status": {
+  "text": "Concept masterplan in progress, due 30 Nov 2026.",
+  "asOf": "2026-11-30",
+  "src": "workspace · zone L"
+ },
+ "match": [
+  "piazza",
+  "water feature",
+  "fountain",
+  "night terrace",
+  "amphitheatre"
+ ],
+ "links": {},
+ "entry": "piazza-fountain",
+ "scenes": [
+  {
+   "id": "piazza-fountain",
+   "title": "Fountain piazza",
+   "caption": "The piazza links the pool court to the restaurant. The restaurant pergola frames its far side.",
+   "plan": {
+    "drawing": "dwg-master-plan",
+    "x": 66,
+    "y": 44.5,
+    "dir": 0
+   },
+   "views": [
+    {
+     "id": "proposed",
+     "state": "proposed",
+     "time": "day",
+     "mode": "pano",
+     "asset": "s5-360-out-fountain",
+     "yaw": 0,
+     "pitch": -4,
+     "fov": 80
+    },
+    {
+     "id": "proposed-day",
+     "state": "proposed",
+     "time": "day",
+     "mode": "still",
+     "asset": "s5-day-fountain"
+    },
+    {
+     "id": "proposed-dusk",
+     "state": "proposed",
+     "time": "dusk",
+     "mode": "still",
+     "asset": "s5-ext-night-plaza-aerial"
+    },
+    {
+     "id": "existing",
+     "state": "existing",
+     "time": "day",
+     "mode": "still",
+     "asset": "site-dv-land"
+    }
+   ],
+   "default": "proposed",
+   "audio": "garden",
+   "hotspots": [
+    {
+     "id": "i-fountain",
+     "view": "proposed",
+     "type": "info",
+     "label": "Water feature",
+     "text": "Circular plaza with the water feature at its centre (Studio Five master plan, item 07).",
+     "yaw": 0,
+     "pitch": -8
+    },
+    {
+     "id": "to-restaurant",
+     "view": "proposed",
+     "type": "move",
+     "to": "restaurant-terrace",
+     "label": "Restaurant",
+     "yaw": 150,
+     "pitch": -1
+    },
+    {
+     "id": "to-splash",
+     "view": "proposed",
+     "type": "move",
+     "to": "kids-splash",
+     "label": "Splash pad",
+     "yaw": 68,
+     "pitch": 1
+    },
+    {
+     "id": "to-pool",
+     "view": "proposed",
+     "type": "move",
+     "to": "pool-main",
+     "label": "Towards the pool",
+     "yaw": 36,
+     "pitch": 1
+    },
+    {
+     "id": "to-paths",
+     "view": "proposed",
+     "type": "move",
+     "to": "landscape-paths",
+     "label": "Garden paths",
+     "yaw": -52,
+     "pitch": 0
+    },
+    {
+     "id": "d-restaurant",
+     "view": "proposed-dusk",
+     "type": "move",
+     "to": "restaurant-terrace",
+     "label": "Restaurant",
+     "x": 35,
+     "y": 60
+    },
+    {
+     "id": "e-next",
+     "view": "existing",
+     "type": "move",
+     "to": "landscape-paths",
+     "label": "Next: Gardens",
+     "x": 86,
+     "y": 84
+    }
+   ]
+  }
+ ],
+ "assets": {
+  "s5-360-out-fountain": {
+   "id": "s5-360-out-fountain",
+   "src": "assets/sf/360/out-fountain.jpg",
+   "w": 4096,
+   "h": 2048,
+   "type": "pano360",
+   "state": "proposed",
+   "source": "Studio Five",
+   "status": "Concept design · as submitted",
+   "time": "day",
+   "area": "piazza",
+   "title": "Fountain piazza, proposed 360°",
+   "date": null,
+   "people": false,
+   "note": ""
+  },
+  "s5-day-fountain": {
+   "id": "s5-day-fountain",
+   "src": "assets/sf/day/fountain.jpg",
+   "w": 1920,
+   "h": 1080,
+   "type": "render",
+   "state": "proposed",
+   "source": "Studio Five",
+   "status": "Concept design · as submitted",
+   "time": "day",
+   "area": "piazza",
+   "title": "Fountain piazza by day",
+   "date": null,
+   "people": false,
+   "note": ""
+  },
+  "s5-ext-night-plaza-aerial": {
+   "id": "s5-ext-night-plaza-aerial",
+   "src": "assets/sf/ext/night-plaza-aerial.jpg",
+   "w": 2560,
+   "h": 1440,
+   "type": "render",
+   "state": "proposed",
+   "source": "Studio Five",
+   "status": "Concept design · as submitted",
+   "time": "dusk",
+   "area": "piazza",
+   "title": "Piazza and restaurant from above at dusk",
+   "date": null,
+   "people": false,
+   "note": ""
+  },
+  "site-dv-land": {
+   "id": "site-dv-land",
+   "src": "assets/dv-land.jpg",
+   "w": 1280,
+   "h": 960,
+   "type": "photo",
+   "state": "existing",
+   "source": "Site visit · GCC",
+   "status": "Site record",
+   "time": "day",
+   "area": "piazza",
+   "title": "The open land between the pool and the main building",
+   "date": null,
+   "people": false,
+   "note": ""
+  }
+ },
+ "drawings": [],
+ "missing": [
+  {
+   "what": "Night terrace around the water feature",
+   "note": "Not Available Yet: open item with Studio Five"
+  }
+ ]
+}

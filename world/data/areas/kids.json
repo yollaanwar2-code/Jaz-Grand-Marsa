@@ -1,0 +1,205 @@
+{
+ "id": "kids",
+ "name": "Kids water games",
+ "short": "Splash pad",
+ "kicker": "Zone B · Project A",
+ "summary": "A splash pad on its own paved circle north of the pool deck, with sun-lounger sets either side, and the children's pool in the east lobe.",
+ "map": {
+  "x": 49,
+  "y": 30,
+  "ref": "03"
+ },
+ "zn": "PL",
+ "facts": [
+  {
+   "k": "Master plan items",
+   "v": "03 kids' water games (splash pad), 02 kids' pool inside the pool deck.",
+   "src": "workspace · master plan legend"
+  },
+  {
+   "k": "Open action SF-11",
+   "v": "Confirm the kids splash zone (Studio Five, in progress; to confirm in MOM-08).",
+   "src": "workspace · action register SF-11"
+  }
+ ],
+ "status": {
+  "text": "Concept design in progress, due 30 Nov 2026.",
+  "asOf": "2026-11-30",
+  "src": "workspace · zone PL"
+ },
+ "match": [
+  "splash",
+  "kids",
+  "children"
+ ],
+ "links": {},
+ "entry": "kids-splash",
+ "scenes": [
+  {
+   "id": "kids-splash",
+   "title": "Splash pad",
+   "caption": "A paved circle for water play, with the children's pool and the lagoon beyond.",
+   "plan": {
+    "drawing": "dwg-master-plan",
+    "x": 49,
+    "y": 30,
+    "dir": 0
+   },
+   "views": [
+    {
+     "id": "proposed",
+     "state": "proposed",
+     "time": "day",
+     "mode": "pano",
+     "asset": "s5-360-out-splashpad",
+     "yaw": 0,
+     "pitch": -6,
+     "fov": 80
+    },
+    {
+     "id": "proposed-day",
+     "state": "proposed",
+     "time": "day",
+     "mode": "still",
+     "asset": "s5-day-splashpad"
+    },
+    {
+     "id": "proposed-dusk",
+     "state": "proposed",
+     "time": "dusk",
+     "mode": "still",
+     "asset": "s5-ext-night-kids-splash-pad"
+    },
+    {
+     "id": "existing",
+     "state": "existing",
+     "time": "day",
+     "mode": "still",
+     "asset": "site-before-03-01-path-and-dry-land"
+    }
+   ],
+   "default": "proposed",
+   "audio": "pool",
+   "hotspots": [
+    {
+     "id": "i-splash",
+     "view": "proposed",
+     "type": "info",
+     "label": "Splash pad",
+     "text": "Splash pad north of the deck on its own paved circle, with sun-lounger sets either side (Studio Five master plan, item 03).",
+     "yaw": 0,
+     "pitch": -10
+    },
+    {
+     "id": "to-main",
+     "view": "proposed",
+     "type": "move",
+     "to": "pool-main",
+     "label": "Main pool",
+     "yaw": -110,
+     "pitch": -10
+    },
+    {
+     "id": "to-kiosk",
+     "view": "proposed",
+     "type": "move",
+     "to": "pool-kiosk",
+     "label": "Pool kiosk",
+     "yaw": -43,
+     "pitch": 2
+    },
+    {
+     "id": "to-paths",
+     "view": "proposed",
+     "type": "move",
+     "to": "landscape-paths",
+     "label": "Garden paths",
+     "yaw": 62,
+     "pitch": -9
+    },
+    {
+     "id": "e-next",
+     "view": "existing",
+     "type": "move",
+     "to": "piazza-fountain",
+     "label": "Next: Piazza",
+     "x": 86,
+     "y": 84
+    }
+   ]
+  }
+ ],
+ "assets": {
+  "s5-360-out-splashpad": {
+   "id": "s5-360-out-splashpad",
+   "src": "assets/sf/360/out-splashpad.jpg",
+   "w": 4096,
+   "h": 2048,
+   "type": "pano360",
+   "state": "proposed",
+   "source": "Studio Five",
+   "status": "Concept design · as submitted",
+   "time": "day",
+   "area": "kids",
+   "title": "Splash pad, proposed 360°",
+   "date": null,
+   "people": false,
+   "note": ""
+  },
+  "s5-day-splashpad": {
+   "id": "s5-day-splashpad",
+   "src": "assets/sf/day/splashpad.jpg",
+   "w": 1920,
+   "h": 1080,
+   "type": "render",
+   "state": "proposed",
+   "source": "Studio Five",
+   "status": "Concept design · as submitted",
+   "time": "day",
+   "area": "kids",
+   "title": "Splash pad by day",
+   "date": null,
+   "people": false,
+   "note": ""
+  },
+  "s5-ext-night-kids-splash-pad": {
+   "id": "s5-ext-night-kids-splash-pad",
+   "src": "assets/sf/ext/night-kids-splash-pad.jpg",
+   "w": 2560,
+   "h": 1429,
+   "type": "render",
+   "state": "proposed",
+   "source": "Studio Five",
+   "status": "Concept design · as submitted",
+   "time": "dusk",
+   "area": "kids",
+   "title": "Splash pad at dusk",
+   "date": null,
+   "people": false,
+   "note": ""
+  },
+  "site-before-03-01-path-and-dry-land": {
+   "id": "site-before-03-01-path-and-dry-land",
+   "src": "assets/before/03-01-path-and-dry-land.jpg",
+   "w": 1280,
+   "h": 960,
+   "type": "photo",
+   "state": "existing",
+   "source": "Site visit · GCC",
+   "status": "Site record",
+   "time": "day",
+   "area": "kids",
+   "title": "Path and dry land today",
+   "date": null,
+   "people": false,
+   "note": ""
+  }
+ },
+ "drawings": [],
+ "missing": [
+  {
+   "what": "Night 360° of the splash pad",
+   "note": "Not Available Yet: dusk render only"
+  }
+ ]
+}
