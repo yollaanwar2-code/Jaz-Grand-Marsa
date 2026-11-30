@@ -103,7 +103,7 @@ export default {
       });
       const head = h('div.ia-p-cg-head', h('span'),
         h('div.ia-p-cg-scale', months.map((m, i) => h('span.ia-p-mo', { style: { left: x(m) + '%' }, class: [m.getMonth() === 0 || i === 0 ? 'is-year' : '', m.getMonth() % 3 === 0 || i === 0 ? 'is-q' : ''].join(' ').trim() || null },
-          m.toLocaleDateString('en-GB', { month: 'short' }).slice(0, 3), m.getMonth() === 0 || i === 0 ? h('em', String(m.getFullYear())) : null)),
+          MON[m.getMonth()], m.getMonth() === 0 || i === 0 ? h('em', String(m.getFullYear()).slice(2)) : null)),
           nowX != null ? h('span.ia-p-flag.is-now', { style: { left: nowX + '%' } }, 'Today') : null,
           tgtX != null ? h('span.ia-p-flag.is-tgt', { style: { left: tgtX + '%' } }, 'Target') : null),
         h('span'));
@@ -131,7 +131,7 @@ export default {
       lo.setDate(lo.getDate() - 6); hi.setDate(hi.getDate() + 6);
       const x = d => ((toDate(d) - lo) / (hi - lo)) * 100;
       const weeks = []; for (const c = new Date(lo); c <= hi; c.setDate(c.getDate() + 7)) weeks.push(new Date(c));
-      const months = []; for (const c = monthAfter(lo); c <= hi; c.setMonth(c.getMonth() + 1)) months.push(new Date(c));
+      const months = [new Date(lo)]; for (const c = monthAfter(lo); c <= hi; c.setMonth(c.getMonth() + 1)) months.push(new Date(c));
       const draw = h('div.ia-p-tr', { role: 'img', 'aria-label': pts.map(p => `${p.short} ${fmtDate(p.date)}`).join(', ') },
         h('div.ia-p-tr-axis', weeks.map(w => h('i', { style: { left: x(w) + '%' } })), months.map(m => h('span.ia-p-tr-mo', { style: { left: x(m) + '%' } }, m.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })))),
         pts.map((p, i) => h('span.ia-p-tr-pt', { class: `is-${p.k} ${i % 2 ? 'is-low' : 'is-high'}`, style: { left: x(p.date) + '%' } }, h('i'), h('b', p.short), h('small', fmtDate(p.date, 'short')))));

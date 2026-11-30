@@ -1,0 +1,759 @@
+{
+ "_about": "Texts, captions and analysis for Design · Studio Five (world/js/views/design.js). Descriptions say only what the images show; names of finishes come from the record where it names them (src). Asset ids point into the registry, which carries each image's provenance.",
+ "asOf": "2026-11-30",
+ "cover": {
+  "asset": "sf-night-aerial-sea",
+  "kicker": "Design · Studio Five",
+  "title": "The proposed design, as submitted",
+  "lead": "Studio Five's concept design for the resort, kept in its own chapter: presentations, the master plan, the spaces, the guest rooms, the bathroom, the palette and the 360° views. It is proposed design at concept stage, not the site as it stands and not GCC's work.",
+  "note": "Every image carries its label. \"Studio Five proposed\" and \"Proposed 360°\" are design proposals under GCC review; nothing here is approved unless the record says so."
+ },
+ "sections": [
+  {
+   "id": "presentations",
+   "no": "01",
+   "title": "Presentations",
+   "short": "Every presentation Studio Five has issued, with its status as recorded."
+  },
+  {
+   "id": "masterplan",
+   "no": "02",
+   "title": "Master plan",
+   "short": "The pool court of Zone B, element by element, and the dusk aerials."
+  },
+  {
+   "id": "spaces",
+   "no": "03",
+   "title": "Spaces",
+   "short": "Pool, splash pad, kiosk, piazza, restaurant terrace, gardens, balcony: day and dusk."
+  },
+  {
+   "id": "rooms",
+   "no": "04",
+   "title": "Guest rooms",
+   "short": "The family room in three top options, its zones, and the standard room."
+  },
+  {
+   "id": "bathroom",
+   "no": "05",
+   "title": "Bathroom",
+   "short": "Two finish schemes, the same four views side by side."
+  },
+  {
+   "id": "materials",
+   "no": "06",
+   "title": "Palette and materials",
+   "short": "Colour boards, material samples and furniture references."
+  },
+  {
+   "id": "panoramas",
+   "no": "07",
+   "title": "360° views",
+   "short": "The Studio Five panoramas, each a place in the world."
+  },
+  {
+   "id": "gcc",
+   "no": "08",
+   "title": "GCC concept · for discussion",
+   "short": "GCC's own images for the rooftop bar and the guest room. Not Studio Five design, not approved.",
+   "separate": true
+  }
+ ],
+ "presentations": {
+  "lead": "The record lists every presentation and render set Studio Five has issued, newest first, each with the status GCC has recorded. Rows open the document record; files open on SharePoint for people with access to the GCC Technical Office site.",
+  "links": [
+   {
+    "match": "Family room mock-up · Rev 04",
+    "submittals": [],
+    "note": "No submittal row for Rev 04 in the register."
+   },
+   {
+    "match": "Family room mock-up · Rev 03",
+    "submittals": [
+     "submittals:sub-2026-11-12-01"
+    ]
+   },
+   {
+    "match": "Family room mock-up · Rev 02",
+    "submittals": [
+     "submittals:sub-2026-11-04-01"
+    ]
+   },
+   {
+    "match": "Family room mock-up · Rev 00",
+    "submittals": [
+     "submittals:sub-2026-10-26-01"
+    ]
+   },
+   {
+    "match": "Resort masterplan & room layouts · Rev 01",
+    "submittals": [],
+    "drawings": [
+     "plan-masterplan",
+     "plan-restaurant",
+     "plan-family",
+     "plan-accessible-family",
+     "plan-standard",
+     "plan-accessible-standard",
+     "plan-connecting"
+    ],
+    "note": "No submittal row for this presentation in the register."
+   },
+   {
+    "match": "Restaurant location proposals · Rev 02",
+    "submittals": [
+     "submittals:sub-2026-10-21-01"
+    ]
+   },
+   {
+    "match": "Restaurant location proposals · Rev 01",
+    "submittals": [
+     "submittals:sub-2026-10-11-01"
+    ],
+    "note": "The submittal register logs this issue as revision 00."
+   },
+   {
+    "match": "Staff housing unit allocation · Rev 00",
+    "submittals": [
+     "submittals:sub-2026-11-03-01"
+    ]
+   }
+  ],
+  "linkNote": "Submittals are matched by date and subject.",
+  "pending": {
+   "text": "Studio Five's rooftop bar proposal was due on 30 Nov 2026 and is not in the record yet.",
+   "refs": [
+    "actions:SF-33"
+   ]
+  }
+ },
+ "masterplan": {
+  "lead": "Concept design Rev 01 of 16 Nov 2026 sets out the pool court of the 208-key area: a two-lobed pool on a timber deck at the centre, the kids' pool and splash pad, two restroom pavilions, the towel kiosk, a circular piazza with a water feature, the restaurant and the kitchen block, and the existing main building in the corner.",
+  "src": "Studio Five · Resort Masterplan & Room Layouts Rev 01, page 02 (record: Resort master plan view)",
+  "aerials": [
+   {
+    "asset": "sf-night-aerial-sea",
+    "text": "The pool court at dusk from above, the guest-room blocks around it and water on the horizon."
+   },
+   {
+    "asset": "sf-night-aerial-pools",
+    "text": "The two lobes of the pool, the deck with loungers and parasols, the planted islands and the round kids' pool."
+   },
+   {
+    "asset": "sf-night-pools-overhead",
+    "text": "Looking along the pool from one end, the lit paths and palms on either side."
+   },
+   {
+    "asset": "sf-night-plaza-aerial",
+    "text": "The circular piazza with the water feature at its centre, the restaurant pergola in the foreground and the pool court behind."
+   }
+  ]
+ },
+ "spaces": [
+  {
+   "id": "pool",
+   "title": "Main pool",
+   "area": "pool",
+   "zone": "01",
+   "panos": [
+    "sf360-mainpool",
+    "sf360-poolside"
+   ],
+   "text": "A free-form pool edged in pale paving, with planted islands and palms, in-water loungers along one edge, and two- and three-storey blocks in terracotta render around the court.",
+   "day": [
+    "sf-day-mainpool",
+    "sf-day-poolside"
+   ],
+   "dusk": [
+    "sf-night-lagoon-pool",
+    "sf-night-pool-courtyard"
+   ],
+   "refs": [
+    "masterPlanElements:01",
+    "clientActions:ca-mom-002-03"
+   ]
+  },
+  {
+   "id": "kids",
+   "title": "Kids' splash pad",
+   "area": "pool",
+   "zone": "03",
+   "panos": [
+    "sf360-splashpad"
+   ],
+   "text": "A play structure with slides, spray arches and a tipping bucket on a round pad in blue and yellow, set in the lawn with paths around it.",
+   "day": [
+    "sf-day-splashpad"
+   ],
+   "dusk": [
+    "sf-night-kids-splash-pad",
+    "sf-night-splash-pad-close"
+   ],
+   "refs": [
+    "masterPlanElements:03",
+    "actions:SF-11"
+   ]
+  },
+  {
+   "id": "kiosk",
+   "title": "Towel kiosk",
+   "area": "pool",
+   "zone": "06",
+   "panos": [
+    "sf360-kiosk",
+    "sf360-restrooms"
+   ],
+   "text": "A round kiosk with a thatched roof on the lawn beside the deck. The record asks Studio Five to replace the palm reed matting on the toilets and the pool kiosk.",
+   "day": [
+    "sf-day-kiosk"
+   ],
+   "dusk": [],
+   "refs": [
+    "masterPlanElements:06",
+    "masterPlanElements:04",
+    "actions:SF-12"
+   ]
+  },
+  {
+   "id": "piazza",
+   "title": "Piazza and water feature",
+   "area": "landscape",
+   "zone": "07",
+   "panos": [
+    "sf360-fountain"
+   ],
+   "text": "A raised round basin with a central plinth in a ring of lawn, paths radiating out between palms. The record asks for the water feature to become a carved void, and for a night terrace around it.",
+   "day": [
+    "sf-day-fountain"
+   ],
+   "dusk": [
+    "sf-night-plaza-aerial"
+   ],
+   "refs": [
+    "masterPlanElements:07",
+    "actions:SF-10",
+    "actions:SF-18",
+    "actions:SF-19"
+   ]
+  },
+  {
+   "id": "terrace",
+   "title": "Restaurant terrace",
+   "area": "restaurant",
+   "zone": "08",
+   "panos": [
+    "sf360-pergola"
+   ],
+   "text": "A long timber-look pergola on square piers in front of the glazed restaurant, with tables and chairs in its shade and lawn in front.",
+   "day": [
+    "sf-day-pergola"
+   ],
+   "dusk": [
+    "sf-night-restaurant-pergola"
+   ],
+   "refs": [
+    "masterPlanElements:08"
+   ]
+  },
+  {
+   "id": "gardens",
+   "title": "Gardens and paths",
+   "area": "landscape",
+   "panos": [
+    "sf360-lawnpaths"
+   ],
+   "text": "Lawns cut by pale paths under tall palms, the pool and its parasols beyond; at dusk, the paths lit by low bollards.",
+   "day": [
+    "sf-day-lawnpaths"
+   ],
+   "dusk": [
+    "sf-night-pool-gardens"
+   ],
+   "refs": []
+  },
+  {
+   "id": "balcony",
+   "title": "From a balcony",
+   "area": "rooms",
+   "panos": [
+    "sf360-balcony"
+   ],
+   "text": "The view from an upper balcony over the gardens to the fountain and the pergola, the blocks on the far side of the court.",
+   "day": [
+    "sf-day-balcony"
+   ],
+   "dusk": [],
+   "refs": []
+  }
+ ],
+ "rooms": {
+  "lead": "The family room is shown in three versions that differ in one thing only: the tops of the round table, the bedside tables, the desk and the minibar cabinet. The record names them by their files: Crema, Carrara and Glass.",
+  "schemes": [
+   {
+    "id": "crema",
+    "name": "Crema",
+    "visible": "Beige stone with soft, lighter veining.",
+    "record": "Files bed-crema-1 to 3; the material board lists M-05 Tops: beige Crema Marfil marble, 20 mm, honed."
+   },
+   {
+    "id": "carrara",
+    "name": "Carrara",
+    "visible": "White stone with grey veining.",
+    "record": "Record caption: \"Carrara marble top option\"."
+   },
+   {
+    "id": "glass",
+    "name": "Glass",
+    "visible": "A clear glass top with a green edge, laid over the oak.",
+    "record": "Record caption: \"Glass top option\"."
+   }
+  ],
+  "views": [
+   {
+    "id": "1",
+    "label": "Bed wall",
+    "files": {
+     "crema": "sf-int-bed-crema-1",
+     "carrara": "sf-int-bed-carrara-1",
+     "glass": "sf-int-bed-glass-1"
+    },
+    "detail": [
+     68.8,
+     55.3,
+     20.9,
+     19.1
+    ],
+    "detailLabel": "Round table top"
+   },
+   {
+    "id": "2",
+    "label": "Toward the terrace",
+    "files": {
+     "crema": "sf-int-bed-crema-2",
+     "carrara": "sf-int-bed-carrara-2",
+     "glass": "sf-int-bed-glass-2"
+    },
+    "detail": [
+     1.2,
+     59.5,
+     23.9,
+     25.5
+    ],
+    "detailLabel": "Bedside table top"
+   },
+   {
+    "id": "3",
+    "label": "Desk wall",
+    "files": {
+     "crema": "sf-int-bed-crema-3",
+     "carrara": "sf-int-bed-carrara-3",
+     "glass": "sf-int-bed-glass-3"
+    },
+    "detail": [
+     30,
+     55,
+     40,
+     15
+    ],
+    "detailLabel": "Desk top"
+   }
+  ],
+  "same": [
+   "Bed, padded headboard panel and oak bed-head wall with reading lights",
+   "Table lamps, floor lamps and curtains",
+   "Artwork, desk wall with mirror and television",
+   "Floor tiles and wall colour",
+   "Easy chairs and desk chair"
+  ],
+  "selectionRequired": "Which top option is selected is not in the record.",
+  "zones": [
+   {
+    "id": "entrance",
+    "title": "Entrance and wardrobe",
+    "plan": "plan-family",
+    "planZone": "entrance",
+    "text": "An oak-lined corridor from the entrance door, the full-height wardrobe with fluted lower panels along one side; open, it holds shelves, a hanging rail with robes, drawers, a safe and a folding luggage rack. The entrance door carries a keypad lock and a framed evacuation plan.",
+    "images": [
+     {
+      "asset": "sf-int-corridor-1"
+     },
+     {
+      "asset": "sf-int-corridor-2"
+     },
+     {
+      "asset": "sf-int-wardrobe"
+     },
+     {
+      "asset": "sf-int-wardrobe-open"
+     },
+     {
+      "asset": "sf-int-entry-door"
+     },
+     {
+      "asset": "sf-int-entry-lock"
+     }
+    ]
+   },
+   {
+    "id": "sofa",
+    "title": "Sofa-bed zone",
+    "plan": "plan-family",
+    "planZone": "sofa",
+    "refs": [
+     "forwardingCheck:fw-2026-11-09-01"
+    ],
+    "text": "Two low sofa beds on timber plinths face each other across a small side table, under three round wall lights; at the far end a slatted luggage bench with artwork above. An internal window with a blind looks into the bedroom.",
+    "images": [
+     {
+      "asset": "sf-int-sofabeds"
+     },
+     {
+      "asset": "sf-int-sofabeds-bench"
+     }
+    ]
+   },
+   {
+    "id": "terrace",
+    "title": "Terrace",
+    "plan": "plan-family",
+    "planZone": "terrace",
+    "refs": [
+     "clientActions:ca-mom-005-01"
+    ],
+    "text": "The same terrace in two furniture finishes: woven chairs on light frames with a white pedestal table, or dark metal frames with a dark round table. Both have four chairs at the table, a sling chair and a small side table, and two wall lights.",
+    "images": [
+     {
+      "asset": "sf-int-terrace-p1",
+      "label": "Light frames"
+     },
+     {
+      "asset": "sf-int-terrace-p2",
+      "label": "Dark frames"
+     }
+    ]
+   }
+  ],
+  "standard": {
+   "title": "Standard room",
+   "plan": "plan-standard",
+   "text": "The same language on the standard room's single space: bed wall in oak with the padded headboard, two easy chairs at a round table by the window, the desk wall with mirror and television. Its terrace has two chairs at the table instead of four.",
+   "images": [
+    {
+     "asset": "sf-int-std-bed-2"
+    },
+    {
+     "asset": "sf-int-std-bed-1"
+    },
+    {
+     "asset": "sf-int-std-bed-3"
+    },
+    {
+     "asset": "sf-int-std-bed-4"
+    },
+    {
+     "asset": "sf-int-std-terrace"
+    }
+   ],
+   "refs": [
+    "forwardingCheck:fw-2026-11-13-03"
+   ]
+  }
+ },
+ "bathroom": {
+  "lead": "Eight renders show the family room bathroom from the same four camera positions in two finish schemes. The record captions them \"cool stone and white marble\" and \"warm stone and cream marble\"; the names below describe what the renders show.",
+  "schemes": [
+   {
+    "id": "p1",
+    "name": "Cool grey stone, white veined top",
+    "record": "Record caption: \"cool stone and white marble\"",
+    "visible": [
+     "Vanity top and front: white stone with pronounced grey veining",
+     "Wall and floor tiles: grey-beige stone-look, plain, faint joints",
+     "Light: more neutral; the ceiling and the WC read cooler"
+    ],
+    "files": [
+     "sf-int-bath-p1-1",
+     "sf-int-bath-p1-2",
+     "sf-int-bath-p1-3",
+     "sf-int-bath-p1-4"
+    ]
+   },
+   {
+    "id": "p2",
+    "name": "Warm sand stone, cream top",
+    "record": "Record caption: \"warm stone and cream marble\"",
+    "visible": [
+     "Vanity top and front: cream-beige stone with fine lighter veins",
+     "Wall and floor tiles: warm sand-beige stone-look, joints easier to see",
+     "Light: warmer and brighter, so part of the difference is the lighting of the render"
+    ],
+    "files": [
+     "sf-int-bath-p2-1",
+     "sf-int-bath-p2-2",
+     "sf-int-bath-p2-3",
+     "sf-int-bath-p2-4"
+    ]
+   }
+  ],
+  "views": [
+   "Vanity",
+   "Vanity and shower",
+   "WC",
+   "Walk-in shower"
+  ],
+  "viewNote": "The record captions the third view \"WC and walk-in shower\"; no shower is visible in it.",
+  "same": [
+   "Oak-look door with a black lever handle",
+   "Slim dark metal mirror frame",
+   "White wall-hung WC, brushed-metal flush plate",
+   "Wall telephone, hair dryer, round magnifying mirror on an arm",
+   "Walk-in shower: fixed glass screen on a half-height tiled wall, square overhead shower, three round controls, hand shower",
+   "Recessed niche with three lit compartments",
+   "White rectangular basin with a single-lever mixer"
+  ],
+  "notShown": [
+   "A floor drain, in the room or the shower (requested by the Operator on 9 Nov)",
+   "Lighting in the mirror",
+   "Which scheme is selected",
+   "Which presentation revision the eight renders belong to"
+  ],
+  "refs": [
+   "decisions:D-03",
+   "clientActions:ca-mom-005-01",
+   "forwardingCheck:fw-2026-11-11-01",
+   "clientActions:ca-mom-002-04"
+  ],
+  "src": "GCC reading of the eight renders, 30 Nov 2026; captions from the record (roomGallery, group \"Family room\")"
+ },
+ "materials": {
+  "lead": "The palette of the family room mock-up: five colour boards, the material samples coded M-01 to M-09, and eight furniture references. Names and uses are the record's; the second line says what each image shows.",
+  "src": "Record: room types gallery (roomGallery), group \"Materials and colours\"",
+  "palette": [
+   {
+    "asset": "sf-int-pal-1",
+    "name": "Oak",
+    "record": "Colour: oak (joinery, headboard, furniture)",
+    "visible": "Straight-grained pale oak in a warm honey tone."
+   },
+   {
+    "asset": "sf-int-pal-2",
+    "name": "Warm ivory",
+    "record": "Colour: warm ivory (walls)",
+    "visible": "A flat, warm off-white."
+   },
+   {
+    "asset": "sf-int-pal-3",
+    "name": "Terracotta",
+    "record": "Colour: terracotta (headboard leather)",
+    "visible": "Tan-brown leather with a pebbled grain."
+   },
+   {
+    "asset": "sf-int-pal-4",
+    "name": "Warm stone",
+    "record": "Colour: warm stone (anti-slip porcelain floors)",
+    "visible": "Pale grey-beige speckled stone-look tile, four tiles with fine joints."
+   },
+   {
+    "asset": "sf-int-pal-5",
+    "name": "Black",
+    "record": "Colour: black (metal accents)",
+    "visible": "Dark charcoal brushed metal with a soft sheen."
+   }
+  ],
+  "samples": [
+   {
+    "asset": "sf-int-m-01",
+    "code": "M-01",
+    "name": "Floor",
+    "record": "Floor: rough finish anti-slip porcelain, matte",
+    "visible": "Grey-beige surface with a rough, granular texture."
+   },
+   {
+    "asset": "sf-int-m-02",
+    "code": "M-02",
+    "name": "Walls",
+    "record": "Walls: warm ivory washable paint, plaster effect",
+    "visible": "Plain warm off-white."
+   },
+   {
+    "asset": "sf-int-m-03",
+    "code": "M-03",
+    "name": "Joinery",
+    "record": "Joinery: oak-look HPL, matt",
+    "visible": "Pale oak grain, straight with some cathedral figure."
+   },
+   {
+    "asset": "sf-int-m-04",
+    "code": "M-04",
+    "name": "Bath walls",
+    "record": "Bath walls: rough finish porcelain, matte",
+    "visible": "Grey-beige rough granular texture, close to M-01."
+   },
+   {
+    "asset": "sf-int-m-05",
+    "code": "M-05",
+    "name": "Tops",
+    "record": "Tops: beige Crema Marfil marble, 20 mm, honed",
+    "visible": "Cream stone with soft beige clouding and fine darker veins."
+   },
+   {
+    "asset": "sf-int-m-06",
+    "code": "M-06",
+    "name": "Headboard",
+    "record": "Headboard: terracotta leather, FR",
+    "visible": "Tan-brown leather with a pebbled grain."
+   },
+   {
+    "asset": "sf-int-m-07-sheer",
+    "code": "M-07",
+    "name": "Sheer",
+    "record": "Sheer: ivory voile curtain",
+    "visible": "Translucent off-white curtain with a slub weave."
+   },
+   {
+    "asset": "sf-int-m-07-drapery",
+    "code": "M-07",
+    "name": "Drapery",
+    "record": "Drapery: warm taupe linen-look curtain",
+    "visible": "Taupe woven fabric with a coarse, linen-like texture."
+   },
+   {
+    "asset": "sf-int-m-07-blackout",
+    "code": "M-07",
+    "name": "Blackout",
+    "record": "Blackout: ivory 3-pass, white backing",
+    "visible": "Beige curtain, its hem turned back to show a lighter backing."
+   },
+   {
+    "asset": "sf-int-m-08",
+    "code": "M-08",
+    "name": "Accent metal",
+    "record": "Accent metal: matt black aluminium, PVD steel",
+    "visible": "Near-black metal with a fine horizontal brushed grain."
+   },
+   {
+    "asset": "sf-int-m-09",
+    "code": "M-09",
+    "name": "Hardware",
+    "record": "Hardware: chrome stainless 316",
+    "visible": "Brushed silver metal with a horizontal grain and a bright sheen."
+   },
+   {
+    "asset": "sf-int-m-ceiling",
+    "code": "",
+    "name": "Ceiling",
+    "record": "Ceiling: white matte paint on gypsum board",
+    "visible": "Plain white; the sample shows no texture."
+   }
+  ],
+  "ffe": [
+   {
+    "asset": "sf-int-ff-1",
+    "name": "Bed and bedside table",
+    "visible": "Bed with a padded headboard panel in an oak frame; bedside table with a pale stone top, a ceramic lamp and a black wall reading light.",
+    "tags": [
+     "FN-BD-01",
+     "FN-HB-01",
+     "FN-BS-01"
+    ]
+   },
+   {
+    "asset": "sf-int-ff-2",
+    "name": "Desk wall",
+    "visible": "Oak panel with mirror and television over a desk with a pale top, a cabinet with a coffee tray, and a floor lamp on a turned timber base.",
+    "tags": [
+     "FN-DK-01",
+     "AW-MR-04",
+     "FN-MB-01",
+     "LT-FL-01"
+    ]
+   },
+   {
+    "asset": "sf-int-ff-3",
+    "name": "Desk chair",
+    "visible": "Oak frame with a curved back rail and an upholstered seat.",
+    "tags": [
+     "FN-DC-01"
+    ]
+   },
+   {
+    "asset": "sf-int-ff-4",
+    "name": "Floor lamp",
+    "visible": "A drum shade on a turned, waisted timber base, beside the curtains.",
+    "tags": [
+     "LT-FL-01"
+    ]
+   },
+   {
+    "asset": "sf-int-ff-5",
+    "name": "Easy chair and table",
+    "visible": "Square oak frame with crossed cord sides and cream cushions, beside a round table with a stone top.",
+    "tags": [
+     "FN-LC-01",
+     "FN-TB-01"
+    ]
+   },
+   {
+    "asset": "sf-int-ff-6",
+    "name": "Luggage bench",
+    "visible": "Slatted oak bench with a lower shelf, framed abstract artwork above.",
+    "tags": [
+     "FN-LR-01",
+     "AW-AR-01"
+    ]
+   },
+   {
+    "asset": "sf-int-ff-7",
+    "name": "Sofa bed",
+    "visible": "Upholstered seat and loose back cushions on a low timber plinth, a side table beside it.",
+    "tags": [
+     "FN-SB-01",
+     "FN-ST-01"
+    ]
+   },
+   {
+    "asset": "sf-int-ff-8",
+    "name": "Sling chair",
+    "visible": "Woven seat and back on a light timber frame, shown on a white ground. The same chair stands on the terrace renders.",
+    "tags": []
+   }
+  ],
+  "tagNote": "Plan tags are matched by type, inferred: the boards carry no tags."
+ },
+ "panoramas": {
+  "lead": "Fourteen panoramas by Studio Five: eight outdoors, five inside the family room, one in the pool restrooms. Each opens as a place in the world, where you can look all around."
+ },
+ "gcc": {
+  "lead": "These images were made by GCC to discuss the brief. They are not Studio Five's design, they are not approved, and they do not replace a design proposal. Each carries the label \"GCC concept · for discussion\".",
+  "groups": [
+   {
+    "title": "Rooftop bar",
+    "area": "rooftop",
+    "text": "GCC's concept for the rooftop bar on the restaurant roof, made while the brief (RFI-004) was being answered. Studio Five's own proposal is still awaited.",
+    "images": [
+     "gcc-roof-sunset",
+     "gcc-roof-island",
+     "gcc-roof-barzone",
+     "gcc-roof-initial",
+     "gcc-rooftop-wide"
+    ],
+    "refs": [
+     "rfis:JGM-SF-RFI-004",
+     "actions:SF-33"
+    ]
+   },
+   {
+    "title": "Guest room",
+    "area": "rooms",
+    "text": "GCC's concept images of a guest room, for discussion of the room's character. The Studio Five renders above are the design proposal.",
+    "images": [
+     "gcc-room-arrival",
+     "gcc-room-types",
+     "gcc-room-window",
+     "gcc-room-wide"
+    ],
+    "refs": []
+   }
+  ]
+ }
+}

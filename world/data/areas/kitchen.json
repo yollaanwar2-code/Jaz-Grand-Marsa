@@ -1,0 +1,100 @@
+{
+  "id": "kitchen",
+  "name": "Kitchen & back of house",
+  "short": "Kitchen",
+  "kicker": "Zone B · Package 1 · Resort",
+  "group": "resort",
+  "order": 65,
+  "summary": "The back kitchen, staff zone, off-loading yard and food lift behind the restaurant, joined to the dining hall by a service bridge. The Operator's kitchen brief was answered in October; its equipment list is still awaited.",
+  "entry": "kitchen-boh",
+  "route": null,
+  "audio": "kitchen",
+  "cover": "plan-restaurant",
+  "map": {
+    "level": "zoneb",
+    "pin": { "x": 94.8, "y": 41.2 },
+    "polygon": [[88.4, 31.9], [98.1, 31.9], [98.1, 48.5], [96.6, 48.5], [96.6, 55], [91.9, 55], [91.9, 36.9], [88.4, 36.9]],
+    "polygons": [[[89.3, 18.4], [95.4, 18.4], [95.4, 21.5], [99.6, 21.5], [99.6, 30.9], [89.3, 30.9]]],
+    "legend": "09",
+    "zoom": 2.6
+  },
+  "facts": [
+    { "label": "Operator brief", "value": "Satellite kitchen with its own cold, freezer and dry stores", "src": "Operator answers to SF-JGM-RFI-002, 12 Oct 2026 (GCC project file, 28 Nov 2026)" },
+    { "label": "Equipment list", "value": "Not on file (due 28 Oct 2026)", "src": "MOM-03 item 3-6; actions GCC-08, OP-03" },
+    { "label": "Kitchen and bar budget", "value": "Not given by the Operator", "src": "MOM-01 item 1-22; actions GCC-23, OP-09" },
+    { "label": "Layout", "value": "Back kitchen, staff zone, off-loading zone and food/supplies elevator, joined to the hall by a bridge", "src": "Studio Five master plan Rev 01, element 09" },
+    { "label": "HVAC kitchen and restaurant", "value": "Studio Five EGP 14,500,000; GCC inside the building rates", "src": "MEP cost comparison, line 'HVAC kitchen and restaurant'" },
+    { "label": "Kitchen design", "value": "Schematic layouts and equipment list 18–25 Nov 2026; detailed design and schedules 16–29 Dec 2026", "src": "Studio Five Baseline Programme Rev 02, SD-1090 and DD-1110" }
+  ],
+  "status": {
+    "stage": "Concept design",
+    "text": "The Operator's kitchen brief was answered on 12 and 13 Oct (SF-JGM-RFI-002, closed). The kitchen equipment list, due 28 Oct, is not on file, and the kitchen and bar budget has not been given. The Rev 01 plan places the kitchen block without its internal layout.",
+    "src": "RFI log; MOM-03 item 3-6 (GCC-08, OP-03); MOM-01 item 1-22 (GCC-23, OP-09); record check of 30 Nov 2026",
+    "asOf": "2026-11-29"
+  },
+  "links": {
+    "masterPlanElements": ["09"],
+    "rfis": ["SF-JGM-RFI-002"],
+    "closedActions": ["DONE-01"],
+    "actions": ["GCC-08", "OP-03", "GCC-23", "OP-09"],
+    "clientActions": ["ca-mom-003-01", "ca-mom-001-09"],
+    "documents": ["doc-2026-10-07-04", "doc-2026-10-12-01", "doc-2026-10-13-01"],
+    "transmittals": ["tx-2026-10-13-02"],
+    "forwardingCheck": ["fw-2026-10-12-01"],
+    "costLines": ["ck-resort-hvac-kitchen-and-restaurant"],
+    "estimatePackages": ["gt-03-restaurant-and-kitchen-incl-ff-and-e"],
+    "lookAhead": ["la-tue-1-dec-02"],
+    "p6Sf": ["PM-0010", "PM-0015", "CD-1170", "SD-1090", "DD-1110", "CN-3020", "CN-3060"]
+  },
+  "drawings": ["plan-restaurant", "plan-masterplan"],
+  "dataRequired": [
+    "Kitchen equipment list from the Operator (MOM-03 item 3-6, due 28 Oct 2026).",
+    "Kitchen and bar budget from the Operator (MOM-01 item 1-22).",
+    "Studio Five kitchen layout: the Rev 01 plan shows the kitchen block without its internal layout.",
+    "Which statement holds for kitchen equipment: inside GCC's OCE Rev.00 line, or budgeted separately as the GCC project file reads it.",
+    "Studio Five renders of the kitchen and service areas: none issued."
+  ],
+  "sheets": [
+    {
+      "id": "kitchen-brief",
+      "label": "Kitchen brief and equipment",
+      "kicker": "Operator brief · equipment · cost",
+      "title": "Kitchen brief and equipment",
+      "blocks": [
+        { "type": "heading", "level": 3, "text": "What the Operator asked for" },
+        { "type": "list", "items": [
+          "A satellite kitchen with its own cold, freezer and dry stores; butchery and bakery come from the main kitchen.",
+          "A buffet for breakfast, lunch and dinner with live cooking; every station needs its own chilled, heated and holding support.",
+          "Sized for 500 covers seated at once and about 700 guests per meal."
+        ] },
+        { "type": "source", "text": "Operator answers to SF-JGM-RFI-002 (12 Oct 2026) and GCC reply RFI-01 (13 Oct 2026), as summarised in the GCC project file of 28 Nov 2026; Studio Five programme Rev 02, activities PM-0035 and CD-1170." },
+        { "type": "heading", "level": 3, "text": "On the layout · Studio Five Rev 01" },
+        { "type": "facts", "items": [
+          { "label": "05 Back kitchen", "value": "Kitchen block behind the restaurant; no internal layout drawn" },
+          { "label": "06 Staff zone", "value": "South of the kitchen, with its own door to the outside" },
+          { "label": "07 Off-loading zone", "value": "Delivery yard at the north end; supplier trucks at most 3 m high", "src": "GCC project file, 28 Nov 2026" },
+          { "label": "07 Food/supplies elevator", "value": "At the kitchen's north door, on the off-loading side" },
+          { "label": "08 Bridge", "value": "Enclosed link to the dining hall, double doors at both ends; 6 m clear height noted in the GCC cost file", "src": "GCC project file, 28 Nov 2026" },
+          { "label": "08 Service ramp", "value": "Runs south from the bridge, between the hall and the kitchen" }
+        ] },
+        { "type": "heading", "level": 3, "text": "Equipment and budget" },
+        { "type": "table", "head": ["Item", "Asked at", "Due", "Where it stands"], "rows": [
+          [{ "text": "Kitchen equipment list", "b": true, "ref": "actions:GCC-08" }, "MOM-03, item 3-6", "28 Oct 2026", "Not on file. GCC to get it from the Operator, review it and send it to Studio Five"],
+          [{ "text": "Kitchen and bar budget", "b": true, "ref": "actions:GCC-23" }, "MOM-01, item 1-22", "TBD", "Requirements received; the kitchen budget not given"],
+          [{ "text": "Kitchen HVAC cost", "b": true, "ref": "costLines:ck-resort-hvac-kitchen-and-restaurant" }, "Studio Five MEP estimate, 27 Nov 2026", "—", "Studio Five EGP 14,500,000; GCC prices it inside building rates P1-23 and P1-24"]
+        ] },
+        { "type": "heading", "level": 3, "text": "In the GCC estimate" },
+        { "type": "text", "text": "GCC's Order of Cost Estimate OCE Rev.00 (22 Nov 2026) carries EGP 102,110,000 for 'Restaurant and kitchen incl. FF&E', and the project zone scope reads 'Main restaurant and kitchen, including kitchen equipment and FF&E.' The GCC project file of 28 Nov 2026 reads restaurant loose furniture and all buffet, bar and kitchen equipment as outside the estimate, to be budgeted separately. The two statements do not agree, and the kitchen and bar budget is still awaited from the Operator." },
+        { "type": "heading", "level": 3, "text": "In the Studio Five programme · Rev 02" },
+        { "type": "table", "head": ["Activity", "Start", "Finish"], "rows": [
+          [{ "text": "CD-1170 · Kitchen upgrading concept (500 covers, main restaurant and back of house)", "ref": "p6Sf:CD-1170" }, "3 Nov 2026", "9 Nov 2026"],
+          [{ "text": "SD-1090 · Kitchen schematic layouts and equipment list", "ref": "p6Sf:SD-1090" }, "18 Nov 2026", "25 Nov 2026"],
+          [{ "text": "DD-1110 · Kitchen detailed design and equipment schedules", "ref": "p6Sf:DD-1110" }, "16 Dec 2026", "29 Dec 2026"],
+          [{ "text": "CN-3020 · Main restaurant and kitchen, construction", "ref": "p6Sf:CN-3020" }, "17 Apr 2027", "16 Oct 2027"],
+          [{ "text": "CN-3060 · Testing and commissioning: MEP, kitchen and pool", "ref": "p6Sf:CN-3060" }, "17 Oct 2027", "6 Nov 2027"]
+        ], "src": "Studio Five Baseline Programme Rev 02 (P6), received 27 Nov 2026, under GCC review" },
+        { "type": "records", "title": "In the record", "refs": ["rfis:SF-JGM-RFI-002", "closedActions:DONE-01", "actions:GCC-08", "actions:OP-03", "clientActions:ca-mom-003-01", "actions:GCC-23", "clientActions:ca-mom-001-09", "estimatePackages:gt-03-restaurant-and-kitchen-incl-ff-and-e"] }
+      ]
+    }
+  ]
+}

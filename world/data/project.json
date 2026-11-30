@@ -1,7 +1,7 @@
 {
  "generated": "2026-11-30",
  "source": "workspace.html",
- "sourceSha256": "751a1a8b5b1366a6f3bbc14fedf7805842d6c4b00e09800f43a3c2dc222c89a5",
+ "sourceSha256": "87793c2e819c41ea4b64d5b243ec02404c2d367e933eada777ef8737f90fb07e",
  "generator": "tools/build-world-data.js",
  "schema": "world/data/SCHEMA.md",
  "viewContentRenderedOn": "2026-11-30",

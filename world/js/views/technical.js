@@ -197,7 +197,7 @@ export default {
           h('div', h('h3.tech-sub', 'Awaited from Studio Five'),
             h('ul.tech-rows', (T.awaited || []).map(a => { const L = live(ent(a.ref));
               return h('li', h('button', { type: 'button', onclick: () => app.openEntity(a.ref) }, h('span.tech-rows-t', a.title),
-                L ? h('span', { class: 'small' + (L.late ? ' tech-late' : '') }, L.due) : null, icon('arrow', 14))); }))))));
+                L ? h('span', { class: 'small' + (L.late ? ' tech-late' : '') }, L.due) : null, icon('arrow', 14))); })))));
 
       const drw = drawingsSection(null);
       const req = (T.dataRequired || []).length ? h('section.tech-sec.wrap', secHead('Data required', 'Facts someone must still supply before these sheets can be complete.'),
@@ -351,7 +351,7 @@ export default {
         h('h1.h1', s.name),
         h('p.lead', s.summary),
         h('div.tech-status', h('div.tech-status-l', h('span.kicker', 'Status on record'), status(s.status?.label)),
-          h('div.tech-status-t', h('p', s.status?.text), src(s.status?.src + (s.status?.asOf ? ' · as of ' + fmtDate(s.status.asOf) : ''))))));
+          h('div.tech-status-t', h('p', s.status?.text), src(s.status?.src + (s.status?.asOf ? ' · as of ' + fmtDate(s.status.asOf) : '')))));
 
       const inset = planInset({ systems: [s.id], manager: false, onPick: place => { servesList.querySelectorAll('li').forEach(li => li.classList.toggle('is-hi', li.dataset.place === place)); } });
       const servesList = h('ul.tech-serves', (s.serves || []).map(sv => { const p = placeById[sv.place];
@@ -471,7 +471,7 @@ export default {
           ? h('li', h('button', { type: 'button', class: L?.late ? 'is-late' : '', onclick: () => app.openEntity(o.ref) },
             h('span.tech-open-id', L?.id || e.id), h('span.tech-open-t', h('b', L?.title || entityTitle(o.ref)), h('small', [collectionLabel(e._coll), L?.who].filter(Boolean).join(' · '))),
             h('span.tech-open-d', L?.due ? h('span', { class: L.late ? 'tech-late' : 'small' }, L.due) : null, status(L?.status))))
-          : h('li', h('div.tech-open-x', h('span.tech-open-id', 'Record'), h('span.tech-open-t', h('b', o.text), o.src ? h('small', o.src) : null), h('span.tech-open-d', status(o.status))))))));
+          : h('li', h('div.tech-open-x', h('span.tech-open-id', 'Record'), h('span.tech-open-t', h('b', o.text), o.src ? h('small', o.src) : null), h('span.tech-open-d', status(o.status)))))));
     }
 
     function drawingsSection(s) {

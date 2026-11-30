@@ -1,0 +1,511 @@
+{
+  "schema": "journey/1",
+  "asOf": "2026-11-30",
+  "recordNote": "Built from world/data/project.json (workspace.html of 30 Nov 2026, with the written items of 29 Nov 2026 from the GCC project mailbox). Day numbers, lateness, the current phase and every count of open items are computed in the browser from these dates. Nothing here is under construction yet; planned dates are planned dates.",
+  "dayZero": {
+    "date": "2026-10-18",
+    "label": "Commencement (Letter of Award)",
+    "source": "Client action items, MOM-001: “Record the contractual commencement date”, decided as 18 Oct 2026, the Letter of Award date; Studio Five Programme Rev 02, MS-1000; restated by GCC to Studio Five on 29 Nov 2026: “The official commencement date is 18th October 2026”."
+  },
+  "projectId": {
+    "code": "JGM",
+    "name": "JAZ Grand Marsa",
+    "location": "Marsa Alam · Red Sea · Egypt",
+    "owner": "AICHT · Arab International Company for Hotels and Tourism",
+    "operator": "JAZ Hotels & Resorts",
+    "pmc": "GCC · Greenfield Consulting Corporation",
+    "designer": "Studio Five, with Rigid (structure) and EMDEG (MEP)"
+  },
+  "timeline": { "start": "2026-08-01", "end": "2027-12-31" },
+  "days": [
+    { "date": "2026-08-23", "title": "Project Start in the GCC master schedule", "ref": "p6Gcc:A3050" },
+    { "date": "2026-08-31", "title": "Design consultant tender: nine firms invited", "ref": "trackRecord:tr-2026-08-31-01" },
+    { "date": "2026-10-01", "title": "Tender evaluation and recommendation of award to AICHT", "ref": "trackRecord:tr-2026-10-01-01" },
+    { "date": "2026-10-06", "title": "Kick-off meeting with Studio Five, MOM-01", "ref": "meetings:MOM-01" },
+    { "date": "2026-10-18", "title": "Commencement, the Letter of Award date", "ref": "clientActions:ca-mom-001-01" },
+    { "date": "2026-10-19", "title": "MOM-02; concept design starts in the GCC master schedule", "ref": "meetings:MOM-02" },
+    { "date": "2026-11-03", "title": "Structural assessment report from Studio Five", "ref": "submittals:sub-2026-11-03-02" },
+    { "date": "2026-11-12", "title": "Structural testing offer approved; family mock-up Rev 03 approved by GCC", "ref": "submittals:sub-2026-11-12-01" },
+    { "date": "2026-11-16", "title": "Master plan and room layouts Rev 01", "ref": "sfDocuments:mp" },
+    { "date": "2026-11-20", "title": "Mock-up room IFT package received", "ref": "submittals:sub-2026-11-20-01" },
+    { "date": "2026-11-22", "title": "Master schedule and OCE Rev.00 to AICHT; TP01 documents for approval", "ref": "decisions:D-01" },
+    { "date": "2026-11-23", "title": "MOM-07 at the AICHT office", "ref": "meetings:MOM-07" },
+    { "date": "2026-11-27", "title": "Studio Five Programme Rev 02 and preliminary estimates", "ref": "submittals:sub-2026-11-27-01" },
+    { "date": "2026-11-29", "title": "Coordination meeting; RFI-004 reply; contract draft rev001 to AICHT", "ref": "trackRecord:tr-2026-11-29-01" },
+    { "date": "2026-11-30", "title": "MOM-08, planned", "ref": "meetings:MOM-08" },
+    { "date": "2026-12-13", "title": "Schematic design submitted, Studio Five programme", "ref": "programmeMilestones:tk-schematic-design-submitted" },
+    { "date": "2026-12-22", "title": "Mock-up contract awarded, GCC master schedule", "ref": "p6Gcc:A2810" },
+    { "date": "2026-12-23", "title": "Mock-up site handover, GCC master schedule", "ref": "p6Gcc:A2640" },
+    { "date": "2027-01-10", "title": "Detailed design and IFT issued, Studio Five programme", "ref": "programmeMilestones:tk-detailed-design-and-ift-issued" },
+    { "date": "2027-01-31", "title": "Design finished: the Owner's target in MOM-07", "ref": "timelineMilestones:ms-2027-01-31-01" },
+    { "date": "2027-02-08", "title": "Detailed and IFT design finish, GCC master schedule", "ref": "p6Gcc:A3040" },
+    { "date": "2027-02-14", "title": "Main works tender period starts, GCC master schedule", "ref": "p6Gcc:A1260" },
+    { "date": "2027-03-07", "title": "Mock-up rooms complete, GCC master schedule", "ref": "p6Gcc:A2390" },
+    { "date": "2027-03-31", "title": "Main works contracts awarded, GCC master schedule", "ref": "p6Gcc:A1470" },
+    { "date": "2027-04-01", "title": "Site handover and mobilisation, GCC master schedule", "ref": "p6Gcc:A1300" },
+    { "date": "2027-09-15", "title": "Staff accommodation complete, Studio Five programme (provisional)", "ref": "p6Sf:MS-1080" },
+    { "date": "2027-11-13", "title": "Resort complete, Studio Five programme (provisional)", "ref": "p6Sf:MS-1090" },
+    { "date": "2027-11-30", "title": "Project Finish, GCC master schedule", "ref": "p6Gcc:A3060" }
+  ],
+  "chapters": [
+    {
+      "id": "project",
+      "title": "JAZ Grand Marsa",
+      "kicker": "Marsa Alam · Red Sea · Egypt",
+      "period": { "start": "2026-08-23", "end": "2027-11-30", "label": "GCC master schedule, Project Start to Project Finish (A3050, A3060)" },
+      "at": "2026-08-23",
+      "status": null,
+      "text": "The completion of an operating Red Sea resort: 208 guest rooms around a new pool landscape, a fountain piazza, a restaurant with a rooftop bar, staff accommodation and an optional spa. AICHT owns the resort, JAZ will operate it, GCC manages the project and Studio Five designs it. The GCC Order of Cost Estimate Rev.00, issued to AICHT on 22 Nov 2026, puts the total budget at EGP 1,202,545,594 excluding VAT, with 25% contingency and 15% escalation.",
+      "facts": [
+        { "label": "Project", "value": "JGM · JAZ Grand Marsa", "src": "Project references (GCC-AICHT-JGM)" },
+        { "label": "Guest rooms", "value": "208", "src": "Project overview; RFP, Project A" },
+        { "label": "Packages", "value": "Mock-up rooms (TP01) · Resort · Staff accommodation · Spa (optional)", "src": "Project overview; project zones" },
+        { "label": "Total budget", "value": "EGP 1,202,545,594 excl. VAT", "src": "GCC OCE Rev.00, total budget" },
+        { "label": "Base cost", "value": "EGP 858,961,138", "src": "GCC OCE Rev.00, base cost" },
+        { "label": "Programme", "value": "23 Aug 2026 to 30 Nov 2027", "src": "GCC master schedule, A3050 / A3060" }
+      ],
+      "media": [
+        { "asset": "sat-layout", "move": { "from": [0, 0, 100, 100], "to": [14, 38, 58, 58] }, "caption": "The existing resort from above, north up. The 208-key zone is the dry court with the empty pool, south of the main building." },
+        { "asset": "sf-night-aerial-sea", "move": { "from": [0, 0, 100, 100], "to": [14, 22, 72, 72] }, "caption": "Studio Five's dusk view over the proposed pool court, with the sea on the horizon." }
+      ],
+      "refs": ["p6Gcc:A3050", "p6Gcc:A3060", "costSummary:cs-total-budget", "zones:G", "zones:S"],
+      "place": { "route": "map", "label": "Master Plan" },
+      "audio": "sea",
+      "dataRequired": "An approved Owner budget: no written Owner approval of a budget or of OCE Rev.00 is on record."
+    },
+    {
+      "id": "day-001",
+      "title": "Day 001",
+      "kicker": "Project start · Letter of Award",
+      "period": { "start": "2026-10-18", "end": "2026-10-18", "label": "Commencement" },
+      "at": "2026-10-18",
+      "status": "Letter of Award: signed · consultancy contract: not signed",
+      "statusSrc": "Project overview, status today; GCC email to AICHT, 29 Nov 2026",
+      "text": "Commencement is 18 October 2026, the date of the Letter of Award to Studio Five, recorded as decided in the client action items and restated by GCC to Studio Five on 29 Nov 2026. The kick-off meeting with Studio Five, MOM-01, had been held on 6 Oct. The design team started from what GCC photographed on its site visit in August 2026: partly built guest-room blocks around an empty pool shell, and two partly built staff buildings. The consultancy contract is still not signed; on 29 Nov GCC sent AICHT a revised draft answering its ten legal comments.",
+      "facts": [
+        { "label": "Commencement", "value": "18 Oct 2026", "src": "Client action items, MOM-001 (Decided); Studio Five Programme Rev 02, MS-1000" },
+        { "label": "GCC schedule start", "value": "19 Oct 2026", "src": "GCC master schedule, A1000 / A3230" },
+        { "label": "Kick-off meeting", "value": "6 Oct 2026 · MOM-01", "src": "Meetings log" },
+        { "label": "Letter of Award", "value": "Signed", "src": "Project overview, status today" },
+        { "label": "Letter of Award signature date", "value": null, "src": "Contract register: “Oct 2026”, no day" },
+        { "label": "Consultancy contract", "value": "Not signed · draft rev001 with AICHT for approval since 29 Nov 2026", "src": "GCC email to AICHT, 29 Nov 2026" }
+      ],
+      "media": [
+        { "asset": "site-now-areab", "move": { "from": [0, 6, 100, 94], "to": [16, 28, 66, 56] }, "caption": "The 208-key zone as GCC found it in August 2026: an empty pool court and paths between partly built blocks." },
+        { "asset": "site-room-blocks-and-pergola", "move": { "from": [12, 14, 76, 76], "to": [0, 4, 100, 92] }, "caption": "Partly built guest-room blocks behind dry ground and palms." }
+      ],
+      "refs": ["clientActions:ca-mom-001-01", "programmeMilestones:tk-commencement", "meetings:MOM-01", "decisions:D-06", "documents:doc-2026-11-29-05", "risks:R-01"],
+      "place": { "area": "site" },
+      "audio": "site",
+      "dataRequired": "The signature date of the Letter of Award: the contract register says “Oct 2026”, with no day."
+    },
+    {
+      "id": "design",
+      "title": "Design",
+      "kicker": "Concept to detailed design · Studio Five",
+      "period": { "start": "2026-10-19", "end": "2027-02-08", "label": "Design stages, GCC master schedule (A2980 to A3040)" },
+      "at": "2026-11-16",
+      "status": "Concept design in progress, due 30 Nov 2026",
+      "statusSrc": "Project zones (Project now)",
+      "text": "Studio Five issued the resort master plan and room layouts Rev 01 and the family room mock-up presentation Rev 04 on 16 Nov 2026; its November render set shows the pool court, the piazza and the restaurant terrace. The Owner asked in MOM-07 for all design to be finished by the end of January 2027: Studio Five's Programme Rev 02 issues detailed design and IFT on 10 Jan 2027, the GCC master schedule on 8 Feb 2027. On 29 Nov GCC accepted the design-stage durations in principle and asked Studio Five to resubmit the programme with its XER file.",
+      "facts": [
+        { "label": "Master plan", "value": "Rev 01 · 16 Nov 2026", "src": "Studio Five, Resort Concept Presentation Rev 01" },
+        { "label": "Concept design", "value": "19 Oct – 30 Nov 2026", "src": "GCC master schedule, A2980 / A3340" },
+        { "label": "Schematic design", "value": "30 Nov 2026 – 4 Jan 2027", "src": "GCC master schedule, programme phases" },
+        { "label": "Detailed design and IFT", "value": "10 Jan 2027 (Studio Five) · 8 Feb 2027 (GCC)", "src": "P1-DD-1190; A3040 / A3360" },
+        { "label": "Owner target", "value": "All design finished by the end of January 2027", "src": "MOM-07, item 7-1-2" },
+        { "label": "In the GCC schedule today", "compute": "phaseNow", "src": "Computed from the GCC programme phases" },
+        { "label": "Concept design approval", "value": null, "src": "Planned for 22 Nov 2026 in the Studio Five programme (MS-1020); no approval is recorded" }
+      ],
+      "media": [
+        { "asset": "plan-masterplan", "move": { "from": [0, 0, 100, 100], "to": [12, 20, 62, 50] }, "phone": { "from": [52, 18, 30, 60], "to": [16, 22, 30, 52] }, "caption": "Studio Five master plan Rev 01: the pool at the centre of the court, the piazza and water feature, the restaurant and kitchen to the east." },
+        { "asset": "sf-night-plaza-aerial", "move": { "from": [0, 0, 100, 100], "to": [22, 26, 56, 56] }, "caption": "The piazza and the restaurant terrace at dusk, as proposed by Studio Five." },
+        { "asset": "sf-day-mainpool", "move": { "from": [10, 12, 80, 80], "to": [0, 0, 100, 100] }, "caption": "The main pool by day, as proposed by Studio Five." }
+      ],
+      "refs": ["sfDocuments:mp", "sfDocuments:fr4", "programmePhases:gph-gcc-concept-design", "programmePhases:gph-gcc-schematic-design", "programmeMilestones:tk-detailed-design-and-ift-issued", "timelineMilestones:ms-2027-01-31-01", "documents:doc-2026-11-29-04", "disciplines:A"],
+      "place": { "route": "design", "label": "Design · Studio Five" },
+      "audio": "piazza",
+      "dataRequired": "Approval of the concept design by AICHT and the Operator."
+    },
+    {
+      "id": "coordination",
+      "title": "Coordination",
+      "kicker": "Weekly meetings · RFIs · written replies",
+      "period": { "start": "2026-10-06", "end": "2026-11-30", "label": "MOM-01 to MOM-08" },
+      "at": "2026-11-29",
+      "status": "MOM-07 issued, official · MOM-08 planned",
+      "statusSrc": "Meetings log",
+      "text": "Weekly progress meetings run on Mondays at 12:00: MOM-01 on 6 Oct 2026 to MOM-07 on 23 Nov, issued as official on 26 Nov, with MOM-08 planned for 30 Nov in a cumulative format. Studio Five has raised five RFIs: kitchen, structure and MEP, the mock-up and the 208-key room mix, MEP, and the rooftop bar. On 29 Nov GCC met the Operator and Studio Five on the rooftop bar and the staff accommodation, then issued its formal reply to RFI-004 and the agreed staff accommodation points in writing; the meeting itself has no minutes.",
+      "facts": [
+        { "label": "Open actions", "compute": "openActions", "src": "Action register; overdue computed from the due dates" },
+        { "label": "RFIs", "value": "5 in the RFI log", "src": "RFI log" },
+        { "label": "RFI-004, rooftop bar", "ref": "rfis:JGM-SF-RFI-004", "compute": "status", "src": "RFI log; GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026" },
+        { "label": "JGM-RFI-002, mock-up and room mix", "ref": "rfis:JGM-RFI-002", "compute": "status", "src": "RFI log" }
+      ],
+      "graphic": "meetings",
+      "media": [
+        { "asset": "plan-family", "move": { "from": [0, 0, 52, 100], "to": [48, 0, 52, 100] }, "caption": "Studio Five's family room plan, the subject of the mock-up items in RFI JGM-RFI-002." },
+        { "asset": "plan-connecting", "move": { "from": [6, 6, 78, 88], "to": [14, 16, 56, 66] }, "caption": "Connecting standard rooms on Studio Five's plan: the number needed per building is MOM-07 item 7-3.1-2." }
+      ],
+      "refs": ["meetings:MOM-07", "meetings:MOM-08", "rfis:JGM-SF-RFI-004", "rfis:JGM-RFI-002", "documents:doc-2026-11-29-01", "documents:doc-2026-11-29-02", "closedActions:DONE-26", "decisions:D-04"],
+      "place": { "route": "intel/mom", "label": "MOM · RFI · Submittals" },
+      "audio": "room",
+      "dataRequired": "Minutes of MOM-08 and of the coordination meeting of 29 Nov 2026."
+    },
+    {
+      "id": "procurement",
+      "title": "Procurement",
+      "kicker": "Design consultant tender · TP01 mock-up rooms",
+      "period": { "start": "2026-08-31", "end": "2026-12-22", "label": "From the consultant tender invitations to the planned mock-up contract award (GCC A2810)" },
+      "at": "2026-11-22",
+      "status": "Tender documents sent for approval",
+      "statusSrc": "Decision log, D-01",
+      "text": "GCC invited nine design firms on 31 Aug 2026, issued the RFP on 2 Sep and sent its evaluation and recommendation of award to AICHT on 1 Oct; Studio Five was appointed. The only procurement running now is TP01, the two mock-up rooms tendered as a separate early package: its tender documents and a list of nine proposed contractors went to AICHT for approval on 22 Nov 2026. The main works tender follows the design, from 14 Feb 2027 in the GCC master schedule and from 17 Jan 2027 in Studio Five's programme.",
+      "facts": [
+        { "label": "Consultant tender", "value": "Nine firms invited, 31 Aug 2026", "src": "Consultant tender correspondence log" },
+        { "label": "Recommendation of award", "value": "1 Oct 2026", "src": "Track record" },
+        { "label": "TP01 mock-up rooms", "value": "With AICHT for approval since 22 Nov 2026", "src": "Decision log, D-01; project zones, P0" },
+        { "label": "GCC estimate, mock-up rooms", "value": "EGP 4,230,138", "src": "GCC OCE Rev.00" },
+        { "label": "Priced mock-up BOQ", "value": "Due from Studio Five 30 Nov 2026", "src": "BOQ tracker; MOM-07, item 7-3.1-1" },
+        { "label": "Mock-up contract award", "value": "22 Dec 2026 (GCC) · 27 Dec 2026 (Studio Five)", "src": "A2810; P3-TN-1040" },
+        { "label": "Main works tender to award", "value": "14 Feb – 31 Mar 2027", "src": "GCC master schedule, A1260 to A1470" }
+      ],
+      "media": [
+        { "asset": "sf-int-bed-crema-2", "move": { "from": [0, 0, 100, 100], "to": [10, 12, 66, 66] }, "caption": "The family room as Studio Five designs it for the mock-up: the room TP01 is to build at full scale." },
+        { "asset": "sf-int-terrace-p1", "move": { "from": [16, 14, 68, 68], "to": [0, 0, 100, 100] }, "caption": "The family room terrace, from the same Studio Five render set." }
+      ],
+      "refs": ["decisions:D-01", "zones:P0", "estimatePackages:gt-01-mock-up-rooms-family-standard", "boqTracker:bq-p0-01", "programmeMilestones:tk-mock-up-contract-awarded", "risks:R-08", "trackRecord:tr-2026-10-01-01", "bidders:bidder-studio-five"],
+      "place": { "route": "intel/procurement", "label": "Procurement" },
+      "audio": "room",
+      "dataRequired": "TP01: the AICHT approval date, the invitation, the bids, the bidders and the award."
+    },
+    {
+      "id": "mobilization",
+      "title": "Mobilization",
+      "kicker": "Site handover · contractor mobilisation",
+      "period": { "start": "2026-12-23", "end": "2027-04-08", "label": "Mock-up site handover to main works mobilisation, GCC master schedule" },
+      "at": "2027-04-01",
+      "status": "Not started",
+      "statusSrc": "Project zones: construction not started in every zone",
+      "text": "No site has been handed over to a contractor yet. In the GCC master schedule the mock-up rooms site is handed over on 23 Dec 2026, with mobilisation works to 28 Dec, and the main works site, resort and staff accommodation, from 1 to 8 Apr 2027. Studio Five's programme mobilises the main contractors from 17 Mar 2027, once permits are obtained on 16 Mar, with a phased handover around the operating resort.",
+      "facts": [
+        { "label": "Mock-up site handover", "value": "23 Dec 2026, planned", "src": "GCC master schedule, A2640" },
+        { "label": "Mock-up mobilisation works", "value": "23 – 28 Dec 2026, planned", "src": "GCC master schedule, A2670" },
+        { "label": "Main works handover and mobilisation", "value": "1 – 8 Apr 2027, planned", "src": "GCC master schedule, A1300 / A3300" },
+        { "label": "Contractor on site, Studio Five", "value": "17 Mar 2027", "src": "Studio Five Programme Rev 02, CN-3000" },
+        { "label": "Construction starts in", "compute": "daysTo", "date": "2027-04-01", "src": "Computed from 1 Apr 2027, GCC master schedule" },
+        { "label": "HSE plan for site works", "value": "Not found yet", "src": "Management plans and procedures" }
+      ],
+      "media": [
+        { "asset": "site-dv-arrival", "move": { "from": [0, 0, 100, 100], "to": [22, 12, 56, 60] }, "caption": "The main entrance of the operating resort, photographed on GCC's site visit in August 2026." },
+        { "asset": "site-room-blocks-and-path", "move": { "from": [0, 4, 100, 92], "to": [14, 20, 70, 64] }, "caption": "Dry ground, a path and partly built blocks in the 208-key zone: no contractor on site yet." }
+      ],
+      "refs": ["p6Gcc:A2640", "p6Gcc:A2670", "p6Gcc:A1300", "p6Gcc:A3300", "p6Sf:CN-3000", "p6Sf:AP-1060", "programmeMilestones:tk-contractor-on-site"],
+      "place": { "area": "site" },
+      "audio": "site",
+      "dataRequired": "The HSE plan for site works, needed before mock-up construction starts."
+    },
+    {
+      "id": "site-works",
+      "title": "Site works",
+      "kicker": "Masterplan, landscape and utilities",
+      "period": { "start": "2027-04-11", "end": "2027-11-18", "label": "Resort construction works, GCC master schedule (A1320)" },
+      "at": "2027-04-11",
+      "status": "Concept masterplan in progress, due 30 Nov 2026",
+      "statusSrc": "Project zones, masterplan and landscape",
+      "text": "Site works cover the resort masterplan, hardscape, softscape and external works, with the power, water and drainage networks. The GCC estimate carries EGP 74,500,000 for masterplan and landscape and EGP 78,000,000 for resort utilities and infrastructure. Construction is planned from 11 Apr to 18 Nov 2027 in the GCC master schedule; Studio Five's programme runs site works, utilities and landscaping from 17 Apr to 3 Oct 2027. Nothing is under construction yet.",
+      "facts": [
+        { "label": "GCC estimate, masterplan and landscape", "value": "EGP 74,500,000", "src": "GCC OCE Rev.00" },
+        { "label": "GCC estimate, resort utilities", "value": "EGP 78,000,000", "src": "GCC OCE Rev.00" },
+        { "label": "Studio Five programme", "value": "17 Apr – 3 Oct 2027", "src": "Studio Five Programme Rev 02, CN-3050" },
+        { "label": "Treated STP water", "value": "Tankered for reuse in the resort or for sale", "src": "Client action items, MOM-006 (Decided)" },
+        { "label": "Enabling works package", "value": "Cancelled", "src": "Closed actions X-01, X-02" }
+      ],
+      "media": [
+        { "asset": "site-path-and-dry-land", "move": { "from": [0, 8, 100, 92], "to": [12, 26, 64, 64] }, "caption": "The ground between the blocks today: a paved path, dry soil and a service cover, August 2026." },
+        { "asset": "sf360-lawnpaths", "move": { "pano": true, "yawFrom": -38, "yawTo": 34, "pitch": -5, "fov": 88 }, "caption": "Lawns and garden paths towards the pool, as proposed by Studio Five (360°)." }
+      ],
+      "refs": ["zones:L", "zones:U", "estimatePackages:gt-05-masterplan-and-landscape", "estimatePackages:gt-06-resort-utilities-and-infrastructure", "p6Gcc:A1320", "p6Sf:CN-3050", "clientActions:ca-mom-006-02", "closedActions:X-01"],
+      "place": { "area": "landscape" },
+      "audio": "garden"
+    },
+    {
+      "id": "guest-rooms",
+      "title": "Guest rooms",
+      "kicker": "Package 1 · 208 keys",
+      "period": { "start": "2027-04-03", "end": "2027-10-13", "label": "Phased completion of 208 keys, Studio Five Programme Rev 02 (CN-3010)" },
+      "at": "2027-04-03",
+      "status": "Concept design in progress, due 30 Nov 2026",
+      "statusSrc": "Project zones, guest rooms",
+      "text": "The partly built guest-room buildings are to be completed with finishes, MEP and FF&E to the Operator's standards. The bed counts were confirmed on 23 Nov: 36 family rooms with a large bed, 62 standard rooms with a large bed and 110 standard twin rooms, with four accessible keys on the ground floor. On 29 Nov GCC sent Studio Five the existing connecting rooms, 24 rooms on the ground floor of 11 buildings, for reference; the number required is still open. The GCC estimate for the 206 keys outside the mock-up is EGP 363,941,000.",
+      "facts": [
+        { "label": "Keys", "value": "208 · 206 in the estimate plus 2 mock-up rooms", "src": "Project overview; GCC OCE Rev.00" },
+        { "label": "Bed counts", "value": "36 family · 62 standard, large bed · 110 standard twin", "src": "Closed action DONE-15, 23 Nov 2026" },
+        { "label": "Accessible rooms", "value": "4 keys on the ground floor", "src": "MOM-07 (Decided)" },
+        { "label": "Existing connecting rooms", "value": "24 rooms, ground floor, 11 buildings", "src": "GCC email to Studio Five, 29 Nov 2026" },
+        { "label": "Connecting rooms needed", "ref": "clientActions:ca-mom-007-03", "compute": "status", "src": "Client action items, MOM-007" },
+        { "label": "GCC estimate", "value": "EGP 363,941,000", "src": "GCC OCE Rev.00, guest rooms (206 keys)" },
+        { "label": "Structural tests on site", "value": "Not started · 6 – 15 Dec 2026 in Studio Five's programme, after the Owner payment", "src": "Discipline status; IT-1010" }
+      ],
+      "media": [
+        { "asset": "site-room-block-facade", "move": { "from": [0, 26, 100, 52], "to": [6, 32, 88, 40] }, "caption": "A partly built guest-room block, arcade and balconies in terracotta render, August 2026." },
+        { "asset": "sf360-room-desk", "move": { "pano": true, "yawFrom": 58, "yawTo": 176, "pitch": -8, "fov": 92 }, "caption": "The family room bedroom as designed by Studio Five (360°): the bed wall, the lounge chair and the door to the terrace." }
+      ],
+      "refs": ["zones:G", "estimatePackages:gt-02-guest-rooms-206-keys", "rfis:JGM-RFI-002", "closedActions:DONE-15", "closedActions:DONE-29", "clientActions:ca-mom-007-01", "clientActions:ca-mom-007-03", "p6Sf:CN-3010", "risks:R-05"],
+      "place": { "route": "rooms", "label": "Guest Rooms" },
+      "audio": "room",
+      "dataRequired": "The number and location of connecting rooms needed; the king and twin allocation per building."
+    },
+    {
+      "id": "restaurant",
+      "title": "Restaurant",
+      "kicker": "The main restaurant on the piazza",
+      "period": { "start": "2027-04-17", "end": "2027-10-16", "label": "Main restaurant and kitchen, Studio Five Programme Rev 02 (CN-3020)" },
+      "at": "2027-04-17",
+      "status": "Concept design in progress, due 30 Nov 2026",
+      "statusSrc": "Project zones, restaurant and kitchen",
+      "text": "A new main restaurant on the piazza, with indoor and terrace dining and the rooftop bar above. The Operator asked for 500 covers seated at the same time, fed back by GCC on 13 Oct 2026. A Studio Five sheet dated 29 Nov 2026 shows 354 seated indoors and 152 outdoors; it is on file, but its formal issue is not yet confirmed. AICHT's answer on restaurant licensing and the allowable footprint, due on 14 Oct, is still open.",
+      "facts": [
+        { "label": "Operator brief", "value": "500 covers seated at the same time", "src": "PMC feedback 13 Oct 2026 (Studio Five programme, PM-0035)" },
+        { "label": "Seats on the 29 Nov sheet", "value": "354 indoor · 152 outdoor", "src": "Studio Five, Resort Masterplan + Restaurant, 29 Nov 2026 (no transmittal found)" },
+        { "label": "Restaurant and kitchen study", "value": "Rev 02, 21 Oct 2026 · commented", "src": "Submittals register" },
+        { "label": "GCC estimate, restaurant and kitchen incl. FF&E", "value": "EGP 102,110,000", "src": "GCC OCE Rev.00" },
+        { "label": "Licensing and footprint, AICHT", "ref": "clientActions:ca-mom-001-06", "compute": "status", "src": "Client action items, MOM-001" },
+        { "label": "Construction, Studio Five programme", "value": "17 Apr – 16 Oct 2027", "src": "Studio Five Programme Rev 02, CN-3020" }
+      ],
+      "media": [
+        { "asset": "sf-night-restaurant-pergola", "move": { "from": [0, 0, 100, 100], "to": [18, 18, 62, 62] }, "caption": "The restaurant terrace under its pergola at dusk, as proposed by Studio Five." },
+        { "asset": "sf360-pergola", "move": { "pano": true, "yawFrom": -46, "yawTo": 42, "pitch": -2, "fov": 90 }, "caption": "On the piazza in front of the restaurant terrace, as proposed by Studio Five (360°)." }
+      ],
+      "refs": ["zones:R", "estimatePackages:gt-03-restaurant-and-kitchen-incl-ff-and-e", "submittals:sub-2026-10-21-01", "documents:doc-2026-11-29-09", "clientActions:ca-mom-001-06", "clientActions:ca-mom-001-05", "p6Sf:CN-3020", "sfDocuments:rs2"],
+      "place": { "area": "restaurant" },
+      "audio": "restaurant",
+      "dataRequired": "The Operator's comments on the restaurant layout of 29 Nov 2026, and its formal issue."
+    },
+    {
+      "id": "kitchen",
+      "title": "Kitchen",
+      "kicker": "Back kitchen and staff zone",
+      "period": { "start": "2027-04-17", "end": "2027-10-16", "label": "Main restaurant and kitchen, Studio Five Programme Rev 02 (CN-3020)" },
+      "at": "2027-04-17",
+      "status": "Concept design in progress, due 30 Nov 2026",
+      "statusSrc": "Project zones, restaurant and kitchen",
+      "text": "On Studio Five's layout the back kitchen sits behind the restaurant, across a service bridge, with a staff zone, an off-loading area and a food supplies lift. The kitchen brief came through the kitchen RFI, answered on 13 Oct 2026. The restaurant kitchen equipment list and the kitchen budget are still awaited from the Operator. Studio Five prices the kitchen and restaurant air conditioning at EGP 14,500,000; GCC does not price it on its own.",
+      "facts": [
+        { "label": "Kitchen RFI", "ref": "rfis:SF-JGM-RFI-002", "compute": "status", "src": "RFI log: answered 13 Oct 2026" },
+        { "label": "Kitchen equipment list, Operator", "ref": "clientActions:ca-mom-003-01", "compute": "status", "src": "Client action items, MOM-003" },
+        { "label": "Kitchen and bar budget, Operator", "ref": "clientActions:ca-mom-001-09", "compute": "status", "src": "Client action items, MOM-001" },
+        { "label": "Air conditioning, kitchen and restaurant", "value": "EGP 14,500,000 (Studio Five) · not priced on its own (GCC)", "src": "MEP cost comparison" },
+        { "label": "Kitchen detailed design", "value": "16 – 29 Dec 2026, planned", "src": "Studio Five Programme Rev 02, DD-1110" },
+        { "label": "Supplier trucks", "value": "3 m high at most", "src": "Client action items, MOM-005" }
+      ],
+      "media": [
+        { "asset": "plan-restaurant", "move": { "from": [0, 8, 100, 86], "to": [44, 10, 56, 60] }, "caption": "Studio Five's restaurant and kitchen layout: dining to the west, the back kitchen and staff zone to the east, across the service bridge." },
+        { "asset": "plan-masterplan", "move": { "from": [40, 14, 60, 62], "to": [52, 18, 48, 54] }, "phone": { "from": [62, 20, 30, 52], "to": [72, 22, 26, 48] }, "caption": "On the master plan: the restaurant (08), the back kitchen and staff zone (09) and the off-loading zone." }
+      ],
+      "refs": ["rfis:SF-JGM-RFI-002", "clientActions:ca-mom-003-01", "clientActions:ca-mom-001-09", "costLines:ck-resort-hvac-kitchen-and-restaurant", "p6Sf:DD-1110", "masterPlanElements:09", "clientActions:ca-mom-005-02"],
+      "place": { "area": "kitchen" },
+      "audio": "kitchen",
+      "dataRequired": "The kitchen equipment list and the kitchen and bar budget from the Operator."
+    },
+    {
+      "id": "rooftop",
+      "title": "Rooftop bar",
+      "kicker": "On the restaurant roof · RFI-004",
+      "period": { "start": "2026-11-24", "end": "2026-11-30", "label": "From Studio Five's RFI-004 to the due date of its rooftop proposal" },
+      "at": "2026-11-29",
+      "status": "Formal reply issued for review, 29 Nov 2026",
+      "statusSrc": "GCC-JGM-SF-RFI-004-REPLY, Rev 00",
+      "text": "Studio Five's RFI-004, dated 24 Nov 2026, proposed half of the 1,187.5 m² restaurant roof, 593.75 m², as the bar. GCC's formal reply of 29 Nov sets a guest area of approximately 600 m², not to be treated as a fixed maximum, on the side overlooking the pool, with 400 seats recommended, the staff stair on the north elevation and the guest stair on the south side beside the toilets. Option A or Option B is not yet chosen, and Studio Five's rooftop proposal was due on 30 Nov. The images are GCC concepts for discussion, not the design.",
+      "facts": [
+        { "label": "Restaurant roof", "value": "1,187.5 m²", "src": "Studio Five, RFI-004 (24 Nov 2026)" },
+        { "label": "Guest area", "value": "Approximately 600 m², not a fixed maximum", "src": "GCC reply to RFI-004, 29 Nov 2026" },
+        { "label": "Seats", "value": "400 recommended", "src": "GCC reply to RFI-004, 29 Nov 2026" },
+        { "label": "Bar counter", "value": "8 seats", "src": "Operator answer, 27 Nov 2026" },
+        { "label": "Dumbwaiter", "value": "450 kg, car 150 × 150 cm", "src": "Operator answer, 27 Nov; GCC reply, 29 Nov 2026" },
+        { "label": "Option A or B", "value": "Not chosen", "src": "GCC reply to RFI-004, 29 Nov 2026" },
+        { "label": "Studio Five proposal", "value": "Due 30 Nov 2026", "src": "MOM-07, item 7-3.3-1" }
+      ],
+      "media": [
+        { "asset": "gcc-roof-sunset", "move": { "from": [0, 0, 100, 100], "to": [14, 14, 70, 70] }, "caption": "GCC concept image, for discussion: a rooftop bar at sunset. Not the Studio Five design, which is still to come." },
+        { "asset": "gcc-roof-island", "move": { "from": [16, 16, 68, 68], "to": [0, 0, 100, 100] }, "caption": "GCC concept image, for discussion: an island bar, as the 29 Nov reply allows." }
+      ],
+      "refs": ["rfis:JGM-SF-RFI-004", "documents:doc-2026-11-29-01", "clientActions:ca-mom-007-02", "closedActions:DONE-24", "closedActions:DONE-27", "timelineMilestones:ms-2026-11-29-02"],
+      "place": { "area": "rooftop" },
+      "audio": "rooftop",
+      "dataRequired": "Studio Five's rooftop proposal; the choice between Option A and Option B; the Operator's bar photographs and equipment schedule."
+    },
+    {
+      "id": "pool",
+      "title": "Pool",
+      "kicker": "The pool court · Zone B",
+      "period": { "start": "2027-04-17", "end": "2027-08-09", "label": "Swimming pool rehabilitation, Studio Five Programme Rev 02 (CN-3030)" },
+      "at": "2027-04-17",
+      "status": "Concept design in progress, due 30 Nov 2026",
+      "statusSrc": "Project zones, pool and amenities",
+      "text": "The existing concrete pool keeps its layout and becomes an overflow pool, as decided in MOM-003 and MOM-005. In Studio Five's master plan it sits at the centre of the court with a kids' pool, a splash pad, pool restrooms, showers and a towel kiosk with first aid. The GCC estimate for the pool and amenities is EGP 24,500,000, and Studio Five's programme rehabilitates the pool from 17 Apr to 9 Aug 2027. Today the shell stands empty between the guest-room blocks.",
+      "facts": [
+        { "label": "Decision", "value": "Keep the existing layout; overflow pool", "src": "Client action items, MOM-003 and MOM-005 (Decided)" },
+        { "label": "GCC estimate", "value": "EGP 24,500,000", "src": "GCC OCE Rev.00, pool and amenities" },
+        { "label": "Master plan elements", "value": "01 Main pool to 06 Towel kiosk and medical aid", "src": "Studio Five master plan Rev 01" },
+        { "label": "Rehabilitation, Studio Five programme", "value": "17 Apr – 9 Aug 2027", "src": "Studio Five Programme Rev 02, CN-3030" },
+        { "label": "Testing and commissioning", "value": "MEP, kitchen and pool, 17 Oct – 6 Nov 2027", "src": "Studio Five Programme Rev 02, CN-3060" }
+      ],
+      "media": [
+        { "asset": "site-now-pool", "move": { "from": [0, 0, 100, 100], "to": [26, 10, 66, 66] }, "caption": "The empty pool shell between the guest-room blocks, August 2026." },
+        { "asset": "sf360-mainpool", "move": { "pano": true, "yawFrom": -58, "yawTo": 28, "pitch": -8, "fov": 92 }, "caption": "The main pool as proposed by Studio Five (360°): the glass-sided footbridge to the palm island, open water and the guest wings beyond." }
+      ],
+      "refs": ["zones:PL", "estimatePackages:gt-04-pool-and-amenities", "clientActions:ca-mom-002-03", "masterPlanElements:01", "masterPlanElements:02", "p6Sf:CN-3030", "p6Sf:CN-3060"],
+      "place": { "area": "pool" },
+      "audio": "pool"
+    },
+    {
+      "id": "spa",
+      "title": "Spa",
+      "kicker": "Area A · optional · on the beach",
+      "period": null,
+      "at": null,
+      "status": "Brief and procurement route still to be agreed with AICHT",
+      "statusSrc": "Project zones, spa (risk R-15)",
+      "text": "A new spa on the beach plot at the south-east corner of the resort, Area A, as an optional design-and-build item. Nothing can start before an AICHT instruction: no design and no soil tests. The plot holds foundations about 20 years old that must be assessed, demolished and rebuilt where needed, as GCC's site visit report of 25 Aug 2026 records. The spa is not in the GCC master schedule and has no figure in the GCC estimate.",
+      "facts": [
+        { "label": "Package", "value": "Project C · design and build · optional", "src": "Project zones; RFP" },
+        { "label": "Instruction on the spa, AICHT", "ref": "clientActions:ca-site-visit-01", "compute": "status", "src": "Client action items, site visit 25 Aug 2026" },
+        { "label": "Soil boring", "ref": "clientActions:ca-mom-003-04", "compute": "status", "src": "Client action items, MOM-003" },
+        { "label": "Programme", "value": "Not in the GCC master schedule", "src": "GCC master schedule" },
+        { "label": "GCC estimate", "value": null, "missing": "na", "src": "OCE Rev.00 carries no spa figure" },
+        { "label": "Spa design services", "value": "Optional; start only on a written Notice to Proceed", "src": "Register of replies to the AICHT legal comments, 29 Nov 2026" }
+      ],
+      "media": [
+        { "asset": "site-now-found", "move": { "from": [0, 8, 100, 92], "to": [18, 26, 62, 58] }, "caption": "The spa plot on the beach today: old foundations with starter bars, and the sea beyond, August 2026." },
+        { "asset": "site-dv-spa", "move": { "from": [12, 16, 76, 76], "to": [0, 2, 100, 96] }, "caption": "The same plot from another angle: sand, the foundations and a line of palms." }
+      ],
+      "refs": ["zones:SP", "clientActions:ca-site-visit-01", "clientActions:ca-mom-003-04", "risks:R-15"],
+      "place": { "area": "spa" },
+      "audio": "sea",
+      "dataRequired": "An AICHT instruction on the spa, with its brief and procurement route."
+    },
+    {
+      "id": "staff",
+      "title": "Staff accommodation",
+      "kicker": "Package 2 · the separate staff complex",
+      "period": { "start": "2027-04-01", "end": "2027-11-30", "label": "Construction, staff accommodation, GCC master schedule (PK#03)" },
+      "at": "2027-04-01",
+      "status": "Concept design in progress, due 30 Nov 2026",
+      "statusSrc": "Project zones, staff buildings B2 + B3",
+      "text": "A separate complex with its own utilities: two partly built buildings, B2 and B3, to complete, with infrastructure designed for the whole complex of five buildings. It goes first, so that the 208-key zone, partly used by resort managers, can be vacated. The Operator's staff housing sheet counts 1,002 employees; on 29 Nov GCC sent Studio Five the agreed points: the existing building keeps number 1, Building 3 takes the management units, and Level 0 becomes nine units of two bedrooms and a living room. Construction is planned from 1 Apr to 30 Nov 2027 in the GCC master schedule.",
+      "facts": [
+        { "label": "GCC estimate, staff buildings B2 + B3", "value": "EGP 159,680,000", "src": "GCC OCE Rev.00" },
+        { "label": "GCC estimate, staff complex utilities", "value": "EGP 52,000,000", "src": "GCC OCE Rev.00" },
+        { "label": "Employees", "value": "1,002", "src": "Operator staff housing sheet, 31 Aug 2026" },
+        { "label": "Level 0", "value": "9 units, each of 2 bedrooms and a living room", "src": "GCC email to Studio Five, 29 Nov 2026" },
+        { "label": "Revised distribution, Studio Five", "value": null, "missing": "na", "src": "Pending after the GCC clarifications of 29 Nov 2026" },
+        { "label": "Construction, GCC", "value": "1 Apr – 30 Nov 2027", "src": "GCC master schedule, PK#03" },
+        { "label": "Complete, Studio Five programme", "value": "15 Sep 2027, provisional", "src": "Studio Five Programme Rev 02, MS-1080" }
+      ],
+      "media": [
+        { "asset": "site-staff-site-from-road", "move": { "from": [0, 0, 100, 100], "to": [28, 30, 62, 46] }, "caption": "The staff accommodation site from the road: open desert, the partly built frames and the existing building." },
+        { "asset": "site-now-staff", "move": { "from": [0, 0, 100, 100], "to": [30, 4, 66, 78] }, "caption": "A partly built staff building: concrete frame and block walls, August 2026." },
+        { "asset": "site-staff-ground-floor-inside", "move": { "from": [0, 0, 100, 100], "to": [13, 10, 74, 74] }, "caption": "Inside the ground floor: the bare structure that the completion works start from." }
+      ],
+      "refs": ["zones:S", "zones:SU", "estimatePackages:gt-07-staff-buildings-b2-b3", "estimatePackages:gt-08-staff-complex-utilities", "programmePhases:gph-gcc-construction-staff-accommodation", "documents:doc-2026-11-29-02", "clientActions:ca-mom-004-01", "forwardingCheck:fw-2026-08-31-01", "programmeMilestones:tk-staff-accommodation-complete"],
+      "place": { "area": "staff" },
+      "audio": "staff",
+      "dataRequired": "Studio Five's revised staff accommodation distribution, plans and schedule after 29 Nov 2026."
+    },
+    {
+      "id": "mep",
+      "title": "MEP",
+      "kicker": "Air conditioning, water and drainage",
+      "period": { "start": "2026-11-26", "end": "2027-01-04", "label": "MEP schematic to detailed design, Studio Five Programme Rev 02 (SD-1050, DD-1040)" },
+      "at": "2026-11-29",
+      "status": "Air conditioning under study",
+      "statusSrc": "Project overview, building services",
+      "text": "Building services are part of the guest-room completion and are planned independently for the staff complex. Studio Five sent its VRF versus DX comparisons for the resort guest rooms and the staff buildings, with the staff accommodation Basis of Design Report Rev 01, on the night of 29 to 30 Nov 2026; they are not yet reviewed, so air conditioning stays under study. Treated water from the sewage treatment plant is tankered for reuse or sale, and the two new boilers are not available, so the design does not count on them. The RO and sewage treatment capacities asked for in MOM-07 are still open.",
+      "facts": [
+        { "label": "Air conditioning", "value": "Under study: VRF or DX for the guest rooms", "src": "Project overview, building services" },
+        { "label": "HVAC studies and staff BODR Rev 01", "value": "Received 29 Nov 2026, not yet reviewed", "src": "Submittals register; Studio Five email, 29 Nov 2026" },
+        { "label": "Hot water", "value": "The two new boilers are not available; the design ignores them", "src": "Client action items, MOM-006 (Decided)" },
+        { "label": "Wastewater", "value": "Treated water tankered for reuse or sale", "src": "Client action items, MOM-006 (Decided)" },
+        { "label": "MEP lines priced by both", "compute": "mepBoth", "src": "MEP cost comparison, GCC OCE Rev.00 and the Studio Five preliminary estimate" },
+        { "label": "MEP detailed design", "value": "16 Dec 2026 – 4 Jan 2027, planned", "src": "Studio Five Programme Rev 02, DD-1040" },
+        { "label": "Testing and commissioning", "value": "17 Oct – 6 Nov 2027, planned", "src": "Studio Five Programme Rev 02, CN-3060" }
+      ],
+      "media": [
+        { "asset": "sf360-room-bathroom", "move": { "pano": true, "yawFrom": 40, "yawTo": 150, "pitch": -3, "fov": 88 }, "caption": "The family room bathroom as designed by Studio Five (360°): vanity and walk-in shower. Water, drainage and ventilation for every key are part of the MEP design." },
+        { "asset": "sf360-restrooms", "move": { "pano": true, "yawFrom": -40, "yawTo": 36, "pitch": 2, "fov": 88 }, "caption": "The pool restrooms and showers as designed by Studio Five (360°): basins, taps and an open slatted roof." }
+      ],
+      "refs": ["submittals:sub-2026-11-29-01", "submittals:sub-2026-11-29-02", "submittals:sub-2026-11-29-03", "costLines:ck-resort-hvac-guest-rooms", "costLines:ck-resort-plumbing", "costLines:ck-resort-stp-plant", "clientActions:ca-mom-006-02", "clientActions:ca-mom-006-03", "rfis:JGM-RFI-003", "risks:R-03"],
+      "place": { "route": "technical", "label": "Technical · MEP & Electrical" },
+      "audio": "technical",
+      "dataRequired": "GCC's review of the HVAC studies; the RO and STP capacities; the transformer comparison."
+    },
+    {
+      "id": "electrical",
+      "title": "Electrical",
+      "kicker": "Power, light current and lighting",
+      "period": { "start": "2026-12-16", "end": "2027-01-04", "label": "Electrical and ELV detailed design, Studio Five Programme Rev 02 (DD-1050)" },
+      "at": "2026-12-16",
+      "status": "Power under study",
+      "statusSrc": "Project overview, building services",
+      "text": "The power design waits on the electrical load study for the staff complex, phases 1 and 2, and on the comparison of dry-type and oil transformers; a standby generator for the water plants and a lighting generator are part of the load study. GCC's resort electrical line includes the ring main unit, the feeders and the main distribution board upgrade. On electrical and light current Studio Five's preliminary estimate is much higher than GCC's: EGP 55,000,000 and EGP 50,000,000 against EGP 47,020,000 and EGP 25,660,000. Electrical and ELV detailed design runs from 16 Dec 2026 to 4 Jan 2027 in Studio Five's programme.",
+      "facts": [
+        { "label": "Load study, staff complex", "value": "Under study", "src": "Project overview, building services" },
+        { "label": "Transformer comparison", "value": "Still to follow from Studio Five", "src": "Discipline status, MOM-06 item 6-4-1" },
+        { "label": "Electrical, resort", "value": "GCC EGP 47,020,000 · Studio Five EGP 55,000,000", "src": "MEP cost comparison" },
+        { "label": "Light current and ELV", "value": "GCC EGP 25,660,000 · Studio Five EGP 50,000,000", "src": "MEP cost comparison" },
+        { "label": "Light current, comparison", "ref": "costLines:ck-resort-light-current-elv", "compute": "status", "src": "MEP cost variance rule" },
+        { "label": "Generator, transformer, RMU, ATS, staff", "value": "GCC EGP 15,000,000 · Studio Five EGP 10,000,000", "src": "MEP cost comparison" }
+      ],
+      "media": [
+        { "asset": "sf-int-entry-lock", "move": { "from": [16, 0, 84, 100], "to": [40, 6, 60, 80] }, "caption": "The room entrance as designed by Studio Five: the door lock and the wall control panels. Power, lighting, fire alarm, CCTV, IT and keycards are in the electrical and ELV design." },
+        { "asset": "sf-night-pool-gardens", "move": { "from": [0, 0, 100, 100], "to": [18, 24, 62, 62] }, "caption": "The pool gardens at dusk, as proposed by Studio Five: the lighting concept is part of the electrical design." }
+      ],
+      "refs": ["costLines:ck-resort-electrical", "costLines:ck-resort-light-current-elv", "costLines:ck-staff-generator-transformer-rmu-ats", "p6Sf:DD-1050", "p6Sf:DD-1070", "disciplines:M", "risks:R-03", "risks:R-13"],
+      "place": { "route": "technical", "label": "Technical · MEP & Electrical" },
+      "audio": "technical",
+      "dataRequired": "The electrical load study for the staff complex and the dry-type or oil transformer comparison."
+    },
+    {
+      "id": "now",
+      "title": "Current status",
+      "kicker": "Where the project stands",
+      "period": null,
+      "at": "today",
+      "status": null,
+      "text": "On the written record of 29 Nov 2026 the design is at the turn from concept to schematic design, the Letter of Award is signed and the consultancy contract is not. The only procurement running is the TP01 mock-up tender, with AICHT for approval. Nothing is under construction: the main works are planned from 1 Apr 2027.",
+      "facts": [
+        { "label": "Phase now", "compute": "phaseNow", "src": "Computed from the GCC programme phases" },
+        { "label": "Construction starts in", "compute": "daysTo", "date": "2027-04-01", "src": "Computed from 1 Apr 2027, GCC master schedule" },
+        { "label": "Open actions", "compute": "openActions", "src": "Action register; overdue computed from the due dates" }
+      ],
+      "graphic": "programme",
+      "media": [
+        { "asset": "site-area-b-overview", "move": { "from": [0, 4, 100, 92], "to": [10, 16, 80, 76] }, "caption": "What is under construction today: nothing yet. The 208-key zone as photographed in August 2026." }
+      ],
+      "pending": [
+        { "text": "Approval of the revised consultancy contract draft rev001 and its replies to the ten legal comments, sent 29 Nov 2026", "by": "AICHT", "ref": "documents:doc-2026-11-29-05" },
+        { "text": "Approval of the TP01 tender documents and the nine proposed contractors, sent 22 Nov 2026", "by": "AICHT", "ref": "decisions:D-01" },
+        { "text": "Signature of the structural testing addendum and release of the down payment, due 3 Dec 2026", "by": "AICHT", "ref": "clientActions:ca-addendum-01" },
+        { "text": "Priced mock-up BOQ, a combined cost estimate for all disciplines, and the resubmitted baseline programme with its XER file", "by": "Studio Five", "ref": "decisions:D-05" },
+        { "text": "Rooftop bar proposal, due 30 Nov 2026, and the revised staff accommodation distribution", "by": "Studio Five", "ref": "rfis:JGM-SF-RFI-004" },
+        { "text": "Restaurant kitchen equipment list, the kitchen and bar budget, and the king and twin allocation per building", "by": "Operator", "ref": "clientActions:ca-mom-003-01" },
+        { "text": "Review of the mock-up IFT package and reply to Studio Five, due 7 Dec 2026", "by": "GCC", "ref": "actions:GCC-11" }
+      ],
+      "decisions": [
+        { "text": "Approve the revised contract draft, with GCC's clarification of the design (12 weeks) and supervision (8 months) durations, and sign it", "by": "AICHT", "ref": "risks:R-02" },
+        { "text": "Approve the TP01 tender documents and the contractor shortlist", "by": "AICHT", "ref": "decisions:D-01" },
+        { "text": "Approve Addendum #01 for the structural tests and release the down payment; provide the structural safety certificate or confirm that none exists", "by": "AICHT", "ref": "clientActions:ca-mom-006-01" },
+        { "text": "Choose the rooftop bar layout, Option A or Option B, once the pool is shown on both", "by": "Operator", "ref": "rfis:JGM-SF-RFI-004" },
+        { "text": "Confirm how many connecting guest rooms are needed, and where", "by": "AICHT and Operator", "ref": "clientActions:ca-mom-007-03" },
+        { "text": "Answer on restaurant licensing and the allowable footprint", "by": "AICHT legal", "ref": "clientActions:ca-mom-001-06" },
+        { "text": "Instruct on the spa: its brief and procurement route", "by": "AICHT", "ref": "clientActions:ca-site-visit-01" },
+        { "text": "Align the GCC master schedule, where design ends on 8 Feb 2027, with the end-of-January target", "by": "GCC", "ref": "actions:GCC-09" },
+        { "text": "Reconcile the MEP lines marked Reconcile with Studio Five, then reissue the cost estimate as Rev.01", "by": "GCC, PMC recommended action", "ref": "risks:R-03" }
+      ],
+      "refs": ["decisions:D-01", "decisions:D-05", "decisions:D-06", "risks:R-01", "risks:R-06", "meetings:MOM-08", "timelineMilestones:ms-2027-01-31-01"],
+      "place": { "route": "overview", "label": "Project Overview" },
+      "audio": "garden"
+    }
+  ]
+}

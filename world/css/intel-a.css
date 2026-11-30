@@ -174,7 +174,8 @@ button.ia-row-btn:hover .ia-row-t{text-decoration:underline;text-underline-offse
 .ia-p-cg-head{height:54px;border-bottom:1px solid var(--fg)}
 .ia-p-cg-scale{position:relative;height:100%}
 .ia-p-mo{position:absolute;bottom:8px;padding-left:4px;font:500 9.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
-.ia-p-mo em{font-style:normal;color:var(--fg);margin-left:5px}
+.ia-p-mo em{font-style:normal;color:var(--fg);margin-left:4px}
+.ia-p-mo em:before{content:'\2019'}
 .ia-p-flag{position:absolute;top:2px;transform:translateX(-50%);font:600 9px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:3px 5px;background:var(--bg);white-space:nowrap;z-index:3}
 .ia-p-flag.is-now{color:var(--brick)}
 .ia-p-flag.is-tgt{color:var(--brass)}
@@ -253,6 +254,7 @@ button.ia-p-db:hover span{text-decoration:underline;text-underline-offset:3px}
 
 /* Primavera */
 .ia-p-p6{display:grid;gap:20px;min-width:0}
+.ia-p-p6 > *,.ia-p-branch > *{min-width:0}
 .ia-p-p6bar{display:grid;gap:12px}
 .ia-p-seg{justify-self:start}
 .ia-p-sum b{color:var(--fg);font-weight:500}

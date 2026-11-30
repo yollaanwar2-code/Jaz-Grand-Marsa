@@ -1,0 +1,105 @@
+{
+ "_about": "Title refinements for the Studio Five reference boards (palette, material samples, FF&E), read from each image and named after the record captions (roomGallery). Merged over _base.json by tools/build-world-index.js.",
+ "assets": {
+  "sf-int-pal-1": {
+   "title": "Palette board · oak",
+   "source": "Studio Five · Family Room Mock-Up Design Presentation Rev 04 · 16 Nov 2026"
+  },
+  "sf-int-pal-2": {
+   "title": "Palette board · warm ivory",
+   "source": "Studio Five · Family Room Mock-Up Design Presentation Rev 04 · 16 Nov 2026"
+  },
+  "sf-int-pal-3": {
+   "title": "Palette board · terracotta leather",
+   "source": "Studio Five · Family Room Mock-Up Design Presentation Rev 04 · 16 Nov 2026"
+  },
+  "sf-int-pal-4": {
+   "title": "Palette board · warm stone floor tile",
+   "source": "Studio Five · Family Room Mock-Up Design Presentation Rev 04 · 16 Nov 2026"
+  },
+  "sf-int-pal-5": {
+   "title": "Palette board · black metal",
+   "source": "Studio Five · Family Room Mock-Up Design Presentation Rev 04 · 16 Nov 2026"
+  },
+  "sf-int-m-01": {
+   "title": "M-01 · floor, rough-finish porcelain",
+   "source": "Studio Five · Family Room Mock-Up Design Presentation Rev 04 · 16 Nov 2026"
+  },
+  "sf-int-m-02": {
+   "title": "M-02 · walls, warm ivory paint",
+   "source": "Studio Five · Family Room Mock-Up Design Presentation Rev 04 · 16 Nov 2026"
+  },
+  "sf-int-m-03": {
+   "title": "M-03 · joinery, oak-look HPL",
+   "source": "Studio Five · Family Room Mock-Up Design Presentation Rev 04 · 16 Nov 2026"
+  },
+  "sf-int-m-04": {
+   "title": "M-04 · bathroom walls, rough-finish porcelain",
+   "source": "Studio Five · Family Room Mock-Up Design Presentation Rev 04 · 16 Nov 2026"
+  },
+  "sf-int-m-05": {
+   "title": "M-05 · tops, Crema Marfil marble",
+   "source": "Studio Five · Family Room Mock-Up Design Presentation Rev 04 · 16 Nov 2026"
+  },
+  "sf-int-m-06": {
+   "title": "M-06 · headboard, terracotta leather",
+   "source": "Studio Five · Family Room Mock-Up Design Presentation Rev 04 · 16 Nov 2026"
+  },
+  "sf-int-m-07-sheer": {
+   "title": "M-07 · sheer curtain, ivory voile",
+   "source": "Studio Five · Family Room Mock-Up Design Presentation Rev 04 · 16 Nov 2026"
+  },
+  "sf-int-m-07-drapery": {
+   "title": "M-07 · drapery, taupe linen-look",
+   "source": "Studio Five · Family Room Mock-Up Design Presentation Rev 04 · 16 Nov 2026"
+  },
+  "sf-int-m-07-blackout": {
+   "title": "M-07 · blackout curtain, ivory",
+   "source": "Studio Five · Family Room Mock-Up Design Presentation Rev 04 · 16 Nov 2026"
+  },
+  "sf-int-m-08": {
+   "title": "M-08 · accent metal, matt black",
+   "source": "Studio Five · Family Room Mock-Up Design Presentation Rev 04 · 16 Nov 2026"
+  },
+  "sf-int-m-09": {
+   "title": "M-09 · hardware, brushed stainless",
+   "source": "Studio Five · Family Room Mock-Up Design Presentation Rev 04 · 16 Nov 2026"
+  },
+  "sf-int-m-ceiling": {
+   "title": "Ceiling · white matte paint",
+   "source": "Studio Five · Family Room Mock-Up Design Presentation Rev 04 · 16 Nov 2026"
+  },
+  "sf-int-ff-1": {
+   "title": "FF&E reference · bed and bedside table",
+   "source": "Studio Five · Family Room Mock-Up Design Presentation Rev 04 · 16 Nov 2026"
+  },
+  "sf-int-ff-2": {
+   "title": "FF&E reference · desk wall",
+   "source": "Studio Five · Family Room Mock-Up Design Presentation Rev 04 · 16 Nov 2026"
+  },
+  "sf-int-ff-3": {
+   "title": "FF&E reference · desk chair",
+   "source": "Studio Five · Family Room Mock-Up Design Presentation Rev 04 · 16 Nov 2026"
+  },
+  "sf-int-ff-4": {
+   "title": "FF&E reference · floor lamp",
+   "source": "Studio Five · Family Room Mock-Up Design Presentation Rev 04 · 16 Nov 2026"
+  },
+  "sf-int-ff-5": {
+   "title": "FF&E reference · easy chair and table",
+   "source": "Studio Five · Family Room Mock-Up Design Presentation Rev 04 · 16 Nov 2026"
+  },
+  "sf-int-ff-6": {
+   "title": "FF&E reference · luggage bench",
+   "source": "Studio Five · Family Room Mock-Up Design Presentation Rev 04 · 16 Nov 2026"
+  },
+  "sf-int-ff-7": {
+   "title": "FF&E reference · sofa bed",
+   "source": "Studio Five · Family Room Mock-Up Design Presentation Rev 04 · 16 Nov 2026"
+  },
+  "sf-int-ff-8": {
+   "title": "FF&E reference · sling chair",
+   "source": "Studio Five · Family Room Mock-Up Design Presentation Rev 04 · 16 Nov 2026"
+  }
+ }
+}

@@ -57,17 +57,19 @@
 @media(min-width:900px){.ov-toc ol{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,3vw,48px)}}
 
 /* ---------- chapter bar (sticky under the top bar; its top margin carries the breadcrumb) ---------- */
-.ov-bar{position:sticky;top:var(--bar-h);z-index:30;padding-top:30px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
-.ov-bar-in{display:flex;justify-content:space-between;gap:2px;overflow-x:auto;scrollbar-width:none;padding-left:10px;padding-right:10px}
-.ov-bar-in::-webkit-scrollbar{display:none}
-.ov-bar button{display:inline-flex;align-items:baseline;justify-content:center;gap:8px;min-width:38px;min-height:44px;padding:12px 4px 10px;border-bottom:1px solid transparent;margin-bottom:-1px;color:var(--dim);white-space:nowrap;transition:color .2s,border-color .2s}
-.ov-bar button .num{font:400 18px/1 var(--serif)}
-.ov-bar-l{display:none;font:500 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
-.ov-bar button:hover{color:var(--fg)}
-.ov-bar button[aria-current]{color:var(--fg);border-bottom-color:var(--fg)}
-.ov-bar button[aria-current] .num{color:var(--gcc)}
-@media(min-width:820px){.ov-bar-in{padding-left:var(--gut);padding-right:var(--gut)}.ov-bar button{padding:12px 6px 10px}}
-@media(min-width:1100px){.ov-bar-l{display:inline}}
+.ov-nav{position:sticky;top:var(--bar-h);z-index:30;padding-top:30px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.ov-nav-in{display:flex;justify-content:space-between;gap:2px;overflow-x:auto;scrollbar-width:none;padding-left:10px;padding-right:10px}
+.ov-nav-in::-webkit-scrollbar{display:none}
+.ov-nav button{display:inline-flex;align-items:baseline;justify-content:center;gap:8px;min-width:38px;min-height:44px;padding:12px 4px 10px;border-bottom:1px solid transparent;margin-bottom:-1px;color:var(--dim);white-space:nowrap;transition:color .2s,border-color .2s}
+.ov-nav button .num{font:400 18px/1 var(--serif);font-feature-settings:'lnum' 1}
+.ov-nav-l{display:none;font:500 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.ov-nav button:hover{color:var(--fg)}
+.ov-nav button[aria-current]{color:var(--fg);border-bottom-color:var(--fg)}
+.ov-nav button[aria-current] .num{color:var(--gcc)}
+@media(min-width:820px){.ov-nav-in{padding-left:var(--gut);padding-right:var(--gut)}.ov-nav button{padding:12px 6px 10px}}
+@media(min-width:1100px){.ov-nav-l{display:inline}}
+/* the breadcrumb gets a quiet band on this long page, so scrolled text never runs under it */
+body:has(.view--overview) .crumbs{top:var(--bar-h);left:0;right:0;padding:7px var(--gut) 8px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 
 /* ---------- a chapter ---------- */
 .ov-ch{padding:clamp(60px,8vw,120px) 0;border-bottom:1px solid var(--rule);scroll-margin-top:calc(var(--bar-h) + 76px)}
@@ -83,7 +85,7 @@
 }
 @media(min-width:1100px){
   .ov-ch-grid{grid-template-columns:var(--ov-col) minmax(0,5fr) minmax(0,6fr);align-items:start}
-  .ov-ch-n{grid-row:auto}
+  .ov-ch-n{grid-row:auto;position:sticky;top:calc(var(--bar-h) + 104px)}
   .ov-pts{grid-column:3;margin-top:6px}
   .ov-ch-main{position:sticky;top:calc(var(--bar-h) + 104px)}
 }

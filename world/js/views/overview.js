@@ -75,9 +75,10 @@ export default {
     const placeLink = (aid, label) => { const a = data.area(aid); return a ? h('a.ov-place', { href: app.href(a.route || 'area/' + a.id) }, icon('pin', 14), label || a.short || a.name) : null; };
     function refLabel(ref) {
       const e = data.entity(ref); if (!e) return ref;
-      const id = String(e.id);
-      if (/\d/.test(id) && id.length >= 4 && id.length <= 16 && !/^[a-z]{2,4}-/.test(id)) return `${collectionLabel(e._coll)} ${id}`;
-      const t = entityTitle(ref); return t.length > 40 ? t.slice(0, 38).replace(/[\s,;:.]+\S*$/, '') + '…' : t;
+      const id = String(e.id), label = collectionLabel(e._coll);
+      if (/\d/.test(id) && id.length >= 4 && id.length <= 16 && !/^[a-z]{2,4}-/.test(id)) return `${label} ${id}`;
+      const t = entityTitle(ref).replace(/^\d+ · /, '');
+      return `${label} · ${t.length > 34 ? t.slice(0, 32).replace(/[\s,;:.(]+\S*$/, '') + '…' : t}`;
     }
     function point(pt) {
       const refs = (pt.refs || []).filter(has);
@@ -293,7 +294,7 @@ export default {
     const hl = ov?.headline || {};
     const qs = ov?.questions || [];
     const plan = data.asset('plan-masterplan');
-    const cell = (label, value, note) => h('div.ov-id-c', h('dt.kicker', label), h('dd', value != null && value !== '' ? h('b', value) : na(), note ? h('small', note) : null));
+    const cell = (label, value, note) => h('div.ov-id-c', h('dt.kicker', label), h('dd', value instanceof Node ? value : value != null && value !== '' ? h('b', value) : na(), note ? h('small', note) : null));
     const phaseText = allPast ? 'All phases past' : current.length ? current.map(p => p.phase).join(' · ') : null;
     const opening = h('header.ov-open',
       h('div.wrap.ov-open-in',
@@ -311,7 +312,7 @@ export default {
           cell('Project', idn.code || 'JGM', idn.name),
           cell('Location', 'Marsa Alam', idn.location),
           (idn.parties || []).map(p => cell(p.role, p.name, p.full)),
-          cell('Project day', day && day.n > 0 ? String(day.n).padStart(3, '0') : null, [fmtDate(now, 'long'), day && day.n > 0 ? `since ${String(day.label || '').toLowerCase()}, ${fmtDate(day.zero)}` : null].filter(Boolean).join(' · ')),
+          cell('Project day', day && day.n > 0 ? String(day.n).padStart(3, '0') : h('span.na', NOT_AVAILABLE), [fmtDate(now, 'long'), day && day.n > 0 ? `since ${String(day.label || '').toLowerCase()}, ${fmtDate(day.zero)}` : null].filter(Boolean).join(' · ')),
           cell('Phase', phaseText, current.length ? `GCC master schedule · to ${fmtDate(current[0].endISO)}` : seq.length ? '' : DATA_REQUIRED)),
         (hl.facts || []).length ? h('div.ov-facts', hl.facts.map(f => h('div.ov-fact', h('b.num', f.value || ''), h('span.kicker', f.label), f.src ? h('p.src', f.src) : null))) : null,
         ov?.recordNote ? h('p.ov-note', ov.recordNote) : null,
@@ -320,8 +321,8 @@ export default {
           h('ol', qs.map((q, i) => h('li', h('button', { type: 'button', onclick: () => jump(q.id) }, h('span.num', n2(i + 1)), h('span', q.q)))))) : null));
 
     /* ---------- the chapters ---------- */
-    const chapterBar = h('nav.ov-bar', { 'aria-label': 'Chapters' },
-      h('div.wrap.ov-bar-in', qs.map((q, i) => h('button', { type: 'button', dataset: { q: q.id }, onclick: () => jump(q.id), 'aria-label': `${n2(i + 1)} ${q.q}` }, h('span.num', n2(i + 1)), h('span.ov-bar-l', q.short || SHORT[q.id] || '')))));
+    const chapterBar = h('nav.ov-nav', { 'aria-label': 'Chapters' },
+      h('div.wrap.ov-nav-in', qs.map((q, i) => h('button', { type: 'button', dataset: { q: q.id }, onclick: () => jump(q.id), 'aria-label': `${n2(i + 1)} ${q.q}` }, h('span.num', n2(i + 1)), h('span.ov-nav-l', q.short || SHORT[q.id] || '')))));
     const chapters = qs.map((q, i) => h('section.ov-ch', { id: 'ov-' + q.id, 'aria-labelledby': 'ov-h-' + q.id },
       h('div.wrap',
         h('div.ov-ch-grid',

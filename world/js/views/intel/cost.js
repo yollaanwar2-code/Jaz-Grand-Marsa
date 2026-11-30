@@ -16,7 +16,7 @@ function variance(gcc, sf) {
   const v = sf - gcc, pct = gcc ? v / gcc * 100 : null;
   return { v, pct, status: pct == null ? 'Not comparable' : Math.abs(pct) <= 10 ? 'Within ±10%' : Math.abs(pct) <= 25 ? 'Review' : 'Reconcile' };
 }
-const pctText = p => (p == null ? '' : (p < 0 ? '−' : p > 0 ? '+' : '') + Math.abs(Math.round(p)) + '%');
+const pctText = p => (p == null ? '' : (p < 0 ? '−' : p > 0 ? '+' : '') + Math.round(Math.abs(p)) + '%'); // half away from zero, as the record prints it
 const share = (v, of) => (of ? (v / of * 100).toFixed(1) + '%' : '');
 const m1 = v => (v ? v.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : '–');
 
@@ -70,7 +70,8 @@ export default {
       for (const r of pk) { const z = zoneOf(r); const key = z?.package || 'Other'; if (!grp.has(key)) grp.set(key, { key, zone: z, items: [] }); grp.get(key).items.push(r); }
       const G = [...grp.values()].map(g => { const sum = g.items.reduce((a, r) => a + r.amountEGP, 0); return { ...g, sum, label: compLabel(sum) || g.key }; });
 
-      const parts = [...G.map((g, i) => ({ label: g.label, value: g.sum, cls: 'ib-seg--' + ['a', 'b', 'c', 'd'][i % 4] })),
+      const order = g => { const i = (comp?.rows || []).findIndex(r => cellText(r[0]) === g.label); return i < 0 ? 99 : i; };
+      const parts = [...[...G].sort((a, b) => order(a) - order(b)).map((g, i) => ({ label: g.label, value: g.sum, cls: 'ib-seg--' + ['a', 'b', 'c', 'd'][i % 4] })),
         cont != null ? { label: 'Contingency (25%)', value: cont, cls: 'ib-seg--cont' } : null, esc != null ? { label: 'Escalation (15%)', value: esc, cls: 'ib-seg--esc' } : null].filter(Boolean);
       const span = grand || total || base;
       const x = v => (v / span * 100).toFixed(3) + '%';
@@ -85,7 +86,7 @@ export default {
           h('span', h('i', { class: s.cls }), h('em', s.label), h('b.num', fmtM(s.value)), h('small', s.cls === 'ib-seg--opt' ? '' : share(s.value, total) + ' of budget')))));
 
       const ledger = h('div.ib-ledger', { role: 'table', 'aria-label': 'Cost statement' },
-        h('div.ib-lg-head', { role: 'row' }, h('span', { role: 'columnheader' }, 'Element'), h('span', { role: 'columnheader' }, 'EGP excl. VAT'), h('span', { role: 'columnheader' }, 'Share of base')),
+        h('div.ib-lg-head', { role: 'row' }, h('span', { role: 'columnheader' }, 'Element'), h('span', { role: 'columnheader' }, 'EGP excl. VAT'), h('span', { role: 'columnheader', title: 'Share of the base cost' }, 'Share')),
         G.map(g => [
           h('div.ib-lg-grp', { role: 'row' }, h('span', { role: 'rowheader' }, g.label, g.label !== g.key ? h('small', g.key) : null), h('span.num', { role: 'cell' }, g.items.length > 1 ? Math.round(g.sum).toLocaleString('en-US') : ''), h('span', { role: 'cell' }, g.items.length > 1 ? share(g.sum, base) : '')),
           g.items.map(r => h('div.ib-lg-row', { role: 'row', dataset: { ref: 'estimatePackages:' + r.id } },
@@ -150,21 +151,21 @@ export default {
       const peak = rowsCf.reduce((m, r) => (r.total > (m?.total ?? -1) ? r : m), null);
       const peaks = rowsCf.filter(r => peak && Math.abs(r.total - peak.total) < 1e-9).map(r => r.month);
       const how = ce.find(b => b.type === 'text' && /^How it is built/i.test(b.text || ''));
-      const fmt0 = v => Math.round(v).toLocaleString('en-US') + 'M';
+      const fmt0 = v => Math.round(v).toLocaleString('en-US') + 'M'; // axis ticks only
       return sec('cashflow', 'Construction cash flow forecast', 'Indicative monthly spend in EGP million, including the 25% contingency and the 15% escalation. A GCC planning forecast for funding, not a contractor payment schedule.',
-        tally([[fmt0(grandCf), 'over ' + months.length + ' months'], peak ? [m1(peak.total) + 'M', 'a month at the peak, ' + peaks.join(' and ')] : null]),
-        h('div.ix-two.ib-cf',
-          h('div', h('p.kicker.ib-figk', 'Monthly spend by package'), K.columns(months, [
+        tally([[m1(grandCf) + 'M', 'over ' + months.length + ' months'], peak ? [m1(peak.total) + 'M', 'a month at the peak, ' + peaks.join(' and ')] : null]),
+        h('div.ib-cf',
+          h('div.ib-chart', h('p.kicker.ib-figk', 'Monthly spend by package, EGP million'), h('div.ib-chart-in', K.columns(months, [
             { name: 'P1 Resort components', values: cf.map(r => r.p1 || 0), tone: 'ink' },
             { name: 'P2 Staff accommodation', values: cf.map(r => r.p2 || 0), tone: 'gcc' },
-            { name: 'P0 Mock-up rooms', values: cf.map(r => r.p0 || 0), tone: 'brass' }], { stacked: true, fmt: fmt0, height: 260 })),
-          h('div', h('p.kicker.ib-figk', 'Cumulative spend'), K.curve(months, tot, { fmt: fmt0, height: 260, label: 'Running total, EGP million' }))),
+            { name: 'P0 Mock-up rooms', values: cf.map(r => r.p0 || 0), tone: 'var(--brass)' }], { stacked: true, fmt: fmt0, height: 250 }))),
+          h('div.ib-chart', h('p.kicker.ib-figk', 'Cumulative spend, EGP million'), h('div.ib-chart-in', K.curve(months, tot, { fmt: fmt0, height: 200, label: 'Running total, EGP million' })))),
         stack(K.table({ columns: [
           { key: 'month', label: 'Month', cls: 'ib-c-main', render: r => h('b.ib-cell-t', r.month), sort: r => r.order },
-          { key: 'p1', label: 'P1 Resort', align: 'r', render: r => m1(r.p1) },
-          { key: 'p2', label: 'P2 Staff', align: 'r', render: r => m1(r.p2) },
-          { key: 'p0', label: 'P0 Mock-up', align: 'r', render: r => m1(r.p0) },
-          { key: 'total', label: 'Month', align: 'r', render: r => h('b.num.ib-amt', m1(r.total)) },
+          { key: 'p1', label: 'P1 Resort', align: 'r', render: r => h('span.num.ib-amt', m1(r.p1)) },
+          { key: 'p2', label: 'P2 Staff', align: 'r', render: r => h('span.num.ib-amt', m1(r.p2)) },
+          { key: 'p0', label: 'P0 Mock-up', align: 'r', render: r => h('span.num.ib-amt', m1(r.p0)) },
+          { key: 'total', label: 'Month total', align: 'r', render: r => h('b.num.ib-amt', m1(r.total)) },
           { key: 'cum', label: 'Running total', align: 'r', render: r => h('span.num.ib-amt', m1(r.cum)) },
           { key: 'pc', label: 'Of total', align: 'r', sort: r => r.cum, render: r => (grandCf ? Math.round(r.cum / grandCf * 100) + '%' : '') },
         ], rows: rowsCf, onRow: r => openMonth(r, grandCf, how, app), sort: { key: 'month', dir: 1 } })),
@@ -200,7 +201,7 @@ function legacy(r, s) {
   if (!r.length && !s.length) return null;
   const tbl = (title, list) => h('div.blk-table', h('h4.blk-h4', title), h('div.reg-scroll', h('table.reg.ib-rt.ib-rt--lab',
     h('thead', h('tr', ['Item', 'GCC', 'Studio Five', 'Note'].map(x => h('th', x)))),
-    h('tbody', list.map(x => h('tr', h('td', x.item), h('td.nowrap', { dataset: { label: 'GCC' } }, h('span.ib-tdv', x.gccEGP != null ? fmtM(x.gccEGP) : 'Not priced')), h('td.nowrap', { dataset: { label: 'Studio Five' } }, h('span.ib-tdv', x.sfEGP != null ? fmtM(x.sfEGP) : 'Not priced')), h('td', { dataset: { label: 'Note' }, class: x.note ? null : 'ib-empty' }, h('span.ib-tdv', x.note || '')))))))));
+    h('tbody', list.map(x => h('tr', h('td', x.item), h('td.nowrap', { dataset: { label: 'GCC' } }, h('span.ib-tdv', x.gccEGP != null ? fmtM(x.gccEGP) : 'Not priced')), h('td.nowrap', { dataset: { label: 'Studio Five' } }, h('span.ib-tdv', x.sfEGP != null ? fmtM(x.sfEGP) : 'Not priced')), h('td', { dataset: { label: 'Note' }, class: x.note ? null : 'ib-empty' }, h('span.ib-tdv', x.note || ''))))))));
   return h('details.blk-details.ib-sub', h('summary', 'Earlier comparison, superseded'),
     h('div.blk', h('p.small', 'An earlier line-up of the same MEP lines, superseded by the variance report above. Kept because its notes say what some GCC lines contain.'),
       r.length ? tbl('Resort MEP', r) : null, s.length ? tbl('Staff accommodation MEP', s) : null));

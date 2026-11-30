@@ -94,7 +94,7 @@ export default {
           h('div.ic-rk-more', h('p.small', h('span.kicker', r.response), ' ', r.action),
             (r.issueIds || []).map(iid => issueById.get(iid)).filter(Boolean).map(is => h('button.ic-ref.is-late', { type: 'button', onclick: () => app.openEntity('issues:' + is.id), 'aria-label': `Issue ${is.id}: ${is.issue}` }, `${is.id} · happened`)),
             places('risks:' + r.id, app))))));
-      if (user) { const row = root.querySelector(`.ic-rk-reg [data-ref="risks:${CSS.escape(list[0]?.id || '')}"]`); if (row && innerWidth < 960) read.scrollIntoView({ block: 'nearest', behavior: reduce() ? 'auto' : 'smooth' }); }
+      if (user && innerWidth < 960) read.scrollIntoView({ block: 'nearest', behavior: reduce() ? 'auto' : 'smooth' });
     }
     const legend = h('div.ic-rk-leg', { 'aria-hidden': 'true' },
       h('span', h('i.c15'), 'High · score 15 or more'), h('span', h('i.c8'), 'Medium · 8 to 14'), h('span', h('i.lo'), 'Low · under 8'));

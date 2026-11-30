@@ -67,7 +67,7 @@ export const linkWord = kind => ({ outlook: 'Email', sharepoint: 'SharePoint', d
 /** Areas of the world a record concerns (graph relations "area:<id>"). */
 export function areasOf(ref) {
   const ids = [...new Set((Array.isArray(ref) ? ref : [ref]).flatMap(r => data.related(r)).filter(r => r.ref.startsWith('area:')).map(r => r.ref.slice(5)))];
-  return ids.map(id => { const a = data.area(id); return { id, name: a?.short || a?.name || AREA_FALLBACK[id] || id, route: a?.route || 'area/' + id }; });
+  return ids.map(id => { const a = data.area(id); return { id, name: a?.name || AREA_FALLBACK[id] || id, route: a?.route || 'area/' + id }; });
 }
 /** "In the world · Guest Rooms · Utilities": links into the places a record concerns. */
 export function worldLinks(ref, app, { label = 'In the world' } = {}) {

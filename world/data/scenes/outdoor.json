@@ -1,0 +1,4227 @@
+{
+ "scenes": [
+  {
+   "id": "landscape-overview",
+   "area": "landscape",
+   "title": "The pool court from above",
+   "kicker": "Zone B · overview",
+   "summary": "Studio Five dusk renders of the whole court: the two-lobe pool, its pavilions, the piazza and the restaurant, framed by the guest-room blocks.",
+   "audio": "garden",
+   "map": {
+    "level": "zoneb",
+    "x": 42,
+    "y": 46
+   },
+   "defaultView": "sf-night",
+   "views": [
+    {
+     "id": "sf-night",
+     "state": "sf",
+     "time": "night",
+     "asset": "sf-night-pools-overhead",
+     "label": "Along the court",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       10,
+       4,
+       80,
+       80
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "west-lobe",
+       "type": "info",
+       "x": 55,
+       "y": 63,
+       "title": "Main pool, west lobe",
+       "text": "The main pool is a free-form basin in two lobes with the deck and lounger terraces around it. Main pool is element 01 of the master plan.",
+       "topic": "pool",
+       "src": "Master plan Rev 01, element 01 (16 Nov 2026)",
+       "ref": "masterPlanElements:01"
+      },
+      {
+       "id": "steps",
+       "type": "info",
+       "x": 61,
+       "y": 57,
+       "title": "Curved steps",
+       "text": "A run of curved steps leads down into the water on the inner side of the lobe.",
+       "topic": "pool"
+      },
+      {
+       "id": "in-water",
+       "type": "info",
+       "x": 45,
+       "y": 61,
+       "title": "Loungers in the water",
+       "text": "Loungers stand in the shallow water along the edge of the lobe, each lit from below.",
+       "topic": "furniture"
+      },
+      {
+       "id": "bridges",
+       "type": "info",
+       "x": 55,
+       "y": 41,
+       "title": "Footbridges",
+       "text": "Two short footbridges cross the water between the lobes and the central deck.",
+       "topic": "deck"
+      },
+      {
+       "id": "kids-pool",
+       "type": "info",
+       "x": 53,
+       "y": 24,
+       "title": "Kids' pool",
+       "text": "Circular children’s basin at the east lobe, inside the same deck.",
+       "topic": "pool",
+       "src": "Master plan Rev 01, element 02 (16 Nov 2026)",
+       "ref": "masterPlanElements:02"
+      },
+      {
+       "id": "piazza",
+       "type": "info",
+       "x": 56,
+       "y": 15,
+       "title": "Main piazza and water feature",
+       "text": "Circular plaza between the pool and the restaurant, with the water feature at its centre.",
+       "topic": "water",
+       "src": "Master plan Rev 01, element 07 (16 Nov 2026)",
+       "ref": "masterPlanElements:07"
+      },
+      {
+       "id": "restaurant",
+       "type": "info",
+       "x": 56,
+       "y": 6,
+       "title": "Restaurant",
+       "text": "Indoor and outdoor dining either side of folding glass, bar at the west end, guest restrooms at the south. It closes the far end of the court.",
+       "topic": "building",
+       "src": "Master plan Rev 01, element 08 (16 Nov 2026)",
+       "ref": "masterPlanElements:08"
+      },
+      {
+       "id": "kiosk",
+       "type": "info",
+       "x": 38.5,
+       "y": 29,
+       "title": "Towel kiosk",
+       "text": "A round kiosk under a thatched cone. The master plan names it towel kiosk & medical aid (element 06).",
+       "topic": "kiosk",
+       "src": "Master plan Rev 01, element 06 (16 Nov 2026)",
+       "ref": "masterPlanElements:06"
+      },
+      {
+       "id": "pavilion",
+       "type": "info",
+       "x": 35,
+       "y": 39,
+       "title": "Restroom pavilion",
+       "text": "A pavilion under an open slatted roof stands where the master plan places the north restroom pavilion (element 04).",
+       "topic": "pavilion",
+       "src": "Master plan Rev 01, element 04 (16 Nov 2026)",
+       "ref": "masterPlanElements:04"
+      },
+      {
+       "id": "blocks",
+       "type": "info",
+       "x": 22,
+       "y": 24,
+       "title": "Guest-room blocks",
+       "text": "The existing guest-room blocks frame the court on both sides; the render shows their roofs in gravel.",
+       "topic": "building"
+      },
+      {
+       "id": "lighting",
+       "type": "info",
+       "x": 30,
+       "y": 58,
+       "title": "Lit paths and palms",
+       "text": "Low bollards light the paths through the lawns, and the palms are lit from their base.",
+       "topic": "lighting"
+      },
+      {
+       "id": "d-pl",
+       "type": "data",
+       "ref": "zones:PL",
+       "x": 72,
+       "y": 74,
+       "label": "Pool and amenities · zone PL"
+      },
+      {
+       "id": "d-l",
+       "type": "data",
+       "ref": "zones:L",
+       "x": 20,
+       "y": 86,
+       "label": "Landscape · zone L"
+      },
+      {
+       "id": "to-main",
+       "type": "nav",
+       "to": "pool-main",
+       "x": 50,
+       "y": 49,
+       "label": "Down to the main pool"
+      },
+      {
+       "id": "to-piazza",
+       "type": "nav",
+       "to": "landscape-piazza",
+       "x": 62,
+       "y": 14,
+       "label": "To the fountain piazza"
+      }
+     ]
+    },
+    {
+     "id": "sf-night-south",
+     "state": "sf",
+     "time": "night",
+     "asset": "sf-night-aerial-pools",
+     "label": "Over the deck",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "kids-pool",
+       "type": "info",
+       "x": 82,
+       "y": 59,
+       "title": "Kids' pool",
+       "text": "Circular children’s basin at the east lobe, inside the same deck.",
+       "topic": "pool",
+       "src": "Master plan Rev 01, element 02 (16 Nov 2026)",
+       "ref": "masterPlanElements:02"
+      },
+      {
+       "id": "splash",
+       "type": "info",
+       "x": 83,
+       "y": 37,
+       "title": "Kids' water games",
+       "text": "Splash pad north of the deck on its own paved circle, with sun-lounger sets either side.",
+       "topic": "play",
+       "src": "Master plan Rev 01, element 03 (16 Nov 2026)",
+       "ref": "masterPlanElements:03"
+      },
+      {
+       "id": "kiosk",
+       "type": "info",
+       "x": 65,
+       "y": 30,
+       "title": "Towel kiosk",
+       "text": "Small service pavilion on the north side of the deck.",
+       "topic": "kiosk",
+       "src": "Master plan Rev 01, element 06 (16 Nov 2026)",
+       "ref": "masterPlanElements:06"
+      },
+      {
+       "id": "pavilion",
+       "type": "info",
+       "x": 54,
+       "y": 24,
+       "title": "Restroom pavilion",
+       "text": "A pavilion under an open timber-slatted roof, lit from inside, on the deck edge.",
+       "topic": "pavilion"
+      },
+      {
+       "id": "in-water",
+       "type": "info",
+       "x": 17,
+       "y": 37,
+       "title": "Loungers in the water",
+       "text": "Loungers line the shallow inner edge of the west lobe.",
+       "topic": "furniture"
+      },
+      {
+       "id": "bridges",
+       "type": "info",
+       "x": 41,
+       "y": 46,
+       "title": "Footbridges",
+       "text": "Two short footbridges link the lobes to a central island deck with loungers.",
+       "topic": "deck"
+      },
+      {
+       "id": "to-splash",
+       "type": "nav",
+       "to": "pool-splashpad",
+       "x": 79,
+       "y": 42,
+       "label": "To the splash pad"
+      }
+     ]
+    },
+    {
+     "id": "sf-night-sea",
+     "state": "sf",
+     "time": "night",
+     "asset": "sf-night-aerial-sea",
+     "label": "Towards the sea",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "sea",
+       "type": "info",
+       "x": 55,
+       "y": 13,
+       "title": "The sea on the horizon",
+       "text": "In this render the sea closes the view beyond the court and the far blocks.",
+       "topic": "site"
+      },
+      {
+       "id": "pool",
+       "type": "info",
+       "x": 50,
+       "y": 46,
+       "title": "The pool at dusk",
+       "text": "The two lobes and the round kids' pool glow under lit palms, ringed by loungers and parasols.",
+       "topic": "pool"
+      },
+      {
+       "id": "pavilion",
+       "type": "info",
+       "x": 31,
+       "y": 39,
+       "title": "Restroom pavilion",
+       "text": "The pavilion with the open slatted roof stands on the deck edge on this side.",
+       "topic": "pavilion"
+      },
+      {
+       "id": "fountain",
+       "type": "info",
+       "x": 50,
+       "y": 29,
+       "title": "Fountain beyond",
+       "text": "The jet of the piazza fountain shows beyond the far end of the pool.",
+       "topic": "water"
+      },
+      {
+       "id": "paths",
+       "type": "info",
+       "x": 39,
+       "y": 74,
+       "title": "Garden paths",
+       "text": "Curved paths with low bollard lights and benches cross the lawns in the foreground.",
+       "topic": "paving"
+      }
+     ]
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-now-areab",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "caption": "Area B today, photographed from above during the GCC site visit (Aug 2026).",
+     "hotspots": [
+      {
+       "id": "shell",
+       "type": "info",
+       "x": 62,
+       "y": 58,
+       "title": "Empty pool shell",
+       "text": "Open land, dry landscape and the shell of the pool, with the room blocks all around.",
+       "topic": "pool",
+       "src": "Site walk · Area B (GCC workspace)"
+      },
+      {
+       "id": "bridges",
+       "type": "info",
+       "x": 54,
+       "y": 52,
+       "title": "Old footbridges",
+       "text": "Two timber footbridges still span the empty shell.",
+       "topic": "deck"
+      },
+      {
+       "id": "gazebo",
+       "type": "info",
+       "x": 56.5,
+       "y": 48,
+       "title": "Timber gazebo",
+       "text": "A timber gazebo stands on the far side of the shell.",
+       "topic": "pavilion"
+      },
+      {
+       "id": "paths",
+       "type": "info",
+       "x": 35,
+       "y": 80,
+       "title": "Paved paths",
+       "text": "Pink paved paths wind across the sand between the blocks.",
+       "topic": "paving"
+      },
+      {
+       "id": "blocks",
+       "type": "info",
+       "x": 90,
+       "y": 45,
+       "title": "Guest-room blocks",
+       "text": "The room blocks are built and closed, but unfinished inside.",
+       "topic": "building",
+       "src": "Site walk · Rooms (GCC workspace)"
+      },
+      {
+       "id": "sea",
+       "type": "info",
+       "x": 60,
+       "y": 43.5,
+       "title": "The sea",
+       "text": "The sea shows on the horizon beyond the blocks.",
+       "topic": "site"
+      },
+      {
+       "id": "d-pool",
+       "type": "data",
+       "ref": "clientActions:ca-mom-002-03",
+       "x": 70,
+       "y": 64,
+       "label": "Pool decision · MOM-03, MOM-05"
+      },
+      {
+       "id": "to-areab",
+       "type": "nav",
+       "to": "site-areab",
+       "x": 22,
+       "y": 72,
+       "label": "To Area B today"
+      }
+     ]
+    }
+   ],
+   "unavailable": [
+    {
+     "state": "gcc",
+     "note": "No GCC concept is presented for this place."
+    },
+    {
+     "state": "sf",
+     "time": "day",
+     "note": "Studio Five has issued no daytime aerial of the court yet (see MISSING-VIEWS)."
+    }
+   ],
+   "facts": [
+    {
+     "label": "Master plan",
+     "value": "Studio Five Rev 01, 16 Nov 2026",
+     "src": "Zone L · Studio Five document mp"
+    },
+    {
+     "label": "Elements on the legend",
+     "value": "10",
+     "src": "Master plan elements (MPE)"
+    }
+   ],
+   "links": [
+    "zones:PL",
+    "zones:L",
+    "sfDocuments:mp",
+    "masterPlanElements:01",
+    "masterPlanElements:07"
+   ],
+   "drawings": [
+    {
+     "asset": "plan-masterplan",
+     "at": {
+      "x": 42,
+      "y": 46
+     }
+    }
+   ],
+   "next": "landscape-gardens",
+   "prev": null
+  },
+  {
+   "id": "landscape-gardens",
+   "area": "landscape",
+   "title": "Gardens and paths",
+   "kicker": "Garden junction · west of the pool",
+   "summary": "A junction of paved paths in the lawns west of the pool, with date palms and the guest-room blocks around it.",
+   "audio": "garden",
+   "map": {
+    "level": "zoneb",
+    "x": 16.7,
+    "y": 45.2,
+    "bearing0": 90
+   },
+   "defaultView": "sf-day",
+   "views": [
+    {
+     "id": "sf-day",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf360-lawnpaths",
+     "label": "360° view",
+     "initial": {
+      "yaw": 0,
+      "pitch": -6,
+      "fov": 95
+     },
+     "water": [
+      {
+       "yawFrom": -24,
+       "yawTo": 26,
+       "pitchFrom": -8,
+       "pitchTo": -1
+      }
+     ],
+     "hotspots": [
+      {
+       "id": "path",
+       "type": "info",
+       "yaw": 0,
+       "pitch": -30,
+       "title": "Paved path",
+       "text": "A broad pale path with softly curved edges runs straight from the garden junction to the pool deck.",
+       "topic": "paving"
+      },
+      {
+       "id": "lawns",
+       "type": "info",
+       "yaw": -42,
+       "pitch": -24,
+       "title": "Lawn panels",
+       "text": "Clipped lawn panels sit between the paths, with tall date palms on them.",
+       "topic": "planting"
+      },
+      {
+       "id": "palms",
+       "type": "info",
+       "yaw": -21,
+       "pitch": 22,
+       "title": "Date palms",
+       "text": "Tall date palms, single and in pairs, stand on the lawns close to the path.",
+       "topic": "planting"
+      },
+      {
+       "id": "deck",
+       "type": "info",
+       "yaw": -30,
+       "pitch": -3,
+       "title": "Pool deck",
+       "text": "At the end of the path, timber loungers and dark-green parasols line the pool deck.",
+       "topic": "furniture"
+      },
+      {
+       "id": "bench-w",
+       "type": "info",
+       "yaw": -121,
+       "pitch": -16,
+       "title": "Slatted bench",
+       "text": "A bench with dark ends and timber slats stands on the lawn edge beside the path.",
+       "topic": "furniture"
+      },
+      {
+       "id": "bench-e",
+       "type": "info",
+       "yaw": 112,
+       "pitch": -14,
+       "title": "Bench",
+       "text": "A second slatted bench faces the path on the other side of the junction.",
+       "topic": "furniture"
+      },
+      {
+       "id": "bollard",
+       "type": "info",
+       "yaw": 94,
+       "pitch": -50,
+       "title": "Bollard light",
+       "text": "A short square post with a lamp head stands at the lawn edge beside the path.",
+       "topic": "lighting"
+      },
+      {
+       "id": "block-s",
+       "type": "info",
+       "yaw": 82,
+       "pitch": 12,
+       "title": "Three-storey guest block",
+       "text": "A three-storey block in terracotta render with recessed balconies and glass balustrades.",
+       "topic": "building"
+      },
+      {
+       "id": "block-n",
+       "type": "info",
+       "yaw": -100,
+       "pitch": 4,
+       "title": "Two-storey guest block",
+       "text": "A long two-storey block in sand render closes the lawns on this side.",
+       "topic": "building"
+      },
+      {
+       "id": "gap",
+       "type": "info",
+       "yaw": -130,
+       "pitch": 4,
+       "title": "White building",
+       "text": "In the gap between the blocks a lower white building can be seen.",
+       "topic": "building"
+      },
+      {
+       "id": "junction",
+       "type": "info",
+       "yaw": 55,
+       "pitch": -48,
+       "title": "Path junction",
+       "text": "The paths meet here in wide curves, laid in pale slabs with thin joints.",
+       "topic": "paving"
+      },
+      {
+       "id": "d-l",
+       "type": "data",
+       "ref": "zones:L",
+       "yaw": 40,
+       "pitch": -34,
+       "label": "Masterplan and landscape · zone L"
+      },
+      {
+       "id": "to-main",
+       "type": "nav",
+       "to": "pool-main",
+       "yaw": 4,
+       "pitch": -8,
+       "label": "To the main pool"
+      },
+      {
+       "id": "to-side",
+       "type": "nav",
+       "to": "pool-side",
+       "yaw": -24,
+       "pitch": -7,
+       "label": "To the poolside"
+      },
+      {
+       "id": "to-room",
+       "type": "nav",
+       "to": "room-family-entrance",
+       "yaw": 108,
+       "pitch": -6,
+       "label": "Into a family room"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "asset": "plan-masterplan",
+       "at": {
+        "x": 16.7,
+        "y": 45.2
+       },
+       "yaw": 180,
+       "pitch": -55,
+       "label": "On the master plan"
+      }
+     ]
+    },
+    {
+     "id": "sf-day-still",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf-day-lawnpaths",
+     "label": "Still render",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "path",
+       "type": "info",
+       "x": 52,
+       "y": 76,
+       "title": "Path to the pool",
+       "text": "The straight path runs between two lawn panels to the pool deck.",
+       "topic": "paving"
+      },
+      {
+       "id": "loungers",
+       "type": "info",
+       "x": 57,
+       "y": 53,
+       "title": "Pool deck",
+       "text": "Loungers in rows on the deck, with dark-green parasols.",
+       "topic": "furniture"
+      },
+      {
+       "id": "palms",
+       "type": "info",
+       "x": 30,
+       "y": 28,
+       "title": "Date palms",
+       "text": "Tall date palms on the lawns, their shadows across the grass.",
+       "topic": "planting"
+      },
+      {
+       "id": "bollard",
+       "type": "info",
+       "x": 37.5,
+       "y": 80,
+       "title": "Bollard light",
+       "text": "A low lamp post at the lawn edge.",
+       "topic": "lighting"
+      },
+      {
+       "id": "block",
+       "type": "info",
+       "x": 88,
+       "y": 36,
+       "title": "Guest block",
+       "text": "A guest-room block in terracotta render beyond the lawn.",
+       "topic": "building"
+      }
+     ]
+    },
+    {
+     "id": "sf-night",
+     "state": "sf",
+     "time": "night",
+     "asset": "sf-night-pool-gardens",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "lawns",
+       "type": "info",
+       "x": 33,
+       "y": 72,
+       "title": "Lawns and curving paths",
+       "text": "Lawns divided by curving paved paths, with flower beds and young palms.",
+       "topic": "planting"
+      },
+      {
+       "id": "palms",
+       "type": "info",
+       "x": 41,
+       "y": 56,
+       "title": "Lit palms",
+       "text": "The palms are lit from their base, and low bollards light the path edges.",
+       "topic": "lighting"
+      },
+      {
+       "id": "bench",
+       "type": "info",
+       "x": 62,
+       "y": 82,
+       "title": "Bench",
+       "text": "A slatted bench beside the path, under a lit palm.",
+       "topic": "furniture"
+      },
+      {
+       "id": "bins",
+       "type": "info",
+       "x": 79,
+       "y": 93,
+       "title": "Bins and bench",
+       "text": "Two bins and a bench at a path junction.",
+       "topic": "furniture"
+      },
+      {
+       "id": "kids-pool",
+       "type": "info",
+       "x": 82,
+       "y": 55,
+       "title": "Kids' pool",
+       "text": "The round kids' pool at the end of the main pool, lit from inside.",
+       "topic": "pool"
+      },
+      {
+       "id": "pavilions",
+       "type": "info",
+       "x": 66,
+       "y": 25,
+       "title": "Pavilion and kiosk",
+       "text": "The slatted-roof pavilion and the thatched kiosk stand on the far edge of the deck.",
+       "topic": "pavilion"
+      }
+     ]
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-dry-garden-edge",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       8,
+       10,
+       84,
+       84
+      ]
+     },
+     "caption": "The edge of the dry gardens today (GCC site visit, Aug 2026). Viewpoint approximate: the workspace tour register pairs this photograph with the gardens.",
+     "hotspots": [
+      {
+       "id": "ground",
+       "type": "info",
+       "x": 45,
+       "y": 55,
+       "title": "Disturbed ground",
+       "text": "Dry, disturbed ground with broken timber, concrete pieces and a cut palm frond.",
+       "topic": "site",
+       "src": "Workspace tour register (PVS): photograph paired with this place"
+      },
+      {
+       "id": "block",
+       "type": "info",
+       "x": 40,
+       "y": 71,
+       "title": "Concrete block",
+       "text": "A small concrete block with conduits coming out of it stands in the sand.",
+       "topic": "site"
+      },
+      {
+       "id": "hedge",
+       "type": "info",
+       "x": 30,
+       "y": 30,
+       "title": "Clipped hedge",
+       "text": "A tall clipped hedge marks the edge of the open land.",
+       "topic": "planting"
+      },
+      {
+       "id": "lawn",
+       "type": "info",
+       "x": 70,
+       "y": 43,
+       "title": "Watered lawn beyond",
+       "text": "Beyond the hedge line, a watered lawn with flower beds is kept green.",
+       "topic": "planting"
+      },
+      {
+       "id": "path",
+       "type": "info",
+       "x": 92,
+       "y": 72,
+       "title": "Brick-edged path",
+       "text": "An existing paved path with a brick edge runs along the open land.",
+       "topic": "paving"
+      }
+     ]
+    }
+   ],
+   "unavailable": [
+    {
+     "state": "gcc",
+     "note": "No GCC concept is presented for this place."
+    }
+   ],
+   "stops": [
+    {
+     "id": "pool-axis",
+     "label": "Towards the pool",
+     "yaw": 0,
+     "pitch": -5,
+     "fov": 80
+    },
+    {
+     "id": "garden",
+     "label": "The garden side",
+     "yaw": 110,
+     "pitch": -8,
+     "fov": 95
+    }
+   ],
+   "facts": [
+    {
+     "label": "Scope",
+     "value": "Resort masterplan, hardscape, softscape and external works.",
+     "src": "Zone L (Project now)"
+    }
+   ],
+   "links": [
+    "zones:L",
+    "estimatePackages:gt-05-masterplan-and-landscape",
+    "boqTracker:bq-p1-05"
+   ],
+   "drawings": [
+    {
+     "asset": "plan-masterplan",
+     "at": {
+      "x": 16.7,
+      "y": 45.2
+     }
+    }
+   ],
+   "next": "pool-main",
+   "prev": "landscape-overview"
+  },
+  {
+   "id": "pool-main",
+   "area": "pool",
+   "title": "Main pool",
+   "kicker": "Pool deck · between the footbridges",
+   "summary": "The free-form main pool seen from a deck point between two footbridges, with planted islands and the guest-room wings beyond.",
+   "audio": "pool",
+   "map": {
+    "level": "zoneb",
+    "x": 37.9,
+    "y": 47.6,
+    "bearing0": 279
+   },
+   "defaultView": "sf-day",
+   "views": [
+    {
+     "id": "sf-day",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf360-mainpool",
+     "label": "360° view",
+     "initial": {
+      "yaw": 20,
+      "pitch": -6,
+      "fov": 92
+     },
+     "water": [
+      {
+       "yawFrom": -165,
+       "yawTo": -85,
+       "pitchFrom": -32,
+       "pitchTo": -1
+      },
+      {
+       "yawFrom": -25,
+       "yawTo": 105,
+       "pitchFrom": -58,
+       "pitchTo": -1
+      },
+      {
+       "yawFrom": 105,
+       "yawTo": 180,
+       "pitchFrom": -28,
+       "pitchTo": -1
+      }
+     ],
+     "hotspots": [
+      {
+       "id": "footbridge",
+       "type": "info",
+       "yaw": -62,
+       "pitch": -30,
+       "title": "Glass-sided footbridge",
+       "text": "A pale planked bridge deck with clear glass balustrades on both sides crosses the pool to the palm peninsula.",
+       "topic": "deck"
+      },
+      {
+       "id": "palm-planter",
+       "type": "info",
+       "yaw": -37,
+       "pitch": -14,
+       "title": "Palm planter",
+       "text": "A circular bed of lawn and low shrubs with a single tall date palm is set into the rounded deck peninsula.",
+       "topic": "planting"
+      },
+      {
+       "id": "island",
+       "type": "info",
+       "yaw": 41,
+       "pitch": -8,
+       "title": "Flowering island",
+       "text": "A rounded island edged in pale paving carries a mound of pink-flowering shrubs around a palm trunk.",
+       "topic": "planting"
+      },
+      {
+       "id": "parasol",
+       "type": "info",
+       "yaw": -144,
+       "pitch": -18,
+       "title": "Dark-green parasol",
+       "text": "An octagonal dark-green canopy on a single centre pole shades loungers on the deck beside the water.",
+       "topic": "furniture"
+      },
+      {
+       "id": "daybeds",
+       "type": "info",
+       "yaw": -128,
+       "pitch": -36,
+       "title": "Daybed loungers",
+       "text": "Wide, low loungers on a pale timber-coloured frame carry thick dark grey-brown cushions.",
+       "topic": "furniture"
+      },
+      {
+       "id": "coping",
+       "type": "info",
+       "yaw": 54,
+       "pitch": -47,
+       "title": "Pool edge",
+       "text": "A smooth pale band follows the free-form curve above the water. AICHT decided to keep the existing pool layout (MOM-03) and to make it an overflow pool (MOM-05); the overflow edge is not detailed in this render.",
+       "topic": "pool",
+       "src": "Client action ca-mom-002-03 (MOM-03, MOM-05)",
+       "ref": "clientActions:ca-mom-002-03"
+      },
+      {
+       "id": "water",
+       "type": "info",
+       "yaw": 10,
+       "pitch": -35,
+       "title": "Deep-blue water",
+       "text": "The water reads deep navy; a fine small-tile grid and the outline of a submerged ledge show through the surface.",
+       "topic": "water"
+      },
+      {
+       "id": "deck",
+       "type": "info",
+       "yaw": 150,
+       "pitch": -60,
+       "title": "Sand-beige deck",
+       "text": "The deck is a continuous, fine-textured sand-beige surface with only a few thin joint lines.",
+       "topic": "deck"
+      },
+      {
+       "id": "block-3",
+       "type": "info",
+       "yaw": -85,
+       "pitch": 7,
+       "title": "Three-storey guest block",
+       "text": "A three-storey block in terracotta-brown render with deep recessed balconies and glass balustrades.",
+       "topic": "building"
+      },
+      {
+       "id": "wing-2",
+       "type": "info",
+       "yaw": 12,
+       "pitch": 3,
+       "title": "Two-storey guest wing",
+       "text": "A long two-storey wing in sand-ochre render, with a regular grid of recessed bays facing the pool across a lawn.",
+       "topic": "building"
+      },
+      {
+       "id": "kiosk",
+       "type": "info",
+       "yaw": 110,
+       "pitch": 2,
+       "title": "Thatched kiosk",
+       "text": "A kiosk with a conical straw-coloured roof on timber posts stands beyond the parasols on the far lawn.",
+       "topic": "kiosk"
+      },
+      {
+       "id": "play",
+       "type": "info",
+       "yaw": 131,
+       "pitch": -2,
+       "title": "Play structure",
+       "text": "A multi-coloured children's play structure with a yellow slide shows in the distance beyond the lounger rows.",
+       "topic": "play"
+      },
+      {
+       "id": "d-pool",
+       "type": "data",
+       "ref": "clientActions:ca-mom-002-03",
+       "yaw": -12,
+       "pitch": -18,
+       "label": "Pool decision · MOM-05"
+      },
+      {
+       "id": "d-mpe",
+       "type": "data",
+       "ref": "masterPlanElements:01",
+       "yaw": 72,
+       "pitch": -24,
+       "label": "Main pool · element 01"
+      },
+      {
+       "id": "to-side",
+       "type": "nav",
+       "to": "pool-side",
+       "yaw": 24,
+       "pitch": -5,
+       "label": "To the poolside"
+      },
+      {
+       "id": "to-kiosk",
+       "type": "nav",
+       "to": "pool-kiosk",
+       "yaw": 121,
+       "pitch": -16,
+       "label": "Over the bridge to the kiosk"
+      },
+      {
+       "id": "to-splash",
+       "type": "nav",
+       "to": "pool-splashpad",
+       "yaw": 143,
+       "pitch": -6,
+       "label": "To the splash pad"
+      },
+      {
+       "id": "to-restrooms",
+       "type": "nav",
+       "to": "pool-restrooms",
+       "yaw": 82,
+       "pitch": -4,
+       "label": "To the pool restrooms"
+      },
+      {
+       "id": "to-gardens",
+       "type": "nav",
+       "to": "landscape-gardens",
+       "yaw": -8,
+       "pitch": -3,
+       "label": "To the gardens"
+      },
+      {
+       "id": "to-piazza",
+       "type": "nav",
+       "to": "landscape-piazza",
+       "yaw": 168,
+       "pitch": -2,
+       "label": "To the fountain piazza"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "asset": "plan-masterplan",
+       "at": {
+        "x": 28,
+        "y": 46
+       },
+       "yaw": -100,
+       "pitch": -52,
+       "label": "On the master plan"
+      }
+     ]
+    },
+    {
+     "id": "sf-day-still",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf-day-mainpool",
+     "label": "Still render",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "planter",
+       "type": "info",
+       "x": 17,
+       "y": 60,
+       "title": "Palm planter",
+       "text": "A palm in a round planted bed on the deck peninsula.",
+       "topic": "planting"
+      },
+      {
+       "id": "deck",
+       "type": "info",
+       "x": 35,
+       "y": 73,
+       "title": "Deck edge",
+       "text": "The pale deck meets the water in a smooth, rounded edge.",
+       "topic": "deck"
+      },
+      {
+       "id": "island",
+       "type": "info",
+       "x": 88,
+       "y": 52,
+       "title": "Flowering island",
+       "text": "Pink-flowering shrubs on a rounded island in the water.",
+       "topic": "planting"
+      },
+      {
+       "id": "wings",
+       "type": "info",
+       "x": 55,
+       "y": 32,
+       "title": "Guest wings",
+       "text": "Two- and three-storey guest wings face the pool across the lawns.",
+       "topic": "building"
+      },
+      {
+       "id": "water",
+       "type": "info",
+       "x": 62,
+       "y": 66,
+       "title": "Still water",
+       "text": "Calm, deep-blue water mirrors the palms and the buildings.",
+       "topic": "water"
+      }
+     ]
+    },
+    {
+     "id": "sf-night",
+     "state": "sf",
+     "time": "night",
+     "asset": "sf-night-lagoon-pool",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "in-water",
+       "type": "info",
+       "x": 13,
+       "y": 73,
+       "title": "Loungers in the water",
+       "text": "Loungers stand in the shallow edge of the pool, each lit from below.",
+       "topic": "furniture"
+      },
+      {
+       "id": "kiosk",
+       "type": "info",
+       "x": 22,
+       "y": 30,
+       "title": "Kiosk and pavilion",
+       "text": "The thatched kiosk and a flat-roofed pavilion on the near bank.",
+       "topic": "kiosk"
+      },
+      {
+       "id": "island",
+       "type": "info",
+       "x": 35,
+       "y": 42,
+       "title": "Flowering island",
+       "text": "A planted island with pink flowers and a lit palm.",
+       "topic": "planting"
+      },
+      {
+       "id": "far",
+       "type": "info",
+       "x": 52,
+       "y": 25,
+       "title": "Lit pavilion beyond",
+       "text": "A long lit building closes the view beyond the far end of the pool.",
+       "topic": "building"
+      },
+      {
+       "id": "lanterns",
+       "type": "info",
+       "x": 90,
+       "y": 47,
+       "title": "Deck lanterns",
+       "text": "Lanterns stand between the loungers and parasols on the deck.",
+       "topic": "lighting"
+      },
+      {
+       "id": "palms",
+       "type": "info",
+       "x": 68,
+       "y": 14,
+       "title": "Uplit palms",
+       "text": "Palms around the pool are lit from their base.",
+       "topic": "lighting"
+      }
+     ]
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-dv-pool",
+     "label": "Pool shell",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       10,
+       12,
+       80,
+       80
+      ]
+     },
+     "caption": "The existing pool today (GCC site visit, Aug 2026).",
+     "hotspots": [
+      {
+       "id": "floor",
+       "type": "info",
+       "x": 40,
+       "y": 72,
+       "title": "Empty basin",
+       "text": "The basin is empty and dry; short grey pipe stubs stand up from its floor in rows.",
+       "topic": "pool"
+      },
+      {
+       "id": "round",
+       "type": "info",
+       "x": 62,
+       "y": 52,
+       "title": "Raised round basin",
+       "text": "A round basin with a raised concrete wall stands inside the main shell.",
+       "topic": "pool"
+      },
+      {
+       "id": "wall",
+       "type": "info",
+       "x": 78,
+       "y": 70,
+       "title": "Shell wall",
+       "text": "The existing reinforced-concrete pool: walls cast, finishes missing, rebar exposed, plant room open.",
+       "topic": "pool",
+       "src": "Site walk · Pool (GCC workspace)"
+      },
+      {
+       "id": "steps",
+       "type": "info",
+       "x": 36,
+       "y": 48,
+       "title": "Concrete steps",
+       "text": "Concrete steps lead down into the shell on the far side.",
+       "topic": "pool"
+      },
+      {
+       "id": "bridge",
+       "type": "info",
+       "x": 93,
+       "y": 42,
+       "title": "Old footbridge",
+       "text": "An old timber footbridge with lattice railings spans the shell.",
+       "topic": "deck"
+      },
+      {
+       "id": "block",
+       "type": "info",
+       "x": 50,
+       "y": 22,
+       "title": "Guest block",
+       "text": "A three-storey guest block, built but unfinished: an arcade at ground level and open balconies above.",
+       "topic": "building"
+      },
+      {
+       "id": "plan",
+       "type": "info",
+       "x": 20,
+       "y": 60,
+       "title": "What happens next",
+       "text": "The pool is rehabilitated: structure checked, waterproofing, new finishes and new pool systems. Structural assessment and tests come before the pool design is fixed.",
+       "topic": "pool",
+       "src": "Site walk · Pool (GCC workspace)"
+      },
+      {
+       "id": "d-pool",
+       "type": "data",
+       "ref": "clientActions:ca-mom-002-03",
+       "x": 26,
+       "y": 84,
+       "label": "Pool decision · MOM-03, MOM-05"
+      }
+     ]
+    },
+    {
+     "id": "current-close",
+     "state": "current",
+     "asset": "site-pool-shell-close",
+     "label": "Shell wall, close",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "caption": "The curved wall of the existing pool shell (GCC site visit, Aug 2026).",
+     "hotspots": [
+      {
+       "id": "wall",
+       "type": "info",
+       "x": 45,
+       "y": 70,
+       "title": "Broken edge",
+       "text": "The top of the curved shell wall is rough and broken, with sand and dry plants against it.",
+       "topic": "pool"
+      },
+      {
+       "id": "slabs",
+       "type": "info",
+       "x": 86,
+       "y": 76,
+       "title": "Loose paving",
+       "text": "Loose pale paving slabs lie along the edge of the old deck.",
+       "topic": "paving"
+      },
+      {
+       "id": "round",
+       "type": "info",
+       "x": 55,
+       "y": 37,
+       "title": "Raised round basin",
+       "text": "The raised round basin inside the shell, seen across the empty floor.",
+       "topic": "pool"
+      },
+      {
+       "id": "bridge",
+       "type": "info",
+       "x": 90,
+       "y": 33,
+       "title": "Old footbridge",
+       "text": "The end of the old timber footbridge.",
+       "topic": "deck"
+      }
+     ]
+    }
+   ],
+   "unavailable": [
+    {
+     "state": "gcc",
+     "note": "No GCC concept is presented for this place."
+    }
+   ],
+   "stops": [
+    {
+     "id": "footbridge",
+     "label": "Footbridge",
+     "yaw": -55,
+     "pitch": -18,
+     "fov": 85
+    },
+    {
+     "id": "open-water",
+     "label": "Open water",
+     "yaw": 20,
+     "pitch": -6,
+     "fov": 90
+    },
+    {
+     "id": "second-bridge",
+     "label": "Second bridge",
+     "yaw": 118,
+     "pitch": -8,
+     "fov": 80
+    }
+   ],
+   "facts": [
+    {
+     "label": "Decision",
+     "value": "Keep the existing layout (MOM-03); overflow pool (MOM-05)",
+     "src": "Client action ca-mom-002-03 (MOM-03, MOM-05)"
+    },
+    {
+     "label": "Master plan",
+     "value": "Free-form basin in two lobes, with the timber deck and sun-lounger terraces around it.",
+     "src": "Master plan Rev 01, element 01 (16 Nov 2026)"
+    }
+   ],
+   "links": [
+    "clientActions:ca-mom-002-03",
+    "masterPlanElements:01",
+    "zones:PL",
+    "actions:SF-05",
+    "risks:R-05"
+   ],
+   "drawings": [
+    {
+     "asset": "plan-masterplan",
+     "at": {
+      "x": 28,
+      "y": 46
+     }
+    }
+   ],
+   "next": "pool-side",
+   "prev": "landscape-gardens"
+  },
+  {
+   "id": "pool-side",
+   "area": "pool",
+   "title": "Poolside",
+   "kicker": "Pool deck · garden edge",
+   "summary": "Where the pool terrace meets the gardens: loungers standing in the shallow water on one side, lawns, paths and a guest block on the other.",
+   "audio": "pool",
+   "map": {
+    "level": "zoneb",
+    "x": 30.5,
+    "y": 38,
+    "bearing0": 65
+   },
+   "defaultView": "sf-day",
+   "views": [
+    {
+     "id": "sf-day",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf360-poolside",
+     "label": "360° view",
+     "initial": {
+      "yaw": 70,
+      "pitch": -10,
+      "fov": 92
+     },
+     "water": [
+      {
+       "yawFrom": 52,
+       "yawTo": 172,
+       "pitchFrom": -42,
+       "pitchTo": -1
+      }
+     ],
+     "hotspots": [
+      {
+       "id": "in-water",
+       "type": "info",
+       "yaw": 90,
+       "pitch": -19,
+       "title": "Loungers in the water",
+       "text": "A row of dark-cushioned loungers stands in the shallow water just off the pool edge, their bases below the surface.",
+       "topic": "furniture"
+      },
+      {
+       "id": "ledge",
+       "type": "info",
+       "yaw": 108,
+       "pitch": -24,
+       "title": "Shallow lounging ledge",
+       "text": "Between the loungers the water is shallow enough to show a pale pad under each one and the small-tile grid of the floor.",
+       "topic": "pool"
+      },
+      {
+       "id": "coping",
+       "type": "info",
+       "yaw": 100,
+       "pitch": -33,
+       "title": "Pool coping",
+       "text": "A pale, smooth coping band curves along the pool edge, separated from the deck by a thin dark joint.",
+       "topic": "pool"
+      },
+      {
+       "id": "island",
+       "type": "info",
+       "yaw": 47,
+       "pitch": -6,
+       "title": "Flowering island",
+       "text": "A rounded island edged in pale paving, filled with pink-flowering shrubs around a palm, projects into the pool.",
+       "topic": "planting"
+      },
+      {
+       "id": "parasols",
+       "type": "info",
+       "yaw": -153,
+       "pitch": -18,
+       "title": "Parasols and loungers",
+       "text": "Dark-green octagonal parasols shade a long row of loungers with tan, woven-look cushions along the pool edge.",
+       "topic": "furniture"
+      },
+      {
+       "id": "bench",
+       "type": "info",
+       "yaw": -94,
+       "pitch": -18,
+       "title": "Slatted bench",
+       "text": "A bench with a dark frame and light slats stands on the lawn edge beside the path.",
+       "topic": "furniture"
+      },
+      {
+       "id": "bins",
+       "type": "info",
+       "yaw": -77,
+       "pitch": -16,
+       "title": "Sorting bins",
+       "text": "Four slim upright bins stand side by side with lilac, cream, green and pale grey front panels.",
+       "topic": "furniture"
+      },
+      {
+       "id": "bollard",
+       "type": "info",
+       "yaw": -66,
+       "pitch": -22,
+       "title": "Bollard post",
+       "text": "A short brass-coloured post with a flat cap stands at the lawn edge; similar posts repeat along the paths.",
+       "topic": "lighting"
+      },
+      {
+       "id": "block",
+       "type": "info",
+       "yaw": -86,
+       "pitch": 7,
+       "title": "Two-storey guest block",
+       "text": "A two-storey block in warm sand-ochre render with deep recessed bays and glass balcony fronts upstairs.",
+       "topic": "building"
+      },
+      {
+       "id": "pavilion",
+       "type": "info",
+       "yaw": -6,
+       "pitch": 3,
+       "title": "Restroom pavilion",
+       "text": "A small single-storey pavilion with a thin dark flat canopy on slim posts; it stands where the master plan places the north restroom pavilion (element 04).",
+       "topic": "pavilion",
+       "src": "Master plan Rev 01, element 04 (16 Nov 2026)",
+       "ref": "masterPlanElements:04"
+      },
+      {
+       "id": "lawn",
+       "type": "info",
+       "yaw": -37,
+       "pitch": -15,
+       "title": "Lawn and date palms",
+       "text": "Clipped lawn panels with tall date palms, divided by pale paved paths curving towards the guest blocks.",
+       "topic": "planting"
+      },
+      {
+       "id": "paving",
+       "type": "info",
+       "yaw": -45,
+       "pitch": -48,
+       "title": "Path paving",
+       "text": "The garden path is laid in large pale slabs with thin joints, smoother than the textured pool deck beside it.",
+       "topic": "paving"
+      },
+      {
+       "id": "d-mpe",
+       "type": "data",
+       "ref": "masterPlanElements:01",
+       "yaw": 138,
+       "pitch": -10,
+       "label": "Main pool · element 01"
+      },
+      {
+       "id": "to-main",
+       "type": "nav",
+       "to": "pool-main",
+       "yaw": 66,
+       "pitch": -10,
+       "label": "To the main pool"
+      },
+      {
+       "id": "to-kiosk",
+       "type": "nav",
+       "to": "pool-kiosk",
+       "yaw": 24,
+       "pitch": -7,
+       "label": "To the towel kiosk"
+      },
+      {
+       "id": "to-restrooms",
+       "type": "nav",
+       "to": "pool-restrooms",
+       "yaw": 0,
+       "pitch": -8,
+       "label": "Into the restroom pavilion"
+      },
+      {
+       "id": "to-gardens",
+       "type": "nav",
+       "to": "landscape-gardens",
+       "yaw": -170,
+       "pitch": -8,
+       "label": "To the gardens"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "asset": "plan-masterplan",
+       "at": {
+        "x": 30.5,
+        "y": 38
+       },
+       "yaw": 160,
+       "pitch": -55,
+       "label": "On the master plan"
+      }
+     ]
+    },
+    {
+     "id": "sf-day-still",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf-day-poolside",
+     "label": "Still render",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "in-water",
+       "type": "info",
+       "x": 50,
+       "y": 72,
+       "title": "Loungers in the water",
+       "text": "Loungers stand in shallow water along the edge, on pale pads below the surface.",
+       "topic": "furniture"
+      },
+      {
+       "id": "coping",
+       "type": "info",
+       "x": 25,
+       "y": 86,
+       "title": "Pool coping",
+       "text": "The pale coping band follows the curve of the pool.",
+       "topic": "pool"
+      },
+      {
+       "id": "island",
+       "type": "info",
+       "x": 22,
+       "y": 47,
+       "title": "Flowering island",
+       "text": "A low island with pink flowers in the water.",
+       "topic": "planting"
+      },
+      {
+       "id": "blocks",
+       "type": "info",
+       "x": 45,
+       "y": 33,
+       "title": "Guest blocks",
+       "text": "Three-storey guest blocks stand across the pool.",
+       "topic": "building"
+      },
+      {
+       "id": "deck",
+       "type": "info",
+       "x": 72,
+       "y": 47,
+       "title": "Far deck",
+       "text": "Rows of loungers along the far deck.",
+       "topic": "furniture"
+      }
+     ]
+    },
+    {
+     "id": "sf-night",
+     "state": "sf",
+     "time": "night",
+     "asset": "sf-night-pool-courtyard",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "facades",
+       "type": "info",
+       "x": 40,
+       "y": 47,
+       "title": "Guest wings at dusk",
+       "text": "The guest wings across the pool, their recesses warmly lit.",
+       "topic": "building"
+      },
+      {
+       "id": "palms",
+       "type": "info",
+       "x": 59,
+       "y": 40,
+       "title": "Uplit palms",
+       "text": "Palms along the far deck are lit from their base.",
+       "topic": "lighting"
+      },
+      {
+       "id": "lanterns",
+       "type": "info",
+       "x": 61,
+       "y": 61,
+       "title": "Lanterns",
+       "text": "Small lanterns stand on the deck between the loungers.",
+       "topic": "lighting"
+      },
+      {
+       "id": "in-water",
+       "type": "info",
+       "x": 9,
+       "y": 70,
+       "title": "Loungers in the water",
+       "text": "Loungers stand in the shallow edge of the pool on the near side.",
+       "topic": "furniture"
+      },
+      {
+       "id": "water",
+       "type": "info",
+       "x": 55,
+       "y": 82,
+       "title": "Reflections",
+       "text": "The still water reflects the lit palms and façades.",
+       "topic": "water"
+      }
+     ]
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-pool-wall",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "caption": "The raised wall of the existing pool today (GCC site visit, Aug 2026). Viewpoint approximate: the workspace tour register pairs this photograph with the poolside.",
+     "hotspots": [
+      {
+       "id": "wall",
+       "type": "info",
+       "x": 30,
+       "y": 52,
+       "title": "Raised wall",
+       "text": "The raised concrete wall of the shell, rough-faced, with dark streaks and bar ends along its top.",
+       "topic": "pool",
+       "src": "Workspace tour register (PVS): photograph paired with this place"
+      },
+      {
+       "id": "hood",
+       "type": "info",
+       "x": 77,
+       "y": 68,
+       "title": "Plant opening",
+       "text": "A curved hood stands over an opening beside the wall. The site walk records the pool walls cast, finishes missing and the plant room open.",
+       "topic": "pool",
+       "src": "Site walk · Pool (GCC workspace)"
+      },
+      {
+       "id": "paving",
+       "type": "info",
+       "x": 55,
+       "y": 38,
+       "title": "Old paving",
+       "text": "Pale paving slabs on the platform behind the wall, some loose.",
+       "topic": "paving"
+      },
+      {
+       "id": "pipes",
+       "type": "info",
+       "x": 28,
+       "y": 94,
+       "title": "Pipe ends",
+       "text": "Grey pipe ends stand up from the ground in front of the wall.",
+       "topic": "site"
+      },
+      {
+       "id": "arcade",
+       "type": "info",
+       "x": 20,
+       "y": 12,
+       "title": "Guest block arcade",
+       "text": "The arcade of an existing guest block, its openings closed with temporary boards.",
+       "topic": "building"
+      }
+     ]
+    }
+   ],
+   "unavailable": [
+    {
+     "state": "gcc",
+     "note": "No GCC concept is presented for this place."
+    }
+   ],
+   "stops": [
+    {
+     "id": "in-water",
+     "label": "Loungers in the water",
+     "yaw": 100,
+     "pitch": -14,
+     "fov": 90
+    },
+    {
+     "id": "garden",
+     "label": "Garden side",
+     "yaw": -85,
+     "pitch": -6,
+     "fov": 90
+    },
+    {
+     "id": "pavilion",
+     "label": "Pavilion",
+     "yaw": 15,
+     "pitch": -6,
+     "fov": 85
+    }
+   ],
+   "links": [
+    "masterPlanElements:01",
+    "masterPlanElements:04",
+    "masterPlanElements:05",
+    "zones:PL"
+   ],
+   "drawings": [
+    {
+     "asset": "plan-masterplan",
+     "at": {
+      "x": 30.5,
+      "y": 38
+     }
+    }
+   ],
+   "next": "pool-restrooms",
+   "prev": "pool-main"
+  },
+  {
+   "id": "pool-restrooms",
+   "area": "pool",
+   "title": "Pool restroom pavilion",
+   "kicker": "Inside · wash area",
+   "summary": "Inside a restroom pavilion beside the pool deck: the shared wash area with its vanity, a bench and an open slatted roof. WCs and showers are not visible from this viewpoint.",
+   "audio": "pool",
+   "map": {
+    "level": "zoneb",
+    "x": 37.4,
+    "y": 31.5
+   },
+   "defaultView": "sf-day",
+   "views": [
+    {
+     "id": "sf-day",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf360-restrooms",
+     "label": "360° view",
+     "initial": {
+      "yaw": 4,
+      "pitch": 2,
+      "fov": 88
+     },
+     "hotspots": [
+      {
+       "id": "roof",
+       "type": "info",
+       "yaw": 0,
+       "pitch": 60,
+       "title": "Open slatted roof",
+       "text": "Closely spaced timber-coloured slats span overhead with sky between them. MOM-05 asks Studio Five to replace the palm-reed matting on the toilets and pool kiosk (SF-12).",
+       "topic": "pavilion",
+       "src": "Action SF-12 · MOM-05 item 5-09",
+       "ref": "actions:SF-12"
+      },
+      {
+       "id": "ceiling",
+       "type": "info",
+       "yaw": -10,
+       "pitch": 22,
+       "title": "Lower slatted ceiling",
+       "text": "At the far end by the opening, a lower flat ceiling of tightly spaced timber slats sits beneath the open roof.",
+       "topic": "pavilion"
+      },
+      {
+       "id": "basins",
+       "type": "info",
+       "yaw": 7,
+       "pitch": -6,
+       "title": "Vessel basins and taps",
+       "text": "Four irregular-rimmed vessel basins in a pale blush tone on a wall-hung timber vanity, under dark wall-mounted spouts.",
+       "topic": "wc"
+      },
+      {
+       "id": "pendants",
+       "type": "info",
+       "yaw": 5,
+       "pitch": 8,
+       "title": "Woven pendant lights",
+       "text": "Four basket-weave dome pendants hang on thin dark cords in front of the mirrors, shown lit.",
+       "topic": "lighting"
+      },
+      {
+       "id": "mirrors",
+       "type": "info",
+       "yaw": 20,
+       "pitch": 13,
+       "title": "Oval mirrors",
+       "text": "Upright oval mirrors with slim dark frames hang in a row above the vanity.",
+       "topic": "wc"
+      },
+      {
+       "id": "opening",
+       "type": "info",
+       "yaw": -15,
+       "pitch": -2,
+       "title": "Glazed opening and plant",
+       "text": "A tall, narrow glazed opening in a dark frame brings in daylight behind a spiky-leaved plant in a dark pot.",
+       "topic": "planting"
+      },
+      {
+       "id": "bench",
+       "type": "info",
+       "yaw": -68,
+       "pitch": -25,
+       "title": "Timber bench",
+       "text": "A plain rectangular bench with a timber top and open box-frame legs stands against the wall.",
+       "topic": "furniture"
+      },
+      {
+       "id": "picture",
+       "type": "info",
+       "yaw": -63,
+       "pitch": 5,
+       "title": "Framed landscape picture",
+       "text": "A large picture in a thick dark frame shows a monochrome mountain-and-water landscape above the bench.",
+       "topic": "pavilion"
+      },
+      {
+       "id": "timber-block",
+       "type": "info",
+       "yaw": 55,
+       "pitch": 5,
+       "title": "Timber-clad block",
+       "text": "A block faced in tall timber-veneer panels with fine vertical joints and a horizontal groove; what lies behind is not shown.",
+       "topic": "pavilion"
+      },
+      {
+       "id": "passage",
+       "type": "info",
+       "yaw": -112,
+       "pitch": 3,
+       "title": "Side passage",
+       "text": "A passage runs between projecting terracotta wall fins towards a sunlit end wall; no fittings are visible from here.",
+       "topic": "pavilion"
+      },
+      {
+       "id": "stripes",
+       "type": "info",
+       "yaw": 130,
+       "pitch": 15,
+       "title": "Striped sun shadows",
+       "text": "Sun through the roof slats falls in soft diagonal stripes across the terracotta-pink rendered wall.",
+       "topic": "pavilion"
+      },
+      {
+       "id": "floor",
+       "type": "info",
+       "yaw": 2,
+       "pitch": -40,
+       "title": "Pale floor",
+       "text": "The floor is a smooth, pale cream surface with a slight sheen and no visible joints.",
+       "topic": "paving"
+      },
+      {
+       "id": "d-mpe",
+       "type": "data",
+       "ref": "masterPlanElements:04",
+       "yaw": 40,
+       "pitch": -22,
+       "label": "Pool restrooms · element 04"
+      },
+      {
+       "id": "to-deck",
+       "type": "nav",
+       "to": "pool-kiosk",
+       "yaw": -21,
+       "pitch": -15,
+       "label": "Back out to the pool deck"
+      },
+      {
+       "id": "to-side",
+       "type": "nav",
+       "to": "pool-side",
+       "yaw": -112,
+       "pitch": -10,
+       "label": "To the poolside"
+      }
+     ]
+    }
+   ],
+   "unavailable": [
+    {
+     "state": "gcc",
+     "note": "No GCC concept is presented for this place."
+    },
+    {
+     "state": "current",
+     "note": "No photograph of the existing condition on record."
+    }
+   ],
+   "stops": [
+    {
+     "id": "vanity",
+     "label": "Vanity",
+     "yaw": 6,
+     "pitch": 2,
+     "fov": 70
+    },
+    {
+     "id": "bench",
+     "label": "Bench",
+     "yaw": -72,
+     "pitch": -4,
+     "fov": 85
+    },
+    {
+     "id": "roof",
+     "label": "Look up",
+     "yaw": 20,
+     "pitch": 50,
+     "fov": 100
+    }
+   ],
+   "facts": [
+    {
+     "label": "Master plan",
+     "value": "Two pavilions, north and south of the deck: female and male restrooms, an accessible toilet and a janitor’s closet in each.",
+     "src": "Master plan Rev 01, element 04 (16 Nov 2026)"
+    },
+    {
+     "label": "Showers",
+     "value": "Three open-air shower points on the deck: one at each restroom pavilion and one between them on the south side.",
+     "src": "Master plan Rev 01, element 05 (16 Nov 2026)"
+    }
+   ],
+   "links": [
+    "masterPlanElements:04",
+    "masterPlanElements:05",
+    "actions:SF-12"
+   ],
+   "drawings": [
+    {
+     "asset": "plan-masterplan",
+     "at": {
+      "x": 37.4,
+      "y": 31.5
+     }
+    }
+   ],
+   "next": "pool-kiosk",
+   "prev": "pool-side"
+  },
+  {
+   "id": "pool-kiosk",
+   "area": "pool",
+   "title": "Towel kiosk",
+   "kicker": "Pool deck · north side",
+   "summary": "The round thatched kiosk on the lawn beside the deck, with a restroom pavilion to one side and the splash pad and pool beyond.",
+   "audio": "pool",
+   "map": {
+    "level": "zoneb",
+    "x": 41.3,
+    "y": 38.7,
+    "bearing0": 12.9
+   },
+   "defaultView": "sf-day",
+   "views": [
+    {
+     "id": "sf-day",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf360-kiosk",
+     "label": "360° view",
+     "initial": {
+      "yaw": 3,
+      "pitch": 0,
+      "fov": 85
+     },
+     "water": [
+      {
+       "yawFrom": -180,
+       "yawTo": -116,
+       "pitchFrom": -14,
+       "pitchTo": -1
+      },
+      {
+       "yawFrom": 60,
+       "yawTo": 180,
+       "pitchFrom": -35,
+       "pitchTo": -1
+      }
+     ],
+     "hotspots": [
+      {
+       "id": "roof",
+       "type": "info",
+       "yaw": 3,
+       "pitch": 7,
+       "title": "Thatched conical roof",
+       "text": "A shaggy straw-coloured cone on round timber posts overhangs the counter all round. MOM-05 asks Studio Five to replace the palm-reed matting on the toilets and pool kiosk (SF-12).",
+       "topic": "kiosk",
+       "src": "Action SF-12 · MOM-05 item 5-09",
+       "ref": "actions:SF-12"
+      },
+      {
+       "id": "shelves",
+       "type": "info",
+       "yaw": 2,
+       "pitch": -2,
+       "title": "Shelving with folded stacks",
+       "text": "Inside, a dark-brown shelving unit holds folded beige stacks that read as towels, with grey-fronted compartments below.",
+       "topic": "kiosk"
+      },
+      {
+       "id": "counter",
+       "type": "info",
+       "yaw": 3,
+       "pitch": -11,
+       "title": "Curved counter",
+       "text": "A waist-high curved counter with a flat pale top and vertically ribbed cream cladding wraps the front of the kiosk.",
+       "topic": "kiosk"
+      },
+      {
+       "id": "bollard",
+       "type": "info",
+       "yaw": 10,
+       "pitch": -19,
+       "title": "Bollard post",
+       "text": "A short dark post with a small cap stands at the lawn edge in front of the kiosk.",
+       "topic": "lighting"
+      },
+      {
+       "id": "pavilion",
+       "type": "info",
+       "yaw": -62,
+       "pitch": 5,
+       "title": "Restroom pavilion",
+       "text": "A single-storey pavilion in sand render with paired timber posts and a projecting timber roof edge, where the master plan places the north restroom pavilion (element 04).",
+       "topic": "pavilion",
+       "src": "Master plan Rev 01, element 04 (16 Nov 2026)",
+       "ref": "masterPlanElements:04"
+      },
+      {
+       "id": "canopy",
+       "type": "info",
+       "yaw": -52,
+       "pitch": -3,
+       "title": "Slatted canopy corner",
+       "text": "At the pavilion corner a horizontal timber-slat canopy projects over two vertical strips of green planting.",
+       "topic": "pavilion"
+      },
+      {
+       "id": "bins",
+       "type": "info",
+       "yaw": -84,
+       "pitch": -19,
+       "title": "Sorting bins",
+       "text": "Four slim upright bins with lilac, yellow, green and grey-beige front panels, each with a small white pictogram.",
+       "topic": "furniture"
+      },
+      {
+       "id": "bench",
+       "type": "info",
+       "yaw": -103,
+       "pitch": -22,
+       "title": "Slatted bench",
+       "text": "A bench with a dark frame and light timber-coloured slats stands on the lawn edge next to the bins.",
+       "topic": "furniture"
+      },
+      {
+       "id": "loungers",
+       "type": "info",
+       "yaw": 78,
+       "pitch": -33,
+       "title": "Loungers under a parasol",
+       "text": "Timber-framed loungers with thick dark-brown cushions and bolsters under a dark-green parasol.",
+       "topic": "furniture"
+      },
+      {
+       "id": "kids-pool",
+       "type": "info",
+       "yaw": 86,
+       "pitch": -7,
+       "title": "Kids' pool",
+       "text": "A circular basin with a pale raised rim sits within the pool, where the master plan places the kids' pool (element 02).",
+       "topic": "pool",
+       "src": "Master plan Rev 01, element 02 (16 Nov 2026)",
+       "ref": "masterPlanElements:02"
+      },
+      {
+       "id": "splash",
+       "type": "info",
+       "yaw": 36,
+       "pitch": -2,
+       "title": "Splash pad beyond",
+       "text": "Across the lawn, pastel play structures, including a peach mushroom canopy and a blue-framed tower, stand on a pale-blue pad.",
+       "topic": "play"
+      },
+      {
+       "id": "block",
+       "type": "info",
+       "yaw": -25,
+       "pitch": 4,
+       "title": "Two-storey guest block",
+       "text": "Behind the kiosk, a two-storey block in sand-ochre render with recessed ground-floor terraces and glazed balconies.",
+       "topic": "building"
+      },
+      {
+       "id": "d-mpe",
+       "type": "data",
+       "ref": "masterPlanElements:06",
+       "yaw": 19,
+       "pitch": -9,
+       "label": "Towel kiosk · element 06"
+      },
+      {
+       "id": "to-main",
+       "type": "nav",
+       "to": "pool-main",
+       "yaw": -159,
+       "pitch": -12,
+       "label": "To the main pool"
+      },
+      {
+       "id": "to-side",
+       "type": "nav",
+       "to": "pool-side",
+       "yaw": -117,
+       "pitch": -8,
+       "label": "To the poolside"
+      },
+      {
+       "id": "to-restrooms",
+       "type": "nav",
+       "to": "pool-restrooms",
+       "yaw": -79,
+       "pitch": -3,
+       "label": "Into the restroom pavilion"
+      },
+      {
+       "id": "to-splash",
+       "type": "nav",
+       "to": "pool-splashpad",
+       "yaw": 54,
+       "pitch": -6,
+       "label": "To the splash pad"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "asset": "plan-masterplan",
+       "at": {
+        "x": 42.8,
+        "y": 31.8
+       },
+       "yaw": 160,
+       "pitch": -55,
+       "label": "On the master plan"
+      }
+     ]
+    },
+    {
+     "id": "sf-day-still",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf-day-kiosk",
+     "label": "Still render",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "roof",
+       "type": "info",
+       "x": 40,
+       "y": 25,
+       "title": "Thatched roof",
+       "text": "The straw-coloured thatch cone on timber posts.",
+       "topic": "kiosk",
+       "src": "Action SF-12 · MOM-05 item 5-09",
+       "ref": "actions:SF-12"
+      },
+      {
+       "id": "shelves",
+       "type": "info",
+       "x": 42,
+       "y": 47,
+       "title": "Shelves",
+       "text": "Shelving behind the counter with folded stacks.",
+       "topic": "kiosk"
+      },
+      {
+       "id": "counter",
+       "type": "info",
+       "x": 40,
+       "y": 65,
+       "title": "Curved counter",
+       "text": "The ribbed cream counter wraps the front.",
+       "topic": "kiosk"
+      },
+      {
+       "id": "splash",
+       "type": "info",
+       "x": 82,
+       "y": 50,
+       "title": "Splash pad",
+       "text": "The splash pad shows across the lawn.",
+       "topic": "play"
+      },
+      {
+       "id": "bollard",
+       "type": "info",
+       "x": 45.5,
+       "y": 74,
+       "title": "Bollard light",
+       "text": "A low post light on the lawn edge.",
+       "topic": "lighting"
+      }
+     ]
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-room-blocks-and-path",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "caption": "Open land beside the guest blocks today (GCC site visit, Aug 2026). Viewpoint approximate: the workspace tour register pairs this photograph with the kiosk.",
+     "hotspots": [
+      {
+       "id": "ground",
+       "type": "info",
+       "x": 35,
+       "y": 66,
+       "title": "Bare ground",
+       "text": "Bare, sandy ground where the lawns and the deck are planned.",
+       "topic": "site",
+       "src": "Workspace tour register (PVS): photograph paired with this place"
+      },
+      {
+       "id": "path",
+       "type": "info",
+       "x": 92,
+       "y": 75,
+       "title": "Existing path",
+       "text": "An existing paved path with a stamped hexagon pattern and a kerb edge.",
+       "topic": "paving"
+      },
+      {
+       "id": "shade",
+       "type": "info",
+       "x": 22,
+       "y": 39,
+       "title": "Old shade structure",
+       "text": "An existing timber shade structure stands in the open land.",
+       "topic": "pavilion"
+      },
+      {
+       "id": "blocks",
+       "type": "info",
+       "x": 55,
+       "y": 41,
+       "title": "Guest blocks",
+       "text": "The existing guest-room blocks, built but unfinished.",
+       "topic": "building",
+       "src": "Site walk · Rooms (GCC workspace)"
+      },
+      {
+       "id": "palms",
+       "type": "info",
+       "x": 72,
+       "y": 47,
+       "title": "Palms and shrub",
+       "text": "A clump of palms and a shrub survive on the open land.",
+       "topic": "planting"
+      }
+     ]
+    }
+   ],
+   "unavailable": [
+    {
+     "state": "gcc",
+     "note": "No GCC concept is presented for this place."
+    }
+   ],
+   "stops": [
+    {
+     "id": "kiosk",
+     "label": "Kiosk",
+     "yaw": 3,
+     "pitch": 0,
+     "fov": 70
+    },
+    {
+     "id": "pavilion",
+     "label": "Pavilion",
+     "yaw": -72,
+     "pitch": -6,
+     "fov": 85
+    },
+    {
+     "id": "pool",
+     "label": "Down to the pool",
+     "yaw": 95,
+     "pitch": -12,
+     "fov": 95
+    }
+   ],
+   "facts": [
+    {
+     "label": "Master plan",
+     "value": "Towel kiosk & medical aid: Small service pavilion on the north side of the deck.",
+     "src": "Master plan Rev 01, element 06 (16 Nov 2026)"
+    }
+   ],
+   "links": [
+    "masterPlanElements:06",
+    "actions:SF-12"
+   ],
+   "drawings": [
+    {
+     "asset": "plan-masterplan",
+     "at": {
+      "x": 42.8,
+      "y": 31.8
+     }
+    }
+   ],
+   "next": "pool-splashpad",
+   "prev": "pool-restrooms"
+  },
+  {
+   "id": "pool-splashpad",
+   "area": "pool",
+   "title": "Kids' splash pad",
+   "kicker": "Pool deck · north-east",
+   "summary": "The children's water games on their own pad beside the deck, with the kids' pool, the kiosk and, far off, the fountain piazza.",
+   "audio": "pool",
+   "map": {
+    "level": "zoneb",
+    "x": 50.6,
+    "y": 35.1,
+    "bearing0": 328.4
+   },
+   "defaultView": "sf-day",
+   "views": [
+    {
+     "id": "sf-day",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf360-splashpad",
+     "label": "360° view",
+     "initial": {
+      "yaw": 3,
+      "pitch": -6,
+      "fov": 82
+     },
+     "water": [
+      {
+       "yawFrom": -170,
+       "yawTo": -60,
+       "pitchFrom": -20,
+       "pitchTo": -2
+      }
+     ],
+     "hotspots": [
+      {
+       "id": "pad",
+       "type": "info",
+       "yaw": 0,
+       "pitch": -18,
+       "title": "Splash pad surface",
+       "text": "A smooth pale-blue surface with a large pale-yellow circle and ring lines. MOM-05 asks Studio Five to confirm the kids' splash zone (SF-11).",
+       "topic": "play",
+       "src": "Action SF-11 · MOM-05 item 5-07",
+       "ref": "actions:SF-11"
+      },
+      {
+       "id": "tower",
+       "type": "info",
+       "yaw": 14,
+       "pitch": -2,
+       "title": "Play tower",
+       "text": "A tall frame of pale-blue posts carries a peach roof and hanging panels, with lines of falling water drawn beneath it.",
+       "topic": "play"
+      },
+      {
+       "id": "mushroom",
+       "type": "info",
+       "yaw": 4,
+       "pitch": 0,
+       "title": "Mushroom canopy",
+       "text": "A peach mushroom-shaped cap on a yellow stem, with a curtain of water lines falling from its rim.",
+       "topic": "play"
+      },
+      {
+       "id": "arches",
+       "type": "info",
+       "yaw": -11,
+       "pitch": -8,
+       "title": "Arches and beam",
+       "text": "Low yellow arches over a pale-blue A-frame with a long yellow beam form the nearer group of play pieces.",
+       "topic": "play"
+      },
+      {
+       "id": "kids-pool",
+       "type": "info",
+       "yaw": -144,
+       "pitch": -17,
+       "title": "Kids' pool",
+       "text": "A separate circular pool with a pale stone rim, ringed by clipped ball-shaped shrubs: the master plan's kids' pool (element 02).",
+       "topic": "pool",
+       "src": "Master plan Rev 01, element 02 (16 Nov 2026)",
+       "ref": "masterPlanElements:02"
+      },
+      {
+       "id": "loungers",
+       "type": "info",
+       "yaw": -86,
+       "pitch": -23,
+       "title": "Loungers and parasols",
+       "text": "Timber-framed loungers with tan cushions stand in pairs under dark-green octagonal parasols.",
+       "topic": "furniture"
+      },
+      {
+       "id": "kiosk",
+       "type": "info",
+       "yaw": -42,
+       "pitch": 2,
+       "title": "Thatched kiosk",
+       "text": "A round kiosk with a conical straw-coloured roof and a cream base stands on the lawn at the end of the path.",
+       "topic": "kiosk"
+      },
+      {
+       "id": "palms",
+       "type": "info",
+       "yaw": 45,
+       "pitch": -13,
+       "title": "Palm clump and flowers",
+       "text": "A clump of leaning date-palm trunks rises from a bed of pink-flowering shrubs at the lawn edge.",
+       "topic": "planting"
+      },
+      {
+       "id": "bench",
+       "type": "info",
+       "yaw": 84,
+       "pitch": -29,
+       "title": "Slatted bench",
+       "text": "A bench with a dark frame and light slats stands at the lawn edge beside a pale path.",
+       "topic": "furniture"
+      },
+      {
+       "id": "path",
+       "type": "info",
+       "yaw": -28,
+       "pitch": -38,
+       "title": "Pale paved path",
+       "text": "A smoother paved path with thin joints runs between the textured deck and the lawn, curving towards the kiosk.",
+       "topic": "paving"
+      },
+      {
+       "id": "block",
+       "type": "info",
+       "yaw": 24,
+       "pitch": 6,
+       "title": "Two-storey guest block",
+       "text": "Directly behind the pad, a two-storey block in sand-ochre render with deep recessed bays and glass balcony fronts.",
+       "topic": "building"
+      },
+      {
+       "id": "fountain",
+       "type": "info",
+       "yaw": 147,
+       "pitch": -3,
+       "title": "Fountain pool beyond",
+       "text": "In the distance, a small round pool with a white fountain jet in front of a long, low building with a dark glazed front.",
+       "topic": "water"
+      },
+      {
+       "id": "d-mpe",
+       "type": "data",
+       "ref": "masterPlanElements:03",
+       "yaw": -22,
+       "pitch": -14,
+       "label": "Kids' water games · element 03"
+      },
+      {
+       "id": "to-kiosk",
+       "type": "nav",
+       "to": "pool-kiosk",
+       "yaw": -48,
+       "pitch": -8,
+       "label": "To the towel kiosk"
+      },
+      {
+       "id": "to-main",
+       "type": "nav",
+       "to": "pool-main",
+       "yaw": -100,
+       "pitch": -6,
+       "label": "To the main pool"
+      },
+      {
+       "id": "to-piazza",
+       "type": "nav",
+       "to": "landscape-piazza",
+       "yaw": 134,
+       "pitch": -9,
+       "label": "To the fountain piazza"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "asset": "plan-masterplan",
+       "at": {
+        "x": 49,
+        "y": 30.5
+       },
+       "yaw": -170,
+       "pitch": -55,
+       "label": "On the master plan"
+      }
+     ]
+    },
+    {
+     "id": "sf-day-still",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf-day-splashpad",
+     "label": "Still render",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "pad",
+       "type": "info",
+       "x": 55,
+       "y": 68,
+       "title": "Splash pad",
+       "text": "The pale-blue pad with yellow circles.",
+       "topic": "play",
+       "src": "Action SF-11 · MOM-05 item 5-07",
+       "ref": "actions:SF-11"
+      },
+      {
+       "id": "mushroom",
+       "type": "info",
+       "x": 63,
+       "y": 40,
+       "title": "Mushroom canopy",
+       "text": "The peach mushroom canopy on a yellow stem.",
+       "topic": "play"
+      },
+      {
+       "id": "tower",
+       "type": "info",
+       "x": 75,
+       "y": 35,
+       "title": "Play tower",
+       "text": "The tall blue-framed tower with its peach roof.",
+       "topic": "play"
+      },
+      {
+       "id": "arches",
+       "type": "info",
+       "x": 54,
+       "y": 57,
+       "title": "Arches",
+       "text": "Yellow arches and a long beam near the edge of the pad.",
+       "topic": "play"
+      },
+      {
+       "id": "kiosk",
+       "type": "info",
+       "x": 8,
+       "y": 40,
+       "title": "Kiosk",
+       "text": "The thatched kiosk at the edge of the view.",
+       "topic": "kiosk"
+      }
+     ]
+    },
+    {
+     "id": "sf-night",
+     "state": "sf",
+     "time": "night",
+     "asset": "sf-night-splash-pad-close",
+     "label": "Close",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "tower",
+       "type": "info",
+       "x": 67,
+       "y": 38,
+       "title": "Play tower",
+       "text": "The blue-framed tower with a pink roof, pipes and a tipping bucket pouring water.",
+       "topic": "play"
+      },
+      {
+       "id": "mushroom",
+       "type": "info",
+       "x": 52,
+       "y": 58,
+       "title": "Mushroom shower",
+       "text": "Water falls in a curtain from the rim of the mushroom canopy.",
+       "topic": "play"
+      },
+      {
+       "id": "jets",
+       "type": "info",
+       "x": 42,
+       "y": 68,
+       "title": "Ground jets",
+       "text": "Vertical jets of water rise from the pad in this render.",
+       "topic": "play"
+      },
+      {
+       "id": "pad",
+       "type": "info",
+       "x": 45,
+       "y": 86,
+       "title": "Wet pad",
+       "text": "The pale-blue and yellow pad, wet and reflecting the lights.",
+       "topic": "play"
+      },
+      {
+       "id": "bollard",
+       "type": "info",
+       "x": 7,
+       "y": 73,
+       "title": "Bollard light",
+       "text": "A low bollard lights the path at the edge of the pad.",
+       "topic": "lighting"
+      }
+     ]
+    },
+    {
+     "id": "sf-night-wide",
+     "state": "sf",
+     "time": "night",
+     "asset": "sf-night-kids-splash-pad",
+     "label": "With the pool",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "pad",
+       "type": "info",
+       "x": 55,
+       "y": 61,
+       "title": "Splash pad",
+       "text": "The splash pad between the main pool and the kiosk, lit for the evening.",
+       "topic": "play"
+      },
+      {
+       "id": "kiosk",
+       "type": "info",
+       "x": 63,
+       "y": 48,
+       "title": "Thatched kiosk",
+       "text": "The kiosk behind the splash pad, lit inside.",
+       "topic": "kiosk"
+      },
+      {
+       "id": "pool",
+       "type": "info",
+       "x": 20,
+       "y": 55,
+       "title": "Main pool",
+       "text": "The main pool glows beyond the lawns.",
+       "topic": "pool"
+      },
+      {
+       "id": "palms",
+       "type": "info",
+       "x": 43,
+       "y": 52,
+       "title": "Palm clump",
+       "text": "A clump of palms lit from below.",
+       "topic": "lighting"
+      }
+     ]
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-path-and-dry-land",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "caption": "Dry land beside an existing path today (GCC site visit, Aug 2026). Viewpoint approximate: the workspace tour register pairs this photograph with the splash pad.",
+     "hotspots": [
+      {
+       "id": "ground",
+       "type": "info",
+       "x": 55,
+       "y": 55,
+       "title": "Dry ground",
+       "text": "Bare sand with dead shrubs and scattered debris.",
+       "topic": "site",
+       "src": "Workspace tour register (PVS): photograph paired with this place"
+      },
+      {
+       "id": "covers",
+       "type": "info",
+       "x": 72,
+       "y": 52,
+       "title": "Access covers",
+       "text": "Two green access covers lie on the dry ground.",
+       "topic": "site"
+      },
+      {
+       "id": "path",
+       "type": "info",
+       "x": 75,
+       "y": 76,
+       "title": "Existing path",
+       "text": "An existing paved path with a stamped hexagon pattern and a brick edge.",
+       "topic": "paving"
+      },
+      {
+       "id": "pipe",
+       "type": "info",
+       "x": 17,
+       "y": 44,
+       "title": "Pipe stub",
+       "text": "A short metal pipe stands up from the ground.",
+       "topic": "site"
+      },
+      {
+       "id": "lawn",
+       "type": "info",
+       "x": 40,
+       "y": 22,
+       "title": "Green lawn beyond",
+       "text": "Beyond the path, a green lawn, hedges and trees are kept.",
+       "topic": "planting"
+      }
+     ]
+    }
+   ],
+   "unavailable": [
+    {
+     "state": "gcc",
+     "note": "No GCC concept is presented for this place."
+    }
+   ],
+   "stops": [
+    {
+     "id": "pad",
+     "label": "Splash pad",
+     "yaw": 3,
+     "pitch": -6,
+     "fov": 75
+    },
+    {
+     "id": "pool",
+     "label": "Pools",
+     "yaw": -110,
+     "pitch": -10,
+     "fov": 95
+    },
+    {
+     "id": "garden",
+     "label": "Garden side",
+     "yaw": 70,
+     "pitch": -10,
+     "fov": 95
+    }
+   ],
+   "facts": [
+    {
+     "label": "Master plan",
+     "value": "Splash pad north of the deck on its own paved circle, with sun-lounger sets either side.",
+     "src": "Master plan Rev 01, element 03 (16 Nov 2026)"
+    },
+    {
+     "label": "Splash zone",
+     "value": "Named in the MOM-05 direction; Studio Five to confirm (SF-11)",
+     "src": "Client action ca-mom-001-08 · Action SF-11 · MOM-05 item 5-07"
+    }
+   ],
+   "links": [
+    "masterPlanElements:03",
+    "masterPlanElements:02",
+    "actions:SF-11",
+    "clientActions:ca-mom-001-08"
+   ],
+   "drawings": [
+    {
+     "asset": "plan-masterplan",
+     "at": {
+      "x": 49,
+      "y": 30.5
+     }
+    }
+   ],
+   "next": "landscape-piazza",
+   "prev": "pool-kiosk"
+  },
+  {
+   "id": "landscape-piazza",
+   "area": "landscape",
+   "title": "Main piazza and fountain",
+   "kicker": "Main piazza · water feature",
+   "summary": "The circular piazza between the pool and the restaurant, with the water feature at its centre and the terrace pergola behind.",
+   "audio": "piazza",
+   "map": {
+    "level": "zoneb",
+    "x": 70.2,
+    "y": 45.5,
+    "bearing0": 270
+   },
+   "defaultView": "sf-day",
+   "views": [
+    {
+     "id": "sf-day",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf360-fountain",
+     "label": "360° view",
+     "initial": {
+      "yaw": -2,
+      "pitch": -8,
+      "fov": 90
+     },
+     "water": [
+      {
+       "yawFrom": -26,
+       "yawTo": 26,
+       "pitchFrom": -23,
+       "pitchTo": -8
+      }
+     ],
+     "hotspots": [
+      {
+       "id": "fountain",
+       "type": "info",
+       "yaw": -1,
+       "pitch": -12,
+       "title": "Fountain basin",
+       "text": "A round basin with a white raised rim and a two-tier white column, set in a ring of lawn. MOM-05 asks Studio Five to turn the water feature into a void carved into the ground (SF-10).",
+       "topic": "water",
+       "src": "Action SF-10 · MOM-05 item 5-06",
+       "ref": "actions:SF-10"
+      },
+      {
+       "id": "lawn-ring",
+       "type": "info",
+       "yaw": 14,
+       "pitch": -24,
+       "title": "Lawn ring",
+       "text": "A ring of clipped lawn surrounds the basin, with a low post at its edge.",
+       "topic": "planting"
+      },
+      {
+       "id": "paving",
+       "type": "info",
+       "yaw": -40,
+       "pitch": -45,
+       "title": "Piazza paving",
+       "text": "Large pale paving fills the piazza; a fine circular joint traces the ring around the fountain.",
+       "topic": "paving"
+      },
+      {
+       "id": "pergola",
+       "type": "info",
+       "yaw": -150,
+       "pitch": -10,
+       "title": "Terrace pergola",
+       "text": "Behind, the timber pergola of the restaurant terrace shades rows of white tables and chairs.",
+       "topic": "building"
+      },
+      {
+       "id": "parasol",
+       "type": "info",
+       "yaw": -89,
+       "pitch": -12,
+       "title": "Parasol on the lawn",
+       "text": "A dark-green parasol shades two loungers on the lawn beside the piazza.",
+       "topic": "furniture"
+      },
+      {
+       "id": "bench",
+       "type": "info",
+       "yaw": -88,
+       "pitch": -29,
+       "title": "Slatted bench",
+       "text": "A bench with dark metal ends and timber slats faces the fountain.",
+       "topic": "furniture"
+      },
+      {
+       "id": "bin",
+       "type": "info",
+       "yaw": 86,
+       "pitch": -27,
+       "title": "Timber litter bin",
+       "text": "A litter bin clad in vertical timber slats stands at the lawn edge.",
+       "topic": "furniture"
+      },
+      {
+       "id": "play",
+       "type": "info",
+       "yaw": 46,
+       "pitch": -3,
+       "title": "Timber play tower",
+       "text": "In the distance, a timber play tower with slides stands on a lawn.",
+       "topic": "play"
+      },
+      {
+       "id": "pool",
+       "type": "info",
+       "yaw": 8,
+       "pitch": -2,
+       "title": "Pool beyond",
+       "text": "Along the axis, the pool deck with its loungers and parasols shows beyond the palms.",
+       "topic": "pool"
+      },
+      {
+       "id": "blocks",
+       "type": "info",
+       "yaw": -72,
+       "pitch": 3,
+       "title": "Two-storey guest blocks",
+       "text": "Two-storey blocks in ochre render with balconies close the view on this side.",
+       "topic": "building"
+      },
+      {
+       "id": "palms",
+       "type": "info",
+       "yaw": -18,
+       "pitch": 14,
+       "title": "Date palms",
+       "text": "Groups of tall date palms stand on the lawns between the radiating paths.",
+       "topic": "planting"
+      },
+      {
+       "id": "d-sf18",
+       "type": "data",
+       "ref": "actions:SF-18",
+       "yaw": -32,
+       "pitch": -20,
+       "label": "Night terrace · SF-18"
+      },
+      {
+       "id": "d-sf19",
+       "type": "data",
+       "ref": "actions:SF-19",
+       "yaw": 172,
+       "pitch": -32,
+       "label": "Area to the restaurant · SF-19"
+      },
+      {
+       "id": "d-mpe",
+       "type": "data",
+       "ref": "masterPlanElements:07",
+       "yaw": 32,
+       "pitch": -16,
+       "label": "Piazza · element 07"
+      },
+      {
+       "id": "to-terrace",
+       "type": "nav",
+       "to": "restaurant-terrace",
+       "yaw": 160,
+       "pitch": -10,
+       "label": "To the restaurant terrace"
+      },
+      {
+       "id": "to-main",
+       "type": "nav",
+       "to": "pool-main",
+       "yaw": -3,
+       "pitch": -3,
+       "label": "To the main pool"
+      },
+      {
+       "id": "to-splash",
+       "type": "nav",
+       "to": "pool-splashpad",
+       "yaw": 28,
+       "pitch": -6,
+       "label": "To the splash pad"
+      },
+      {
+       "id": "to-balcony",
+       "type": "nav",
+       "to": "rooms-balcony",
+       "yaw": -106,
+       "pitch": 4,
+       "label": "To a guest-room balcony"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "asset": "plan-masterplan",
+       "at": {
+        "x": 66.5,
+        "y": 45.5
+       },
+       "yaw": -125,
+       "pitch": -55,
+       "label": "On the master plan"
+      }
+     ]
+    },
+    {
+     "id": "sf-day-still",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf-day-fountain",
+     "label": "Still render",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "basin",
+       "type": "info",
+       "x": 49,
+       "y": 64,
+       "title": "Fountain basin",
+       "text": "The round basin with its white rim and two-tier column, in a ring of lawn.",
+       "topic": "water",
+       "src": "Action SF-10 · MOM-05 item 5-06",
+       "ref": "actions:SF-10"
+      },
+      {
+       "id": "benches",
+       "type": "info",
+       "x": 30,
+       "y": 51,
+       "title": "Benches",
+       "text": "Benches face the piazza from the lawn edges.",
+       "topic": "furniture"
+      },
+      {
+       "id": "axis",
+       "type": "info",
+       "x": 51,
+       "y": 46,
+       "title": "Axis path",
+       "text": "The axis path leads on to the pool deck.",
+       "topic": "paving"
+      },
+      {
+       "id": "pavilion",
+       "type": "info",
+       "x": 69,
+       "y": 39,
+       "title": "Kiosk beyond",
+       "text": "The roof of a small pavilion shows beyond the palms.",
+       "topic": "kiosk"
+      },
+      {
+       "id": "bollard",
+       "type": "info",
+       "x": 47.5,
+       "y": 95,
+       "title": "Bollard",
+       "text": "A low post at the edge of the lawn ring.",
+       "topic": "lighting"
+      }
+     ]
+    },
+    {
+     "id": "sf-night",
+     "state": "sf",
+     "time": "night",
+     "asset": "sf-night-plaza-aerial",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "fountain",
+       "type": "info",
+       "x": 52,
+       "y": 54,
+       "title": "Fountain at dusk",
+       "text": "The lit basin and column at the centre of the piazza.",
+       "topic": "water",
+       "src": "Action SF-10 · MOM-05 item 5-06",
+       "ref": "actions:SF-10"
+      },
+      {
+       "id": "radial",
+       "type": "info",
+       "x": 70,
+       "y": 55,
+       "title": "Radiating paths",
+       "text": "Paths radiate from the piazza between lawn segments, lit by low bollards.",
+       "topic": "paving"
+      },
+      {
+       "id": "benches",
+       "type": "info",
+       "x": 57,
+       "y": 64,
+       "title": "Benches",
+       "text": "Benches stand around the edge of the paved circle.",
+       "topic": "furniture"
+      },
+      {
+       "id": "pergola",
+       "type": "info",
+       "x": 55,
+       "y": 75,
+       "title": "Terrace pergola from above",
+       "text": "The slatted pergola of the restaurant terrace, lit from below.",
+       "topic": "building"
+      },
+      {
+       "id": "pool",
+       "type": "info",
+       "x": 52,
+       "y": 24,
+       "title": "Pool beyond",
+       "text": "The pool court beyond the piazza, ringed by lit palms.",
+       "topic": "pool"
+      },
+      {
+       "id": "road",
+       "type": "info",
+       "x": 8,
+       "y": 26,
+       "title": "Road and open land",
+       "text": "Beyond the blocks on this side the render shows a road and open land.",
+       "topic": "site"
+      },
+      {
+       "id": "d-rfi",
+       "type": "data",
+       "ref": "rfis:JGM-SF-RFI-004",
+       "x": 50,
+       "y": 91,
+       "label": "Rooftop bar · RFI-004"
+      }
+     ]
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-dv-land",
+     "label": "At ground level",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "caption": "Open land by the pool shell today (GCC site visit, Aug 2026). Viewpoint approximate: the workspace tour register pairs this photograph with the piazza.",
+     "hotspots": [
+      {
+       "id": "land",
+       "type": "info",
+       "x": 40,
+       "y": 60,
+       "title": "Open dry land",
+       "text": "Today this is open, dry land between the pool and the main building.",
+       "topic": "site",
+       "src": "Site walk · Piazza (GCC workspace)"
+      },
+      {
+       "id": "shell",
+       "type": "info",
+       "x": 52,
+       "y": 20,
+       "title": "Pool shell and bridge",
+       "text": "The wall of the empty pool shell and an old timber footbridge.",
+       "topic": "pool"
+      },
+      {
+       "id": "railing",
+       "type": "info",
+       "x": 85,
+       "y": 23,
+       "title": "Metal railing",
+       "text": "A metal railing stands at the edge of the old deck.",
+       "topic": "site"
+      },
+      {
+       "id": "blocks",
+       "type": "info",
+       "x": 45,
+       "y": 8,
+       "title": "Guest blocks",
+       "text": "The existing guest-room blocks behind the pool shell.",
+       "topic": "building"
+      },
+      {
+       "id": "cable",
+       "type": "info",
+       "x": 91,
+       "y": 55,
+       "title": "Loose cable",
+       "text": "A dark cable sticks out of the sand.",
+       "topic": "site"
+      }
+     ]
+    },
+    {
+     "id": "current-above",
+     "state": "current",
+     "asset": "site-now-areab",
+     "label": "From above",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "caption": "Area B from above (GCC site visit, Aug 2026). The site walk pairs this photograph with the piazza.",
+     "hotspots": [
+      {
+       "id": "land",
+       "type": "info",
+       "x": 60,
+       "y": 72,
+       "title": "Open land",
+       "text": "Today this is open, dry land between the pool and the main building.",
+       "topic": "site",
+       "src": "Site walk · Piazza (GCC workspace)"
+      },
+      {
+       "id": "shell",
+       "type": "info",
+       "x": 62,
+       "y": 58,
+       "title": "Pool shell",
+       "text": "The empty shell of the existing pool.",
+       "topic": "pool"
+      },
+      {
+       "id": "paths",
+       "type": "info",
+       "x": 35,
+       "y": 80,
+       "title": "Paved paths",
+       "text": "Paved paths wind across the sand.",
+       "topic": "paving"
+      }
+     ]
+    }
+   ],
+   "unavailable": [
+    {
+     "state": "gcc",
+     "note": "No GCC concept is presented for this place."
+    }
+   ],
+   "stops": [
+    {
+     "id": "fountain",
+     "label": "Fountain",
+     "yaw": -1,
+     "pitch": -10,
+     "fov": 60
+    },
+    {
+     "id": "terrace",
+     "label": "Terrace",
+     "yaw": 165,
+     "pitch": -6,
+     "fov": 90
+    },
+    {
+     "id": "lawns",
+     "label": "Lawns",
+     "yaw": -85,
+     "pitch": -8,
+     "fov": 90
+    }
+   ],
+   "facts": [
+    {
+     "label": "Master plan",
+     "value": "Circular plaza between the pool and the restaurant, with the water feature at its centre.",
+     "src": "Master plan Rev 01, element 07 (16 Nov 2026)"
+    },
+    {
+     "label": "Water feature",
+     "value": "To become a void carved into the ground (MOM-05 item 5-06)",
+     "src": "Action SF-10 · MOM-05 item 5-06"
+    },
+    {
+     "label": "Night terrace",
+     "value": "Around the water feature, with seating and the shaded split shown (MOM-06 item 6-3.2-1)",
+     "src": "Action SF-18 · MOM-06 item 6-3.2-1 · discipline status A"
+    }
+   ],
+   "links": [
+    "masterPlanElements:07",
+    "actions:SF-10",
+    "actions:SF-18",
+    "actions:SF-19",
+    "zones:L"
+   ],
+   "drawings": [
+    {
+     "asset": "plan-masterplan",
+     "at": {
+      "x": 66.5,
+      "y": 45.5
+     }
+    }
+   ],
+   "next": "restaurant-terrace",
+   "prev": "pool-splashpad"
+  },
+  {
+   "id": "restaurant-terrace",
+   "area": "restaurant",
+   "title": "Restaurant terrace",
+   "kicker": "Outdoor dining · pergola",
+   "summary": "The shaded outdoor dining terrace of the new restaurant, under a timber pergola facing the piazza, with the fountain a few steps behind.",
+   "audio": "piazza",
+   "map": {
+    "level": "zoneb",
+    "x": 73,
+    "y": 45.5,
+    "bearing0": 90
+   },
+   "defaultView": "sf-day",
+   "views": [
+    {
+     "id": "sf-day",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf360-pergola",
+     "label": "360° view",
+     "initial": {
+      "yaw": 0,
+      "pitch": 0,
+      "fov": 90
+     },
+     "water": [
+      {
+       "yawFrom": -180,
+       "yawTo": -140,
+       "pitchFrom": -22,
+       "pitchTo": -2
+      },
+      {
+       "yawFrom": 145,
+       "yawTo": 180,
+       "pitchFrom": -22,
+       "pitchTo": -2
+      }
+     ],
+     "hotspots": [
+      {
+       "id": "pergola",
+       "type": "info",
+       "yaw": 0,
+       "pitch": 9,
+       "title": "Timber pergola",
+       "text": "A long pergola of deep timber-coloured beams and close rafters on square posts runs across the restaurant front.",
+       "topic": "building",
+       "src": "Master plan Rev 01, element 08 (16 Nov 2026)",
+       "ref": "masterPlanElements:08"
+      },
+      {
+       "id": "tables",
+       "type": "info",
+       "yaw": -30,
+       "pitch": -6,
+       "title": "Terrace tables",
+       "text": "White chairs and small tables stand in groups under the pergola, in its striped shade.",
+       "topic": "furniture"
+      },
+      {
+       "id": "glazing",
+       "type": "info",
+       "yaw": 22,
+       "pitch": -2,
+       "title": "Glazed front",
+       "text": "Behind the posts the dining hall has a dark, fully glazed front.",
+       "topic": "building"
+      },
+      {
+       "id": "path",
+       "type": "info",
+       "yaw": 2,
+       "pitch": -24,
+       "title": "Path to the terrace",
+       "text": "A straight paved path between two lawn panels leads from the piazza to the terrace.",
+       "topic": "paving"
+      },
+      {
+       "id": "bench",
+       "type": "info",
+       "yaw": -54,
+       "pitch": -12,
+       "title": "Bench",
+       "text": "A slatted bench on the lawn faces the terrace; a second one stands opposite.",
+       "topic": "furniture"
+      },
+      {
+       "id": "post",
+       "type": "info",
+       "yaw": -22,
+       "pitch": -16,
+       "title": "Low timber post",
+       "text": "A short timber post stands at the corner of the lawn.",
+       "topic": "lighting"
+      },
+      {
+       "id": "fountain",
+       "type": "info",
+       "yaw": -172,
+       "pitch": -9,
+       "title": "Fountain behind",
+       "text": "Behind you, the fountain basin with its white rim and column sits a few steps away across the paving.",
+       "topic": "water"
+      },
+      {
+       "id": "blocks",
+       "type": "info",
+       "yaw": 130,
+       "pitch": 4,
+       "title": "Guest blocks",
+       "text": "Guest-room blocks with glass balustrades face the piazza on this side.",
+       "topic": "building"
+      },
+      {
+       "id": "blank-block",
+       "type": "info",
+       "yaw": -85,
+       "pitch": 4,
+       "title": "Blank-walled block",
+       "text": "A block with a plain gable wall and few openings stands at the edge of the piazza.",
+       "topic": "building"
+      },
+      {
+       "id": "paving",
+       "type": "info",
+       "yaw": 60,
+       "pitch": -40,
+       "title": "Piazza paving",
+       "text": "The pale paving, with its fine circular joint, continues up to the terrace.",
+       "topic": "paving"
+      },
+      {
+       "id": "d-rfi",
+       "type": "data",
+       "ref": "rfis:JGM-SF-RFI-004",
+       "yaw": 14,
+       "pitch": 20,
+       "label": "Rooftop bar · RFI-004"
+      },
+      {
+       "id": "d-sub",
+       "type": "data",
+       "ref": "submittals:sub-2026-10-21-01",
+       "yaw": 40,
+       "pitch": -3,
+       "label": "Restaurant study · Rev 02"
+      },
+      {
+       "id": "to-hall",
+       "type": "nav",
+       "to": "restaurant-hall",
+       "yaw": 0,
+       "pitch": -6,
+       "label": "Into the restaurant"
+      },
+      {
+       "id": "to-rooftop",
+       "type": "nav",
+       "to": "rooftop-bar",
+       "yaw": -12,
+       "pitch": 16,
+       "label": "Up to the rooftop bar"
+      },
+      {
+       "id": "to-piazza",
+       "type": "nav",
+       "to": "landscape-piazza",
+       "yaw": 179,
+       "pitch": -14,
+       "label": "Back to the fountain piazza"
+      },
+      {
+       "id": "to-balcony",
+       "type": "nav",
+       "to": "rooms-balcony",
+       "yaw": 96,
+       "pitch": 4,
+       "label": "To a guest-room balcony"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "asset": "plan-restaurant",
+       "at": {
+        "x": 16,
+        "y": 55
+       },
+       "yaw": 70,
+       "pitch": -55,
+       "label": "On the restaurant plan"
+      }
+     ]
+    },
+    {
+     "id": "sf-day-still",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf-day-pergola",
+     "label": "Still render",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "beams",
+       "type": "info",
+       "x": 40,
+       "y": 27,
+       "title": "Pergola beams",
+       "text": "Deep timber-coloured beams and rafters on square posts.",
+       "topic": "building"
+      },
+      {
+       "id": "tables",
+       "type": "info",
+       "x": 35,
+       "y": 55,
+       "title": "Tables",
+       "text": "White chairs and tables in the striped shade.",
+       "topic": "furniture"
+      },
+      {
+       "id": "glazing",
+       "type": "info",
+       "x": 60,
+       "y": 45,
+       "title": "Glazed front",
+       "text": "The dark glazed front of the dining hall behind the posts.",
+       "topic": "building"
+      },
+      {
+       "id": "path",
+       "type": "info",
+       "x": 50,
+       "y": 80,
+       "title": "Path",
+       "text": "The paved path from the piazza between the lawns.",
+       "topic": "paving"
+      }
+     ]
+    },
+    {
+     "id": "sf-night",
+     "state": "sf",
+     "time": "night",
+     "asset": "sf-night-restaurant-pergola",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "posts",
+       "type": "info",
+       "x": 63,
+       "y": 62,
+       "title": "Uplit posts",
+       "text": "Each pergola post is lit from its foot.",
+       "topic": "lighting"
+      },
+      {
+       "id": "glazing",
+       "type": "info",
+       "x": 45,
+       "y": 57,
+       "title": "Lit dining hall",
+       "text": "The dining hall glows behind its glazed front.",
+       "topic": "building"
+      },
+      {
+       "id": "tables",
+       "type": "info",
+       "x": 28,
+       "y": 66,
+       "title": "Tables at dusk",
+       "text": "Tables with small lights under the pergola.",
+       "topic": "furniture"
+      },
+      {
+       "id": "benches",
+       "type": "info",
+       "x": 64,
+       "y": 82,
+       "title": "Benches",
+       "text": "Benches on the lawn beside the curving path.",
+       "topic": "furniture"
+      },
+      {
+       "id": "bollard",
+       "type": "info",
+       "x": 58,
+       "y": 86,
+       "title": "Bollard light",
+       "text": "A low bollard lights the path.",
+       "topic": "lighting"
+      }
+     ]
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-room-blocks-and-pergola",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "caption": "Open land in Area B today (GCC site visit, Aug 2026). Viewpoint approximate: the workspace tour register pairs this photograph with the restaurant terrace.",
+     "hotspots": [
+      {
+       "id": "land",
+       "type": "info",
+       "x": 40,
+       "y": 75,
+       "title": "No building yet",
+       "text": "There is no restaurant building yet. A new all-day dining restaurant and kitchen will be built for the 208 rooms.",
+       "topic": "site",
+       "src": "Site walk · Restaurant (GCC workspace)"
+      },
+      {
+       "id": "shade",
+       "type": "info",
+       "x": 62,
+       "y": 52,
+       "title": "Old shade structure",
+       "text": "An existing timber shade structure stands on the open land.",
+       "topic": "pavilion"
+      },
+      {
+       "id": "blocks",
+       "type": "info",
+       "x": 82,
+       "y": 46,
+       "title": "Guest blocks",
+       "text": "The existing guest-room blocks around the open land.",
+       "topic": "building"
+      },
+      {
+       "id": "palms",
+       "type": "info",
+       "x": 45,
+       "y": 36,
+       "title": "Palms",
+       "text": "A group of palms on the open land.",
+       "topic": "planting"
+      }
+     ]
+    }
+   ],
+   "unavailable": [
+    {
+     "state": "gcc",
+     "note": "No GCC concept is presented for this place."
+    }
+   ],
+   "stops": [
+    {
+     "id": "pergola",
+     "label": "Pergola",
+     "yaw": 0,
+     "pitch": 3,
+     "fov": 70
+    },
+    {
+     "id": "fountain",
+     "label": "Fountain",
+     "yaw": 180,
+     "pitch": -8,
+     "fov": 80
+    }
+   ],
+   "facts": [
+    {
+     "label": "Master plan",
+     "value": "Indoor and outdoor dining either side of folding glass, bar at the west end, guest restrooms at the south.",
+     "src": "Master plan Rev 01, element 08 (16 Nov 2026)"
+    }
+   ],
+   "links": [
+    "masterPlanElements:08",
+    "submittals:sub-2026-10-21-01",
+    "rfis:JGM-SF-RFI-004",
+    "actions:SF-19"
+   ],
+   "drawings": [
+    {
+     "asset": "plan-restaurant",
+     "at": {
+      "x": 16,
+      "y": 55
+     }
+    },
+    {
+     "asset": "plan-masterplan",
+     "at": {
+      "x": 79,
+      "y": 46
+     }
+    }
+   ],
+   "next": null,
+   "prev": "landscape-piazza"
+  }
+ ]
+}

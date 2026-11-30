@@ -1,0 +1,539 @@
+{
+ "id": "pool",
+ "name": "Swimming Pool",
+ "short": "Pool",
+ "kicker": "Zone B · Project A · Resort",
+ "group": "resort",
+ "order": 40,
+ "summary": "The existing concrete pool at the centre of Zone B, kept in its layout and rehabilitated, with an overflow edge decided in MOM-05. Around its deck: the kids' pool, a splash pad, two restroom pavilions, showers and a towel kiosk (master plan Rev 01).",
+ "entry": "pool-main",
+ "route": null,
+ "audio": "pool",
+ "cover": "sf-day-mainpool",
+ "map": {
+  "level": "zoneb",
+  "pin": {
+   "x": 38,
+   "y": 47
+  },
+  "legend": "01",
+  "zoom": 2.2,
+  "polygon": [
+   [
+    21,
+    46
+   ],
+   [
+    22.5,
+    40
+   ],
+   [
+    27,
+    35.5
+   ],
+   [
+    33,
+    34
+   ],
+   [
+    37.5,
+    36.5
+   ],
+   [
+    41,
+    37.5
+   ],
+   [
+    44.5,
+    35
+   ],
+   [
+    49,
+    33.5
+   ],
+   [
+    53,
+    36
+   ],
+   [
+    55,
+    42
+   ],
+   [
+    54.5,
+    49
+   ],
+   [
+    51.5,
+    55.5
+   ],
+   [
+    47.5,
+    58.5
+   ],
+   [
+    44.5,
+    62
+   ],
+   [
+    39.5,
+    63.5
+   ],
+   [
+    34.5,
+    61.5
+   ],
+   [
+    29,
+    60.5
+   ],
+   [
+    24.5,
+    57
+   ],
+   [
+    21.5,
+    52
+   ]
+  ]
+ },
+ "facts": [
+  {
+   "label": "Pool",
+   "value": "Existing layout kept (MOM-03); overflow pool (MOM-05)",
+   "src": "Client action ca-mom-002-03 (MOM-03, MOM-05)"
+  },
+  {
+   "label": "Around the deck",
+   "value": "Kids' pool, splash pad, two restroom pavilions, three showers, towel kiosk and medical aid",
+   "src": "Master plan Rev 01, elements 02–06"
+  },
+  {
+   "label": "GCC estimate (OCE Rev.00)",
+   "value": "EGP 24,500,000",
+   "src": "Estimate package · Pool and amenities"
+  },
+  {
+   "label": "Studio Five BOQ",
+   "value": "Not submitted; due with the IFT: 10 Jan 2027 (SF) / 8 Feb 2027 (GCC)",
+   "src": "BOQ tracker · Pool and amenities"
+  },
+  {
+   "label": "Stage",
+   "value": "Concept design",
+   "src": "Zone PL (Project now)"
+  }
+ ],
+ "status": {
+  "stage": "Concept design",
+  "text": "Concept design in progress, due 30 Nov 2026. Open with Studio Five from MOM-05: confirm the kids' splash zone (SF-11, In Progress) and replace the palm-reed matting on the toilets and pool kiosk (SF-12, In Progress); pool heating from the existing boilers (SF-05, In Progress).",
+  "src": "Zone PL · actions SF-05, SF-11, SF-12",
+  "asOf": "2026-11-30"
+ },
+ "links": {
+  "zones": [
+   "PL"
+  ],
+  "estimatePackages": [
+   "gt-04-pool-and-amenities"
+  ],
+  "boqTracker": [
+   "bq-p1-04"
+  ],
+  "actions": [
+   "SF-05",
+   "SF-11",
+   "SF-12"
+  ],
+  "clientActions": [
+   "ca-mom-002-03",
+   "ca-mom-001-08"
+  ],
+  "meetings": [
+   "MOM-02",
+   "MOM-03",
+   "MOM-05"
+  ],
+  "masterPlanElements": [
+   "01",
+   "02",
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "sfDocuments": [
+   "mp"
+  ],
+  "risks": [
+   "R-05"
+  ]
+ },
+ "drawings": [
+  "plan-masterplan"
+ ],
+ "dataRequired": [
+  "Number of sun loungers and the shaded share of the deck: no figure in the record yet.",
+  "Overflow edge, balance tank and pool plant positions: not in the record yet.",
+  "Structural test results for the existing pool shell: site coring and lab tests have not started.",
+  "Pool heating source: capacity of the existing boilers is still open (SF-05).",
+  "Studio Five render of the restroom pavilion exterior: not available yet (only the interior 360° exists)."
+ ],
+ "sheets": [
+  {
+   "id": "pool-decisions",
+   "label": "Pool zone · decisions so far",
+   "kicker": "Zone PL · as recorded",
+   "title": "Pool zone · decisions so far",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "What has been decided or asked for the pool zone, meeting by meeting, in the words of the registers. Select a row to open the record and its connections."
+    },
+    {
+     "type": "table",
+     "head": [
+      "When",
+      "Decision or direction",
+      "By",
+      "Source",
+      "Status"
+     ],
+     "rows": [
+      [
+       "MOM-02 · 19 Oct 2026",
+       "Decide: rehabilitate or rebuild the existing pool",
+       "AICHT",
+       "Client action ca-mom-002-03",
+       {
+        "status": "Decided",
+        "text": "Keep the existing layout (MOM-003); overflow pool (MOM-005)",
+        "ref": "clientActions:ca-mom-002-03"
+       }
+      ],
+      [
+       "MOM-03 · date not confirmed",
+       "Keep the existing pool layout",
+       "AICHT",
+       "Client action ca-mom-002-03",
+       {
+        "status": "Decided",
+        "ref": "clientActions:ca-mom-002-03"
+       }
+      ],
+      [
+       "MOM-03 · date not confirmed",
+       "Existing boilers capacity for pool heating",
+       "Studio Five",
+       "SF-05 · item 3-4",
+       {
+        "status": "In Progress",
+        "text": "due TBD",
+        "ref": "actions:SF-05"
+       }
+      ],
+      [
+       "MOM-05 · 9 Nov 2026",
+       "Overflow pool",
+       "AICHT",
+       "Client action ca-mom-002-03",
+       {
+        "status": "Decided",
+        "ref": "clientActions:ca-mom-002-03"
+       }
+      ],
+      [
+       "MOM-05 · 9 Nov 2026",
+       "Direction on the masterplan components: amphitheatre, overflow pool, splash zone",
+       "AICHT / Operator",
+       "Client action ca-mom-001-08",
+       {
+        "status": "Delivered",
+        "ref": "clientActions:ca-mom-001-08"
+       }
+      ],
+      [
+       "MOM-05 · 9 Nov 2026",
+       "Confirm kids splash zone",
+       "Studio Five",
+       "SF-11 · item 5-07",
+       {
+        "status": "In Progress",
+        "text": "due 16 Nov",
+        "ref": "actions:SF-11"
+       }
+      ],
+      [
+       "MOM-05 · 9 Nov 2026",
+       "Replace palm reed matting (toilets and pool kiosk)",
+       "Studio Five",
+       "SF-12 · item 5-09",
+       {
+        "status": "In Progress",
+        "text": "due 16 Nov",
+        "ref": "actions:SF-12"
+       }
+      ],
+      [
+       "16 Nov 2026",
+       "Master plan Rev 01 sets out the pool zone: main pool, kids' pool, splash pad, two restroom pavilions, three showers, towel kiosk and medical aid (elements 01–06)",
+       "Studio Five",
+       "Zone PL · master plan elements",
+       {
+        "status": "Concept design",
+        "text": "Concept design in progress, due 30 Nov 2026.",
+        "ref": "zones:PL"
+       }
+      ]
+     ],
+     "src": "Client action items (CA), action register (D), zones (ZN), master plan elements (MPE), meetings (MOM): GCC workspace, updated 29 Nov 2026."
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "From the site walk"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The existing concrete pool is kept and rehabilitated, not rebuilt",
+      "Structural assessment and tests come before the pool design is fixed",
+      "Two-lobe free-form pool with timber deck and sun-lounger terraces (Rev 01)",
+      "Kids' pool inside the east lobe; water games on their own paved circle",
+      "Floating sun pads on the water"
+     ]
+    },
+    {
+     "type": "source",
+     "text": "Site walk · Pool, \"Decisions to date · pool\" (GCC workspace)"
+    },
+    {
+     "type": "details",
+     "summary": "Context from the GCC project file (snapshot, 28 Nov 2026), not in the registers",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "The sand beach inside the pool was omitted in MOM-02 and reopened in MOM-03: treated as open.",
+        "The Operator rejected palm-reed matting on the pool kiosk and restrooms.",
+        "The pool pavilions must not block views from the rooms behind.",
+        "The cost file assumes rehabilitation with the geometry kept; the condition of the existing structure is doubtful until tested."
+       ]
+      },
+      {
+       "type": "source",
+       "text": "GCC project file snapshot, 28 Nov 2026 (jaz-architect project file, section \"Masterplan and pool\"). Newer written record takes precedence."
+      }
+     ]
+    },
+    {
+     "type": "note",
+     "text": "Statuses are shown in the record’s own words. Whether an item is late is worked out from its due date when you open it."
+    }
+   ]
+  },
+  {
+   "id": "mp-legend",
+   "label": "Master plan Rev 01 · legend",
+   "kicker": "Studio Five · 16 Nov 2026",
+   "title": "Master plan Rev 01 · legend",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The ten numbered elements of the Studio Five resort master plan, concept design Rev 01 (16 Nov 2026), with the description the record gives for each. Select a row to open the record."
+    },
+    {
+     "type": "figure",
+     "asset": "plan-masterplan",
+     "caption": "Resort master plan Rev 01, Zone B"
+    },
+    {
+     "type": "table",
+     "head": [
+      "No.",
+      "Element",
+      "Description",
+      "Explore"
+     ],
+     "rows": [
+      [
+       {
+        "text": "01",
+        "b": true,
+        "ref": "masterPlanElements:01"
+       },
+       "Main pool",
+       "Free-form basin in two lobes, with the timber deck and sun-lounger terraces around it.",
+       {
+        "links": [
+         {
+          "label": "Go there",
+          "href": "#/scene/pool-main"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "02",
+        "b": true,
+        "ref": "masterPlanElements:02"
+       },
+       "Kids' pool",
+       "Circular children’s basin at the east lobe, inside the same deck.",
+       {
+        "links": [
+         {
+          "label": "Go there",
+          "href": "#/scene/pool-splashpad"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "03",
+        "b": true,
+        "ref": "masterPlanElements:03"
+       },
+       "Kids' water games",
+       "Splash pad north of the deck on its own paved circle, with sun-lounger sets either side.",
+       {
+        "links": [
+         {
+          "label": "Go there",
+          "href": "#/scene/pool-splashpad"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "04",
+        "b": true,
+        "ref": "masterPlanElements:04"
+       },
+       "Pool restrooms",
+       "Two pavilions, north and south of the deck: female and male restrooms, an accessible toilet and a janitor’s closet in each.",
+       {
+        "links": [
+         {
+          "label": "Go there",
+          "href": "#/scene/pool-restrooms"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "05",
+        "b": true,
+        "ref": "masterPlanElements:05"
+       },
+       "Showers",
+       "Three open-air shower points on the deck: one at each restroom pavilion and one between them on the south side.",
+       {
+        "links": [
+         {
+          "label": "Go there",
+          "href": "#/scene/pool-side"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "06",
+        "b": true,
+        "ref": "masterPlanElements:06"
+       },
+       "Towel kiosk & medical aid",
+       "Small service pavilion on the north side of the deck.",
+       {
+        "links": [
+         {
+          "label": "Go there",
+          "href": "#/scene/pool-kiosk"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "07",
+        "b": true,
+        "ref": "masterPlanElements:07"
+       },
+       "Water feature & main piazza",
+       "Circular plaza between the pool and the restaurant, with the water feature at its centre.",
+       {
+        "links": [
+         {
+          "label": "Go there",
+          "href": "#/scene/landscape-piazza"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "08",
+        "b": true,
+        "ref": "masterPlanElements:08"
+       },
+       "Restaurant",
+       "Indoor and outdoor dining either side of folding glass, bar at the west end, guest restrooms at the south.",
+       {
+        "links": [
+         {
+          "label": "Go there",
+          "href": "#/scene/restaurant-terrace"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "09",
+        "b": true,
+        "ref": "masterPlanElements:09"
+       },
+       "Back kitchen & staff zone",
+       "Kitchen block behind the restaurant, with the staff zone, off-loading zone and food supplies lift.",
+       {
+        "links": [
+         {
+          "label": "Area",
+          "href": "#/area/kitchen"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "10",
+        "b": true,
+        "ref": "masterPlanElements:10"
+       },
+       "Main building",
+       "The existing resort building at the north-east corner, reached across the bridge.",
+       {
+        "links": [
+         {
+          "label": "Area",
+          "href": "#/area/site"
+         }
+        ]
+       }
+      ]
+     ],
+     "src": "Master plan elements (MPE), GCC workspace · Studio Five Resort Masterplan & Room Layouts Rev 01"
+    },
+    {
+     "type": "note",
+     "text": "Positions on the drawing are Studio Five’s. The record lists the elements and their descriptions; areas, quantities and finishes are not given at this stage."
+    }
+   ]
+  }
+ ]
+}

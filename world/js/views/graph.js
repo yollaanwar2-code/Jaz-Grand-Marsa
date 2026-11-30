@@ -289,6 +289,7 @@ export default {
     function renderOverview() {
       app.setCrumbs([{ label: 'Project Intelligence', href: app.href('intel') }, { label: 'Project Graph' }]);
       const g = IX.g, nLinks = (g.links || []).length;
+      headEl.className = 'gr-head';
       set(headEl,
         h('div.gr-head-t',
           h('span.kicker', 'Project Intelligence · Project graph'),
@@ -435,6 +436,7 @@ export default {
       const n = nodeOf(ref);
       if (!n) {
         app.setCrumbs([{ label: 'Project Intelligence', href: app.href('intel') }, { label: 'Project Graph', href: app.href('graph') }, { label: 'Not found' }]);
+        headEl.className = 'gr-head gr-head--focus';
         set(headEl, h('div.gr-head-t', h('span.kicker', 'Project graph')), h('div.gr-head-s', search.el));
         set(bodyEl, h('section.page-msg.gr-missing', h('span.kicker', 'Not in the project data'), h('h1', `There is no record “${ref}”`),
           h('p', 'Find it by its number or by words in the search above, or start again from the areas of the world.'),
@@ -447,6 +449,7 @@ export default {
       app.setCrumbs([{ label: 'Project Intelligence', href: app.href('intel') }, { label: 'Project Graph', href: app.href('graph') }, { label: shortLabel(ref) }]);
       document.title = `Project Graph · ${shortLabel(ref)} · JAZ Grand Marsa`;
 
+      headEl.className = 'gr-head gr-head--focus';
       set(headEl,
         h('nav.gr-trail', { 'aria-label': 'Your path through the graph' },
           h('span.kicker', 'Path'),
@@ -458,20 +461,22 @@ export default {
       const area = n.coll === 'area' ? data.area(n.area) : null;
       const route = n.coll === 'area' ? null : entityRoute(ref);
       focusEl = h('article.gr-focus', { 'aria-labelledby': 'grFocusT' },
-        h('span.kicker', n.coll === 'area' ? 'Area of the world' : n.type, n.code ? ' · ' + n.code : ''),
-        h('h1#grFocusT.gr-focus-t', n.title),
-        n.status || n.meta ? h('p.gr-focus-s', statusEl(n.status), n.meta ? h('span', n.meta) : null) : null,
-        area?.summary ? h('p.gr-focus-p', area.summary) : null,
-        area?.status?.text ? h('p.gr-focus-p', area.status.text, area.status.src ? h('span.src', area.status.src + (area.status.asOf ? ' · as of ' + fmtDate(area.status.asOf) : '')) : null) : null,
-        h('dl.gr-focus-l',
-          h('dt', 'Connections'), h('dd', h('b.num', String(nb.nDirect))),
-          nb.byLink.flatMap(([k, c]) => [h('dt', kindSample(k), linkWords(k)), h('dd', String(c))]),
-          nb.nFurther ? [h('dt', h('span.gr-sample.gr-sample--far', { 'aria-hidden': 'true' }), 'one step further, through a linked record'), h('dd', String(nb.nFurther))] : null),
-        h('div.gr-focus-act',
-          n.coll !== 'area' || n.exists ? h('button.btn.btn--sm.btn--solid', { type: 'button', onclick: () => app.openEntity(ref) }, n.coll === 'area' ? 'Open project control' : 'Open record') : null,
-          n.coll === 'area' && n.exists ? h('a.btn.btn--sm', { href: app.href(areaHref(n.area)) }, 'Enter the place', icon('arrow', 14)) : null,
-          n.coll === 'area' && !n.exists ? h('p.small', h('span.na', NOT_AVAILABLE), ' The place itself is not open in the world yet.') : null),
-        route ? h('a.more.gr-focus-reg', { href: app.href(route) }, 'In the register') : null);
+        h('div.gr-focus-a',
+          h('span.kicker', n.coll === 'area' ? 'Area of the world' : n.type, n.code ? ' · ' + n.code : ''),
+          h('h1#grFocusT.gr-focus-t', n.title),
+          n.status || n.meta ? h('p.gr-focus-s', statusEl(n.status), n.meta ? h('span', n.meta) : null) : null,
+          area?.summary ? h('p.gr-focus-p', area.summary) : null,
+          area?.status?.text ? h('p.gr-focus-p', area.status.text, area.status.src ? h('span.src', area.status.src + (area.status.asOf ? ' · as of ' + fmtDate(area.status.asOf) : '')) : null) : null),
+        h('div.gr-focus-b',
+          h('dl.gr-focus-l',
+            h('dt', 'Connections'), h('dd', h('b.num', String(nb.nDirect))),
+            nb.byLink.flatMap(([k, c]) => [h('dt', kindSample(k), h('span', linkWords(k))), h('dd', String(c))]),
+            nb.nFurther ? [h('dt', h('span.gr-sample.gr-sample--far', { 'aria-hidden': 'true' }), h('span', 'one step further, through a linked record')), h('dd', String(nb.nFurther))] : null),
+          h('div.gr-focus-act',
+            n.coll !== 'area' || n.exists ? h('button.btn.btn--sm.btn--solid', { type: 'button', onclick: () => app.openEntity(ref) }, n.coll === 'area' ? 'Open project control' : 'Open record') : null,
+            n.coll === 'area' && n.exists ? h('a.btn.btn--sm', { href: app.href(areaHref(n.area)) }, 'Enter the place', icon('arrow', 14)) : null,
+            route ? h('a.more.gr-focus-reg', { href: app.href(route) }, 'In the register') : null),
+          n.coll === 'area' && !n.exists ? h('p.small.gr-focus-na', h('span.na', NOT_AVAILABLE), ' The place itself is not open in the world yet.') : null));
 
       const shown = nb.cols.filter(c => c.direct.length || c.further.length);
       const absent = nb.cols.filter(c => c.k.id !== 'other' && !c.direct.length && !c.further.length);
