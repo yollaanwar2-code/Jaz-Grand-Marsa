@@ -13,7 +13,7 @@
 // Data: areas/rooms.json (roomTypes, sheets), scenes/rooms.json (places with room and zone),
 //       drawings.json (zones drawn on each plan, optional), design.json (detail crops, palette, optional),
 //       project.json (records). Nothing here is typed by hand: labels of zones are vocabulary only.
-import { h, set, icon, img, clamp } from '../core/dom.js';
+import { h, set, icon, img, clamp, reducedMotion } from '../core/dom.js';
 import { data } from '../core/data.js';
 import { router } from '../core/router.js';
 import { badge, credit, provenance } from '../core/labels.js';
@@ -195,7 +195,7 @@ export default {
     function missing(msg, withTypes = false) {
       try { ctl?.destroy(); } catch (e) { /* ignore */ }
       ctl = null; cur.type = null; cur.tab = null; bar.hidden = true;
-      wrap.dataset.mode = 'chooser'; app.setTheme('light');
+      wrap.dataset.mode = 'chooser'; wrap.dataset.tab = 'chooser'; wrap.classList.remove('rm--light'); app.setTheme('light');
       app.setCrumbs([{ label: area?.name || 'Guest Rooms', href: app.href('rooms') }, { label: 'Not available' }]);
       set(body, h('div.rm-page', h('section.page-msg', h('span.kicker', NOT_AVAILABLE), h('h1', 'This room is not in the project world'), h('p', msg),
         withTypes && types.length ? h('div.chips', types.map(t => h('a.chip', { href: app.href(`rooms/${t.id}`) }, t.name))) : null,
@@ -274,7 +274,7 @@ export default {
 
       const typesEl = h('section.rm-ch-types', { 'aria-label': 'Room types' }, withImage.map((t, i) => typeRow(t, num.get(t.id), i)));
       const plansEl = planOnly.length ? h('section.rm-ch-plans.wrap', { 'aria-labelledby': 'rm-plans-h' },
-        h('header.rm-sec-head', h('h2.kicker#rm-plans-h', 'Drawn on plan'), h('p', 'Studio Five has drawn these rooms on plan. Renders and 360° views are not available yet; the plan is the room.')),
+        h('header.rm-sec-head', h('h2.kicker#rm-plans-h', 'Drawn on plan'), h('p', 'Studio Five has drawn these rooms on plan; renders and 360° views are not available yet.')),
         h('div.rm-ch-grid', planOnly.map(t => planCard(t, num.get(t.id))))) : null;
       const reqEl = (area.dataRequired || []).length ? h('section.rm-ch-req.wrap', h('header.rm-sec-head', h('h2.kicker', 'Not on record yet'), h('p', 'Facts the guest rooms still need from the project parties.')),
         h('ul.rm-req', area.dataRequired.map(x => h('li', x)))) : null;
@@ -285,7 +285,7 @@ export default {
       set(page, head, mixEl, typesEl, plansEl, reqEl, foot);
       body.append(page);
       requestAnimationFrame(() => page.focus({ preventScroll: true }));
-      return { destroy() {} };
+      return { update() {}, destroy() {} };
     }
     function typeHead(t, n, level = 'h2') {
       return [h('span.rm-n', n), h(level + '.rm-ch-name', t.name),
@@ -384,7 +384,7 @@ export default {
         xp.classList.toggle('is-light', light); wrap.classList.toggle('rm--light', light); app.setTheme(light ? 'light' : 'dark');
         xp.classList.toggle('has-rail', !!stage.el.querySelector('.stage-rail:not([hidden])'));
         drawTitle(sc, v); drawZones(sc); drawInset(sc);
-        crumbs(sc.zone === 'plan' ? 'Plan' : (ZONE_LABEL[sc.zone] || sc.title));
+        crumbs(sc.zone === 'plan' ? 'Experience · on plan' : (ZONE_LABEL[sc.zone] || sc.title));
         app.setAudioZone(sc.audio || (BATH.has(sc.zone) ? 'bathroom' : 'room'));
         document.title = `${sc.title} · ${t.name} · JAZ Grand Marsa`;
       }
@@ -394,7 +394,8 @@ export default {
         set(titleEl,
           h('span.kicker', sc.kicker || t.name),
           h('h1', sc.title),
-          (v?.caption || sc.summary) ? h('p.rm-xp-sum', v?.caption || sc.summary) : null,
+          // the place's summary describes its main view; another view says what its own image is
+          (() => { const c = v?.caption || (!v || v.id === sc.defaultView ? sc.summary : data.asset(v.asset)?.title || sc.summary); return c ? h('p.rm-xp-sum', c) : null; })(),
           other ? h('p.rm-xp-shared', h('b', `${other.name} view`), note ? ` · ${note.value}` : '') : null);
         requestAnimationFrame(() => xp.style.setProperty('--rm-th', titleEl.offsetHeight + 'px'));
       }
@@ -601,7 +602,7 @@ export default {
         svgEl?.querySelectorAll('polygon').forEach(p => p.classList.toggle('on', zs.includes(p.dataset.zone)));
         if (fly) viewer.lookAt({ x: it.x, y: it.y, zoom: Math.max(viewer.getView().zoom, phone() ? 2.4 : 2) }, 800);
         set(selEl, ...detail(it, zs));
-        if (phone()) side.scrollTo({ top: Math.max(0, selEl.offsetTop - 12), behavior: 'smooth' });
+        if (phone()) side.scrollTo({ top: Math.max(0, selEl.offsetTop - 12), behavior: reducedMotion() ? 'auto' : 'smooth' });
         if (url) router.go(`rooms/${t.id}/plan`, { pv: view && view !== defView ? view.id : null, at: it.id }, { replace: true });
       }
       function detail(it, zs) {
@@ -694,7 +695,7 @@ export default {
 
       const figures = h('div.facts.rm-dt-figs',
         h('div', t.keys != null ? h('b.num', String(t.keys)) : h('b', na()), h('span.kicker', 'Keys'), t.keysNote ? h('span.small', t.keysNote) : null),
-        h('div', h('b.num', String(walk.length)), h('span.kicker', 'Places to explore'), h('span.small', walk.length ? `${plural(panos.length + nearPanos.length, 'Studio Five 360° view', 'Studio Five 360° views')}; the rest are still renders` : 'Plan only: renders and 360° views are not available yet')),
+        h('div', walk.length ? h('b.num', String(walk.length)) : h('b', na(NOT_AVAILABLE)), h('span.kicker', 'Places to explore'), h('span.small', walk.length ? `${plural(panos.length + nearPanos.length, 'Studio Five 360° view', 'Studio Five 360° views')}; the rest are still renders` : 'Plan only: renders and 360° views are not available yet')),
         h('div', panos.length ? h('b.num', String(panos.length)) : h('b', na(NOT_AVAILABLE)), h('span.kicker', '360° views in the room'),
           h('span.small', panos.length ? panos.map(s => s.title).join(' · ') : 'No panorama of this room type on record', nearPanos.length ? `. Also ${nearPanos.map(s => s.title.toLowerCase()).join(', ')}, placed on the master plan, not on the room plan` : '')),
         h('div', dr?.rev ? h('b.num', dr.rev.replace(/^Rev\s*/i, 'Rev ')) : h('b', na()), h('span.kicker', 'Plan revision'), h('span.small', [dr?.source || (plan ? credit(plan) : ''), dr?.date ? fmtDate(dr.date) : null].filter(Boolean).join(' · '))));
@@ -715,13 +716,13 @@ export default {
         h('a.tile', { href: app.href(`rooms/${t.id}/design`) }, h('span.kicker', 'Design'), h('b', 'Finish options'), h('p', 'What Studio Five has rendered, side by side.')));
 
       const index = h('nav.rm-dt-index', { 'aria-label': 'On this sheet' }, h('span.kicker', 'On this sheet'),
-        h('ol', secs.map(([id, title]) => h('li', h('button', { type: 'button', onclick: () => page.querySelector('#rm-' + id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }, title)))));
+        h('ol', secs.map(([id, title]) => h('li', h('button', { type: 'button', onclick: () => page.querySelector('#rm-' + id)?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }) }, title)))));
       set(page, h('div.wrap.rm-dt-in',
         h('header.rm-dt-head', h('span.kicker', `Details · ${area.name}`), h('h1.h1', t.name), t.summary ? h('p.lead', t.summary) : null, figures),
         h('div.rm-dt-grid', h('aside.rm-dt-aside', index), h('div.rm-dt-main', factsEl, orEl, mockEl, sheetsEl, reqEl, recEl, onward))));
       body.append(page);
       requestAnimationFrame(() => page.focus({ preventScroll: true }));
-      return { destroy() {} };
+      return { update() {}, destroy() {} };
     }
     function mockBlock(z) {
       const pkgs = (area.links?.estimatePackages || []).map(id => data.entity('estimatePackages:' + id)).filter(e => e && /mock-up/i.test(e.name || ''));
@@ -741,7 +742,7 @@ export default {
             h('td.nowrap.rm-rel-d', m.gccDateISO ? relDays(m.gccDateISO) : '')))))), h('p.src', 'Programme milestones of the project record; days from today computed from the GCC date.')) : null,
         ph.length ? h('div.rel', ph.map(p => { const w = phaseOf(p.startISO, p.endISO); const st = w === 'past' ? 'Completed' : w === 'current' ? 'Current' : 'Next';
           return h('button', { type: 'button', onclick: () => app.openEntity('programmePhases:' + p.id) }, h('span.t', p.partyName), h('span', `${p.phase} · ${fmtDate(p.startISO, 'short')} – ${fmtDate(p.endISO)}`), h('span.status.status--' + statusTone(st), st)); })) : null,
-        sheetsById.get('tp01') ? h('p', h('button.more', { type: 'button', onclick: () => { const d = document.getElementById('rm-sheet-tp01'); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } } }, 'The TP01 sheet')) : null,
+        sheetsById.get('tp01') ? h('p', h('button.more', { type: 'button', onclick: () => { const d = document.getElementById('rm-sheet-tp01'); if (d) { d.open = true; d.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }); } } }, 'The TP01 sheet')) : null,
       ];
     }
     function recordsBlock(t, ps) {
@@ -813,7 +814,7 @@ export default {
           plan ? h('a.tile', { href: app.href('drawings/' + plan.id) }, h('span.kicker', 'Drawings'), h('b', plan.title), h('p', 'The sheet with its zones and item tags.')) : null)));
       body.append(page);
       requestAnimationFrame(() => page.focus({ preventScroll: true }));
-      return { destroy() {} };
+      return { update() {}, destroy() {} };
     }
     function compareBlock(t, g) {
       const n = g.schemes.length;
