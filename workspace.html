@@ -936,8 +936,8 @@ function lbT(){
  tbl(['Check','Result','Action'],[
  ['208 rooms concept revisions','Rev.00, Rev.02, Rev.03, Rev.04 on file. No Rev.01 folder.','Confirm with Studio Five whether Rev.01 was issued'],
  ['Latest renders (after the last meeting)','Not in the GCC mailbox or SharePoint after 22 Nov','Get the final renders from Studio Five'],
- ['Revised design programme and MEP budget (MOM-007)','Received 27 Nov','GCC review'],
- ['BODR update and VRF vs DX study (MOM-006)','Not received','Chase Studio Five'],
+ ['Revised design programme and MEP budget (MOM-007)','Received 27 Nov; GCC comments on the programme sent 29 Nov','Studio Five to resubmit the programme'],
+ ['BODR update and VRF vs DX study (MOM-006)','Received 29 Nov: HVAC studies for the resort and the staff buildings, staff BODR Rev 01','GCC review'],
  ['Structural Safety Certificate (MOM-006)','Not received','AICHT to provide or confirm none exists'],
  ['Kitchen equipment list (MOM-003)','Not on file','Collect from the Operator']].map(r=>tr([`<b>${r[0]}</b>`,r[1],`<span style="color:#6B778C">${r[2]}</span>`])))}
 
@@ -945,13 +945,13 @@ function lbT(){
 const DSC=[
 {k:'A',n:'Architecture & interiors',f:'Studio Five (lead consultant)',stage:[['Concept','2026-11-15','Done'],['Schematic design','2026-12-13','In progress'],['Detailed design / IFT','2027-01-10','Not started']],
  late:[['6-3.2-1','Night terrace around the water feature (seating, shaded split)','2026-11-23'],['7-5-2','Share presentations before each meeting','2026-11-23'],['7-2-2','One cost estimate for all disciplines','2026-11-26'],['7-2-4','Guest room cost to lowest level (rate-only items)','2026-11-26'],['7-3.1-1','Priced revised mock-up room BOQ','2026-11-26'],['Operator','3D of the family and standard rooms (asked 13 and 15 Nov)','2026-11-15']],
- next:[['7-3.1-2','As-built connecting rooms per building (needs GCC/Operator input)','2026-11-26'],['7-3.2-1','Better view for units facing service buildings','2026-11-30'],['7-3.3-1','Restaurant rooftop proposal (needs RFI-004 answer, sent 27 Nov)','2026-11-30'],['7-4-1','Staff accommodation masterplan concept and zoning','2026-11-30'],['Path forward','Updated mock-up IFT package with rate-only alternatives','2026-11-30']]},
+ next:[['7-3.1-2','As-built connecting rooms per building (existing arrangement sent 29 Nov; required number from the Operator)','2026-11-26'],['7-3.2-1','Better view for units facing service buildings','2026-11-30'],['7-3.3-1','Restaurant rooftop proposal (Operator answer sent 27 Nov; GCC formal RFI-004 reply 29 Nov)','2026-11-30'],['7-4-1','Staff accommodation masterplan concept and zoning (revised per GCC clarifications of 29 Nov)','2026-11-30'],['Path forward','Updated mock-up IFT package with rate-only alternatives','2026-11-30']]},
 {k:'S',n:'Structure',f:'Rigid (SF structural sub-consultant)',stage:[['Structural assessment report','2026-11-03','Done'],['QC testing offer approved','2026-11-12','Done'],['Site coring and lab tests (14 working days)','','Not started'],['Test results into the design','','Not started']],
  late:[['16 Nov instruction','Testing action plan and detailed schedule (SF promised 18 Nov; not found in Outlook)','2026-11-18'],['16 Nov instruction','Start of testing within 5 working days','2026-11-23']],
  next:[['7-5-3','Revised offer with about half the cores (Rev 01 received 26 Nov, under review)','2026-11-30'],['Addendum #01','AICHT to sign the addendum and release the 50% down payment','2026-12-03']]},
-{k:'M',n:'MEP',f:'Emdeg (SF MEP sub-consultant)',stage:[['Utilities inquiries and RFI-003','2026-11-22','Done'],['MEP budget by discipline','2026-11-27','Done'],['VRF vs DX and BODR update','2026-11-19','Late'],['Utilities masterplans','2026-11-30','In progress']],
- late:[['6-4-3','Update and resubmit the Basis of Design Report (BODR)','2026-11-18'],['6-3.1-1','VRF vs DX feasibility study, 208 rooms and staff complex','2026-11-19'],['7-3.2-2','RO and STP plant capacities','2026-11-26']],
- next:[['6-4-1','Dry-type vs oil-immersed transformer comparison','TBC'],['6-4-2','RO plant element and domestic water tank sizing','TBC'],['7-4-2','Staff accommodation utilities masterplan','2026-11-30'],['Input','Operator MEP answers and existing-unit data still to be sent by GCC','']]}
+{k:'M',n:'MEP',f:'Emdeg (SF MEP sub-consultant)',stage:[['Utilities inquiries and RFI-003','2026-11-22','Done'],['MEP budget by discipline','2026-11-27','Done'],['VRF vs DX and BODR update','2026-11-29','Done'],['Utilities masterplans','2026-11-30','In progress']],
+ late:[['7-3.2-2','RO and STP plant capacities','2026-11-26']],
+ next:[['6-4-1','Dry-type vs oil-immersed transformer comparison','TBC'],['6-4-2','RO plant element and domestic water tank sizing','TBC'],['7-4-2','Staff accommodation utilities masterplan','2026-11-30'],['Input','Operator MEP answers and existing-unit data still to be sent by GCC; SF asked again 29 Nov for the fixtures on the existing boilers','']]}
 ];
 const FDL=d=>d?new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
 const LZ=(s,c)=>`<span class="loz ${c||''}">${esc(s)}</span>`;
@@ -978,7 +978,7 @@ function rfiT(){return `<p class="nt">Requests for information raised by Studio 
 function fwT(){const q=qf();const rs=FW.filter(r=>(!party||r[2]===party)&&(!q||r[1].toLowerCase().includes(q)));const n=s=>FW.filter(r=>r[3]===s).length;
  return `<p class="nt">Every input GCC received from AICHT or the Operator (including emails inside emails) that Studio Five needs, and whether it reached Studio Five. "Reached" means SF was copied or GCC forwarded it.</p><div class="stats" style="margin:4px 0 14px"><div class="red">Not yet sent to SF<b>${n('Not yet sent')}</b></div><div>Partly sent<b>${n('Partly')}</b></div><div class="grn">Reached SF<b>${n('Reached SF')}</b></div><div>Not for SF<b>${n('Not for SF')}</b></div></div>`+
  tbl(['Received','What it is','From','Sent to SF?','Note','Link'],rs.sort((a,b)=>(a[3]==='Not yet sent'?0:1)-(b[3]==='Not yet sent'?0:1)||b[0].localeCompare(a[0])).map(r=>tr([`<span class="nw">${FDL(r[0])}</span>`,esc(r[1]),esc(P[r[2]].s),LZ(r[3]==='Not yet sent'?'Not yet':r[3],r[3]==='Not yet sent'?'w':stc(r[3])),`<span style="color:#6B778C;font-size:12.5px">${esc(r[4])}</span>`,'<span class="lk">'+(lnk(LK.FW[FW.indexOf(r)])||nolink)+'</span>'])))}
-function discT(){return `<p class="nt">The design team split by discipline. Studio Five leads and is responsible for its sub-consultants. Late = past the due date in MOM-06 / MOM-07 or GCC instructions, as of 27 Nov.</p><div class="dsc">`+DSC.map(d=>{const subs=SUB.filter(r=>r[3]===d.k);const dn=d.stage.filter(s=>s[2]==='Done').length;const pc=Math.round(dn/d.stage.length*100);
+function discT(){return `<p class="nt">The design team split by discipline. Studio Five leads and is responsible for its sub-consultants. Late = past the due date in MOM-06 / MOM-07 or GCC instructions, as of 29 Nov.</p><div class="dsc">`+DSC.map(d=>{const subs=SUB.filter(r=>r[3]===d.k);const dn=d.stage.filter(s=>s[2]==='Done').length;const pc=Math.round(dn/d.stage.length*100);
  return `<section><header><div><h3>${esc(d.n)}</h3><small>${esc(d.f)}</small></div><div class="pc"><b>${pc}%</b><small>of stages done</small></div></header><div class="pb"><i style="width:${pc}%"></i></div>
  <h4>Stages</h4>${d.stage.map(s=>`<div class="li"><span>${esc(s[0])}</span><span class="nw" style="color:#6B778C">${FDL(s[1])}</span>${LZ(s[2],s[2]==='Done'?'d':s[2]==='Late'?'w':s[2]==='In progress'?'p':'')}</div>`).join('')}
  <h4 style="color:#DE350B">Late (${d.late.length})</h4>${d.late.map(x=>`<div class="li"><span><b class="ref">${esc(x[0])}</b> ${esc(x[1])}</span><span class="red nw">${DD(today,new Date(x[2]+'T00:00:00'))}d late</span></div>`).join('')}
@@ -1210,7 +1210,7 @@ function hmT(){
 <div class="pzsteps">${st.map((p,i)=>`<div class="${i<ci?'d':i===ci?'c':''}"><em>${i<ci?'✓':i+1}</em><b>${p[0]}</b><span>${fm(p[1]).replace(/ \d{4}$/,'')} – ${fm(p[2])}</span></div>`).join('')}</div>
 <details class="hmd"><summary>Status today</summary><div class="hmst"><section><table><tbody>
 <tr><td>Open action items</td><td><b>${op}</b>, of which <b style="color:#BF2600">${ld}</b> overdue</td></tr>
-<tr><td>Letter of Award</td><td><span class="loz g">Signed</span></td></tr><tr><td>Consultancy contract</td><td><span class="loz w">Not signed</span> rev.01, AICHT legal comments open</td></tr><tr><td>Contractor tender</td><td>Upcoming</td></tr>
+<tr><td>Letter of Award</td><td><span class="loz g">Signed</span></td></tr><tr><td>Consultancy contract</td><td><span class="loz w">Not signed</span> Draft rev001, with GCC replies to the 10 AICHT legal comments, sent to AICHT for approval on 29 Nov</td></tr><tr><td>Contractor tender</td><td>Upcoming</td></tr>
 <tr><td>Current stage</td><td>Concept design</td></tr>
 <tr><td>Next meeting</td><td>MOM-08, Monday 30 Nov, 12:00</td></tr></tbody></table></section></div></details>
 <div class="pzsec" id="pz6"><em>05</em><div><h3>Latest updates</h3><p>What the Operator asked for, and what the last meeting agreed.</p></div></div><details class="hmd"><summary>Parties, scope and key dates in full</summary><div class="hmg"><section><h3>Project parties</h3><table><tbody>
