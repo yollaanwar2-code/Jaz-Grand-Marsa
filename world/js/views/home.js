@@ -126,6 +126,7 @@ export default {
     for (const el of [hero, id, news, doors, about, parties]) if (el) root.append(el);
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
     root.querySelectorAll('.hm-door,.tile,.facts > div,.hm-cell').forEach((el, i) => { el.classList.add('rv'); el.style.transitionDelay = (i % 6) * 60 + 'ms'; io.observe(el); });
-    return { unmount() { clearTimeout(timer); io.disconnect(); } };
+    document.body.classList.add('is-film');   // the opening film runs without notices
+    return { unmount() { clearTimeout(timer); io.disconnect(); document.body.classList.remove('is-film'); } };
   },
 };

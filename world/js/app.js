@@ -204,6 +204,7 @@ export const app = {
   setHomePin(show) { homePin.hidden = !show; },
   setAudioZone,
   toast(text, { ms = 2600 } = {}) {
+    if (document.body.classList.contains('is-film')) return;   // no notices over the opening film
     const t = h('div.toast', text); $('#toasts').append(t);
     requestAnimationFrame(() => t.classList.add('on'));
     setTimeout(() => { t.classList.remove('on'); setTimeout(() => t.remove(), 400); }, ms);
