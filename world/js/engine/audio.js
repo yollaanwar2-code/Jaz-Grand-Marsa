@@ -32,8 +32,9 @@ const drip = (ctx, out, t) => {
 
 const ZONES = {
   sea: { level: 0.8, layers: [
-    { noise: 'brown', filters: [['lowpass', 400, 0.4]], gain: 0.42, lfo: [[0.06, 0.36], [0.023, 0.2]] },          // swell, slower and lower
-    { noise: 'pink', filters: [['bandpass', 380, 0.5]], gain: 0.05, lfo: [[0.04, 0.5]], pan: -0.3 } ] },          // light wind, no shore hiss
+    { noise: 'brown', filters: [['lowpass', 400, 0.4]], gain: 0.36, lfo: [[0.06, 0.36], [0.023, 0.2]] },          // first wave: the swell
+    { noise: 'pink', filters: [['bandpass', 1100, 0.6]], gain: 0.12, lfo: [[0.06, 0.6]] },                         // second wave: the wash on the shore, rising and falling with the swell
+    { noise: 'pink', filters: [['bandpass', 380, 0.5]], gain: 0.05, lfo: [[0.04, 0.5]], pan: -0.3 } ] },          // light wind
   pool: { level: 0.9, layers: [
     { noise: 'pink', filters: [['bandpass', 950, 0.9]], gain: 0.085, lfo: [[0.31, 0.55], [0.173, 0.35]] },        // water lapping
     { noise: 'white', filters: [['highpass', 4200, 0.5]], gain: 0.0054, lfo: [[0.23, 0.7]] },                        // small splashes of light
