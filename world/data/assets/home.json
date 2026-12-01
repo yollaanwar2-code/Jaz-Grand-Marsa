@@ -1,43 +1,68 @@
 {
- "assets": {
-  "plan-masterplan-hq": {
-   "src": "world/media/masterplan-hq.webp",
-   "original": "assets/sf/plan/plan1_masterplan.jpg",
-   "srcset": {
-    "1920": "world/media/masterplan-hq-1920.webp",
-    "3840": "world/media/masterplan-hq.webp"
-   },
-   "w": 3840,
-   "h": 2171,
-   "kind": "plan",
-   "provenance": "sf-plan",
-   "area": "site",
-   "title": "Master plan · Rev 01",
-   "caption": "Studio Five's resort master plan, Rev 01, 16 Nov 2026, enlarged for the screen. The drawing itself is unchanged.",
-   "source": "Studio Five · Resort Masterplan & Room Layouts Rev 01 · 16 Nov 2026",
-   "approval": "Concept design · Rev 01 issued, under GCC review · not approved design",
-   "restrictions": "Studio Five design material: show only as proposed design or inside Design · Studio Five.",
-   "thumb": "world/media/thumb/plan-masterplan-hq.webp"
-  },
-  "gcc-aerial-golden": {
-   "src": "world/media/gcc-aerial-golden.webp",
-   "original": "assets/gcc-aerial-golden.png",
-   "srcset": {
-    "1536": "world/media/gcc-aerial-golden-1536.webp",
-    "3072": "world/media/gcc-aerial-golden.webp"
-   },
-   "w": 3072,
-   "h": 2048,
-   "kind": "still",
-   "provenance": "gcc-concept",
-   "time": "day",
-   "area": "site",
-   "title": "The resort from above, late afternoon",
-   "caption": "Aerial view of the whole resort: the main building and roundabout, the operating resort's pool and the new pool court of Zone B with the restaurant.",
-   "source": "Concept image supplied by GCC, 30 Nov 2026",
-   "approval": "GCC concept · for discussion · not approved design",
-   "restrictions": "GCC concept image: always labelled GCC concept · for discussion. Never present as approved or as Studio Five design.",
-   "thumb": "world/media/thumb/gcc-aerial-golden.webp"
+  "assets": {
+    "plan-masterplan-hq": {
+      "src": "world/media/masterplan-hq.webp",
+      "original": "assets/sf/plan/plan1_masterplan.jpg",
+      "srcset": {
+        "1920": "world/media/masterplan-hq-1920.webp",
+        "3840": "world/media/masterplan-hq.webp"
+      },
+      "w": 3840,
+      "h": 2171,
+      "kind": "plan",
+      "provenance": "sf-plan",
+      "area": "site",
+      "title": "Master plan · Rev 01",
+      "caption": "Studio Five's resort master plan, Rev 01, 16 Nov 2026, enlarged for the screen. The drawing itself is unchanged.",
+      "source": "Studio Five · Resort Masterplan & Room Layouts Rev 01 · 16 Nov 2026",
+      "approval": "Concept design · Rev 01 issued, under GCC review · not approved design",
+      "restrictions": "Studio Five design material: show only as proposed design or inside Design · Studio Five.",
+      "thumb": "world/media/thumb/plan-masterplan-hq.webp"
+    },
+    "gcc-aerial-golden": {
+      "src": "world/media/gcc-aerial-golden.webp",
+      "original": "assets/gcc-aerial-golden.png",
+      "srcset": {
+        "1536": "world/media/gcc-aerial-golden-1536.webp",
+        "3072": "world/media/gcc-aerial-golden.webp"
+      },
+      "w": 3072,
+      "h": 2048,
+      "kind": "still",
+      "provenance": "gcc-concept",
+      "time": "day",
+      "area": "site",
+      "title": "The resort from above, late afternoon",
+      "caption": "Aerial view of the whole resort: the main building and roundabout, the operating resort's pool and the new pool court of Zone B with the restaurant.",
+      "source": "Concept image supplied by GCC, 30 Nov 2026",
+      "approval": "GCC concept · for discussion · not approved design",
+      "restrictions": "GCC concept image: always labelled GCC concept · for discussion. Never present as approved or as Studio Five design.",
+      "thumb": "world/media/thumb/gcc-aerial-golden.webp"
+    },
+    "gcc-aerial-blue": {
+      "src": "world/media/gcc-aerial-blue.webp",
+      "original": "assets/gcc-aerial-blue-source.png",
+      "srcset": {
+        "1536": "world/media/gcc-aerial-blue-1536.webp",
+        "2560": "world/media/gcc-aerial-blue.webp"
+      },
+      "w": 2560,
+      "h": 1440,
+      "kind": "still",
+      "provenance": "gcc-concept",
+      "time": "sunset",
+      "area": "site",
+      "title": "The resort from above, blue hour",
+      "caption": "The resort from above: the main building, the operating resort, and the pool court and restaurant of Zone B. GCC concept image, for discussion.",
+      "source": "GCC concept image, edited for discussion · 1 Dec 2026",
+      "approval": "GCC concept · for discussion · not approved design",
+      "restrictions": "GCC concept image: always labelled GCC concept · for discussion. Never present as approved or as Studio Five design.",
+      "thumb": "world/media/thumb/gcc-aerial-blue.webp",
+      "zoom": {
+        "x": 57,
+        "y": 76,
+        "scale": 2.2
+      }
+    }
   }
- }
 }

@@ -1,628 +1,628 @@
 {
- "asOf": "2026-11-30",
- "recordNote": "Written record to 29 Nov 2026, checked on 30 Nov 2026. A newer written item replaces older notes; drafts and internal notes are not record. Counts, day numbers and phases on this page are worked out from the registers on the day you read it.",
- "identity": {
-  "code": "JGM",
-  "name": "JAZ Grand Marsa",
-  "location": "KM 65, El Quseir – Marsa Alam road, Red Sea Governorate, Egypt",
-  "locationSrc": "Workspace · Site location and map links",
-  "parties": [
-   {
-    "role": "Owner",
-    "name": "AICHT",
-    "full": "Arab International Company for Hotels and Tourism",
-    "src": "Workspace · Project parties"
-   },
-   {
-    "role": "Operator",
-    "name": "JAZ",
-    "full": "JAZ Hotels & Resorts",
-    "src": "Workspace · Project parties; GCC project file snapshot, 28 Nov 2026"
-   },
-   {
-    "role": "Project manager (PMC)",
-    "name": "GCC",
-    "full": "Greenfield Consulting Corporation",
-    "src": "Workspace · Project parties"
-   },
-   {
-    "role": "Design consultant",
-    "name": "Studio Five",
-    "full": "with Rigid (structure) and Emdeg (MEP)",
-    "src": "Workspace · Stakeholders; Discipline status"
-   }
+  "asOf": "2026-11-30",
+  "recordNote": "Written record to 29 Nov 2026, checked on 30 Nov 2026. A newer written item replaces older notes; drafts and internal notes are not record. Counts, day numbers and phases on this page are worked out from the registers on the day you read it.",
+  "identity": {
+    "code": "JGM",
+    "name": "JAZ Grand Marsa",
+    "location": "KM 65, El Quseir – Marsa Alam road, Red Sea Governorate, Egypt",
+    "locationSrc": "Workspace · Site location and map links",
+    "parties": [
+      {
+        "role": "Owner",
+        "name": "AICHT",
+        "full": "Arab International Company for Hotels and Tourism",
+        "src": "Workspace · Project parties"
+      },
+      {
+        "role": "Operator",
+        "name": "JAZ",
+        "full": "JAZ Hotels & Resorts",
+        "src": "Workspace · Project parties; GCC project file snapshot, 28 Nov 2026"
+      },
+      {
+        "role": "Project manager (PMC)",
+        "name": "GCC",
+        "full": "Greenfield Consulting Corporation",
+        "src": "Workspace · Project parties"
+      },
+      {
+        "role": "Design consultant",
+        "name": "Studio Five",
+        "full": "with Rigid (structure) and Emdeg (MEP)",
+        "src": "Workspace · Stakeholders; Discipline status"
+      }
+    ]
+  },
+  "headline": {
+    "title": "Completing the 208-key zone of an existing Red Sea resort",
+    "lead": "The completion of the existing JAZ Grand Marsa resort at Marsa Alam for AICHT: 208 guest rooms around a new pool landscape and fountain piazza, a restaurant with a rooftop bar, and staff accommodation, with two mock-up rooms tendered first.",
+    "text": "Studio Five designs the resort and the staff accommodation for the Owner AICHT and the Operator JAZ; GCC manages the project. In the GCC master schedule concept design runs to 30 Nov 2026, the mock-up rooms are tendered first as package TP01, and construction of the resort and the staff accommodation is planned from 1 Apr to 30 Nov 2027.",
+    "facts": [
+      {
+        "label": "Guest rooms",
+        "value": "208",
+        "src": "206 keys in the GCC estimate OCE Rev.00 plus the 2 mock-up rooms (family + standard). Operator mix, 23 Nov 2026: 36 Family, 62 Standard large bed, 110 Standard twin."
+      },
+      {
+        "label": "Restaurant seats",
+        "value": "450 / 150",
+        "src": "Operator comments on Restaurant & Kitchen Rev 02, 24 Oct 2026, the latest seat figures on record. Operator brief of 12 Oct: 500 covers seated at once."
+      },
+      {
+        "label": "Rooftop bar seats",
+        "value": "400",
+        "src": "GCC reply to RFI-004, 29 Nov 2026: 'Recommended a 400 seating capacity'; guest area about 600 m², not a fixed maximum. The Operator's 27 Nov answer adds 8 bar-counter seats."
+      },
+      {
+        "label": "Staff to house",
+        "value": "1,002",
+        "src": "Operator staff housing sheet, 31 Aug 2026; Studio Five Staff Complex Rev 01 (15 Nov 2026): 294 rooms, 1,030 beds. Revised distribution after the 29 Nov clarifications pending."
+      },
+      {
+        "label": "GCC estimate, excl. VAT",
+        "value": "EGP 1.20 bn",
+        "src": "GCC Order of Cost Estimate OCE Rev.00, issued 22 Nov 2026: base cost EGP 858,961,138; EGP 1,202,545,594 with 25% contingency and 15% escalation."
+      },
+      {
+        "label": "All design complete",
+        "value": "Jan 2027",
+        "src": "Owner target, MOM-07 item 7-1-2 (23 Nov 2026): end of January 2027. Studio Five Programme Rev 02 issues detailed design and IFT on 10 Jan 2027."
+      }
+    ]
+  },
+  "film": [
+    "gcc-aerial-blue",
+    "plan-masterplan-hq",
+    "sf-night-aerial-sea",
+    "sf-night-pools-overhead",
+    "sf-day-mainpool",
+    "sf-night-lagoon-pool",
+    "sf-night-plaza-aerial",
+    "sf-day-pergola"
+  ],
+  "questions": [
+    {
+      "id": "building",
+      "q": "What are we building?",
+      "answer": "The completion of the existing JAZ Grand Marsa resort for its Owner AICHT and its Operator JAZ: 208 guest rooms around a new pool landscape and fountain piazza, a restaurant with a rooftop bar, and accommodation for the resort's staff. Two mock-up rooms go first as the benchmark for finishes; the spa is an optional item waiting for AICHT's instruction.",
+      "live": "estimate",
+      "points": [
+        {
+          "text": "Package 1, Resort: the 208 partly built guest rooms (206 keys plus the 2 mock-up rooms), the restaurant and kitchen, the pool and its landscape, the piazza and the resort utilities.",
+          "src": "Workspace · Project overview, scope and packages; GCC estimate OCE Rev.00",
+          "refs": [
+            "zones:G",
+            "estimatePackages:gt-02-guest-rooms-206-keys"
+          ],
+          "area": "rooms"
+        },
+        {
+          "text": "Room mix confirmed by the Operator on 23 Nov 2026: 36 Family rooms with a large bed, 62 Standard rooms with a large bed and 110 Standard twin rooms; 4 accessible keys, all on the ground floor.",
+          "src": "Operator bed configuration sent to Studio Five, 23 Nov 2026 (RFI-002 item 7); MOM-07 item 7-3.1-3",
+          "refs": [
+            "rfis:JGM-RFI-002",
+            "clientActions:ca-mom-007-01"
+          ],
+          "area": "rooms"
+        },
+        {
+          "text": "Master plan Rev 01: a free-form main pool in two lobes with deck terraces, a kids' pool and water games, a piazza with a water feature, the restaurant, and the back kitchen and staff zone behind it.",
+          "src": "Studio Five master plan, concept design Rev 01, 16 Nov 2026",
+          "refs": [
+            "masterPlanElements:01",
+            "masterPlanElements:07"
+          ],
+          "area": "pool"
+        },
+        {
+          "text": "Rooftop bar on the restaurant roof: guest area about 600 m², not a fixed maximum; 400 seats recommended; an island-type bar; staff stair on the north elevation, guest stair on the south beside the toilets.",
+          "src": "GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026",
+          "refs": [
+            "rfis:JGM-SF-RFI-004"
+          ],
+          "area": "rooftop"
+        },
+        {
+          "text": "Package 2, Staff accommodation: complete the two partly built staff buildings and design the infrastructure for the whole complex of five. Studio Five's Staff Complex Rev 01 houses 1,002 employees in 294 rooms.",
+          "src": "Workspace · Project now (Area C); contract comments register, 29 Nov 2026 (comment 8); GCC project file snapshot, 28 Nov 2026",
+          "refs": [
+            "zones:S",
+            "zones:SU"
+          ],
+          "area": "staff"
+        },
+        {
+          "text": "Package 0: two full-scale mock-up rooms, one Family and one Standard, to fix finishes, FF&E and MEP before the other 206 rooms are completed; tendered on their own as TP01.",
+          "src": "Workspace · Project now (zone P0); decision D-01, 22 Nov 2026",
+          "refs": [
+            "zones:P0",
+            "decisions:D-01"
+          ],
+          "area": "rooms"
+        },
+        {
+          "text": "Spa (Project C, design and build): an optional item on the beach plot, waiting for AICHT's instruction; it is not priced in the GCC estimate.",
+          "src": "Client action items (site visit); risk R-15; BOQ tracker",
+          "refs": [
+            "clientActions:ca-site-visit-01",
+            "risks:R-15"
+          ],
+          "area": "spa"
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "q": "Where are we?",
+      "answer": "On the Red Sea coast at KM 65 of the El Quseir – Marsa Alam road. The 208-key zone lies inland, south-west of the existing main building; the spa plot is on the beach and the staff complex has its own plot about 1.8 km to the north-west. In time, the programme below places today against the phases of the GCC master schedule.",
+      "live": "phase",
+      "points": [
+        {
+          "text": "Resort: Jaz Grand Marsa, KM 65 El Quseir – Marsa Alam road, at 25.5937° N, 34.6122° E. The existing operating resort is outside the scope.",
+          "src": "Workspace · Site location and map links",
+          "area": "site"
+        },
+        {
+          "text": "Zone B, the 208-key area with its own pool court, is the part of the resort farthest from the sea; the main building stands at its north-east corner.",
+          "src": "GCC project file snapshot, 28 Nov 2026 (the site)",
+          "area": "pool"
+        },
+        {
+          "text": "Staff accommodation: its own plot at 25.60423° N, 34.59715° E, about 1.8 km north-west of the resort, independent from the resort utilities.",
+          "src": "Workspace · Site location; Project now (Area C)",
+          "area": "staff"
+        },
+        {
+          "text": "Commencement is 18 Oct 2026, the Letter of Award date, confirmed in MOM-002.",
+          "src": "Client action items, MOM-001",
+          "refs": [
+            "clientActions:ca-mom-001-01"
+          ]
+        },
+        {
+          "text": "GCC master schedule: concept design 19 Oct – 30 Nov 2026, schematic design 30 Nov 2026 – 4 Jan 2027. Studio Five Programme Rev 02: concept design to 15 Nov, schematic design 15 Nov – 13 Dec 2026.",
+          "src": "GCC master schedule (A2980 / A3340, A3220 / A3370); Studio Five Baseline Programme Rev 02",
+          "refs": [
+            "programmePhases:gph-gcc-concept-design",
+            "programmePhases:gph-gcc-schematic-design",
+            "programmePhases:gph-sf-schematic-design"
+          ]
+        },
+        {
+          "text": "The Letter of Award is signed; the consultancy contract is not. On 29 Nov 2026 GCC sent AICHT the revised contract draft rev001, with answers to all 10 legal comments, for approval.",
+          "src": "GCC email to AICHT, 29 Nov 2026 (contract rev001, annexes A–C, comments register)",
+          "refs": [
+            "risks:R-01",
+            "issues:I-01",
+            "actions:GCC-07"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "q": "What has been done?",
+      "answer": "GCC tendered the design consultancy and Studio Five was appointed; work commenced on 18 Oct 2026. Since then the family mock-up room design has been approved, the master plan Rev 01 and the mock-up IFT package have been issued, and GCC has sent AICHT its master schedule, its cost estimate and the TP01 tender documents. On 29 Nov GCC issued the formal rooftop bar reply and its comments on Studio Five's programme.",
+      "live": "done",
+      "points": [
+        {
+          "text": "Design consultant tender: nine firms invited on 31 Aug 2026, RFP issued on 2 Sep, evaluation and recommendation of award to AICHT on 1 Oct; Studio Five awarded.",
+          "src": "Consultant tender correspondence log; transmittals of 2 Sep and 1 Oct 2026",
+          "refs": [
+            "transmittals:tx-2026-09-02-01",
+            "documents:doc-2026-10-01-01"
+          ]
+        },
+        {
+          "text": "Family mock-up room design Rev 03 approved by GCC on 12 Nov 2026; the mock-up IFT package (drawings, specifications, BOQ) received on 20 Nov.",
+          "src": "Submittals register; TP01 tender steps",
+          "refs": [
+            "submittals:sub-2026-11-12-01",
+            "submittals:sub-2026-11-20-01"
+          ],
+          "area": "rooms"
+        },
+        {
+          "text": "22 Nov 2026: GCC issued to AICHT the Project Master Schedule, the Order of Cost Estimate OCE Rev.00 and the TP01 tender documents.",
+          "src": "Transmittals register, 22 Nov 2026",
+          "refs": [
+            "transmittals:tx-2026-11-22-01",
+            "transmittals:tx-2026-11-22-02",
+            "transmittals:tx-2026-11-22-03"
+          ]
+        },
+        {
+          "text": "MOM-07 of 23 Nov, held at the AICHT office, confirmed as official on 26 Nov: programme, budget, rooms and staff complex.",
+          "src": "Meetings log; decision D-04",
+          "refs": [
+            "meetings:MOM-07",
+            "decisions:D-04"
+          ]
+        },
+        {
+          "text": "27 Nov: Studio Five sent its Baseline Programme Rev 02 and preliminary MEP estimates (resort 215M, staff accommodation 130M); the Operator answered the rooftop bar RFI.",
+          "src": "Submittals register; document register, 27 Nov 2026",
+          "refs": [
+            "submittals:sub-2026-11-27-01",
+            "submittals:sub-2026-11-27-04",
+            "documents:doc-2026-11-27-05"
+          ]
+        },
+        {
+          "text": "29 Nov: Operator meeting on the rooftop bar and the staff accommodation, then GCC's formal RFI-004 reply, the staff accommodation clarifications, the list of existing connecting rooms and GCC's comments on Programme Rev 02.",
+          "src": "GCC emails of 29 Nov 2026 (written record; no minutes of the meeting issued)",
+          "refs": [
+            "closedActions:DONE-26",
+            "rfis:JGM-SF-RFI-004"
+          ],
+          "area": "rooftop"
+        }
+      ]
+    },
+    {
+      "id": "designed",
+      "q": "What is being designed?",
+      "answer": "Studio Five is designing the resort (guest rooms, restaurant and kitchen, pool, master plan and landscape, utilities) and the staff accommodation, with Rigid on structure and Emdeg on MEP. Concept design is due on 30 Nov 2026 in the GCC master schedule; the questions still open are the rooftop bar layout, the staff accommodation distribution, the connecting rooms and the air-conditioning system.",
+      "live": "design",
+      "points": [
+        {
+          "text": "Rooftop bar: Studio Five's proposal, with the pool shown on the layout, was due on 30 Nov 2026; the issued reply of 29 Nov does not choose between Option A and Option B.",
+          "src": "MOM-07 item 7-3.3-1; GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026",
+          "refs": [
+            "actions:SF-33",
+            "rfis:JGM-SF-RFI-004"
+          ],
+          "area": "rooftop"
+        },
+        {
+          "text": "Staff accommodation: GCC instructed on 29 Nov that Building 3 takes the management units, Level 0 becomes 9 units of two bedrooms and a living room, outsourced staff move to the ground floor of Building 2, and every room gets a TV and a fridge. Studio Five's revised distribution is pending.",
+          "src": "GCC email 'Staff Accommodation Clarifications', 29 Nov 2026",
+          "refs": [
+            "actions:SF-34",
+            "zones:S"
+          ],
+          "area": "staff"
+        },
+        {
+          "text": "Guest rooms: on 29 Nov GCC sent Studio Five the existing connecting rooms, building by building (24 rooms in the list, all on the ground floor). The number required and the king / twin allocation per building are still open.",
+          "src": "GCC email 'Outstanding Items - Bed Configuration', 29 Nov 2026; MOM-07 item 7-3.1-2",
+          "refs": [
+            "actions:SF-30",
+            "actions:OP-02"
+          ],
+          "area": "rooms"
+        },
+        {
+          "text": "Building services: Studio Five's HVAC feasibility studies (VRF against DX, for the resort and the staff buildings) and the staff accommodation BODR Rev 01 arrived late on 29 Nov 2026 and are not yet reviewed in the record.",
+          "src": "Studio Five email on MOM-07, 29 Nov 2026",
+          "refs": [
+            "actions:SF-14",
+            "actions:SF-15"
+          ],
+          "area": "utilities"
+        },
+        {
+          "text": "Restaurant and kitchen: concept design in progress; GCC is to issue the minutes of the 29 Nov meeting and confirm the date of the restaurant presentation.",
+          "src": "Project zones (Restaurant and kitchen); action GCC-36",
+          "refs": [
+            "zones:R",
+            "actions:GCC-36"
+          ],
+          "area": "restaurant"
+        },
+        {
+          "text": "Programme: on 29 Nov GCC accepted the design-stage durations and logic of Programme Rev 02 in principle and asked for a resubmission with the XER file, 3 weeks per design stage and the mock-up IFT package finishing on 29 Nov 2026.",
+          "src": "GCC email 'Baseline & Cost Estimate Status & Reply', 29 Nov 2026",
+          "refs": [
+            "submittals:sub-2026-11-27-01",
+            "actions:GCC-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "procured",
+      "q": "What is being procured?",
+      "answer": "One construction package is in procurement: TP01, the contractor for the two mock-up rooms. The tender documents and a preliminary list of nine contractors have been with AICHT for approval since 22 Nov 2026; the invitation to bid follows that approval. The main works tender is planned from 14 Feb to 31 Mar 2027 in the GCC master schedule.",
+      "live": "tender",
+      "points": [
+        {
+          "text": "TP01 tender set: invitation letter, contractor list and Instructions to Bidders (English Draft 02 of 27 Nov), and the full Arabic set issued on 25 Nov; bids in two envelopes, technical and financial.",
+          "src": "Workspace · Contractor tender TP01, tender documents",
+          "refs": [
+            "transmittals:tx-2026-11-22-03",
+            "documents:doc-2026-11-22-06"
+          ],
+          "area": "rooms"
+        },
+        {
+          "text": "AICHT's approval of the tender documents and contractor shortlist is pending; it is needed before invitations go out.",
+          "src": "TP01 tender steps, step 4; risk R-08",
+          "refs": [
+            "risks:R-08",
+            "decisions:D-01"
+          ]
+        },
+        {
+          "text": "Studio Five's updated IFT package with rate-only alternatives and the priced mock-up BOQ were due on 30 Nov 2026.",
+          "src": "TP01 tender steps, step 5; MOM-07 item 7-3.1-1; BOQ tracker",
+          "refs": [
+            "actions:SF-29",
+            "boqTracker:bq-p0-02",
+            "issues:I-03"
+          ],
+          "area": "rooms"
+        },
+        {
+          "text": "Structural testing of the existing buildings: AICHT approved the testing offer on 12 Nov 2026 (EGP 541,500 excl. VAT); the revised quotation of 26 Nov and the Addendum #01 draft of 25 Nov await AICHT.",
+          "src": "Track record, 12 Nov 2026; submittals register; actions GCC-14, AICHT-09",
+          "refs": [
+            "closedActions:DONE-11",
+            "submittals:sub-2026-11-26-01",
+            "actions:AICHT-09"
+          ],
+          "area": "site"
+        },
+        {
+          "text": "Main works, resort and staff accommodation: tender to award 14 Feb – 31 Mar 2027 in the GCC master schedule (Studio Five: 17 Jan – 1 Mar 2027); the BOQs come with the IFT packages.",
+          "src": "GCC master schedule; Studio Five Programme Rev 02; BOQ tracker",
+          "refs": [
+            "programmePhases:gph-gcc-tender-to-award",
+            "programmePhases:gph-sf-tender-to-award"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "construction",
+      "q": "What is under construction?",
+      "answer": "Nothing yet: no contractor has been appointed. What stands on site are the partly built structures from before the project: the guest room blocks of the 208-key zone, the existing concrete pool, partly built staff buildings and old foundations on the spa plot. The structural tests of the existing buildings have not started.",
+      "live": "construction",
+      "points": [
+        {
+          "text": "Guest room blocks: built and closed, unfinished inside.",
+          "src": "Site walk, existing condition (GCC site visit, Aug 2026)",
+          "refs": [
+            "zones:G"
+          ],
+          "area": "rooms"
+        },
+        {
+          "text": "Pool: the existing reinforced-concrete shell, walls cast and finishes missing; the existing layout is kept, as an overflow pool.",
+          "src": "Site walk; client action items, MOM-002 / MOM-003 / MOM-005",
+          "refs": [
+            "clientActions:ca-mom-002-03",
+            "zones:PL"
+          ],
+          "area": "pool"
+        },
+        {
+          "text": "Staff accommodation, 1.8 km north-west: concrete frames and block walls with no finishes and no services; two buildings to complete now, the future buildings on existing foundations.",
+          "src": "Site walk, staff accommodation; contract comments register, 29 Nov 2026 (comment 8)",
+          "refs": [
+            "zones:S"
+          ],
+          "area": "staff"
+        },
+        {
+          "text": "Spa plot on the beach: foundations and starter bars from a design of about 20 years ago, to be assessed.",
+          "src": "Project zones (Spa); GCC site visit report, 25 Aug 2026",
+          "refs": [
+            "zones:SP"
+          ],
+          "area": "spa"
+        },
+        {
+          "text": "Structural tests: site coring and lab tests (14 working days) not started; Studio Five's programme assumes testing on site 6–15 Dec 2026.",
+          "src": "Discipline status (Structure); Studio Five Programme Rev 02 (IT-1010)",
+          "refs": [
+            "disciplines:S",
+            "risks:R-05"
+          ],
+          "area": "site"
+        },
+        {
+          "text": "Mock-up rooms: site handover on 23 Dec 2026 and construction works 29 Dec 2026 – 22 Feb 2027 in the GCC master schedule.",
+          "src": "GCC master schedule, detailed (A2640, A2650)",
+          "refs": [
+            "p6Gcc:A2640",
+            "p6Gcc:A2650"
+          ],
+          "area": "rooms"
+        }
+      ]
+    },
+    {
+      "id": "pending",
+      "q": "What is pending?",
+      "answer": "{open} actions are open on the register and {overdue} of them are past their due date; the split by party is below. The largest open items are the consultancy contract, AICHT's approval of the TP01 tender documents, the priced mock-up BOQ and Studio Five's estimate for all disciplines.",
+      "live": "pending",
+      "points": [
+        {
+          "text": "Consultancy contract: AICHT's approval of the revised draft rev001 sent on 29 Nov 2026, then signature with Studio Five.",
+          "src": "GCC email to AICHT, 29 Nov 2026; risk R-01",
+          "refs": [
+            "actions:AICHT-01",
+            "risks:R-01"
+          ]
+        },
+        {
+          "text": "TP01: AICHT's approval of the tender documents and contractor shortlist, sent on 22 Nov 2026.",
+          "src": "TP01 tender steps; risk R-08",
+          "refs": [
+            "risks:R-08",
+            "transmittals:tx-2026-11-22-03"
+          ],
+          "area": "rooms"
+        },
+        {
+          "text": "From Studio Five: the priced mock-up BOQ, one cost estimate for all disciplines (GCC asked on 29 Nov to expedite it), the resubmitted Baseline Programme with its XER file, and the rooftop bar proposal.",
+          "src": "MOM-07 items 7-3.1-1, 7-2-2, 7-1-1, 7-3.3-1; GCC email of 29 Nov 2026",
+          "refs": [
+            "actions:SF-29",
+            "actions:SF-25",
+            "actions:SF-33"
+          ]
+        },
+        {
+          "text": "From the client side, open since October and November: restaurant licensing and footprint, the kitchen equipment list, clearing the 208 rooms used by managers, and the structural safety certificate.",
+          "src": "Client action items (MOM-001, MOM-003, MOM-004, MOM-006)",
+          "refs": [
+            "clientActions:ca-mom-001-06",
+            "clientActions:ca-mom-003-01",
+            "clientActions:ca-mom-004-01",
+            "clientActions:ca-mom-006-01"
+          ],
+          "area": "restaurant"
+        },
+        {
+          "text": "Minutes: the 29 Nov Operator meeting has no issued minutes, and the MOM-08 minutes are not yet in the record.",
+          "src": "Action GCC-36; meetings log; record check of 30 Nov 2026",
+          "refs": [
+            "actions:GCC-36",
+            "meetings:MOM-08"
+          ]
+        },
+        {
+          "text": "Inputs from AICHT and the Operator are tracked until they reach Studio Five: {notForwarded} on the list are not yet sent.",
+          "src": "Client input tracking (forwarding check)",
+          "route": "intel/mom"
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "q": "What is next?",
+      "answer": "Schematic design follows concept design, and the Owner's target is all design complete by the end of January 2027. The mock-up contract is to be awarded in December 2026 and the rooms completed in March 2027; the main works tender runs in February and March, and construction is planned from 1 Apr to 30 Nov 2027 in the GCC master schedule.",
+      "live": "next",
+      "points": [
+        {
+          "text": "Contract: GCC's position on the 10 AICHT legal comments, planned for 1 Dec 2026; AICHT's approval of rev001 awaited.",
+          "src": "Look-ahead, Tue 1 Dec; GCC email of 29 Nov 2026",
+          "refs": [
+            "lookAhead:la-tue-1-dec-01",
+            "actions:GCC-07"
+          ]
+        },
+        {
+          "text": "Structural testing: AICHT to sign Addendum #01 and release the down payment, due 3 Dec 2026.",
+          "src": "Client action items (Addendum, 26 Nov)",
+          "refs": [
+            "clientActions:ca-addendum-01"
+          ],
+          "area": "site"
+        },
+        {
+          "text": "Mock-up IFT package: GCC's review and comments to Studio Five by 7 Dec 2026.",
+          "src": "Action GCC-11; look-ahead, 6 to 10 Dec",
+          "refs": [
+            "actions:GCC-11"
+          ],
+          "area": "rooms"
+        },
+        {
+          "text": "Schematic design submitted: 13 Dec 2026 in Studio Five's programme, 4 Jan 2027 in the GCC master schedule.",
+          "src": "Milestones, Studio Five Rev 02 against the GCC master schedule",
+          "refs": [
+            "programmeMilestones:tk-schematic-design-submitted"
+          ]
+        },
+        {
+          "text": "All design stages complete by the end of January 2027 (Owner target); GCC is to align its master schedule, which still ends design on 11 Feb 2027.",
+          "src": "MOM-07 item 7-1-2; action GCC-09",
+          "refs": [
+            "timelineMilestones:ms-2027-01-31-01",
+            "actions:GCC-09"
+          ]
+        },
+        {
+          "text": "Construction: contractor on site 1 Apr 2027; staff accommodation and resort complete on 30 Nov 2027 in the GCC master schedule.",
+          "src": "Milestones, GCC master schedule (A1300 / A3300, A1010, A3240)",
+          "refs": [
+            "programmeMilestones:tk-contractor-on-site",
+            "programmeMilestones:tk-resort-complete"
+          ],
+          "area": "site"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "q": "What requires decision?",
+      "answer": "Most open decisions sit with AICHT: the consultancy contract, the TP01 tender documents and shortlist, the structural testing addendum and the spa. With the Operator, the rooftop bar option, the connecting rooms and the king / twin allocation are still to be settled; GCC has its master schedule to align and its cost baseline to reissue after reconciliation.",
+      "live": "decisions",
+      "points": [
+        {
+          "text": "AICHT: approve the revised consultancy contract rev001 so that it can go to Studio Five for signature.",
+          "src": "GCC email to AICHT, 29 Nov 2026",
+          "refs": [
+            "actions:AICHT-01",
+            "risks:R-02"
+          ]
+        },
+        {
+          "text": "AICHT: approve the TP01 tender documents and the contractor shortlist.",
+          "src": "TP01 tender steps, step 4",
+          "refs": [
+            "risks:R-08",
+            "decisions:D-01"
+          ],
+          "area": "rooms"
+        },
+        {
+          "text": "AICHT: approve Addendum #01 for the structural tests.",
+          "src": "Actions AICHT-09, GCC-14",
+          "refs": [
+            "actions:AICHT-09",
+            "clientActions:ca-addendum-01"
+          ],
+          "area": "site"
+        },
+        {
+          "text": "AICHT: instruct on the spa, an optional item, and answer on restaurant licensing and the allowable footprint.",
+          "src": "Client action items (site visit, MOM-001)",
+          "refs": [
+            "clientActions:ca-site-visit-01",
+            "clientActions:ca-mom-001-06"
+          ],
+          "area": "spa"
+        },
+        {
+          "text": "Rooftop bar: Option A or Option B, to be chosen once Studio Five shows the pool on the layout; the Operator's bar photographs and operating requirements are still to come.",
+          "src": "Operator answer to RFI-004, 27 Nov 2026; GCC reply, 29 Nov 2026 (items 2 and 9)",
+          "refs": [
+            "rfis:JGM-SF-RFI-004"
+          ],
+          "area": "rooftop"
+        },
+        {
+          "text": "Operator and AICHT: the connecting rooms required per building, the king / twin allocation per building, and the final Additional Facilities list.",
+          "src": "MOM-07 item 7-3.1-2; RFI-002 item 7; MOM-01 item 1-20",
+          "refs": [
+            "clientActions:ca-mom-007-03",
+            "actions:OP-02",
+            "actions:AICHT-11"
+          ],
+          "area": "rooms"
+        },
+        {
+          "text": "Air conditioning of the guest rooms: VRF or DX. Studio Five's comparison arrived on 29 Nov and states no recommendation.",
+          "src": "Studio Five HVAC feasibility studies, 29 Nov 2026",
+          "refs": [
+            "actions:SF-14",
+            "costLines:ck-resort-hvac-guest-rooms"
+          ],
+          "area": "utilities"
+        },
+        {
+          "text": "GCC: align the master schedule with the end-of-January design target, and reissue the cost estimate as Rev.01 after reconciliation with Studio Five.",
+          "src": "Action GCC-09; Cost estimate, PMC recommended actions",
+          "refs": [
+            "actions:GCC-09",
+            "risks:R-03"
+          ]
+        }
+      ]
+    }
   ]
- },
- "headline": {
-  "title": "Completing the 208-key zone of an existing Red Sea resort",
-  "lead": "The completion of the existing JAZ Grand Marsa resort at Marsa Alam for AICHT: 208 guest rooms around a new pool landscape and fountain piazza, a restaurant with a rooftop bar, and staff accommodation, with two mock-up rooms tendered first.",
-  "text": "Studio Five designs the resort and the staff accommodation for the Owner AICHT and the Operator JAZ; GCC manages the project. In the GCC master schedule concept design runs to 30 Nov 2026, the mock-up rooms are tendered first as package TP01, and construction of the resort and the staff accommodation is planned from 1 Apr to 30 Nov 2027.",
-  "facts": [
-   {
-    "label": "Guest rooms",
-    "value": "208",
-    "src": "206 keys in the GCC estimate OCE Rev.00 plus the 2 mock-up rooms (family + standard). Operator mix, 23 Nov 2026: 36 Family, 62 Standard large bed, 110 Standard twin."
-   },
-   {
-    "label": "Restaurant seats",
-    "value": "450 / 150",
-    "src": "Operator comments on Restaurant & Kitchen Rev 02, 24 Oct 2026, the latest seat figures on record. Operator brief of 12 Oct: 500 covers seated at once."
-   },
-   {
-    "label": "Rooftop bar seats",
-    "value": "400",
-    "src": "GCC reply to RFI-004, 29 Nov 2026: 'Recommended a 400 seating capacity'; guest area about 600 m², not a fixed maximum. The Operator's 27 Nov answer adds 8 bar-counter seats."
-   },
-   {
-    "label": "Staff to house",
-    "value": "1,002",
-    "src": "Operator staff housing sheet, 31 Aug 2026; Studio Five Staff Complex Rev 01 (15 Nov 2026): 294 rooms, 1,030 beds. Revised distribution after the 29 Nov clarifications pending."
-   },
-   {
-    "label": "GCC estimate, excl. VAT",
-    "value": "EGP 1.20 bn",
-    "src": "GCC Order of Cost Estimate OCE Rev.00, issued 22 Nov 2026: base cost EGP 858,961,138; EGP 1,202,545,594 with 25% contingency and 15% escalation."
-   },
-   {
-    "label": "All design complete",
-    "value": "Jan 2027",
-    "src": "Owner target, MOM-07 item 7-1-2 (23 Nov 2026): end of January 2027. Studio Five Programme Rev 02 issues detailed design and IFT on 10 Jan 2027."
-   }
-  ]
- },
- "film": [
-  "gcc-aerial-golden",
-  "plan-masterplan-hq",
-  "sf-night-aerial-sea",
-  "sf-night-pools-overhead",
-  "sf-day-mainpool",
-  "sf-night-lagoon-pool",
-  "sf-night-plaza-aerial",
-  "sf-day-pergola"
- ],
- "questions": [
-  {
-   "id": "building",
-   "q": "What are we building?",
-   "answer": "The completion of the existing JAZ Grand Marsa resort for its Owner AICHT and its Operator JAZ: 208 guest rooms around a new pool landscape and fountain piazza, a restaurant with a rooftop bar, and accommodation for the resort's staff. Two mock-up rooms go first as the benchmark for finishes; the spa is an optional item waiting for AICHT's instruction.",
-   "live": "estimate",
-   "points": [
-    {
-     "text": "Package 1, Resort: the 208 partly built guest rooms (206 keys plus the 2 mock-up rooms), the restaurant and kitchen, the pool and its landscape, the piazza and the resort utilities.",
-     "src": "Workspace · Project overview, scope and packages; GCC estimate OCE Rev.00",
-     "refs": [
-      "zones:G",
-      "estimatePackages:gt-02-guest-rooms-206-keys"
-     ],
-     "area": "rooms"
-    },
-    {
-     "text": "Room mix confirmed by the Operator on 23 Nov 2026: 36 Family rooms with a large bed, 62 Standard rooms with a large bed and 110 Standard twin rooms; 4 accessible keys, all on the ground floor.",
-     "src": "Operator bed configuration sent to Studio Five, 23 Nov 2026 (RFI-002 item 7); MOM-07 item 7-3.1-3",
-     "refs": [
-      "rfis:JGM-RFI-002",
-      "clientActions:ca-mom-007-01"
-     ],
-     "area": "rooms"
-    },
-    {
-     "text": "Master plan Rev 01: a free-form main pool in two lobes with deck terraces, a kids' pool and water games, a piazza with a water feature, the restaurant, and the back kitchen and staff zone behind it.",
-     "src": "Studio Five master plan, concept design Rev 01, 16 Nov 2026",
-     "refs": [
-      "masterPlanElements:01",
-      "masterPlanElements:07"
-     ],
-     "area": "pool"
-    },
-    {
-     "text": "Rooftop bar on the restaurant roof: guest area about 600 m², not a fixed maximum; 400 seats recommended; an island-type bar; staff stair on the north elevation, guest stair on the south beside the toilets.",
-     "src": "GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026",
-     "refs": [
-      "rfis:JGM-SF-RFI-004"
-     ],
-     "area": "rooftop"
-    },
-    {
-     "text": "Package 2, Staff accommodation: complete the two partly built staff buildings and design the infrastructure for the whole complex of five. Studio Five's Staff Complex Rev 01 houses 1,002 employees in 294 rooms.",
-     "src": "Workspace · Project now (Area C); contract comments register, 29 Nov 2026 (comment 8); GCC project file snapshot, 28 Nov 2026",
-     "refs": [
-      "zones:S",
-      "zones:SU"
-     ],
-     "area": "staff"
-    },
-    {
-     "text": "Package 0: two full-scale mock-up rooms, one Family and one Standard, to fix finishes, FF&E and MEP before the other 206 rooms are completed; tendered on their own as TP01.",
-     "src": "Workspace · Project now (zone P0); decision D-01, 22 Nov 2026",
-     "refs": [
-      "zones:P0",
-      "decisions:D-01"
-     ],
-     "area": "rooms"
-    },
-    {
-     "text": "Spa (Project C, design and build): an optional item on the beach plot, waiting for AICHT's instruction; it is not priced in the GCC estimate.",
-     "src": "Client action items (site visit); risk R-15; BOQ tracker",
-     "refs": [
-      "clientActions:ca-site-visit-01",
-      "risks:R-15"
-     ],
-     "area": "spa"
-    }
-   ]
-  },
-  {
-   "id": "where",
-   "q": "Where are we?",
-   "answer": "On the Red Sea coast at KM 65 of the El Quseir – Marsa Alam road. The 208-key zone lies inland, south-west of the existing main building; the spa plot is on the beach and the staff complex has its own plot about 1.8 km to the north-west. In time, the programme below places today against the phases of the GCC master schedule.",
-   "live": "phase",
-   "points": [
-    {
-     "text": "Resort: Jaz Grand Marsa, KM 65 El Quseir – Marsa Alam road, at 25.5937° N, 34.6122° E. The existing operating resort is outside the scope.",
-     "src": "Workspace · Site location and map links",
-     "area": "site"
-    },
-    {
-     "text": "Zone B, the 208-key area with its own pool court, is the part of the resort farthest from the sea; the main building stands at its north-east corner.",
-     "src": "GCC project file snapshot, 28 Nov 2026 (the site)",
-     "area": "pool"
-    },
-    {
-     "text": "Staff accommodation: its own plot at 25.60423° N, 34.59715° E, about 1.8 km north-west of the resort, independent from the resort utilities.",
-     "src": "Workspace · Site location; Project now (Area C)",
-     "area": "staff"
-    },
-    {
-     "text": "Commencement is 18 Oct 2026, the Letter of Award date, confirmed in MOM-002.",
-     "src": "Client action items, MOM-001",
-     "refs": [
-      "clientActions:ca-mom-001-01"
-     ]
-    },
-    {
-     "text": "GCC master schedule: concept design 19 Oct – 30 Nov 2026, schematic design 30 Nov 2026 – 4 Jan 2027. Studio Five Programme Rev 02: concept design to 15 Nov, schematic design 15 Nov – 13 Dec 2026.",
-     "src": "GCC master schedule (A2980 / A3340, A3220 / A3370); Studio Five Baseline Programme Rev 02",
-     "refs": [
-      "programmePhases:gph-gcc-concept-design",
-      "programmePhases:gph-gcc-schematic-design",
-      "programmePhases:gph-sf-schematic-design"
-     ]
-    },
-    {
-     "text": "The Letter of Award is signed; the consultancy contract is not. On 29 Nov 2026 GCC sent AICHT the revised contract draft rev001, with answers to all 10 legal comments, for approval.",
-     "src": "GCC email to AICHT, 29 Nov 2026 (contract rev001, annexes A–C, comments register)",
-     "refs": [
-      "risks:R-01",
-      "issues:I-01",
-      "actions:GCC-07"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "done",
-   "q": "What has been done?",
-   "answer": "GCC tendered the design consultancy and Studio Five was appointed; work commenced on 18 Oct 2026. Since then the family mock-up room design has been approved, the master plan Rev 01 and the mock-up IFT package have been issued, and GCC has sent AICHT its master schedule, its cost estimate and the TP01 tender documents. On 29 Nov GCC issued the formal rooftop bar reply and its comments on Studio Five's programme.",
-   "live": "done",
-   "points": [
-    {
-     "text": "Design consultant tender: nine firms invited on 31 Aug 2026, RFP issued on 2 Sep, evaluation and recommendation of award to AICHT on 1 Oct; Studio Five awarded.",
-     "src": "Consultant tender correspondence log; transmittals of 2 Sep and 1 Oct 2026",
-     "refs": [
-      "transmittals:tx-2026-09-02-01",
-      "documents:doc-2026-10-01-01"
-     ]
-    },
-    {
-     "text": "Family mock-up room design Rev 03 approved by GCC on 12 Nov 2026; the mock-up IFT package (drawings, specifications, BOQ) received on 20 Nov.",
-     "src": "Submittals register; TP01 tender steps",
-     "refs": [
-      "submittals:sub-2026-11-12-01",
-      "submittals:sub-2026-11-20-01"
-     ],
-     "area": "rooms"
-    },
-    {
-     "text": "22 Nov 2026: GCC issued to AICHT the Project Master Schedule, the Order of Cost Estimate OCE Rev.00 and the TP01 tender documents.",
-     "src": "Transmittals register, 22 Nov 2026",
-     "refs": [
-      "transmittals:tx-2026-11-22-01",
-      "transmittals:tx-2026-11-22-02",
-      "transmittals:tx-2026-11-22-03"
-     ]
-    },
-    {
-     "text": "MOM-07 of 23 Nov, held at the AICHT office, confirmed as official on 26 Nov: programme, budget, rooms and staff complex.",
-     "src": "Meetings log; decision D-04",
-     "refs": [
-      "meetings:MOM-07",
-      "decisions:D-04"
-     ]
-    },
-    {
-     "text": "27 Nov: Studio Five sent its Baseline Programme Rev 02 and preliminary MEP estimates (resort 215M, staff accommodation 130M); the Operator answered the rooftop bar RFI.",
-     "src": "Submittals register; document register, 27 Nov 2026",
-     "refs": [
-      "submittals:sub-2026-11-27-01",
-      "submittals:sub-2026-11-27-04",
-      "documents:doc-2026-11-27-05"
-     ]
-    },
-    {
-     "text": "29 Nov: Operator meeting on the rooftop bar and the staff accommodation, then GCC's formal RFI-004 reply, the staff accommodation clarifications, the list of existing connecting rooms and GCC's comments on Programme Rev 02.",
-     "src": "GCC emails of 29 Nov 2026 (written record; no minutes of the meeting issued)",
-     "refs": [
-      "closedActions:DONE-26",
-      "rfis:JGM-SF-RFI-004"
-     ],
-     "area": "rooftop"
-    }
-   ]
-  },
-  {
-   "id": "designed",
-   "q": "What is being designed?",
-   "answer": "Studio Five is designing the resort (guest rooms, restaurant and kitchen, pool, master plan and landscape, utilities) and the staff accommodation, with Rigid on structure and Emdeg on MEP. Concept design is due on 30 Nov 2026 in the GCC master schedule; the questions still open are the rooftop bar layout, the staff accommodation distribution, the connecting rooms and the air-conditioning system.",
-   "live": "design",
-   "points": [
-    {
-     "text": "Rooftop bar: Studio Five's proposal, with the pool shown on the layout, was due on 30 Nov 2026; the issued reply of 29 Nov does not choose between Option A and Option B.",
-     "src": "MOM-07 item 7-3.3-1; GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026",
-     "refs": [
-      "actions:SF-33",
-      "rfis:JGM-SF-RFI-004"
-     ],
-     "area": "rooftop"
-    },
-    {
-     "text": "Staff accommodation: GCC instructed on 29 Nov that Building 3 takes the management units, Level 0 becomes 9 units of two bedrooms and a living room, outsourced staff move to the ground floor of Building 2, and every room gets a TV and a fridge. Studio Five's revised distribution is pending.",
-     "src": "GCC email 'Staff Accommodation Clarifications', 29 Nov 2026",
-     "refs": [
-      "actions:SF-34",
-      "zones:S"
-     ],
-     "area": "staff"
-    },
-    {
-     "text": "Guest rooms: on 29 Nov GCC sent Studio Five the existing connecting rooms, building by building (24 rooms in the list, all on the ground floor). The number required and the king / twin allocation per building are still open.",
-     "src": "GCC email 'Outstanding Items - Bed Configuration', 29 Nov 2026; MOM-07 item 7-3.1-2",
-     "refs": [
-      "actions:SF-30",
-      "actions:OP-02"
-     ],
-     "area": "rooms"
-    },
-    {
-     "text": "Building services: Studio Five's HVAC feasibility studies (VRF against DX, for the resort and the staff buildings) and the staff accommodation BODR Rev 01 arrived late on 29 Nov 2026 and are not yet reviewed in the record.",
-     "src": "Studio Five email on MOM-07, 29 Nov 2026",
-     "refs": [
-      "actions:SF-14",
-      "actions:SF-15"
-     ],
-     "area": "utilities"
-    },
-    {
-     "text": "Restaurant and kitchen: concept design in progress; GCC is to issue the minutes of the 29 Nov meeting and confirm the date of the restaurant presentation.",
-     "src": "Project zones (Restaurant and kitchen); action GCC-36",
-     "refs": [
-      "zones:R",
-      "actions:GCC-36"
-     ],
-     "area": "restaurant"
-    },
-    {
-     "text": "Programme: on 29 Nov GCC accepted the design-stage durations and logic of Programme Rev 02 in principle and asked for a resubmission with the XER file, 3 weeks per design stage and the mock-up IFT package finishing on 29 Nov 2026.",
-     "src": "GCC email 'Baseline & Cost Estimate Status & Reply', 29 Nov 2026",
-     "refs": [
-      "submittals:sub-2026-11-27-01",
-      "actions:GCC-10"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "procured",
-   "q": "What is being procured?",
-   "answer": "One construction package is in procurement: TP01, the contractor for the two mock-up rooms. The tender documents and a preliminary list of nine contractors have been with AICHT for approval since 22 Nov 2026; the invitation to bid follows that approval. The main works tender is planned from 14 Feb to 31 Mar 2027 in the GCC master schedule.",
-   "live": "tender",
-   "points": [
-    {
-     "text": "TP01 tender set: invitation letter, contractor list and Instructions to Bidders (English Draft 02 of 27 Nov), and the full Arabic set issued on 25 Nov; bids in two envelopes, technical and financial.",
-     "src": "Workspace · Contractor tender TP01, tender documents",
-     "refs": [
-      "transmittals:tx-2026-11-22-03",
-      "documents:doc-2026-11-22-06"
-     ],
-     "area": "rooms"
-    },
-    {
-     "text": "AICHT's approval of the tender documents and contractor shortlist is pending; it is needed before invitations go out.",
-     "src": "TP01 tender steps, step 4; risk R-08",
-     "refs": [
-      "risks:R-08",
-      "decisions:D-01"
-     ]
-    },
-    {
-     "text": "Studio Five's updated IFT package with rate-only alternatives and the priced mock-up BOQ were due on 30 Nov 2026.",
-     "src": "TP01 tender steps, step 5; MOM-07 item 7-3.1-1; BOQ tracker",
-     "refs": [
-      "actions:SF-29",
-      "boqTracker:bq-p0-02",
-      "issues:I-03"
-     ],
-     "area": "rooms"
-    },
-    {
-     "text": "Structural testing of the existing buildings: AICHT approved the testing offer on 12 Nov 2026 (EGP 541,500 excl. VAT); the revised quotation of 26 Nov and the Addendum #01 draft of 25 Nov await AICHT.",
-     "src": "Track record, 12 Nov 2026; submittals register; actions GCC-14, AICHT-09",
-     "refs": [
-      "closedActions:DONE-11",
-      "submittals:sub-2026-11-26-01",
-      "actions:AICHT-09"
-     ],
-     "area": "site"
-    },
-    {
-     "text": "Main works, resort and staff accommodation: tender to award 14 Feb – 31 Mar 2027 in the GCC master schedule (Studio Five: 17 Jan – 1 Mar 2027); the BOQs come with the IFT packages.",
-     "src": "GCC master schedule; Studio Five Programme Rev 02; BOQ tracker",
-     "refs": [
-      "programmePhases:gph-gcc-tender-to-award",
-      "programmePhases:gph-sf-tender-to-award"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "construction",
-   "q": "What is under construction?",
-   "answer": "Nothing yet: no contractor has been appointed. What stands on site are the partly built structures from before the project: the guest room blocks of the 208-key zone, the existing concrete pool, partly built staff buildings and old foundations on the spa plot. The structural tests of the existing buildings have not started.",
-   "live": "construction",
-   "points": [
-    {
-     "text": "Guest room blocks: built and closed, unfinished inside.",
-     "src": "Site walk, existing condition (GCC site visit, Aug 2026)",
-     "refs": [
-      "zones:G"
-     ],
-     "area": "rooms"
-    },
-    {
-     "text": "Pool: the existing reinforced-concrete shell, walls cast and finishes missing; the existing layout is kept, as an overflow pool.",
-     "src": "Site walk; client action items, MOM-002 / MOM-003 / MOM-005",
-     "refs": [
-      "clientActions:ca-mom-002-03",
-      "zones:PL"
-     ],
-     "area": "pool"
-    },
-    {
-     "text": "Staff accommodation, 1.8 km north-west: concrete frames and block walls with no finishes and no services; two buildings to complete now, the future buildings on existing foundations.",
-     "src": "Site walk, staff accommodation; contract comments register, 29 Nov 2026 (comment 8)",
-     "refs": [
-      "zones:S"
-     ],
-     "area": "staff"
-    },
-    {
-     "text": "Spa plot on the beach: foundations and starter bars from a design of about 20 years ago, to be assessed.",
-     "src": "Project zones (Spa); GCC site visit report, 25 Aug 2026",
-     "refs": [
-      "zones:SP"
-     ],
-     "area": "spa"
-    },
-    {
-     "text": "Structural tests: site coring and lab tests (14 working days) not started; Studio Five's programme assumes testing on site 6–15 Dec 2026.",
-     "src": "Discipline status (Structure); Studio Five Programme Rev 02 (IT-1010)",
-     "refs": [
-      "disciplines:S",
-      "risks:R-05"
-     ],
-     "area": "site"
-    },
-    {
-     "text": "Mock-up rooms: site handover on 23 Dec 2026 and construction works 29 Dec 2026 – 22 Feb 2027 in the GCC master schedule.",
-     "src": "GCC master schedule, detailed (A2640, A2650)",
-     "refs": [
-      "p6Gcc:A2640",
-      "p6Gcc:A2650"
-     ],
-     "area": "rooms"
-    }
-   ]
-  },
-  {
-   "id": "pending",
-   "q": "What is pending?",
-   "answer": "{open} actions are open on the register and {overdue} of them are past their due date; the split by party is below. The largest open items are the consultancy contract, AICHT's approval of the TP01 tender documents, the priced mock-up BOQ and Studio Five's estimate for all disciplines.",
-   "live": "pending",
-   "points": [
-    {
-     "text": "Consultancy contract: AICHT's approval of the revised draft rev001 sent on 29 Nov 2026, then signature with Studio Five.",
-     "src": "GCC email to AICHT, 29 Nov 2026; risk R-01",
-     "refs": [
-      "actions:AICHT-01",
-      "risks:R-01"
-     ]
-    },
-    {
-     "text": "TP01: AICHT's approval of the tender documents and contractor shortlist, sent on 22 Nov 2026.",
-     "src": "TP01 tender steps; risk R-08",
-     "refs": [
-      "risks:R-08",
-      "transmittals:tx-2026-11-22-03"
-     ],
-     "area": "rooms"
-    },
-    {
-     "text": "From Studio Five: the priced mock-up BOQ, one cost estimate for all disciplines (GCC asked on 29 Nov to expedite it), the resubmitted Baseline Programme with its XER file, and the rooftop bar proposal.",
-     "src": "MOM-07 items 7-3.1-1, 7-2-2, 7-1-1, 7-3.3-1; GCC email of 29 Nov 2026",
-     "refs": [
-      "actions:SF-29",
-      "actions:SF-25",
-      "actions:SF-33"
-     ]
-    },
-    {
-     "text": "From the client side, open since October and November: restaurant licensing and footprint, the kitchen equipment list, clearing the 208 rooms used by managers, and the structural safety certificate.",
-     "src": "Client action items (MOM-001, MOM-003, MOM-004, MOM-006)",
-     "refs": [
-      "clientActions:ca-mom-001-06",
-      "clientActions:ca-mom-003-01",
-      "clientActions:ca-mom-004-01",
-      "clientActions:ca-mom-006-01"
-     ],
-     "area": "restaurant"
-    },
-    {
-     "text": "Minutes: the 29 Nov Operator meeting has no issued minutes, and the MOM-08 minutes are not yet in the record.",
-     "src": "Action GCC-36; meetings log; record check of 30 Nov 2026",
-     "refs": [
-      "actions:GCC-36",
-      "meetings:MOM-08"
-     ]
-    },
-    {
-     "text": "Inputs from AICHT and the Operator are tracked until they reach Studio Five: {notForwarded} on the list are not yet sent.",
-     "src": "Client input tracking (forwarding check)",
-     "route": "intel/mom"
-    }
-   ]
-  },
-  {
-   "id": "next",
-   "q": "What is next?",
-   "answer": "Schematic design follows concept design, and the Owner's target is all design complete by the end of January 2027. The mock-up contract is to be awarded in December 2026 and the rooms completed in March 2027; the main works tender runs in February and March, and construction is planned from 1 Apr to 30 Nov 2027 in the GCC master schedule.",
-   "live": "next",
-   "points": [
-    {
-     "text": "Contract: GCC's position on the 10 AICHT legal comments, planned for 1 Dec 2026; AICHT's approval of rev001 awaited.",
-     "src": "Look-ahead, Tue 1 Dec; GCC email of 29 Nov 2026",
-     "refs": [
-      "lookAhead:la-tue-1-dec-01",
-      "actions:GCC-07"
-     ]
-    },
-    {
-     "text": "Structural testing: AICHT to sign Addendum #01 and release the down payment, due 3 Dec 2026.",
-     "src": "Client action items (Addendum, 26 Nov)",
-     "refs": [
-      "clientActions:ca-addendum-01"
-     ],
-     "area": "site"
-    },
-    {
-     "text": "Mock-up IFT package: GCC's review and comments to Studio Five by 7 Dec 2026.",
-     "src": "Action GCC-11; look-ahead, 6 to 10 Dec",
-     "refs": [
-      "actions:GCC-11"
-     ],
-     "area": "rooms"
-    },
-    {
-     "text": "Schematic design submitted: 13 Dec 2026 in Studio Five's programme, 4 Jan 2027 in the GCC master schedule.",
-     "src": "Milestones, Studio Five Rev 02 against the GCC master schedule",
-     "refs": [
-      "programmeMilestones:tk-schematic-design-submitted"
-     ]
-    },
-    {
-     "text": "All design stages complete by the end of January 2027 (Owner target); GCC is to align its master schedule, which still ends design on 11 Feb 2027.",
-     "src": "MOM-07 item 7-1-2; action GCC-09",
-     "refs": [
-      "timelineMilestones:ms-2027-01-31-01",
-      "actions:GCC-09"
-     ]
-    },
-    {
-     "text": "Construction: contractor on site 1 Apr 2027; staff accommodation and resort complete on 30 Nov 2027 in the GCC master schedule.",
-     "src": "Milestones, GCC master schedule (A1300 / A3300, A1010, A3240)",
-     "refs": [
-      "programmeMilestones:tk-contractor-on-site",
-      "programmeMilestones:tk-resort-complete"
-     ],
-     "area": "site"
-    }
-   ]
-  },
-  {
-   "id": "decision",
-   "q": "What requires decision?",
-   "answer": "Most open decisions sit with AICHT: the consultancy contract, the TP01 tender documents and shortlist, the structural testing addendum and the spa. With the Operator, the rooftop bar option, the connecting rooms and the king / twin allocation are still to be settled; GCC has its master schedule to align and its cost baseline to reissue after reconciliation.",
-   "live": "decisions",
-   "points": [
-    {
-     "text": "AICHT: approve the revised consultancy contract rev001 so that it can go to Studio Five for signature.",
-     "src": "GCC email to AICHT, 29 Nov 2026",
-     "refs": [
-      "actions:AICHT-01",
-      "risks:R-02"
-     ]
-    },
-    {
-     "text": "AICHT: approve the TP01 tender documents and the contractor shortlist.",
-     "src": "TP01 tender steps, step 4",
-     "refs": [
-      "risks:R-08",
-      "decisions:D-01"
-     ],
-     "area": "rooms"
-    },
-    {
-     "text": "AICHT: approve Addendum #01 for the structural tests.",
-     "src": "Actions AICHT-09, GCC-14",
-     "refs": [
-      "actions:AICHT-09",
-      "clientActions:ca-addendum-01"
-     ],
-     "area": "site"
-    },
-    {
-     "text": "AICHT: instruct on the spa, an optional item, and answer on restaurant licensing and the allowable footprint.",
-     "src": "Client action items (site visit, MOM-001)",
-     "refs": [
-      "clientActions:ca-site-visit-01",
-      "clientActions:ca-mom-001-06"
-     ],
-     "area": "spa"
-    },
-    {
-     "text": "Rooftop bar: Option A or Option B, to be chosen once Studio Five shows the pool on the layout; the Operator's bar photographs and operating requirements are still to come.",
-     "src": "Operator answer to RFI-004, 27 Nov 2026; GCC reply, 29 Nov 2026 (items 2 and 9)",
-     "refs": [
-      "rfis:JGM-SF-RFI-004"
-     ],
-     "area": "rooftop"
-    },
-    {
-     "text": "Operator and AICHT: the connecting rooms required per building, the king / twin allocation per building, and the final Additional Facilities list.",
-     "src": "MOM-07 item 7-3.1-2; RFI-002 item 7; MOM-01 item 1-20",
-     "refs": [
-      "clientActions:ca-mom-007-03",
-      "actions:OP-02",
-      "actions:AICHT-11"
-     ],
-     "area": "rooms"
-    },
-    {
-     "text": "Air conditioning of the guest rooms: VRF or DX. Studio Five's comparison arrived on 29 Nov and states no recommendation.",
-     "src": "Studio Five HVAC feasibility studies, 29 Nov 2026",
-     "refs": [
-      "actions:SF-14",
-      "costLines:ck-resort-hvac-guest-rooms"
-     ],
-     "area": "utilities"
-    },
-    {
-     "text": "GCC: align the master schedule with the end-of-January design target, and reissue the cost estimate as Rev.01 after reconciliation with Studio Five.",
-     "src": "Action GCC-09; Cost estimate, PMC recommended actions",
-     "refs": [
-      "actions:GCC-09",
-      "risks:R-03"
-     ]
-    }
-   ]
-  }
- ]
 }

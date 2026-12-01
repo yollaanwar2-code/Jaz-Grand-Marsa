@@ -47,13 +47,15 @@ export default {
     function nextFrame() {
       if (!film.length) return;
       fi = (fi + 1) % film.length; const a = film[fi];
-      const f = h('div.hm-frame', { style: { backgroundImage: `url("${pickSrc(a)}")` } });
-      frames.append(f); requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('on')));
+      // a frame with a zoom target opens wide and pushes in on our part of the site, the rest of the site stays visible around it
+      const z = a.zoom && !reducedMotion() ? a.zoom : null;
+      const f = h('div.hm-frame', { style: { backgroundImage: `url("${pickSrc(a)}")`, transformOrigin: z ? `${z.x}% ${z.y}%` : null, animation: z ? 'none' : null, transition: z ? 'opacity 2.2s cubic-bezier(.2,.7,.2,1), transform 9s cubic-bezier(.45,.05,.25,1)' : null } });
+      frames.append(f); requestAnimationFrame(() => requestAnimationFrame(() => { f.classList.add('on'); if (z) f.style.transform = `scale(${z.scale})`; }));
       [...frames.children].slice(0, -1).forEach(o => { o.classList.add('out'); setTimeout(() => o.remove(), 2200); });
       set(prov, badge(a), h('span', a.title));
       // warm the next image
       const n = film[(fi + 1) % film.length]; if (n) { const im = new Image(); im.src = pickSrc(n); }
-      if (!reducedMotion() && film.length > 1) timer = setTimeout(nextFrame, 7200);
+      if (!reducedMotion() && film.length > 1) timer = setTimeout(nextFrame, a.zoom && !reducedMotion() ? 10000 : 7200);
     }
     nextFrame();
 
