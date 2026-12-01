@@ -324,7 +324,7 @@ button.ic-pt-row:hover{background:color-mix(in srgb,var(--fg) 3%,transparent)}
 .ic-rk-frame{fill:none;stroke:var(--fg);stroke-width:1}
 .ic-rk-sc{font:400 12px/1 var(--serif);fill:var(--ink2);opacity:.62}
 .ic-rk-id{font:600 11.5px/1 var(--sans);letter-spacing:.02em;fill:var(--ink)}
-.ic-rk-id.on-dark{fill:#FBF8F1}
+.ic-rk-id.on-dark{fill:#FFFFFF}
 .ic-rk-n{font:400 17px/1 var(--serif);fill:var(--fg)}
 .ic-rk-w{font:500 9px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;fill:var(--dim)}
 .ic-rk-ax{font:500 9px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;fill:var(--dim)}

@@ -126,7 +126,7 @@
 .tech-zone--outline,.tech-plan .tech-zone--outline{fill-opacity:.035;stroke-width:1.6;stroke-dasharray:6 4}
 .tech-zone--outline:hover,.tech-zone--outline:focus-visible,.tech-zone--outline.is-hi{fill-opacity:.1}
 .tech-zone--shared{fill-opacity:.12;stroke-opacity:.7;stroke-dasharray:3 2}
-.tech-plan[data-level=site] .tech-zone--shared{fill:#F3EEE3;stroke:#F3EEE3;fill-opacity:.16}
+.tech-plan[data-level=site] .tech-zone--shared{fill:#F2F2F2;stroke:#F2F2F2;fill-opacity:.16}
 .tech-plan-pts{position:absolute;inset:0;pointer-events:none}
 .tech-pt{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;display:grid;place-items:center;pointer-events:auto;border-radius:50%}
 .tech-pt-dots{display:inline-flex;gap:2px;padding:4px;background:var(--paper);border:1px solid var(--ink);border-radius:999px;box-shadow:0 2px 8px rgba(20,19,15,.25);transition:transform .2s var(--ease)}
@@ -136,11 +136,11 @@
 .tech-pt:focus-visible .tech-pt-dots{outline:2px solid var(--gcc-d);outline-offset:3px}
 .tech-pt.is-dim{opacity:.4}
 .tech-pt--edge{width:auto;height:auto;margin:0;border-radius:0;place-items:start}
-.tech-pt-edge{display:inline-flex;align-items:center;gap:8px;max-width:min(300px,70vw);padding:7px 11px 7px 9px;background:rgba(20,19,15,.8);color:#F3EEE3;border:1px solid rgba(243,238,227,.3);font:500 9.5px/1.35 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-align:left;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.tech-pt-edge{display:inline-flex;align-items:center;gap:8px;max-width:min(300px,70vw);padding:7px 11px 7px 9px;background:rgba(20,19,15,.8);color:#F2F2F2;border:1px solid rgba(242,242,242,.3);font:500 9.5px/1.35 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-align:left;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .tech-pt-edge i{font-style:normal;font-size:15px;letter-spacing:0}
 .tech-pt--edge.is-hi .tech-pt-edge{background:var(--gcc-d)}
 .tech-plan .prov{left:8px;bottom:8px;font-size:9.5px;padding:5px 9px 5px 8px}
-.tech-plan[data-level=zoneb] .prov{color:var(--ink);background:rgba(251,248,241,.92);border-color:var(--line2)}
+.tech-plan[data-level=zoneb] .prov{color:var(--ink);background:rgba(255,255,255,.92);border-color:var(--line2)}
 .tech-plan-cap{display:grid;gap:4px;padding:0;font-size:12px;line-height:1.45;color:var(--dim)}
 .tech-plan-schem{display:inline-flex;align-items:center;gap:8px;font:500 10px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--fg2)}
 .tech-plan-schem i{width:14px;height:9px;border:1px solid var(--gcc);background:color-mix(in srgb,var(--gcc) 22%,transparent);flex:none}

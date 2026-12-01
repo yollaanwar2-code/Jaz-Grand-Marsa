@@ -120,18 +120,18 @@ body.dg-lb-open{overflow:hidden}
 .dg-lb{position:fixed;inset:0;z-index:110;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--night);opacity:0;transition:opacity .3s var(--ease)}
 .dg-lb.on{opacity:1}
 .dg-lb-top{display:flex;align-items:center;gap:16px;padding:12px var(--gut)}
-.dg-lb-top .kicker{color:rgba(243,238,227,.62)}
-.dg-lb-n{margin-left:auto;font-size:18px;color:rgba(243,238,227,.8)}
-.dg-lb .tool{color:#F3EEE3;border-color:rgba(243,238,227,.22);width:44px;height:44px}
-.dg-lb .tool:hover{background:rgba(243,238,227,.1)}
+.dg-lb-top .kicker{color:rgba(242,242,242,.62)}
+.dg-lb-n{margin-left:auto;font-size:18px;color:rgba(242,242,242,.8)}
+.dg-lb .tool{color:#F2F2F2;border-color:rgba(242,242,242,.22);width:44px;height:44px}
+.dg-lb .tool:hover{background:rgba(242,242,242,.1)}
 .dg-lb-stage{position:relative;min-height:0}
 .dg-lb-stage .viewer{background:transparent}
 .dg-lb-stage .viewer--plan{background:transparent}
-.dg-lb-bot{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:14px;align-items:center;padding:12px var(--gut) calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(243,238,227,.14)}
-.dg-lb-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 16px;text-align:center;color:#F3EEE3}
+.dg-lb-bot{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:14px;align-items:center;padding:12px var(--gut) calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(242,242,242,.14)}
+.dg-lb-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 16px;text-align:center;color:#F2F2F2}
 .dg-lb-meta b{font:400 clamp(18px,1.8vw,22px)/1.2 var(--serif)}
-.dg-lb-meta .small{color:rgba(243,238,227,.66);flex-basis:100%}
-.dg-lb-meta .more{color:#F3EEE3}
+.dg-lb-meta .small{color:rgba(242,242,242,.66);flex-basis:100%}
+.dg-lb-meta .more{color:#F2F2F2}
 .dg-lb-meta .prov{position:static}
 
 /* ---------- 01 presentations ---------- */
@@ -206,7 +206,7 @@ button.dg-reg-t:hover{text-decoration:underline;text-underline-offset:4px;text-d
 .dg-plan-z polygon{fill:transparent;stroke:transparent;stroke-width:1.5;cursor:pointer;transition:fill .25s,stroke .25s}
 .dg-plan-z:hover polygon{fill:color-mix(in srgb,var(--sea) 10%,transparent);stroke:color-mix(in srgb,var(--sea) 55%,transparent)}
 .dg-plan-z.on polygon{fill:color-mix(in srgb,var(--sea) 24%,transparent);stroke:var(--sea-d);stroke-width:2}
-.dg-plan-zoom{position:absolute;right:10px;top:10px;z-index:3;background:rgba(251,248,241,.9);border:1px solid var(--line2);width:42px;height:42px}
+.dg-plan-zoom{position:absolute;right:10px;top:10px;z-index:3;background:rgba(255,255,255,.9);border:1px solid var(--line2);width:42px;height:42px}
 .dg-plan-zoom:hover{background:var(--paper);border-color:var(--fg)}
 .dg-plan-go{display:flex;flex-wrap:wrap;gap:8px}
 .dg-mp-side{display:grid;gap:10px;align-content:start}
@@ -277,9 +277,9 @@ button.dg-reg-t:hover{text-decoration:underline;text-underline-offset:4px;text-d
 .dg-scheme-h{display:flex;align-items:baseline;gap:12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
 .dg-scheme-h b{font:400 clamp(22px,2.2vw,28px)/1.1 var(--serif)}
 .dg-scheme-v{font-size:14px;line-height:1.55;color:var(--fg2)}
-.dg-hl{position:absolute;z-index:1;border:1px solid rgba(251,248,241,.95);box-shadow:0 0 0 1px rgba(20,19,15,.35);pointer-events:none}
+.dg-hl{position:absolute;z-index:1;border:1px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(20,19,15,.35);pointer-events:none}
 .dg-hl--r span{left:auto!important;right:-1px}
-.dg-hl span{position:absolute;left:-1px;bottom:100%;margin-bottom:4px;padding:3px 6px;background:rgba(20,19,15,.7);color:#F3EEE3;font:500 9px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.dg-hl span{position:absolute;left:-1px;bottom:100%;margin-bottom:4px;padding:3px 6px;background:rgba(20,19,15,.7);color:#F2F2F2;font:500 9px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
 .dg-zones{display:grid;gap:clamp(36px,5vw,64px)}
 .dg-zone{display:grid;gap:clamp(16px,2.4vw,36px);align-items:start}
 @media(min-width:1000px){.dg-zone{grid-template-columns:minmax(260px,1fr) minmax(0,2fr)}.dg-zone-t{position:sticky;top:calc(var(--dg-off) + 8px)}}
