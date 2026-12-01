@@ -79,6 +79,22 @@
       "approval": "Current site photograph · not a design",
       "restrictions": "Real photograph: show only as current site (state \"current\"). Never present as proposed design.",
       "thumb": "world/media/thumb/site-now-night-entrance.webp"
+    },
+    "site-now-room-twin": {
+      "src": "world/media/site-now/site-now-room-twin.webp",
+      "original": "assets/site-now/site-now-room-twin.webp",
+      "w": 1200,
+      "h": 628,
+      "kind": "photo",
+      "provenance": "site-photo",
+      "area": "rooms",
+      "time": "day",
+      "title": "Twin guest room with balcony, as built today",
+      "caption": "Twin guest room with a balcony over the pool garden, as built today.",
+      "source": "Photograph of the existing resort, supplied for the project record, 1 Dec 2026",
+      "approval": "Current site photograph · not a design",
+      "restrictions": "Real photograph: show only as current site (state \"current\"). Never present as proposed design.",
+      "thumb": "world/media/thumb/site-now-room-twin.webp"
     }
   }
 }
