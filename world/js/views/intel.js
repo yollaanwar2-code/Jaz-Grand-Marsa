@@ -49,6 +49,7 @@ export default {
       const key = (mod?.id || 'index') + '/' + (params.id || '');
       try { cleanup?.(); } catch (e) { console.error(e); } cleanup = null;
       drawNav(mod?.id);
+      root.querySelector('.ix')?.classList.toggle('ix--home', !mod);
       body.replaceChildren();
       body.className = 'ix-body ix-body--' + (mod?.id || 'index');
       app.setCrumbs(mod ? [{ label: 'Project Intelligence', href: app.href('intel') }, { label: mod.title }] : [{ label: 'Project Intelligence' }]);
