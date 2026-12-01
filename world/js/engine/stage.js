@@ -106,13 +106,14 @@ export function createStage(container, app, opts = {}) {
         nv = createPano(newLayer, { src: a.src, lo: a.lo, initial: transition === 'walk' ? { ...target, fov: clamp(target.fov - 16, 38, 108) } : target, water: v.water || [], idleMotion: true, label: `${sc.title}: 360° view. Drag to look around.` });
         if (transition === 'walk') nv.ready.then(() => nv.lookAt(target, 1300));
       } else if (isPlan(a)) {
-        nv = createPlanView(newLayer, { src: pickSrc(a, innerWidth * 2), lo: a.thumb, w: a.w, h: a.h, initial: v.initial, label: `${sc.title}: drawing. Drag to move, scroll to zoom.`, alt: a.title });
+        nv = createPlanView(newLayer, { src: pickSrc(a, innerWidth * 2), lo: a.thumb, w: a.w, h: a.h, initial: v.initial, padding: v.sheet ? 0.015 : undefined, label: `${sc.title}: drawing. Drag to move, scroll to zoom.`, alt: a.title });
       } else {
         nv = createStill(newLayer, { src: pickSrc(a), lo: a.thumb, w: a.w, h: a.h, initial: v.initial, drift: o.look ? null : v.drift, idleMotion: true, label: `${sc.title}: image view. Drag to look around.`, alt: a.title });
       }
     } catch (e) { console.error('[stage] viewer', e); newLayer.remove(); fail('This view could not be shown on this device.'); return false; }
     viewer = nv; layer = newLayer;
     el.dataset.kind = nv.kind; el.dataset.state = v.state; el.classList.toggle('is-light', isPlan(a));
+    el.classList.toggle('is-sheet', !!v.sheet);   // a full drawing sheet carries its own title block
 
     const ok = await nv.ready;
     if (my !== token || destroyed) { nv.destroy(); newLayer.remove(); return false; }

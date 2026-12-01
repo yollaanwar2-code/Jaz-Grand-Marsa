@@ -13,13 +13,15 @@
      "id": "summary",
      "state": "sf",
      "asset": "sf-staff-allocation",
-     "label": "Requirement and allocation"
+     "label": "Requirement and allocation",
+     "sheet": true
     },
     {
      "id": "floors",
      "state": "sf",
      "asset": "sf-staff-allocation-floors",
-     "label": "Three buildings · three floors"
+     "label": "Three buildings · three floors",
+     "sheet": true
     }
    ],
    "unavailable": [
@@ -47,37 +49,43 @@
      "id": "overview",
      "state": "sf",
      "asset": "sf-staff-prototypes",
-     "label": "All five"
+     "label": "All five",
+     "sheet": true
     },
     {
      "id": "executive",
      "state": "sf",
      "asset": "sf-staff-proto-executive",
-     "label": "Executive · Level 0"
+     "label": "Executive · Level 0",
+     "sheet": true
     },
     {
      "id": "level1",
      "state": "sf",
      "asset": "sf-staff-proto-level1",
-     "label": "Level 01"
+     "label": "Level 01",
+     "sheet": true
     },
     {
      "id": "level2",
      "state": "sf",
      "asset": "sf-staff-proto-level2",
-     "label": "Level 02 / Outsource"
+     "label": "Level 02 / Outsource",
+     "sheet": true
     },
     {
      "id": "level3",
      "state": "sf",
      "asset": "sf-staff-proto-level3",
-     "label": "Level 03"
+     "label": "Level 03",
+     "sheet": true
     },
     {
      "id": "level45",
      "state": "sf",
      "asset": "sf-staff-proto-level45",
-     "label": "Level 04/05"
+     "label": "Level 04/05",
+     "sheet": true
     }
    ],
    "unavailable": [
