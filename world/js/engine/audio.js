@@ -11,7 +11,7 @@
 // technical, none.
 
 const FADE = 2.4;          // seconds, cross-fade between places
-const MASTER = 0.55;
+const MASTER = 0.34;
 
 // layer: {noise:'white|pink|brown', filters:[[type,freq,Q]], gain, lfo:[[hz,depth]], pan}
 // tone:  {tone:hz, gain, lfo}
@@ -37,11 +37,11 @@ const ZONES = {
     { noise: 'pink', filters: [['bandpass', 420, 0.6]], gain: 0.10, lfo: [[0.047, 0.6]], pan: -0.3 } ] },         // wind
   pool: { level: 0.9, layers: [
     { noise: 'pink', filters: [['bandpass', 950, 0.9]], gain: 0.085, lfo: [[0.31, 0.55], [0.173, 0.35]] },        // water lapping
-    { noise: 'white', filters: [['highpass', 4200, 0.5]], gain: 0.012, lfo: [[0.23, 0.7]] },                        // small splashes of light
+    { noise: 'white', filters: [['highpass', 4200, 0.5]], gain: 0.0054, lfo: [[0.23, 0.7]] },                        // small splashes of light
     { noise: 'brown', filters: [['lowpass', 260, 0.5]], gain: 0.2, lfo: [[0.04, 0.3]] },                            // open air
     { noise: 'pink', filters: [['bandpass', 2400, 0.7]], gain: 0.035, lfo: [[0.06, 0.85]], pan: 0.4 } ] },        // palms
   piazza: { level: 0.9, layers: [
-    { noise: 'white', filters: [['highpass', 1700, 0.5], ['lowpass', 7200, 0.5]], gain: 0.05, lfo: [[0.37, 0.12]] }, // fountain
+    { noise: 'white', filters: [['highpass', 1700, 0.5], ['lowpass', 7200, 0.5]], gain: 0.0225, lfo: [[0.37, 0.12]] }, // fountain
     { noise: 'pink', filters: [['bandpass', 620, 1.1]], gain: 0.07, lfo: [[0.53, 0.4], [0.21, 0.3]] },             // burble
     { noise: 'brown', filters: [['lowpass', 240, 0.5]], gain: 0.16 } ] },
   garden: { level: 0.85, layers: [
@@ -50,7 +50,7 @@ const ZONES = {
     { noise: 'brown', filters: [['lowpass', 300, 0.5]], gain: 0.2, lfo: [[0.035, 0.35]] } ] },
   room: { level: 0.55, layers: [
     { noise: 'brown', filters: [['lowpass', 190, 0.5]], gain: 0.22 },                                                // air conditioning, far off
-    { noise: 'white', filters: [['highpass', 5200, 0.5]], gain: 0.0035 } ] },
+    { noise: 'white', filters: [['highpass', 5200, 0.5]], gain: 0.0016 } ] },
   bathroom: { level: 0.5, layers: [
     { noise: 'brown', filters: [['lowpass', 320, 0.7]], gain: 0.16 },
     { tone: 100, gain: 0.004 } ],
@@ -63,7 +63,7 @@ const ZONES = {
   kitchen: { level: 0.8, layers: [
     { noise: 'brown', filters: [['lowpass', 230, 0.6]], gain: 0.3 },                                                // extraction
     { tone: 120, gain: 0.008 },
-    { noise: 'white', filters: [['bandpass', 5200, 1.4]], gain: 0.012, lfo: [[0.33, 0.9], [0.9, 0.3]] } ],          // pans
+    { noise: 'white', filters: [['bandpass', 5200, 1.4]], gain: 0.0054, lfo: [[0.33, 0.9], [0.9, 0.3]] } ],          // pans
     events: [{ every: [3, 9], make: clink(1500, 2600, 0.014) }] },
   rooftop: { level: 0.85, layers: [
     { noise: 'pink', filters: [['bandpass', 560, 0.6]], gain: 0.13, lfo: [[0.06, 0.7], [0.021, 0.3]] },             // wind at height
@@ -72,7 +72,7 @@ const ZONES = {
     events: [{ every: [6, 14], make: clink(2400, 3400, 0.008) }] },
   spa: { level: 0.7, layers: [
     { tone: 196, gain: 0.011, lfo: [[0.05, 0.5]] }, { tone: 293.66, gain: 0.008, lfo: [[0.037, 0.6]] }, { tone: 392.4, gain: 0.004, lfo: [[0.061, 0.7]] },
-    { noise: 'white', filters: [['bandpass', 3400, 1.3]], gain: 0.012, lfo: [[0.6, 0.5], [0.23, 0.4]] },             // a trickle of water
+    { noise: 'white', filters: [['bandpass', 3400, 1.3]], gain: 0.0054, lfo: [[0.6, 0.5], [0.23, 0.4]] },             // a trickle of water
     { noise: 'brown', filters: [['lowpass', 220, 0.5]], gain: 0.1 } ],
     events: [{ every: [5, 12], make: drip }] },
   site: { level: 0.85, layers: [
@@ -86,7 +86,7 @@ const ZONES = {
   technical: { level: 0.6, layers: [
     { tone: 50, gain: 0.02 }, { tone: 100, gain: 0.008 }, { tone: 150, gain: 0.003 },
     { noise: 'brown', filters: [['lowpass', 160, 0.6]], gain: 0.22 },
-    { noise: 'white', filters: [['bandpass', 2800, 2]], gain: 0.006, lfo: [[0.11, 0.4]] } ] },
+    { noise: 'white', filters: [['bandpass', 2800, 2]], gain: 0.0027, lfo: [[0.11, 0.4]] } ] },
   none: { level: 0, layers: [] },
 };
 
@@ -162,7 +162,11 @@ export const audio = {
       if (!ctx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) throw new Error('Web Audio is not available');
-        ctx = new AC(); master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+        ctx = new AC(); master = ctx.createGain(); master.gain.value = 0;
+        // a gentle top cut and a little warmth: no hiss, nothing harsh
+        const soft = ctx.createBiquadFilter(); soft.type = 'lowpass'; soft.frequency.value = 3600; soft.Q.value = 0.5;
+        const warm = ctx.createBiquadFilter(); warm.type = 'lowshelf'; warm.frequency.value = 220; warm.gain.value = 3;
+        master.connect(soft); soft.connect(warm); warm.connect(ctx.destination);
       }
       if (ctx.state === 'suspended') await ctx.resume();
       enabled = true;

@@ -4677,12 +4677,15 @@
      "M"
     ]
    },
-   "drawings": [],
+   "drawings": [
+    "sf-staff-allocation",
+    "sf-staff-allocation-floors",
+    "sf-staff-prototypes"
+   ],
    "dataRequired": [
     "Studio Five's revised unit distribution, plans and schedule after GCC's clarifications of 29 Nov 2026.",
     "Studio Five's staff complex masterplan concept and zoning (MOM-07 item 7-4-1) and utilities masterplan (7-4-2), both due 30 Nov 2026.",
     "Plans, sections or renders of the staff buildings: none is in the record yet (Missing views, item 13).",
-    "Formal issue of the Studio Five file 'Staff Accommodation Prototypes' dated 29.11.2026: found only as an upload without a transmittal, so its content is not shown here.",
     "Which building on site carries which number: no photograph or drawing in the record marks B1 to B5.",
     "RO and STP capacities and the space they need (7-3.2-2); transformer comparison (6-4-1); RO plant and water tank sizing (6-4-2).",
     "GCC review of Studio Five's staff HVAC feasibility study and BODR Rev 01, received 29 Nov 2026.",
@@ -5974,6 +5977,176 @@
       {
        "type": "note",
        "text": "Life-safety item to keep visible: the existing building (B1) has no firefighting system according to the MEP survey, and its retrofit is outside the base scope (GCC project file, snapshot 28 Nov 2026)."
+      }
+     ]
+    },
+    {
+     "id": "sf-prototypes",
+     "label": "Room prototypes · Studio Five",
+     "title": "Room prototypes and allocation",
+     "kicker": "Studio Five · Nov 2026",
+     "blocks": [
+      {
+       "type": "kpis",
+       "items": [
+        {
+         "label": "Employees",
+         "value": "1,002"
+        },
+        {
+         "label": "Rooms · 3 buildings",
+         "value": "294"
+        },
+        {
+         "label": "Allocated by level",
+         "value": "285"
+        },
+        {
+         "label": "Beds",
+         "value": "1,030",
+         "note": "+28 on employees"
+        }
+       ]
+      },
+      {
+       "type": "table",
+       "title": "Prototypes",
+       "head": [
+        "Prototype",
+        "Room type",
+        "Main room (m)",
+        "Rooms",
+        "Beds",
+        "Employees"
+       ],
+       "rows": [
+        [
+         "Executive level",
+         "Level 0 · family room",
+         "4.25 × 8.23",
+         "18",
+         "9",
+         "9"
+        ],
+        [
+         "Level 01",
+         "Single room",
+         "4.26 × 6.73",
+         "26",
+         "26",
+         "26"
+        ],
+        [
+         "Level 02 / Outsource",
+         "Double room",
+         "3.35 × 3.15",
+         "55",
+         "110",
+         "109"
+        ],
+        [
+         "Level 03",
+         "Triple room",
+         "3.35 × 3.15",
+         "77",
+         "231",
+         "228"
+        ],
+        [
+         "Level 04/05",
+         "6 employees per room",
+         "4.26 × 6.73",
+         "109",
+         "654",
+         "630"
+        ],
+        [
+         {
+          "text": "Total",
+          "b": true
+         },
+         "",
+         "",
+         "285",
+         "1,030",
+         "1,002"
+        ]
+       ],
+       "src": "Studio Five, Staff Housing – Unit Prototypes Rev 00, Nov 2026, sheet 01/06. Level 0 counted at its entitlement: 18 rooms (six three-room apartments) for 9 employees."
+      },
+      {
+       "type": "table",
+       "title": "Rooms per building",
+       "head": [
+        "Building",
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4/5",
+        "Out",
+        "Staff",
+        "Rooms",
+        "Beds"
+       ],
+       "rows": [
+        [
+         "Building 1 · Management",
+         "18",
+         "26",
+         "42",
+         "-",
+         "7",
+         "2",
+         "3",
+         "98",
+         "165"
+        ],
+        [
+         "Building 2",
+         "-",
+         "-",
+         "-",
+         "44",
+         "51",
+         "-",
+         "3",
+         "98",
+         "438"
+        ],
+        [
+         "Building 3",
+         "-",
+         "-",
+         "-",
+         "33",
+         "51",
+         "11",
+         "3",
+         "98",
+         "427"
+        ],
+        [
+         {
+          "text": "Total",
+          "b": true
+         },
+         "18",
+         "26",
+         "42",
+         "77",
+         "109",
+         "13",
+         "9",
+         "294",
+         "1,030"
+        ]
+       ],
+       "src": "Studio Five, Staff Housing – Unit Allocation, Client Summary Rev 01, Nov 2026, sheet 01/02."
+      },
+      {
+       "type": "note",
+       "text": "The Operator's comments of 25 Nov and GCC's clarifications of 29 Nov change part of this allocation (building numbering, Level 0 as 9 two-bedroom units with a living room, outsourced staff on the Building 2 ground floor). A revised distribution from Studio Five is not on record yet."
       }
      ]
     }
