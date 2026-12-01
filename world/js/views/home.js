@@ -52,7 +52,7 @@ export default {
       const f = h('div.hm-frame', { style: { backgroundImage: `url("${pickSrc(a)}")`, transformOrigin: z ? `${z.x}% ${z.y}%` : null, animation: z ? 'none' : null, transition: z ? 'opacity 2.2s cubic-bezier(.2,.7,.2,1), transform 9s cubic-bezier(.45,.05,.25,1)' : null } });
       frames.append(f); requestAnimationFrame(() => requestAnimationFrame(() => { f.classList.add('on'); if (z) f.style.transform = `scale(${z.scale})`; }));
       [...frames.children].slice(0, -1).forEach(o => { o.classList.add('out'); setTimeout(() => o.remove(), 2200); });
-      set(prov, badge(a), h('span', a.title));
+      set(prov, badge(a));   // the provenance label stays (required for concept images); no caption text over the film
       // warm the next image
       const n = film[(fi + 1) % film.length]; if (n) { const im = new Image(); im.src = pickSrc(n); }
       if (!reducedMotion() && film.length > 1) timer = setTimeout(nextFrame, a.zoom && !reducedMotion() ? 10000 : 7200);
