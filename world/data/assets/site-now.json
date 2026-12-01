@@ -95,6 +95,22 @@
       "approval": "Current site photograph · not a design",
       "restrictions": "Real photograph: show only as current site (state \"current\"). Never present as proposed design.",
       "thumb": "world/media/thumb/site-now-room-twin.webp"
+    },
+    "site-now-restaurant-terrace-ref": {
+      "src": "world/media/site-now/site-now-restaurant-terrace-ref.webp",
+      "original": "assets/site-now/site-now-restaurant-terrace-ref.webp",
+      "w": 350,
+      "h": 280,
+      "kind": "photo",
+      "provenance": "site-photo",
+      "area": "restaurant",
+      "time": "day",
+      "title": "Restaurant terrace by the sea, existing (reference)",
+      "caption": "Timber-pergola terrace with dining sets facing the sea, as it stands today.",
+      "source": "Third-party hotel listing photograph of the existing resort, supplied for reference, 1 Dec 2026",
+      "approval": "Existing site · reference only · third-party photograph",
+      "restrictions": "Real photograph from a third party: internal reference only, not for publication on this site until rights are cleared. Show only as current site (state \"current\"). Never present as proposed design.",
+      "thumb": "world/media/thumb/site-now-restaurant-terrace-ref.webp"
     }
   }
 }
