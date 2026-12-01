@@ -227,7 +227,7 @@ export function createStage(container, app, opts = {}) {
     set(head, h('span.kicker', scene.kicker || area?.name || ''), h('h1', scene.title), (view.caption || scene.summary) ? h('p', view.caption || scene.summary) : null);
   }
   function buildProv() {
-    set(prov, badge(asset), h('span.stage-credit', [asset.title, credit(asset)].filter(Boolean).join(' · ')));
+    set(prov, badge(asset), h('span.stage-credit', { title: credit(asset) }, asset.title || ''));
   }
   function buildSwitch() {
     const vs = scene.views || [], kids = [];
