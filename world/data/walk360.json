@@ -1,39 +1,15 @@
 {
   "items": [
     {
-      "id": "balcony",
-      "kind": "real",
-      "title": "Balcony over the garden",
-      "src": "world/media/walk360/balcony.webp",
-      "lo": "world/media/walk360/balcony-lo.webp",
-      "initial": {
-        "yaw": 0,
-        "pitch": 0,
-        "fov": 80
-      }
-    },
-    {
-      "id": "plaza",
-      "kind": "real",
-      "title": "Plaza and fountain",
-      "src": "world/media/walk360/plaza.webp",
-      "lo": "world/media/walk360/plaza-lo.webp",
-      "initial": {
-        "yaw": 0,
-        "pitch": 0,
-        "fov": 80
-      }
-    },
-    {
       "id": "bedroom",
       "kind": "concept",
       "title": "Family room: bedroom",
       "src": "world/media/walk360/bedroom.webp",
       "lo": "world/media/walk360/bedroom-lo.webp",
       "initial": {
-        "yaw": 0,
+        "yaw": 70,
         "pitch": 0,
-        "fov": 80
+        "fov": 95
       }
     },
     {
@@ -45,7 +21,7 @@
       "initial": {
         "yaw": 0,
         "pitch": 0,
-        "fov": 80
+        "fov": 95
       }
     },
     {
@@ -57,7 +33,7 @@
       "initial": {
         "yaw": 0,
         "pitch": 0,
-        "fov": 80
+        "fov": 95
       }
     },
     {
@@ -69,7 +45,7 @@
       "initial": {
         "yaw": 0,
         "pitch": 0,
-        "fov": 80
+        "fov": 95
       }
     },
     {
@@ -81,7 +57,7 @@
       "initial": {
         "yaw": 0,
         "pitch": 0,
-        "fov": 80
+        "fov": 95
       }
     }
   ]

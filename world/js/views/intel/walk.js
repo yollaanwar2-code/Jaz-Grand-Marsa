@@ -1,11 +1,10 @@
-// Walk the site, inside the control room: a few 360 views you can drag around, picked from a short list.
-// Real photographs of the existing site are labelled as such. AI concept views are labelled as concepts
-// for discussion and are never shown as the existing site or as an approved design.
+// Walk the concept, inside the control room: a few 360 views you can drag around, picked from a short list.
+// Every view here is an AI concept image, labelled as a concept for discussion. None is a photograph of the
+// existing site, a Studio Five design, or an approved design.
 import { h } from '../../core/dom.js';
 import { createPano } from '../../engine/pano.js';
 
 const LABEL = {
-  real: 'Existing site · 360° photograph',
   concept: 'Concept 360° · AI-generated · for discussion, not approved design',
 };
 
@@ -25,7 +24,7 @@ export async function walkSection() {
     box.replaceChildren();
     viewer = createPano(box, { src: it.src, lo: it.lo, initial: it.initial, label: it.title });
     tag.textContent = LABEL[it.kind] || LABEL.concept;
-    tag.classList.toggle('is-concept', it.kind !== 'real');
+    tag.classList.add('is-concept');
     name.textContent = it.title;
     thumbs.querySelectorAll('button').forEach(b => b.setAttribute('aria-current', b.dataset.id === it.id ? 'true' : 'false'));
   }
@@ -33,8 +32,8 @@ export async function walkSection() {
   items.forEach(it => thumbs.append(h('button.iw-thumb', { type: 'button', 'data-id': it.id, onclick: () => show(it) }, it.title)));
   show(items[0]);
 
-  return h('section.iw', { 'aria-label': 'Walk the site' },
-    h('div.iw-head', h('span.kicker', 'Walk the site'), h('p.small', 'Drag to look around. Pick a place below.')),
+  return h('section.iw', { 'aria-label': 'Walk the concept' },
+    h('div.iw-head', h('span.kicker', 'Walk the concept'), h('p.small', 'Drag to look around. Pick a place below.')),
     h('div.iw-frame', box, h('div.iw-cap', tag, name)),
     thumbs);
 }
