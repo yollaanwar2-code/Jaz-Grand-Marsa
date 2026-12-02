@@ -1,139 +1,159 @@
 {
-  "assets": {
-    "gcc360-bedroom": {
-      "src": "world/media/pano/gcc360-bedroom.webp",
-      "original": "assets/gcc/360/gcc360-bedroom.webp",
-      "lo": "world/media/lo/gcc360-bedroom.webp",
-      "w": 4096,
-      "h": 2048,
-      "kind": "pano360",
-      "provenance": "gcc-360",
-      "time": "day",
-      "area": "rooms",
-      "title": "Family room: bedroom, concept panorama",
-      "source": "AI-generated concept image supplied by the GCC project team, 2 Dec 2026",
-      "approval": "GCC concept · for discussion · not approved design",
-      "restrictions": "AI-generated concept image: always labelled GCC concept, AI-generated. Never present as a site photograph, as Studio Five design or as approved design. Not a full 360 capture: supplied at 2000x989, trimmed to 2:1 (1978x989 kept), and shown with limited rotation so the image edge is never in view.",
-      "thumb": "world/media/thumb/gcc360-bedroom.webp",
-      "limits": {
-        "yawExtent": 177,
-        "pitchMax": 32,
-        "pitchMin": -32,
-        "fovMax": 100
-      },
-      "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
-    },
-    "gcc360-showers": {
-      "src": "world/media/pano/gcc360-showers.webp",
-      "original": "assets/gcc/360/gcc360-showers.webp",
-      "lo": "world/media/lo/gcc360-showers.webp",
-      "w": 4096,
-      "h": 2048,
-      "kind": "pano360",
-      "provenance": "gcc-360",
-      "time": "day",
-      "area": "pool",
-      "title": "Pool showers, concept panorama",
-      "source": "AI-generated concept image supplied by the GCC project team, 2 Dec 2026",
-      "approval": "GCC concept · for discussion · not approved design",
-      "restrictions": "AI-generated concept image: always labelled GCC concept, AI-generated. Never present as a site photograph, as Studio Five design or as approved design. Not a full 360 capture: supplied at 1376x768, trimmed to 2:1 (1376x688 kept), and shown with limited rotation so the image edge is never in view.",
-      "thumb": "world/media/thumb/gcc360-showers.webp",
-      "limits": {
-        "yawExtent": 177,
-        "pitchMax": 32,
-        "pitchMin": -32,
-        "fovMax": 100
-      },
-      "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
-    },
-    "gcc360-mainpool": {
-      "src": "world/media/pano/gcc360-mainpool.webp",
-      "original": "assets/gcc/360/gcc360-mainpool.webp",
-      "lo": "world/media/lo/gcc360-mainpool.webp",
-      "w": 4096,
-      "h": 2048,
-      "kind": "pano360",
-      "provenance": "gcc-360",
-      "time": "day",
-      "area": "pool",
-      "title": "Main pool and cabanas, concept panorama",
-      "source": "AI-generated concept image supplied by the GCC project team, 2 Dec 2026",
-      "approval": "GCC concept · for discussion · not approved design",
-      "restrictions": "AI-generated concept image: always labelled GCC concept, AI-generated. Never present as a site photograph, as Studio Five design or as approved design. Not a full 360 capture: supplied at 2000x1116, trimmed to 2:1 (2000x1000 kept), and shown with limited rotation so the image edge is never in view.",
-      "thumb": "world/media/thumb/gcc360-mainpool.webp",
-      "limits": {
-        "yawExtent": 177,
-        "pitchMax": 32,
-        "pitchMin": -32,
-        "fovMax": 100
-      },
-      "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
-    },
-    "gcc360-restaurant-terrace": {
-      "src": "world/media/pano/gcc360-restaurant-terrace.webp",
-      "original": "assets/gcc/360/gcc360-restaurant-terrace.webp",
-      "lo": "world/media/lo/gcc360-restaurant-terrace.webp",
-      "w": 4096,
-      "h": 2048,
-      "kind": "pano360",
-      "provenance": "gcc-360",
-      "time": "day",
-      "area": "restaurant",
-      "title": "Restaurant terrace and bar, concept panorama",
-      "source": "AI-generated concept image supplied by the GCC project team, 2 Dec 2026",
-      "approval": "GCC concept · for discussion · not approved design",
-      "restrictions": "AI-generated concept image: always labelled GCC concept, AI-generated. Never present as a site photograph, as Studio Five design or as approved design. Not a full 360 capture: supplied at 1376x768, trimmed to 2:1 (1376x688 kept), and shown with limited rotation so the image edge is never in view.",
-      "thumb": "world/media/thumb/gcc360-restaurant-terrace.webp",
-      "limits": {
-        "yawExtent": 177,
-        "pitchMax": 32,
-        "pitchMin": -32,
-        "fovMax": 100
-      },
-      "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
-    },
-    "gcc360-restaurant-hall": {
-      "src": "world/media/pano/gcc360-restaurant-hall.webp",
-      "original": "assets/gcc/360/gcc360-restaurant-hall.webp",
-      "lo": "world/media/lo/gcc360-restaurant-hall.webp",
-      "w": 4096,
-      "h": 2048,
-      "kind": "pano360",
-      "provenance": "gcc-360",
-      "time": "day",
-      "area": "restaurant",
-      "title": "Restaurant hall, concept panorama",
-      "source": "AI-generated concept image supplied by the GCC project team, 2 Dec 2026",
-      "approval": "GCC concept · for discussion · not approved design",
-      "restrictions": "AI-generated concept image: always labelled GCC concept, AI-generated. Never present as a site photograph, as Studio Five design or as approved design. Not a full 360 capture: supplied at 1376x768, trimmed to 2:1 (1376x688 kept), and shown with limited rotation so the image edge is never in view.",
-      "thumb": "world/media/thumb/gcc360-restaurant-hall.webp",
-      "limits": {
-        "yawExtent": 177,
-        "pitchMax": 32,
-        "pitchMin": -32,
-        "fovMax": 100
-      },
-      "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
-    },
-    "gcc-restaurant-rooftop": {
-      "src": "world/media/gcc-restaurant-rooftop.webp",
-      "original": "assets/gcc/gcc-restaurant-rooftop.webp",
-      "w": 1672,
-      "h": 941,
-      "kind": "still",
-      "provenance": "gcc-concept",
-      "time": "day",
-      "area": "restaurant",
-      "title": "Restaurant with the rooftop bar above",
-      "source": "AI-generated concept image supplied by the GCC project team, 1 Dec 2026",
-      "approval": "GCC concept · for discussion · not approved design",
-      "restrictions": "AI-generated concept image: always labelled GCC concept, for discussion. Never present as a site photograph, as Studio Five design or as approved design.",
-      "thumb": "world/media/thumb/gcc-restaurant-rooftop.webp",
-      "srcset": {
-        "1920": "world/media/hq/gcc-restaurant-rooftop-1920.webp",
-        "3840": "world/media/hq/gcc-restaurant-rooftop.webp"
-      },
-      "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
-    }
+ "assets": {
+  "gcc360-bedroom": {
+   "src": "world/media/pano/gcc360-bedroom.webp",
+   "original": "assets/gcc/360/gcc360-bedroom.webp",
+   "lo": "world/media/lo/gcc360-bedroom.webp",
+   "w": 4096,
+   "h": 2048,
+   "kind": "pano360",
+   "provenance": "gcc-360",
+   "time": "day",
+   "area": "rooms",
+   "title": "Family room: bedroom, concept panorama",
+   "source": "AI-generated concept image supplied by the GCC project team, 2 Dec 2026",
+   "approval": "GCC concept · for discussion · not approved design",
+   "restrictions": "AI-generated concept image: always labelled GCC concept, AI-generated. Never present as a site photograph, as Studio Five design or as approved design. Not a full 360 capture: supplied at 2000x989, trimmed to 2:1 (1978x989 kept), and shown with limited rotation so the image edge is never in view.",
+   "thumb": "world/media/thumb/gcc360-bedroom.webp",
+   "limits": {
+    "yawExtent": 177,
+    "pitchMax": 32,
+    "pitchMin": -32,
+    "fovMax": 100
+   },
+   "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
+  },
+  "gcc360-showers": {
+   "src": "world/media/pano/gcc360-showers.webp",
+   "original": "assets/gcc/360/gcc360-showers.webp",
+   "lo": "world/media/lo/gcc360-showers.webp",
+   "w": 4096,
+   "h": 2048,
+   "kind": "pano360",
+   "provenance": "gcc-360",
+   "time": "day",
+   "area": "pool",
+   "title": "Pool showers, concept panorama",
+   "source": "AI-generated concept image supplied by the GCC project team, 2 Dec 2026",
+   "approval": "GCC concept · for discussion · not approved design",
+   "restrictions": "AI-generated concept image: always labelled GCC concept, AI-generated. Never present as a site photograph, as Studio Five design or as approved design. Not a full 360 capture: supplied at 1376x768, trimmed to 2:1 (1376x688 kept), and shown with limited rotation so the image edge is never in view.",
+   "thumb": "world/media/thumb/gcc360-showers.webp",
+   "limits": {
+    "yawExtent": 177,
+    "pitchMax": 32,
+    "pitchMin": -32,
+    "fovMax": 100
+   },
+   "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
+  },
+  "gcc360-mainpool": {
+   "src": "world/media/pano/gcc360-mainpool.webp",
+   "original": "assets/gcc/360/gcc360-mainpool.webp",
+   "lo": "world/media/lo/gcc360-mainpool.webp",
+   "w": 4096,
+   "h": 2048,
+   "kind": "pano360",
+   "provenance": "gcc-360",
+   "time": "day",
+   "area": "pool",
+   "title": "Main pool and cabanas, concept panorama",
+   "source": "AI-generated concept image supplied by the GCC project team, 2 Dec 2026",
+   "approval": "GCC concept · for discussion · not approved design",
+   "restrictions": "AI-generated concept image: always labelled GCC concept, AI-generated. Never present as a site photograph, as Studio Five design or as approved design. Not a full 360 capture: supplied at 2000x1116, trimmed to 2:1 (2000x1000 kept), and shown with limited rotation so the image edge is never in view.",
+   "thumb": "world/media/thumb/gcc360-mainpool.webp",
+   "limits": {
+    "yawExtent": 177,
+    "pitchMax": 32,
+    "pitchMin": -32,
+    "fovMax": 100
+   },
+   "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
+  },
+  "gcc360-restaurant-terrace": {
+   "src": "world/media/pano/gcc360-restaurant-terrace.webp",
+   "original": "assets/gcc/360/gcc360-restaurant-terrace.webp",
+   "lo": "world/media/lo/gcc360-restaurant-terrace.webp",
+   "w": 4096,
+   "h": 2048,
+   "kind": "pano360",
+   "provenance": "gcc-360",
+   "time": "day",
+   "area": "restaurant",
+   "title": "Restaurant terrace and bar, concept panorama",
+   "source": "AI-generated concept image supplied by the GCC project team, 2 Dec 2026",
+   "approval": "GCC concept · for discussion · not approved design",
+   "restrictions": "AI-generated concept image: always labelled GCC concept, AI-generated. Never present as a site photograph, as Studio Five design or as approved design. Not a full 360 capture: supplied at 1376x768, trimmed to 2:1 (1376x688 kept), and shown with limited rotation so the image edge is never in view.",
+   "thumb": "world/media/thumb/gcc360-restaurant-terrace.webp",
+   "limits": {
+    "yawExtent": 177,
+    "pitchMax": 32,
+    "pitchMin": -32,
+    "fovMax": 100
+   },
+   "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
+  },
+  "gcc360-restaurant-hall": {
+   "src": "world/media/pano/gcc360-restaurant-hall.webp",
+   "original": "assets/gcc/360/gcc360-restaurant-hall.webp",
+   "lo": "world/media/lo/gcc360-restaurant-hall.webp",
+   "w": 4096,
+   "h": 2048,
+   "kind": "pano360",
+   "provenance": "gcc-360",
+   "time": "day",
+   "area": "restaurant",
+   "title": "Restaurant hall, concept panorama",
+   "source": "AI-generated concept image supplied by the GCC project team, 2 Dec 2026",
+   "approval": "GCC concept · for discussion · not approved design",
+   "restrictions": "AI-generated concept image: always labelled GCC concept, AI-generated. Never present as a site photograph, as Studio Five design or as approved design. Not a full 360 capture: supplied at 1376x768, trimmed to 2:1 (1376x688 kept), and shown with limited rotation so the image edge is never in view.",
+   "thumb": "world/media/thumb/gcc360-restaurant-hall.webp",
+   "limits": {
+    "yawExtent": 177,
+    "pitchMax": 32,
+    "pitchMin": -32,
+    "fovMax": 100
+   },
+   "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
+  },
+  "gcc-restaurant-rooftop": {
+   "src": "world/media/gcc-restaurant-rooftop.webp",
+   "original": "assets/gcc/gcc-restaurant-rooftop.webp",
+   "w": 1672,
+   "h": 941,
+   "kind": "still",
+   "provenance": "gcc-concept",
+   "time": "day",
+   "area": "restaurant",
+   "title": "Restaurant with the rooftop bar above",
+   "source": "AI-generated concept image supplied by the GCC project team, 1 Dec 2026",
+   "approval": "GCC concept · for discussion · not approved design",
+   "restrictions": "AI-generated concept image: always labelled GCC concept, for discussion. Never present as a site photograph, as Studio Five design or as approved design.",
+   "thumb": "world/media/thumb/gcc-restaurant-rooftop.webp",
+   "srcset": {
+    "1920": "world/media/hq/gcc-restaurant-rooftop-1920.webp",
+    "3840": "world/media/hq/gcc-restaurant-rooftop.webp"
+   },
+   "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
+  },
+  "gcc-pool-main": {
+   "src": "world/media/hq/gcc-pool-main.webp",
+   "w": 3840,
+   "h": 2160,
+   "kind": "still",
+   "provenance": "gcc-concept",
+   "time": "day",
+   "area": "pool",
+   "title": "Main pool, new look on Studio Five’s layout",
+   "caption": "GCC concept for the main pool: the same pool shape, deck and buildings as Studio Five’s render, with a new look.",
+   "source": "AI-generated by GCC over Studio Five’s main pool render (assets/sf/day/mainpool.jpg), which fixed the layout; made 2 Dec 2026",
+   "approval": "GCC concept · for discussion · not approved design",
+   "restrictions": "AI-generated concept image: always labelled GCC concept, for discussion. The layout follows Studio Five’s render; the finishes, water colour and furniture are a GCC proposal. Never present as a site photograph, as Studio Five design or as approved design.",
+   "thumb": "world/media/thumb/gcc-pool-main.webp",
+   "srcset": {
+    "1920": "world/media/hq/gcc-pool-main-1920.webp",
+    "3840": "world/media/hq/gcc-pool-main.webp"
+   },
+   "enlarged": "Enlarged from the generated image with an AI upscaler. Nothing was added to the picture."
   }
+ }
 }

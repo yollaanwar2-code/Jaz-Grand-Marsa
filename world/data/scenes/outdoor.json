@@ -955,7 +955,7 @@
    "area": "pool",
    "title": "Main pool",
    "kicker": "Pool deck · between the footbridges",
-   "summary": "The free-form main pool seen from a deck point between two footbridges, with planted islands and the guest-room wings beyond.",
+   "summary": "The main pool as a new GCC concept on Studio Five’s layout, beside Studio Five’s own renders and the site as it stands.",
    "audio": "pool",
    "map": {
     "level": "zoneb",
@@ -963,130 +963,113 @@
     "y": 47.6,
     "bearing0": 279
    },
-   "defaultView": "gcc-360",
+   "defaultView": "gcc",
    "views": [
     {
-     "id": "gcc-360",
+     "id": "gcc",
      "state": "gcc",
      "time": "day",
-     "asset": "gcc360-mainpool",
-     "label": "Concept panorama",
+     "asset": "gcc-pool-main",
+     "label": "New look, same layout",
+     "caption": "The main pool as a new GCC concept: Studio Five’s pool shape, deck and buildings, with pale water, a shallow entry and limestone paving. AI-generated concept, for discussion. It is not a site photograph and not the approved design.",
      "initial": {
-      "yaw": -42,
-      "pitch": -4,
-      "fov": 92
+      "x": 50,
+      "y": 50,
+      "zoom": 1
      },
      "hotspots": [
       {
        "id": "to-side",
        "type": "nav",
-       "yaw": -65,
-       "pitch": -15,
        "to": "pool-side",
-       "label": "To the poolside"
+       "label": "To the poolside",
+       "x": 38.5,
+       "y": 64
       },
       {
        "id": "to-kiosk",
        "type": "nav",
-       "yaw": -97,
-       "pitch": -6,
        "to": "pool-kiosk",
-       "label": "To the towel kiosk"
+       "label": "To the towel kiosk",
+       "x": 22.5,
+       "y": 64
       },
       {
        "id": "to-splash",
        "type": "nav",
-       "yaw": 11,
-       "pitch": -19,
        "to": "pool-splashpad",
-       "label": "To the splash pad"
+       "label": "To the splash pad",
+       "x": 76.5,
+       "y": 64
       },
       {
        "id": "to-showers",
        "type": "nav",
-       "yaw": -11,
-       "pitch": -12,
        "to": "pool-restrooms",
-       "label": "To the pool showers"
+       "label": "To the pool showers",
+       "x": 65.5,
+       "y": 64
       },
       {
        "id": "to-gardens",
        "type": "nav",
-       "yaw": -119,
-       "pitch": -6,
        "to": "landscape-gardens",
-       "label": "To the gardens"
+       "label": "To the gardens",
+       "x": 11.5,
+       "y": 64
       },
       {
        "id": "to-piazza",
        "type": "nav",
-       "yaw": 40,
-       "pitch": -26,
        "to": "landscape-piazza",
-       "label": "To the fountain piazza"
+       "label": "To the fountain piazza",
+       "x": 91.0,
+       "y": 64
       },
       {
        "id": "d-pool",
        "type": "data",
-       "yaw": -137,
-       "pitch": -12,
        "label": "Pool decision · MOM-05",
-       "ref": "clientActions:ca-mom-002-03"
+       "ref": "clientActions:ca-mom-002-03",
+       "x": 8,
+       "y": 40
       },
       {
        "id": "d-mpe",
        "type": "data",
-       "yaw": -81,
-       "pitch": -23,
        "label": "Main pool · element 01",
-       "ref": "masterPlanElements:01"
+       "ref": "masterPlanElements:01",
+       "x": 30.5,
+       "y": 40
+      },
+      {
+       "id": "layout",
+       "type": "info",
+       "x": 52,
+       "y": 47,
+       "title": "Studio Five’s layout, kept",
+       "text": "The pool edge, the deck with its palm and the room blocks behind stand where Studio Five’s render puts them.",
+       "topic": "concept"
       },
       {
        "id": "water",
        "type": "info",
-       "yaw": -108,
-       "pitch": -23,
-       "title": "Turquoise water",
-       "text": "The concept shows clear turquoise water with a rippled, sunlit surface, darkening to a deeper blue along the curved edge.",
-       "topic": "water"
+       "x": 46,
+       "y": 80,
+       "title": "A shallow, pale entry",
+       "text": "A GCC proposal: light water over a pale floor with a gentle walk-in edge, in place of the dark blue pool.",
+       "topic": "concept"
       },
       {
-       "id": "loungers",
+       "id": "deck",
        "type": "info",
-       "yaw": -36,
-       "pitch": -16,
-       "title": "Cushioned sun loungers",
-       "text": "A row of dark-framed loungers with thick sand-coloured cushions follows the curve of the pool edge, each paired with a small round side table.",
-       "topic": "furniture"
-      },
-      {
-       "id": "thatch",
-       "type": "info",
-       "yaw": -25,
-       "pitch": 18,
-       "title": "Thatched cabana roofs",
-       "text": "The concept shows shaggy straw-coloured thatch carried on dark timber posts, with palm crowns rising behind the roofs."
-      },
-      {
-       "id": "planter",
-       "type": "info",
-       "yaw": 57,
-       "pitch": -16,
-       "title": "Terracotta planter",
-       "text": "A large rounded terracotta pot holds a feathery palm with low foliage and small white flowers beneath it, set against a screen of vertical timber slats.",
-       "topic": "planting"
-      },
-      {
-       "id": "cabana-sofa",
-       "type": "info",
-       "yaw": 118,
-       "pitch": -9,
-       "title": "Cabana lounge seating",
-       "text": "The concept shows a deep corner sofa with olive and rust-coloured cushions around a low round table on a woven rug, enclosed by slatted timber screens.",
-       "topic": "furniture"
+       "x": 14,
+       "y": 76,
+       "title": "Limestone deck",
+       "text": "A GCC proposal: honed limestone paving and coping in the warm stone of the restaurant concept.",
+       "topic": "concept"
       }
-     ],
-     "caption": "The main pool as a GCC concept image: a curved pool edge with sun loungers and thatched cabanas. AI-generated concept, for discussion. It is not a site photograph and not the approved design."
+     ]
     },
     {
      "id": "sf-day-still",
@@ -1409,29 +1392,6 @@
     }
    ],
    "unavailable": [],
-   "stops": [
-    {
-     "id": "loungers",
-     "label": "Loungers",
-     "yaw": -36,
-     "pitch": -10,
-     "fov": 82
-    },
-    {
-     "id": "pool-edge",
-     "label": "Pool edge",
-     "yaw": -100,
-     "pitch": -14,
-     "fov": 86
-    },
-    {
-     "id": "cabana",
-     "label": "Cabana",
-     "yaw": 112,
-     "pitch": -6,
-     "fov": 82
-    }
-   ],
    "facts": [
     {
      "label": "Decision",

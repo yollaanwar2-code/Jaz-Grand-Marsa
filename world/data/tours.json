@@ -22,7 +22,7 @@
         },
         {
           "scene": "pool-main",
-          "view": "gcc-360",
+          "view": "gcc",
           "caption": "The main pool. The existing concrete pool keeps its layout and becomes an overflow pool, as decided in MOM-03 and MOM-05. The image is a GCC concept, for discussion.",
           "seconds": 18
         },
