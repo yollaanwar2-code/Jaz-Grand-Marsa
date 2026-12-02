@@ -11,6 +11,7 @@ import { fmtDate, fmtMoney, statusTone, today, toDate, dayDiff, DATA_REQUIRED, N
 import { entityRow, collectionLabel } from '../../core/entity.js';
 import { pageHead, section, kpis, status, na } from './kit.js';
 import { MODULES } from '../intel.js';
+import { walkSection } from './walk.js';
 
 /* ======================================================================================
    shared helpers (exported for programme.js, lookahead.js, reports.js)
@@ -178,5 +179,6 @@ export default {
         cell('Control', num(high.length),
           `high risks · ${openDec.length} decisions open`, app.href('intel/risks'), 'Risks & decisions')),
       h('p.ih-foot', 'Every figure is counted from the project record. Select a card to open its register.')));
+    walkSection().then(el => { if (el) root.append(el); }).catch(() => {});
   },
 };
