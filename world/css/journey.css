@@ -6,7 +6,7 @@
    Reduced motion: no camera moves, no autoplay; a still sequence stepped image by image. */
 
 .jy{position:absolute;inset:0;overflow:hidden;background:var(--night);color:#F2F2F2;
-  --fg:#F2F2F2;--fg2:#E4DDCE;--dim:rgba(242,242,242,.64);--rule:rgba(242,242,242,.16);--bg:var(--night);--surface:var(--night2);--surface2:var(--night3);
+  --fg:#F2F2F2;--fg2:#DEDEDA;--dim:rgba(242,242,242,.64);--rule:rgba(242,242,242,.16);--bg:var(--night);--surface:var(--night2);--surface2:var(--night3);
   --led:clamp(300px,25vw,380px);--title:#F7F2E8;--brass-t:#D6BE92;--gcc-t:#A9C8AE;--terra-t:#E2B08F;--shade:14,13,10}
 
 /* ---------- the picture ---------- */
@@ -45,7 +45,7 @@
 .jy-shot-badge:empty,.jy-shot-cap:empty,.jy-shot-go:empty{display:none}
 .jy-shot-cap{font:400 12.5px/1.55 var(--sans);color:rgba(242,242,242,.82);text-shadow:0 1px 14px rgba(0,0,0,.7)}
 .jy-shot-go{pointer-events:auto;margin-top:2px}
-.jy-step-in{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 15px;border:1px solid rgba(242,242,242,.42);background:rgba(20,19,15,.38);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:500 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#F2F2F2;white-space:nowrap;transition:background .25s,color .25s,border-color .25s}
+.jy-step-in{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 15px;border:1px solid rgba(242,242,242,.42);background:rgba(10,10,10,.38);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:500 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#F2F2F2;white-space:nowrap;transition:background .25s,color .25s,border-color .25s}
 .jy-step-in:hover{background:#F2F2F2;color:var(--ink);border-color:#F2F2F2}
 
 /* the living project-day counter, top left: a date stamp on the frame */
@@ -54,10 +54,10 @@
 .jy-count small:before{content:'';width:28px;height:1px;background:currentColor;opacity:.7}
 .jy-count b{font:400 clamp(58px,6.2vw,96px)/.84 var(--serif);letter-spacing:.02em;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:'lnum' 1,'tnum' 1;color:var(--title)}
 .jy-count span{font:400 12.5px/1.5 var(--sans);color:rgba(242,242,242,.8)}
-.jy-count.is-planned b{font-style:italic;color:var(--brass-t)}
+.jy-count.is-planned b{font-style:normal;color:var(--brass-t)}
 .jy-count.is-planned small{color:var(--brass-t)}
-.jy-count.is-before b{font-size:clamp(40px,4.2vw,64px);font-style:italic}
-.jy-count.is-none b{font-size:clamp(28px,2.6vw,38px);line-height:1.05;font-style:italic;color:rgba(242,242,242,.62)}
+.jy-count.is-before b{font-size:clamp(40px,4.2vw,64px);font-style:normal}
+.jy-count.is-none b{font-size:clamp(28px,2.6vw,38px);line-height:1.05;font-style:normal;color:rgba(242,242,242,.62)}
 
 /* ---------- the words and the controls ---------- */
 .jy-ui{position:absolute;inset:0;z-index:3;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;column-gap:var(--gut);padding:calc(var(--bar-h) + 40px) var(--gut) 0;pointer-events:none}
@@ -389,7 +389,7 @@
 .jy-index .b b{font:400 23px/1.12 var(--serif)}
 .jy-index .b small{font-size:12px;color:var(--mut)}
 .jy-index .status{grid-column:2;white-space:normal;font-size:11px;line-height:1.4}
-.jy-index button[aria-current=true] .b b{font-style:italic}
+.jy-index button[aria-current=true] .b b{font-style:normal}
 .jy-index button[aria-current=true] .n{color:var(--gcc)}
 .jy-index button[aria-current=true]{box-shadow:inset 2px 0 0 var(--gcc);padding-left:12px}
 .jy-index li button:hover .b b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}

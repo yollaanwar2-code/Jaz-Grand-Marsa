@@ -128,6 +128,7 @@ async function toggleSound() {
   try {
     audioMod ||= (await import('./engine/audio.js')).audio;
     if (app._zone) audioMod.setZone(app._zone);
+    audioMod.setNight(!!app._night); for (const [k, v] of Object.entries(app._fx || {})) audioMod.setFx(k, v);
     const on = await audioMod.toggle();
     btn.setAttribute('aria-pressed', on);
     btn.setAttribute('aria-label', 'Ambient sound: ' + (on ? 'on' : 'off'));
@@ -137,6 +138,9 @@ async function toggleSound() {
 }
 /** Views tell the app which ambience fits where the visitor stands. No-op until sound is switched on. */
 function setAudioZone(zone) { app._zone = zone; audioMod?.setZone(zone); }
+/** Day or night for the ambience, and short-lived layers such as a running shower. No-ops until sound is on. */
+function setAudioNight(v) { app._night = !!v; audioMod?.setNight(!!v); }
+function setAudioFx(name, on) { (app._fx ||= {})[name] = !!on; audioMod?.setFx(name, !!on); }
 
 /* ---------- project day ---------- */
 async function initDay() {
@@ -202,7 +206,7 @@ export const app = {
   },
   setTheme(theme) { document.body.classList.toggle('theme-dark', theme === 'dark'); document.body.classList.toggle('theme-light', theme !== 'dark'); },
   setHomePin(show) { homePin.hidden = !show; },
-  setAudioZone,
+  setAudioZone, setAudioNight, setAudioFx,
   toast(text, { ms = 2600 } = {}) {
     if (document.body.classList.contains('is-film')) return;   // no notices over the opening film
     const t = h('div.toast', text); $('#toasts').append(t);

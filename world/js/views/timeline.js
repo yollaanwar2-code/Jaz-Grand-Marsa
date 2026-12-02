@@ -86,7 +86,8 @@ function glyph(kind) {
 }
 const statusEl = (text, cls = '') => h('span.status.wrap-ok' + cls, { class: 'status--' + statusTone(text) }, text);
 let measureCtx = null;
-function measure(text, font = '500 11.5px Inter, system-ui, sans-serif') {
+const FACE = 'Geist, Inter, system-ui, sans-serif';
+function measure(text, font = '500 11.5px ' + FACE) {
   measureCtx ||= document.createElement('canvas').getContext('2d');
   measureCtx.font = font;
   return Math.ceil(measureCtx.measureText(String(text)).width);
@@ -425,7 +426,7 @@ export default {
       const side = h('div.tl-side', { style: { height: total + 'px' } });
       const tX = X(nowISO);
 
-      // the past is drawn on a slightly warmer ground
+      // the past is drawn on a light grey ground
       canvas.append(h('div.tl-pastbg', { style: { width: tX + 'px' } }));
       // month and week rules
       const grid = h('div.tl-grid');
@@ -485,7 +486,7 @@ export default {
     function firstMonday(d) { const x = new Date(d); const wd = (x.getDay() + 6) % 7; x.setDate(x.getDate() + (wd ? 7 - wd : 0)); return x; }
 
     function axisEl(y) {
-      const P = ppd(), el = h('div.tl-axis', { style: { top: y + 'px', height: G.axis + 'px' } });
+      const P = ppd(), el = h('div.tl-axis', { class: 'is-' + st.scale, style: { top: y + 'px', height: G.axis + 'px' } });
       el.append(h('i.tl-axis-line'));
       for (let m = new Date(span.t0); m <= span.t1; m = new Date(m.getFullYear(), m.getMonth() + 1, 1)) {
         const first = m.getTime() === span.t0.getTime(), jan = m.getMonth() === 0;
@@ -525,8 +526,8 @@ export default {
         c.planned = c.items.every(i => i.planned);
         c.label = clusterLabel(c, lane);
         c.tag = c.items.length === 1 && c.items[0].sched ? SCHED_TAG[c.items[0].sched] : c.sameTitle && c.items.every(i => i.sched) ? [...new Set(c.items.map(i => SCHED_TAG[i.sched]))].join(' · ') : '';
-        c.countW = c.items.length > 1 ? measure(String(c.items.length), '600 10px Inter, system-ui, sans-serif') + 6 : 0;
-        c.textW = labels ? Math.min(maxLabel, measure(c.label) + (c.tag ? measure(' ' + c.tag, '600 9px Inter, system-ui, sans-serif') + 8 : 0)) : 0;
+        c.countW = c.items.length > 1 ? measure(String(c.items.length), '600 10px ' + FACE) + 6 : 0;
+        c.textW = labels ? Math.min(maxLabel, measure(c.label, c.alert ? '600 11.5px ' + FACE : undefined) + (c.tag ? measure(' ' + c.tag, '600 9px ' + FACE) + 10 : 0)) : 0;
       }
       const ends = Array(lane.rows).fill(-Infinity), last = Array(lane.rows).fill(null), GAP = 10;
       for (const c of clusters) {
@@ -834,7 +835,7 @@ export default {
           sw('is-plan is-next c-gcc', 'ms', 'GCC master schedule'),
           sw('is-plan is-next c-sf', 'ms', 'Studio Five programme'),
           sw('is-plan is-alert', 'act', 'Overdue (computed) or missing'),
-          h('li', h('span.tl-lg-past'), h('span', 'Past, on the warm ground left of today'))),
+          h('li', h('span.tl-lg-past'), h('span', vertical() ? 'Past, on the shaded ground above today' : 'Past, on the shaded ground left of today'))),
         undatedNote());
     }
     function undatedNote() {
@@ -910,6 +911,12 @@ export default {
       } else scrollToDate(d, { smooth: true });
     }
 
+    // Labels are measured in the page's own face. If it had not loaded at the first draw, the sheet is drawn once more when it has.
+    let alive = true;
+    const faceProbe = () => measure('Programme 0123456789') + measure('Programme 0123456789', '600 11.5px ' + FACE);
+    const face0 = faceProbe();
+    document.fonts?.ready?.then(() => { if (alive && H && !vertical() && faceProbe() !== face0) drawBoard(); });
+
     let wasV = vertical();
     const onMq = () => { const v = vertical(); if (v === wasV) return; wasV = v; drawControls(); drawBoard(); if (!v) requestAnimationFrame(() => scrollToDate(st.focus || nowISO, { smooth: false })); };
     mq.addEventListener('change', onMq);
@@ -925,6 +932,7 @@ export default {
         if (st.focus) locateDate(st.focus); else if (!vertical()) scrollToDate(nowISO, { smooth: false });
       },
       unmount() {
+        alive = false;
         document.removeEventListener('pointerdown', onDocDown, true);
         removeEventListener('keydown', onKey); removeEventListener('resize', onResize);
         mq.removeEventListener('change', onMq); cancelAnimationFrame(rangeRaf);

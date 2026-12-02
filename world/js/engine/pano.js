@@ -20,7 +20,23 @@ const FS = `
 precision highp float;
 varying vec2 v; uniform sampler2D t; uniform float time; uniform float fade;
 uniform vec4 w0; uniform vec4 w1; uniform vec4 w2; uniform float nw;
+uniform float night; uniform vec4 r0; uniform vec4 r1; uniform float nr; uniform float rain;
+uniform vec4 j0; uniform vec4 j1; uniform vec4 j2; uniform vec4 j3; uniform float nj; uniform float jets;
 float inBox(vec4 b, vec2 q){ return step(b.x, q.x) * step(q.x, b.z) * step(b.y, q.y) * step(q.y, b.w); }
+float edge(vec4 b, vec2 q){ return smoothstep(b.x, b.x + 0.006, q.x) * smoothstep(b.z, b.z - 0.006, q.x) * smoothstep(b.y, b.y + 0.02, q.y) * smoothstep(b.w, b.w - 0.01, q.y); }
+// one ground jet: j = (x, base y, height, phase). A thin column that rises, breathes and breaks into spray at the top.
+float jet(vec4 j, vec2 q, float time){
+  float hgt = j.z * (0.72 + 0.28 * sin(time * 1.9 + j.w * 6.0));
+  float tt = (j.y - q.y) / hgt;
+  if (tt < -0.3 || tt > 1.25) return 0.0;
+  float dx = abs(q.x - j.x - sin(tt * 5.0 + time * 3.0 + j.w) * 0.0004 * tt);
+  float wd = mix(0.0013, 0.0046, tt * tt);
+  float core = smoothstep(wd, wd * 0.15, dx) * smoothstep(1.12, 0.8, tt) * step(0.0, tt);
+  float grain = 0.86 + 0.14 * sin(q.y * 420.0 + time * 13.0 + j.w * 9.0);
+  float crown = smoothstep(0.011, 0.0, length(vec2((q.x - j.x) * 2.0, q.y - (j.y - hgt)))) * 0.7;
+  float pool = smoothstep(0.009, 0.0, length(vec2((q.x - j.x) * 0.9, (q.y - j.y) * 3.2))) * 0.45;
+  return clamp(core * grain * (1.0 - 0.3 * tt) + crown + pool, 0.0, 1.0);
+}
 void main(){
   vec2 q = v;
   float k = 0.0;
@@ -35,6 +51,33 @@ void main(){
     vec4 c2 = texture2D(t, q + d);
     float glint = pow(max(0.0, sin(q.x * 900.0 + time * 1.7) * sin(q.y * 1300.0 - time * 1.2)), 6.0) * 0.07 * blue;
     c = mix(c, c2, blue) + vec4(glint);
+  }
+  if (rain > 0.004) {
+    // falling water inside one region (a running shower): thin bright streaks moving down, soft at the region's edge
+    float e = edge(r0, q); if (nr > 1.5) e = max(e, edge(r1, q));
+    if (e > 0.0) {
+      float col = floor(q.x * 2400.0);
+      float h1 = fract(sin(col * 91.7) * 43758.5453);
+      float y = fract(q.y * (16.0 + h1 * 12.0) - time * (1.5 + h1 * 1.3) + h1 * 7.0);
+      float streak = smoothstep(0.0, 0.1, y) * smoothstep(0.6, 0.1, y) * step(0.58, h1);
+      c.rgb += vec3(0.86, 0.93, 1.0) * streak * 0.2 * rain * e;
+    }
+  }
+  if (jets > 0.004) {
+    // water play (a splash pad by day): ground jets, switched off at night like every water feature
+    float a = 0.0;
+    if (nj > 0.5) a = max(a, jet(j0, q, time));
+    if (nj > 1.5) a = max(a, jet(j1, q, time));
+    if (nj > 2.5) a = max(a, jet(j2, q, time));
+    if (nj > 3.5) a = max(a, jet(j3, q, time));
+    c.rgb = mix(c.rgb, vec3(0.95, 0.98, 1.0), smoothstep(0.05, 0.9, a) * 0.86 * jets);
+  }
+  if (night > 0.004) {
+    // night mood, simulated from the day image: a moonlit grade, with the open sky taken down to deep blue
+    vec3 n = pow(c.rgb, vec3(1.22)) * vec3(0.27, 0.35, 0.58);
+    float sky = smoothstep(0.04, 0.2, c.b - max(c.r, c.g) * 0.9) * smoothstep(0.52, 0.42, q.y) * smoothstep(0.35, 0.6, c.b);
+    n *= mix(1.0, 0.42, sky);
+    c.rgb = mix(c.rgb, n, night);
   }
   gl_FragColor = vec4(c.rgb * fade, 1.0);
 }`;
@@ -79,6 +122,9 @@ export function createPano(container, opts = {}) {
   let tex = null, hasTex = false, isFull = false;
   let vel = { yaw: 0, pitch: 0 }, dragging = false, lastMove = performance.now(), idle = false, idleOn = !!opts.idleMotion;
   let anim = null, lastDraw = 0, idleDir = 1;
+  let waterOn = true, night = 0, nightTarget = opts.night ? 1 : 0, rain = 0, rainTarget = 0, rainBox = [0, 0, 0, 0], rainBox2 = [0, 0, 0, 0], nRain = 1;
+  let jets = 0, jetsTarget = 0, jetList = [];
+  night = nightTarget;
   let resolveReady, resolveFull;
   const ready = new Promise(r => (resolveReady = r));
   const full = new Promise(r => (resolveFull = r));
@@ -95,12 +141,12 @@ export function createPano(container, opts = {}) {
 
   // --- program
   const sh = (type, s) => { const o = gl.createShader(type); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error('[pano] shader', gl.getShaderInfoLog(o)); return o; };
-  let prog, loc = {}, buffers = null, mesh = sphere();
+  let prog, loc = {}, buffers = null, mesh = sphere(), nBoxes = 0;
   function setup() {
     prog = gl.createProgram();
     gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
     gl.linkProgram(prog); gl.useProgram(prog);
-    for (const n of ['m', 't', 'time', 'fade', 'w0', 'w1', 'w2', 'nw']) loc[n] = gl.getUniformLocation(prog, n);
+    for (const n of ['m', 't', 'time', 'fade', 'w0', 'w1', 'w2', 'nw', 'night', 'r0', 'r1', 'nr', 'rain', 'j0', 'j1', 'j2', 'j3', 'nj', 'jets']) loc[n] = gl.getUniformLocation(prog, n);
     const bp = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bp); gl.bufferData(gl.ARRAY_BUFFER, mesh.pos, gl.STATIC_DRAW);
     const ap = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 3, gl.FLOAT, false, 0, 0);
     const bu = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bu); gl.bufferData(gl.ARRAY_BUFFER, mesh.uv, gl.STATIC_DRAW);
@@ -110,7 +156,8 @@ export function createPano(container, opts = {}) {
     gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
     // water regions in texture space: (u0, v0, u1, v1)
     const boxes = (water || []).slice(0, 3).map(b => [(b.yawFrom + 180) / 360, (90 - (b.pitchTo ?? 0)) / 180, (b.yawTo + 180) / 360, (90 - (b.pitchFrom ?? -60)) / 180]);
-    gl.uniform1f(loc.nw, reducedMotion() ? 0 : boxes.length);
+    nBoxes = boxes.length;
+    gl.uniform1f(loc.nw, reducedMotion() || !waterOn ? 0 : nBoxes);
     ['w0', 'w1', 'w2'].forEach((n, i) => gl.uniform4fv(loc[n], boxes[i] || [0, 0, 0, 0]));
   }
   const pot = n => (n & (n - 1)) === 0;
@@ -198,7 +245,10 @@ export function createPano(container, opts = {}) {
     if (idle) { view.yaw = YAW_EXT ? view.yaw + 0.022 * idleDir : wrap(view.yaw + 0.022); moving = true; }
     if (constrain()) { vel.yaw = 0; if (idle) idleDir = -idleDir; }   // at the edge of a limited panorama: stop, and let the idle drift turn back
     if (fade !== fadeTarget) { fade = Math.abs(fadeTarget - fade) < 0.02 ? fadeTarget : lerp(fade, fadeTarget, 0.09); moving = true; }
-    const animated = (water && water.length && !reducedMotion());
+    if (night !== nightTarget) { night = Math.abs(nightTarget - night) < 0.01 ? nightTarget : lerp(night, nightTarget, 0.06); moving = true; }
+    if (rain !== rainTarget) { rain = Math.abs(rainTarget - rain) < 0.01 ? rainTarget : lerp(rain, rainTarget, 0.08); moving = true; }
+    if (jets !== jetsTarget) { jets = Math.abs(jetsTarget - jets) < 0.01 ? jetsTarget : lerp(jets, jetsTarget, 0.05); moving = true; }
+    const animated = ((water && water.length && waterOn) || rain > 0.004 || jets > 0.004) && !reducedMotion();
     // water alone (nothing else moving) is drawn at ~30 fps to spare phones and laptops
     const waterOnly = animated && !dirty && !moving;
     if ((dirty || moving || (animated && (!waterOnly || now - lastDraw > 33))) && hasTex) {
@@ -207,6 +257,9 @@ export function createPano(container, opts = {}) {
       gl.useProgram(prog);
       gl.uniformMatrix4fv(loc.m, false, matrix());
       gl.uniform1f(loc.time, now / 1000); gl.uniform1f(loc.fade, fade);
+      gl.uniform1f(loc.night, night); gl.uniform1f(loc.rain, reducedMotion() ? 0 : rain); gl.uniform4fv(loc.r0, rainBox); gl.uniform4fv(loc.r1, rainBox2); gl.uniform1f(loc.nr, nRain);
+      gl.uniform1f(loc.jets, reducedMotion() ? 0 : jets); gl.uniform1f(loc.nj, jetList.length); jetList.forEach((j, i) => gl.uniform4fv(loc['j' + i], j));
+      gl.uniform1f(loc.nw, reducedMotion() || !waterOn ? 0 : nBoxes);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(loc.t, 0);
       gl.drawElements(gl.TRIANGLES, mesh.idx.length, gl.UNSIGNED_SHORT, 0);
       if (dirty || moving) emit();
@@ -320,6 +373,22 @@ export function createPano(container, opts = {}) {
     setIdleMotion(v) { idleOn = !!v; lastMove = performance.now(); schedule(); },
     /** The visitor is active (e.g. the pointer moves over a hotspot): hold the idle drift. */
     poke() { lastMove = performance.now(); },
+    /** Night mood (a simulated grade of the day image). setNight(true|false, immediate) */
+    setNight(v, immediate = false) { nightTarget = v ? 1 : 0; if (immediate) night = nightTarget; touch(); },
+    /** Water shimmer on or off (water features are switched off at night). */
+    setWater(v) { waterOn = !!v; touch(); },
+    /** Falling water inside one region, or two (an array), each {yawFrom,yawTo,pitchFrom,pitchTo}; amount 0..1. */
+    setRain(box, amount) {
+      const uv = b => [(b.yawFrom + 180) / 360, (90 - b.pitchTo) / 180, (b.yawTo + 180) / 360, (90 - b.pitchFrom) / 180];
+      const list = Array.isArray(box) ? box : box ? [box] : [];
+      if (list[0]) { rainBox = uv(list[0]); rainBox2 = list[1] ? uv(list[1]) : rainBox; nRain = list[1] ? 2 : 1; }
+      rainTarget = clamp(amount || 0, 0, 1); touch();
+    },
+    /** Ground jets of a water-play area: up to four of {yaw, pitch (the foot), height (degrees), phase}; amount 0..1. */
+    setJets(list, amount) {
+      if (list && list.length) jetList = list.slice(0, 4).map((j, i) => [(j.yaw + 180) / 360, (90 - j.pitch) / 180, (j.height || 5) / 180, j.phase ?? i * 0.37]);
+      jetsTarget = jetList.length ? clamp(amount || 0, 0, 1) : 0; touch();
+    },
     /** Brightness fade of the image itself (0..1), for scene transitions. */
     fadeTo(v, immediate = false) { fadeTarget = clamp(v, 0, 1); if (immediate) fade = fadeTarget; touch(); return new Promise(r => setTimeout(r, immediate ? 0 : 520)); },
     resize,

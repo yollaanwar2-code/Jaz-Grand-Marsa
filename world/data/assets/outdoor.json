@@ -117,12 +117,14 @@
   "sf-night-kids-splash-pad": {
    "title": "Splash pad and pool at dusk",
    "caption": "Studio Five dusk render of the splash pad, the kiosk and the pool.",
-   "area": "pool"
+   "area": "pool",
+   "time": "sunset"
   },
   "sf-night-splash-pad-close": {
    "title": "Splash pad at dusk, close",
    "caption": "Studio Five dusk render of the water games.",
-   "area": "pool"
+   "area": "pool",
+   "time": "sunset"
   },
   "sf-night-plaza-aerial": {
    "title": "Main piazza from above, at dusk",

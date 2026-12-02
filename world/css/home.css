@@ -31,7 +31,7 @@
 .hm-cell b.na{font-size:20px}
 .hm-cell small{font-size:12.5px;line-height:1.45;color:var(--dim)}
 .hm-cell--wide b{font-size:clamp(24px,2.6vw,36px);line-height:1.08}
-.hm-cell:hover b{font-style:italic}
+.hm-cell:hover b{font-style:normal}
 @media(min-width:1000px){.hm-id-in{grid-template-columns:.8fr .9fr .9fr 1.6fr 1.5fr}.hm-cell{border-bottom:0;padding:34px 24px 34px 0}.hm-cell + .hm-cell{padding-left:24px;border-left:1px solid var(--rule)}}
 
 /* the doors */

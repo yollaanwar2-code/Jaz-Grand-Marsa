@@ -175,7 +175,7 @@ export default {
             { key: 'diff', label: 'Difference', render: m => { const d = msDiff(m);
               return h('div.ia-p-diff', h('span.ia-p-diff-bar', { 'aria-hidden': 'true' }, d ? h('i', { class: d > 0 ? 'is-early' : 'is-later', style: { width: (Math.abs(d) / maxD * 50).toFixed(2) + '%', [d > 0 ? 'right' : 'left']: '50%' } }) : null),
                 h('span', { class: d == null ? 'na' : '' }, msDiffText(d))); }, sort: m => msDiff(m) ?? -9999, text: m => msDiffText(msDiff(m)) },
-            { key: 'note', label: 'Note', render: m => (m.note ? h('span.small', m.note) : ''), sort: false },
+            { key: 'note', label: 'Note', render: m => (m.note ? h('span.small', m.note) : ''), sort: false, cls: 'ia-p-nt' },
           ],
           rows: ms,
         }),
@@ -251,7 +251,8 @@ export default {
             h('label.ia-p-sel', h('span.kicker', 'Branch'), select)),
           places(app, areasOf([`${S0.coll}:${b.id}`, ...ancestors(I, b.id).map(a => `${S0.coll}:${a}`), ...I.desc(b.id).map(r => `${S0.coll}:${r.id}`)]), { label: 'In the world' }),
           rows.length ? gantt(rows, { app, compact: rows.length > 24 }) : h('p.small.ia-empty', 'This WBS element holds no activity.'),
-          h('p.small.ia-p-gkey', h('span', h('i.ia-p-key.is-done'), 'Finished'), h('span', h('i.ia-p-key.is-sfnow'), 'Running today'), h('span', h('i.ia-p-key.is-plan'), 'Planned'), h('span', h('i.ia-p-key.is-crit'), 'Zero total float'), h('span', '◆ milestone')));
+          h('p.small.ia-p-gkey', h('span', h('i.ia-p-key.is-done'), 'Finished'), h('span', h('i.ia-p-key.is-sfnow'), 'Running today'), h('span', h('i.ia-p-key.is-plan'), 'Planned'),
+            h('span', h('i.ia-p-key.is-crit'), h('i.ia-p-key.is-ms.is-crit'), 'Zero total float'), h('span', h('i.ia-p-key.is-ms'), 'Milestone'), h('span', h('i.ia-p-key.is-wbs'), 'WBS summary')));
       }
 
       function drawTree() {
@@ -278,13 +279,13 @@ export default {
             ? h('span.ia-p-nm', { style: { paddingLeft: (r.level - 1) * 16 + 'px' } },
               kids && !filtering ? h('button.ia-p-tog', { type: 'button', 'aria-expanded': String(!!open[r.id]), 'aria-label': (open[r.id] ? 'Collapse ' : 'Expand ') + r.name, onclick: e => { e.stopPropagation(); open[r.id] = !open[r.id]; drawTree(); } }) : h('span.ia-p-tog.is-leaf'),
               h('button.ia-p-wb', { type: 'button', title: 'Draw this branch as a Gantt', onclick: e => { e.stopPropagation(); state.branch[state.set] = r.id; drawBranch(); scrollToEl(branchBox); } }, r.name))
-            : h('span.ia-p-nm', { style: { paddingLeft: (r.level - 1) * 16 + 22 + 'px' } }, h('button.ia-p-ab', { type: 'button', onclick: e => { e.stopPropagation(); app.openEntity(ref); } }, r.type === 'M' ? '◆ ' : '', r.name, h('span.ia-p-nid', r.id)));
+            : h('span.ia-p-nm', { style: { paddingLeft: (r.level - 1) * 16 + 22 + 'px' } }, h('button.ia-p-ab', { type: 'button', onclick: e => { e.stopPropagation(); app.openEntity(ref); } }, r.type === 'M' ? (crit(r) ? '◆ ' : '◇ ') : '', r.name, h('span.ia-p-nid', r.id)));
           return h('tr', { class: [isW ? 'is-wbs is-l' + r.level : '', I.isNow(r) ? 'is-now' : '', crit(r) ? 'is-crit' : ''].join(' ').trim() || null, dataset: { id: r.id } },
             h('td.id', shortId(r, S0)), h('td.ia-p-name', name), h('td.r', String(r.originalDuration ?? '')),
             h('td.ia-p-dt', p6Date(r.startISO, r.startActual)), h('td.ia-p-dt', r.type === 'M' ? '' : p6Date(r.finishISO, r.finishActual)),
             h('td.r.ia-p-fl', r.totalFloat ?? ''), barCell(r));
         };
-        const yearsHead = h('span.ia-p-gcw.is-head', quarters.map(q => h('span', { style: { left: x(q < lo ? lo : q) + '%' } }, `${MON[q.getMonth()]} ${String(q.getFullYear()).slice(2)}`)));
+        const yearsHead = h('span.ia-p-gcw.is-head', quarters.filter(q => x(q < lo ? lo : q) <= 86).map(q => h('span', { style: { left: x(q < lo ? lo : q) + '%' } }, `${MON[q.getMonth()]} ${String(q.getFullYear()).slice(2)}`)));
         set(treeBox,
           h('div.reg-scroll', h('table.reg.ia-p-reg',
             h('thead', h('tr', h('th', 'Activity ID'), h('th', 'Activity name / WBS'), h('th.r', 'Orig dur'), h('th', 'Start'), h('th', 'Finish'), h('th.r', 'Total float'), h('th.ia-p-gc', yearsHead))),
@@ -294,7 +295,8 @@ export default {
       }
       function expandAll(on) { const I = index(state.set); const o = state.open[state.set]; for (const r of I.rows) if (r.type === 'W') o[r.id] = on || r.level === 1; drawTree(); }
       async function drawNote() {
-        const k = state.set; const n = await narrative('p6', app, { party: k, pick: b => b.filter(x => x.type === 'text' && x.cls === 'nt') });
+        // The record's note also holds the colour key of the workspace drawing; this page draws its own key above the table.
+        const k = state.set; const n = await narrative('p6', app, { party: k, pick: b => b.filter(x => x.type === 'text' && x.cls === 'nt').map(x => ({ ...x, text: String(x.text || '').replace(/\s*Bars:[^.]*\./, '') })) });
         if (state.set === k) set(noteBox, n);
       }
       p6.el = wrap;

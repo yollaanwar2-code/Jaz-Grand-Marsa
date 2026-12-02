@@ -140,10 +140,11 @@ function createFlat(container, opts, mode) {
       schedule();
     });
   }
-  /** Slow cinematic move from one rectangle of the image to another ([x,y,w,h] in percent). */
+  /** Slow cinematic move from one rectangle of the image to another ([x,y,w,h] in percent, or a view { x, y, zoom }). */
   function drift(from, to, ms = 14000) {
     if (!from || !to) return Promise.resolve(false);
-    const rect = r => ({ x: r[0] + r[2] / 2, y: r[1] + r[3] / 2, zoom: clamp(Math.min(W / (r[2] / 100 * iw * base), H / (r[3] / 100 * ih * base)), 1, maxZoom) });
+    // a rectangle [x,y,w,h] in percent, or a view { x, y, zoom } given directly
+    const rect = r => Array.isArray(r) ? { x: r[0] + r[2] / 2, y: r[1] + r[3] / 2, zoom: clamp(Math.min(W / (r[2] / 100 * iw * base), H / (r[3] / 100 * ih * base)), 1, maxZoom) } : { x: r.x ?? 50, y: r.y ?? 50, zoom: clamp(r.zoom ?? 1, 1, maxZoom) };
     const a = rect(from), b = rect(to); Object.assign(view, a); schedule();
     if (reducedMotion()) { Object.assign(view, b); schedule(); return Promise.resolve(true); }
     cancelAnim();

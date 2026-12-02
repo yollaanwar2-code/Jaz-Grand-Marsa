@@ -89,7 +89,13 @@ export default {
       drawRail();
     }
     function place() {
-      for (const { pos, node } of pins.concat(dots)) { const p = viewer.project(pos); node.style.transform = `translate3d(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px,0)`; }
+      const W = pinLayer.clientWidth;
+      for (const { pos, node } of pins.concat(dots)) {
+        const p = viewer.project(pos); let x = p.x;
+        // a text label or jump button near the edge of the frame slides inwards instead of being cut off
+        if (node.matches('.map-label,.map-jump')) { const half = node.offsetWidth / 2 + 8; x = Math.min(Math.max(x, Math.min(x + half, half)), Math.max(x - half, W - half)); }
+        node.style.transform = `translate3d(${x.toFixed(1)}px,${p.y.toFixed(1)}px,0)`;
+      }
       pinLayer.dataset.zoom = viewer.getView().zoom > 1.7 ? 'near' : 'far';
     }
     function hover(id, on) {

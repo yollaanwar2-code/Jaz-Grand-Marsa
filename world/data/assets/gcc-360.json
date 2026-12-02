@@ -4,8 +4,8 @@
       "src": "world/media/pano/gcc360-bedroom.webp",
       "original": "assets/gcc/360/gcc360-bedroom.webp",
       "lo": "world/media/lo/gcc360-bedroom.webp",
-      "w": 2048,
-      "h": 1024,
+      "w": 4096,
+      "h": 2048,
       "kind": "pano360",
       "provenance": "gcc-360",
       "time": "day",
@@ -20,14 +20,15 @@
         "pitchMax": 32,
         "pitchMin": -32,
         "fovMax": 100
-      }
+      },
+      "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
     },
     "gcc360-showers": {
       "src": "world/media/pano/gcc360-showers.webp",
       "original": "assets/gcc/360/gcc360-showers.webp",
       "lo": "world/media/lo/gcc360-showers.webp",
-      "w": 2048,
-      "h": 1024,
+      "w": 4096,
+      "h": 2048,
       "kind": "pano360",
       "provenance": "gcc-360",
       "time": "day",
@@ -42,14 +43,15 @@
         "pitchMax": 32,
         "pitchMin": -32,
         "fovMax": 100
-      }
+      },
+      "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
     },
     "gcc360-mainpool": {
       "src": "world/media/pano/gcc360-mainpool.webp",
       "original": "assets/gcc/360/gcc360-mainpool.webp",
       "lo": "world/media/lo/gcc360-mainpool.webp",
-      "w": 2048,
-      "h": 1024,
+      "w": 4096,
+      "h": 2048,
       "kind": "pano360",
       "provenance": "gcc-360",
       "time": "day",
@@ -64,14 +66,15 @@
         "pitchMax": 32,
         "pitchMin": -32,
         "fovMax": 100
-      }
+      },
+      "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
     },
     "gcc360-restaurant-terrace": {
       "src": "world/media/pano/gcc360-restaurant-terrace.webp",
       "original": "assets/gcc/360/gcc360-restaurant-terrace.webp",
       "lo": "world/media/lo/gcc360-restaurant-terrace.webp",
-      "w": 2048,
-      "h": 1024,
+      "w": 4096,
+      "h": 2048,
       "kind": "pano360",
       "provenance": "gcc-360",
       "time": "day",
@@ -86,14 +89,15 @@
         "pitchMax": 32,
         "pitchMin": -32,
         "fovMax": 100
-      }
+      },
+      "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
     },
     "gcc360-restaurant-hall": {
       "src": "world/media/pano/gcc360-restaurant-hall.webp",
       "original": "assets/gcc/360/gcc360-restaurant-hall.webp",
       "lo": "world/media/lo/gcc360-restaurant-hall.webp",
-      "w": 2048,
-      "h": 1024,
+      "w": 4096,
+      "h": 2048,
       "kind": "pano360",
       "provenance": "gcc-360",
       "time": "day",
@@ -108,7 +112,8 @@
         "pitchMax": 32,
         "pitchMin": -32,
         "fovMax": 100
-      }
+      },
+      "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
     },
     "gcc-restaurant-rooftop": {
       "src": "world/media/gcc-restaurant-rooftop.webp",
@@ -123,7 +128,12 @@
       "source": "AI-generated concept image supplied by the GCC project team, 1 Dec 2026",
       "approval": "GCC concept · for discussion · not approved design",
       "restrictions": "AI-generated concept image: always labelled GCC concept, for discussion. Never present as a site photograph, as Studio Five design or as approved design.",
-      "thumb": "world/media/thumb/gcc-restaurant-rooftop.webp"
+      "thumb": "world/media/thumb/gcc-restaurant-rooftop.webp",
+      "srcset": {
+        "1920": "world/media/hq/gcc-restaurant-rooftop-1920.webp",
+        "3840": "world/media/hq/gcc-restaurant-rooftop.webp"
+      },
+      "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
     }
   }
 }

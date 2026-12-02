@@ -87,7 +87,10 @@ export function gantt(rows, { from, to, app, todayLine = true, compact = false }
   const span = Math.max(1, t1 - t0), x = d => clamp((toDate(d) - t0) / span * 100, 0, 100);
   const months = []; const c = new Date(t0.getFullYear(), t0.getMonth(), 1); while (c <= t1) { months.push(new Date(c)); c.setMonth(c.getMonth() + 1); }
   const now = today(), nowX = now >= t0 && now <= t1 ? x(now) : null;
-  const head = h('div.ix-g-months', months.map(m => h('span', { style: { left: x(m < t0 ? t0 : m) + '%' } }, m.toLocaleDateString('en-GB', { month: 'short' }), m.getMonth() === 0 || m === months[0] ? h('em', String(m.getFullYear())) : null)));
+  // A first month that is only a few days wide has no room for its name: start the labels at the next one.
+  const skipFirst = months.length > 1 && x(months[1]) < 9.5, yearAt = skipFirst ? 1 : 0;
+  const head = h('div.ix-g-months', { class: months.length > 9 ? 'ix-g-months--long' : '' }, months.map((m, i) => (i === 0 && skipFirst ? null : h('span', { class: m.getMonth() % 3 === 0 || i === yearAt ? 'is-q' : null, style: { left: x(m < t0 ? t0 : m) + '%' } },
+    m.toLocaleDateString('en-GB', { month: 'short' }), m.getMonth() === 0 || i === yearAt ? h('em', String(m.getFullYear())) : null))));
   let lastGroup = null;
   const body = rows.flatMap(r => {
     const out = [];
@@ -132,7 +135,8 @@ export function curve(cats, values, { fmt = v => String(v), height = 220, label 
 /** Share ring. parts: [{label, value, tone}] */
 export function donut(parts, { centre = '', fmt = v => String(v) } = {}) {
   const total = parts.reduce((a, p) => a + (p.value || 0), 0) || 1, R = 80, r = 56; let acc = 0;
-  const pal = ['var(--ink)', 'var(--gcc)', 'var(--sea)', 'var(--brass)', 'var(--land)', 'var(--terra)', 'var(--mut2)', 'var(--sea-d)', 'var(--gcc-d)'];
+  // seven different values, dark and light in turn, so neighbouring slices never read as one (black, greys, one green)
+  const pal = ['var(--ink)', 'var(--land)', 'var(--gcc)', 'var(--line2)', 'var(--sea)', 'var(--mut2)', 'var(--brass)'];
   const arc = (p0, p1) => { const A = p0 * 2 * Math.PI - Math.PI / 2, B = p1 * 2 * Math.PI - Math.PI / 2, lg = p1 - p0 > 0.5 ? 1 : 0; const P = (ang, rad) => `${(100 + rad * Math.cos(ang)).toFixed(2)},${(100 + rad * Math.sin(ang)).toFixed(2)}`; return `M${P(A, R)} A${R},${R} 0 ${lg} 1 ${P(B, R)} L${P(B, r)} A${r},${r} 0 ${lg} 0 ${P(A, r)} Z`; };
   const svg = s('svg', { viewBox: '0 0 200 200', class: 'ix-donut', role: 'img', 'aria-label': 'Shares' });
   parts.forEach((p, i) => { const a0 = acc / total; acc += p.value || 0; const a1 = Math.min(acc / total, a0 + 0.9999); svg.append(s('path', { d: arc(a0, a1), fill: TONE[p.tone] || pal[i % pal.length] }, s('title', {}, `${p.label}: ${fmt(p.value)} (${(p.value / total * 100).toFixed(1)}%)`))); });

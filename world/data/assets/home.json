@@ -43,8 +43,8 @@
       "src": "world/media/gcc-aerial-blue.webp",
       "original": "assets/gcc-aerial-blue-source.png",
       "srcset": {
-        "1536": "world/media/gcc-aerial-blue-1536.webp",
-        "2560": "world/media/gcc-aerial-blue.webp"
+        "1920": "world/media/hq/gcc-aerial-blue-1920.webp",
+        "3840": "world/media/hq/gcc-aerial-blue.webp"
       },
       "w": 2560,
       "h": 1440,
@@ -62,7 +62,8 @@
         "x": 56,
         "y": 80,
         "scale": 1.6
-      }
+      },
+      "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
     }
   }
 }

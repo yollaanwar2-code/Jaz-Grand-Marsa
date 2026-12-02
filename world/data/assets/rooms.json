@@ -396,31 +396,56 @@
    "area": "rooms",
    "title": "Guest room toward the terrace",
    "caption": "GCC concept of a guest room: bed, lounge chairs at the glazing, desk and coffee corner, a pool court outside.",
-   "related": []
+   "related": [],
+   "srcset": {
+    "1920": "world/media/hq/gcc-room-arrival-1920.webp",
+    "3840": "world/media/hq/gcc-room-arrival.webp"
+   },
+   "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
   },
   "gcc-room-types": {
    "area": "rooms",
    "title": "Guest room, alternative concept",
    "caption": "GCC alternative with a beamed reed ceiling, jute rug and a terrace under a pergola.",
-   "related": []
+   "related": [],
+   "srcset": {
+    "1920": "world/media/hq/gcc-room-types-1920.webp",
+    "3840": "world/media/hq/gcc-room-types.webp"
+   },
+   "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
   },
   "gcc-room-window": {
    "area": "rooms",
    "title": "Guest room: by the window",
    "caption": "GCC concept: lounge chairs and a round table at the glazing, a terrace door open.",
-   "related": []
+   "related": [],
+   "srcset": {
+    "1920": "world/media/hq/gcc-room-window-1920.webp",
+    "3840": "world/media/hq/gcc-room-window.webp"
+   },
+   "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
   },
   "gcc-room-wide": {
    "area": "rooms",
    "title": "Guest room: wide concept view",
    "caption": "GCC concept: corridor, bathroom door, bed, window corner and desk in one wide view.",
-   "related": []
+   "related": [],
+   "srcset": {
+    "1920": "world/media/hq/gcc-room-wide-1920.webp",
+    "3840": "world/media/hq/gcc-room-wide.webp"
+   },
+   "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
   },
   "gcc-cv-bedroom": {
    "area": "rooms",
    "title": "Guest room: bed and desk",
    "caption": "GCC concept of a guest room with a dark-topped desk and a terrace beyond.",
-   "related": []
+   "related": [],
+   "srcset": {
+    "1920": "world/media/hq/gcc-cv-bedroom-1920.webp",
+    "3840": "world/media/hq/gcc-cv-bedroom.webp"
+   },
+   "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
   },
   "gcc-cv-bath": {
    "area": "rooms",
@@ -428,14 +453,24 @@
    "caption": "GCC concept: floating stone vanity, lit niche, full-height glass and a linear shower drain.",
    "related": [
     "clientActions:ca-mom-005-01"
-   ]
+   ],
+   "srcset": {
+    "1920": "world/media/hq/gcc-cv-bath-1920.webp",
+    "3840": "world/media/hq/gcc-cv-bath.webp"
+   },
+   "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
   },
   "gcc-cv-balcony": {
    "area": "rooms",
    "title": "Balcony at dusk",
    "caption": "GCC concept: a balcony with woven chairs above a pool court at dusk.",
    "time": "sunset",
-   "related": []
+   "related": [],
+   "srcset": {
+    "1920": "world/media/hq/gcc-cv-balcony-1920.webp",
+    "3840": "world/media/hq/gcc-cv-balcony.webp"
+   },
+   "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
   },
   "gcc-plan2d-family": {
    "area": "rooms",

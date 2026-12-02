@@ -5,6 +5,8 @@
 //
 //   audio.toggle()        -> Promise<boolean>  (must be called from a click: browsers require it)
 //   audio.setZone('pool') -> cross-fade to the ambience of a place
+//   audio.setNight(true)  -> the same place after dark: water features are off, crickets and a low wind take over outdoors
+//   audio.setFx('shower', true) -> a short-lived layer on top of the place (running shower), independent of the zone
 //   audio.enabled, audio.zone
 //
 // Zones: sea, pool, piazza, garden, room, bathroom, restaurant, kitchen, rooftop, spa, site, staff,
@@ -28,6 +30,18 @@ const drip = (ctx, out, t) => {
   o.type = 'sine'; const f = 900 + Math.random() * 900; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 1.9, t + 0.06);
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.012, t + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
   o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.2);
+};
+
+// a cricket: a short run of thin high pulses, placed somewhere in the stereo field
+const cricket = (ctx, out, t) => {
+  const p = ctx.createStereoPanner ? ctx.createStereoPanner() : null; if (p) { p.pan.value = Math.random() * 1.8 - 0.9; p.connect(out); }
+  const f = 2900 + Math.random() * 500, n = 3 + Math.floor(Math.random() * 4), lvl = 0.006 + Math.random() * 0.006;
+  for (let i = 0; i < n; i++) {
+    const o = ctx.createOscillator(), g = ctx.createGain(), s = t + i * 0.062;
+    o.type = 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(lvl, s + 0.008); g.gain.linearRampToValueAtTime(0, s + 0.034);
+    o.connect(g); g.connect(p || out); o.start(s); o.stop(s + 0.05);
+  }
 };
 
 const ZONES = {
@@ -87,10 +101,38 @@ const ZONES = {
     { tone: 50, gain: 0.02 }, { tone: 100, gain: 0.008 }, { tone: 150, gain: 0.003 },
     { noise: 'brown', filters: [['lowpass', 160, 0.6]], gain: 0.22 },
     { noise: 'white', filters: [['bandpass', 2800, 2]], gain: 0.0027, lfo: [[0.11, 0.4]] } ] },
+  // the splash pad running: fine spray, a light patter on the deck, open air
+  splash: { level: 0.9, layers: [
+    { noise: 'white', filters: [['highpass', 1500, 0.5], ['lowpass', 6500, 0.5]], gain: 0.028, lfo: [[0.9, 0.35], [0.23, 0.3]] },
+    { noise: 'pink', filters: [['bandpass', 780, 1.0]], gain: 0.075, lfo: [[1.7, 0.3], [0.41, 0.35]], pan: 0.25 },
+    { noise: 'brown', filters: [['lowpass', 260, 0.5]], gain: 0.18, lfo: [[0.04, 0.3]] } ] },
+  // after dark, outdoors: water features are off; a low wind and crickets
+  night: { level: 0.7, layers: [
+    { noise: 'brown', filters: [['lowpass', 210, 0.5]], gain: 0.2, lfo: [[0.03, 0.4]] },
+    { noise: 'pink', filters: [['bandpass', 1900, 0.7]], gain: 0.012, lfo: [[0.05, 0.9]], pan: -0.4 } ],
+    events: [{ every: [0.5, 1.6], make: cricket }, { every: [1.1, 3.4], make: cricket }] },
+  'sea-night': { level: 0.75, layers: [
+    { noise: 'brown', filters: [['lowpass', 360, 0.4]], gain: 0.34, lfo: [[0.05, 0.4], [0.021, 0.2]] },
+    { noise: 'pink', filters: [['bandpass', 900, 0.6]], gain: 0.06, lfo: [[0.05, 0.6]] } ],
+    events: [{ every: [1.4, 4.2], make: cricket }] },
+  'rooftop-night': { level: 0.75, layers: [
+    { noise: 'pink', filters: [['bandpass', 520, 0.6]], gain: 0.1, lfo: [[0.05, 0.7]] },
+    { noise: 'brown', filters: [['lowpass', 380, 0.4]], gain: 0.15, lfo: [[0.07, 0.4]] } ],
+    events: [{ every: [5, 12], make: clink(2400, 3400, 0.008) }, { every: [2, 5], make: cricket }] },
   none: { level: 0, layers: [] },
+};
+// what each outdoor place becomes after dark (indoor places keep their own ambience)
+const NIGHT = { sea: 'sea-night', pool: 'night', splash: 'night', piazza: 'night', garden: 'night', site: 'night', staff: 'night', rooftop: 'rooftop-night' };
+const FX = {
+  shower: { level: 0.9, layers: [
+    { noise: 'white', filters: [['highpass', 1200, 0.5], ['lowpass', 5200, 0.6]], gain: 0.05, lfo: [[0.7, 0.12]] },
+    { noise: 'pink', filters: [['bandpass', 640, 0.9]], gain: 0.06, lfo: [[1.3, 0.2]] } ] },
 };
 
 let ctx = null, master = null, buffers = {}, active = null, enabled = false, zone = 'none', timers = new Set();
+let night = false, playing = 'none';
+const fxOn = {}, fxNodes = {};
+const resolve = () => (night && NIGHT[zone]) || zone;
 
 function noiseBuffer(kind) {
   if (buffers[kind]) return buffers[kind];
@@ -111,8 +153,8 @@ function noiseBuffer(kind) {
   return (buffers[kind] = buf);
 }
 
-function build(name) {
-  const spec = ZONES[name] || ZONES.none;
+function build(name, table = ZONES, fade = FADE) {
+  const spec = table[name] || ZONES.none;
   const out = ctx.createGain(); out.gain.value = 0; out.connect(master);
   const nodes = [], t = ctx.currentTime;
   for (const L of spec.layers) {
@@ -140,7 +182,7 @@ function build(name) {
     };
     next();
   }
-  out.gain.linearRampToValueAtTime(spec.level, t + FADE);
+  out.gain.linearRampToValueAtTime(spec.level, t + fade);
   return { out, nodes, timers: mine, name };
 }
 function release(z, fast) {
@@ -171,10 +213,11 @@ export const audio = {
       if (ctx.state === 'suspended') await ctx.resume();
       enabled = true;
       master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(MASTER, ctx.currentTime + 0.8);
-      active = build(zone);
+      playing = resolve(); active = build(playing);
+      for (const k of Object.keys(fxOn)) if (fxOn[k] && !fxNodes[k]) fxNodes[k] = build(k, FX, 0.5);
     } else {
       enabled = false;
-      if (ctx) { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.5); release(active, true); active = null; setTimeout(() => { if (!enabled) ctx.suspend?.(); }, 900); }
+      if (ctx) { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.5); release(active, true); active = null; for (const k of Object.keys(fxNodes)) { release(fxNodes[k], true); delete fxNodes[k]; } setTimeout(() => { if (!enabled) ctx.suspend?.(); }, 900); }
     }
     return enabled;
   },
@@ -183,10 +226,25 @@ export const audio = {
     name = ZONES[name] ? name : 'none';
     if (name === zone) return;
     zone = name;
+    retune();
+  },
+  /** Day or night. Outdoors the ambience changes after dark; indoors it stays. */
+  setNight(v) { v = !!v; if (v === night) return; night = v; retune(); },
+  get night() { return night; },
+  /** A layer on top of the place, e.g. audio.setFx('shower', true). Silent until sound is on. */
+  setFx(name, on) {
+    if (!FX[name]) return; on = !!on;
+    if (!!fxOn[name] === on) return; fxOn[name] = on;
     if (!enabled || !ctx) return;
-    release(active); active = build(zone);
+    if (on) fxNodes[name] = build(name, FX, 0.5);
+    else if (fxNodes[name]) { release(fxNodes[name], true); delete fxNodes[name]; }
   },
 };
+function retune() {
+  const want = resolve();
+  if (!enabled || !ctx || want === playing) { if (!enabled) playing = want; return; }
+  playing = want; release(active); active = build(want);
+}
 
 // keep quiet when the page is in the background
 document.addEventListener('visibilitychange', () => {

@@ -19,7 +19,7 @@ import { createPano } from './pano.js';
 import { createStill, createPlanView } from './flat.js';
 
 const MAP_ASSET = { zoneb: 'plan-masterplan', site: 'sat-layout' };
-const HOT_ICON = { nav: 'walk', info: 'plus', look: 'eye', data: 'doc', plan: 'plan', link: 'arrow' };
+const HOT_ICON = { nav: 'forward', info: 'plus', look: 'eye', data: 'doc', plan: 'plan', link: 'arrow' };
 const isPano = a => a?.kind === 'pano360';
 const isPlan = a => ['plan', 'satellite', 'diagram'].includes(a?.kind);
 
@@ -48,12 +48,29 @@ export function createStage(container, app, opts = {}) {
   const mini = h('div.stage-mini');
   const card = h('aside.stage-card', { hidden: true, 'aria-live': 'polite' });
   const hint = h('div.stage-hint', { hidden: true });
+  // the navigation bar, as on a BIM viewer: turn or pan in four directions, zoom, and back to the opening view
+  const navBtn = (name, label, fn) => h('button', { type: 'button', class: `stage-nav-${name}`, 'aria-label': label, title: label, onclick: e => { e.stopPropagation(); fn(); } }, icon(name === 'in' ? 'plus' : name === 'out' ? 'minus' : name, 15));
+  const navbar = h('div.stage-nav', { role: 'group', 'aria-label': 'Move the view' },
+    h('div.stage-nav-pad', navBtn('up', 'Look up', () => nudge(0, -1, 0)), navBtn('left', 'Turn left', () => nudge(-1, 0, 0)), navBtn('home', 'Back to the opening view', () => viewer?.lookAt(view.initial || {}, 800)), navBtn('right', 'Turn right', () => nudge(1, 0, 0)), navBtn('down', 'Look down', () => nudge(0, 1, 0))),
+    h('div.stage-nav-zoom', navBtn('in', 'Zoom in', () => nudge(0, 0, 1)), navBtn('out', 'Zoom out', () => nudge(0, 0, -1))));
+  function nudge(dx, dy, dz) {
+    if (!viewer) return; closeInfo(); coachOff?.();
+    const g = viewer.getView();
+    if (isPano(asset)) viewer.lookAt({ yaw: g.yaw + dx * 28, pitch: clamp(g.pitch - dy * 14, -80, 80), fov: dz ? g.fov * (dz > 0 ? 0.78 : 1.28) : g.fov }, 520);
+    else viewer.lookAt({ x: g.x + dx * 9 / g.zoom, y: g.y + dy * 9 / g.zoom, zoom: dz ? g.zoom * (dz > 0 ? 1.3 : 1 / 1.3) : g.zoom }, 420);
+  }
   const loading = h('div.stage-loading', { hidden: true }, h('i'), h('span', 'Loading'));
   const veil = h('div.stage-veil');
-  el.append(layers, veil, hot, h('div.stage-hud', head, prov, sw, tools, mini, rail, card, hint), loading);
+  el.append(layers, veil, hot, h('div.stage-hud', head, prov, sw, tools, mini, navbar, rail, card, hint), loading);
   container.append(el);
 
   const pref = { state: opts.state || null, time: opts.time || null };
+  // Day or night is the visitor's choice and follows them from place to place. Where a place has a real night image
+  // it is shown; where it has not, the day image is graded to a night mood and labelled as simulated.
+  const recall = () => { try { return sessionStorage.getItem('jgm.mood'); } catch (e) { return null; } };
+  const remember = v => { try { v ? sessionStorage.setItem('jgm.mood', v) : sessionStorage.removeItem('jgm.mood'); } catch (e) { /* private mode */ } };
+  let mood = opts.time === 'night' || opts.time === 'day' ? opts.time : recall();
+  let sim = false, rainOn = false;
   let scene = null, view = null, asset = null, viewer = null, layer = null, offChange = null, token = 0, destroyed = false;
   let hotEls = [], openInfo = null, railScenes = [];
 
@@ -63,8 +80,11 @@ export function createStage(container, app, opts = {}) {
     if (want.view) { const v = vs.find(x => x.id === want.view); if (v) return v; }
     const st = want.state || pref.state, tm = want.time || pref.time;
     const byState = st ? vs.filter(v => v.state === st) : [];
-    if (byState.length) return byState.find(v => tm && v.time === tm) || byState.find(v => v.id === sc.defaultView) || byState[0];
-    return vs.find(v => v.id === sc.defaultView) || vs[0];
+    const want2 = want.time || mood || tm;
+    if (byState.length) return byState.find(v => want2 && v.time === want2) || byState.find(v => v.id === sc.defaultView) || byState[0];
+    const d = vs.find(v => v.id === sc.defaultView) || vs[0];
+    // no state asked for: the default view, or its real twin at the chosen time of day
+    return (d && want2 && d.time !== want2 && vs.find(v => v.state === d.state && v.time === want2)) || d;
   }
 
   /* ---------- opening a place ---------- */
@@ -95,6 +115,8 @@ export function createStage(container, app, opts = {}) {
 
     scene = sc; view = v; asset = a;
     pref.state = v.state; if (v.time) pref.time = v.time;
+    sim = mood === 'night' && v.time !== 'night' && !isPlan(a);
+    if (rainOn) { rainOn = false; app.setAudioFx?.('shower', false); }
     const newLayer = h('div.stage-layer');
     layers.append(newLayer);
     const limited = !!a.limits?.yawExtent;   // a panorama that is not a full wrap-around capture
@@ -104,7 +126,7 @@ export function createStage(container, app, opts = {}) {
     try {
       if (isPano(a)) {
         const target = { yaw: initial.yaw ?? 0, pitch: initial.pitch ?? 0, fov: initial.fov ?? 92 };
-        nv = createPano(newLayer, { src: a.src, lo: a.lo, initial: transition === 'walk' ? { ...target, fov: clamp(target.fov - 16, 38, 108) } : target, water: v.water || [], limits: a.limits || undefined, idleMotion: true, label: `${sc.title}: ${limited ? 'panoramic view' : '360° view'}. Drag to look around.` });
+        nv = createPano(newLayer, { src: a.src, lo: a.lo, initial: transition === 'walk' ? { ...target, fov: clamp(target.fov - 16, 38, 108) } : target, water: v.water || [], limits: a.limits || undefined, night: sim, idleMotion: true, label: `${sc.title}: ${limited ? 'panoramic view' : '360° view'}. Drag to look around.` });
         if (transition === 'walk') nv.ready.then(() => nv.lookAt(target, 1300));
       } else if (isPlan(a)) {
         nv = createPlanView(newLayer, { src: pickSrc(a, innerWidth * 2), lo: a.thumb, w: a.w, h: a.h, initial: v.initial, padding: v.sheet ? 0.015 : undefined, label: `${sc.title}: drawing. Drag to move, scroll to zoom.`, alt: a.title });
@@ -115,6 +137,7 @@ export function createStage(container, app, opts = {}) {
     viewer = nv; layer = newLayer;
     el.dataset.kind = nv.kind; el.dataset.state = v.state; el.classList.toggle('is-light', isPlan(a));
     el.classList.toggle('is-sheet', !!v.sheet);   // a full drawing sheet carries its own title block
+    newLayer.dataset.mood = sim ? 'night' : '';
 
     const ok = await nv.ready;
     if (my !== token || destroyed) { nv.destroy(); newLayer.remove(); return false; }
@@ -139,6 +162,7 @@ export function createStage(container, app, opts = {}) {
 
     const first = progress.visit(sc.id);
     app.setAudioZone?.(sc.audio || data.area(sc.area)?.audio || 'none');
+    applyMood(false);
     bus.emit('scene', { scene: sc, view: v, first, stage: api });
     emit(sameScene ? 'view' : 'scene', { scene: sc, view: v });
     if (o.stop) goStop(o.stop);
@@ -163,7 +187,7 @@ export function createStage(container, app, opts = {}) {
       const seenKey = `${scene.id}/${view.id}/${hs.id}`;
       const label = hs.label || hs.title || '';
       const b = h('button.hs', { type: 'button', class: `hs--${hs.type}` + (hs.type === 'info' && progress.seenSpot(seenKey) ? ' is-seen' : ''), 'aria-label': (hs.type === 'nav' ? 'Go: ' : hs.type === 'info' ? 'Detail: ' : '') + label, dataset: { id: hs.id, type: hs.type } },
-        h('span.hs-dot', icon(HOT_ICON[hs.type] || 'plus', hs.type === 'nav' ? 20 : 14)), label ? h('span.hs-label', label) : null);
+        h('span.hs-dot', icon(HOT_ICON[hs.type] || 'plus', hs.type === 'nav' ? 22 : hs.type === 'info' ? 10 : 13)), label ? h('span.hs-label', label) : null);
       b.addEventListener('click', e => { e.stopPropagation(); activate(hs, b, seenKey); });
       b.addEventListener('focus', () => { const p = viewer.project(hs); if (!p.visible) viewer.lookAt(isPano(asset) ? { yaw: hs.yaw, pitch: hs.pitch } : { x: hs.x, y: hs.y }, 500); });
       return { hs, b };
@@ -176,14 +200,28 @@ export function createStage(container, app, opts = {}) {
     for (const { hs, b } of hotEls) {
       const p = viewer.project(hs);
       const vis = p.visible && p.x > -40 && p.x < W + 40 && p.y > -40 && p.y < H + 40;
-      if (vis) { b.style.transform = `translate3d(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px,0)`; if (b.hidden) b.hidden = false; }
+      if (vis) { b.style.transform = `translate3d(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px,0)`; if (b.hidden) b.hidden = false; if (hs.type === 'nav') b.style.setProperty('--dir', `${clamp((p.x - W / 2) / (W / 2) * 38, -38, 38).toFixed(0)}deg`); }
       else if (!b.hidden) b.hidden = true;
+    }
+    if (view.rain && viewer.setRain) {
+      // falling water. A shower runs only when the visitor has zoomed in on it; water play (always) runs all day.
+      // Both are switched off at night, like every water feature.
+      const g = viewer.getView(), boxes = view.rain.boxes || [];
+      let on, use;
+      if (view.rain.always) { on = !isNight() && boxes.length > 0; use = boxes.slice(0, 2); }
+      else {
+        const near = boxes.map(b => ({ b, d: Math.abs(g.yaw - (b.yawFrom + b.yawTo) / 2) })).sort((x, y) => x.d - y.d)[0];
+        on = !!near && !isNight() && g.fov <= (view.rain.fov || 62) && near.d < g.fov / 2 + 6; use = near ? near.b : null;
+      }
+      if (on !== rainOn) { rainOn = on; viewer.setRain(on ? use : null, on ? 1 : 0); if (!view.rain.always) app.setAudioFx?.('shower', on); }
+      else if (on && !view.rain.always) viewer.setRain(use, 1);
     }
     if (miniCone && isPano(asset) && scene.map && typeof scene.map.bearing0 === 'number') miniCone.style.transform = `rotate(${(scene.map.bearing0 + viewer.getView().yaw).toFixed(1)}deg)`;
   }
   function activate(hs, b, seenKey) {
     emit('hotspot', { hotspot: hs, scene, view });
     if (hs.type === 'nav') {
+      coachOff?.();
       if (opts.onNavigate) opts.onNavigate(hs.to, hs.toView || null, hs); else open(hs.to, { view: hs.toView, transition: 'walk', from: hs });
     } else if (hs.type === 'info') {
       if (progress.found(seenKey)) b.classList.add('is-seen');
@@ -229,7 +267,22 @@ export function createStage(container, app, opts = {}) {
     set(head, h('span.kicker', scene.kicker || area?.name || ''), h('h1', scene.title), (view.caption || scene.summary) ? h('p', view.caption || scene.summary) : null);
   }
   function buildProv() {
-    set(prov, badge(asset), h('span.stage-credit', { title: credit(asset) }, asset.title || ''));
+    set(prov, badge(asset), h('span.stage-credit', { title: credit(asset) }, asset.title || ''),
+      sim ? h('span.stage-sim', 'Night mood · simulated from this image') : null,
+      (view.jets || view.rain) && isPano(asset) ? h('span.stage-sim.stage-sim--fx', isNight() ? 'Water off at night' : view.rain && !view.rain.always ? 'Zoom in on a shower to run the water · effect added here' : 'Moving water · effect added in this walk-through') : null);
+  }
+  const isNight = () => sim || view?.time === 'night';
+  /** Day or night as it now stands: the grade on the image, water features, and the ambience. */
+  function applyMood(rebuild = true) {
+    if (!view) return;
+    sim = mood === 'night' && view.time !== 'night' && !isPlan(asset);
+    if (layer) layer.dataset.mood = sim ? 'night' : '';
+    viewer?.setNight?.(sim);
+    viewer?.setWater?.(!isNight());
+    viewer?.setJets?.(view.jets || null, view.jets && !isNight() ? 1 : 0);
+    app.setAudioNight?.(isNight());
+    el.dataset.time = isNight() ? 'night' : 'day';
+    if (rebuild) { buildProv(); buildSwitch(); place(); }
   }
   function buildSwitch() {
     const vs = scene.views || [], kids = [];
@@ -238,10 +291,17 @@ export function createStage(container, app, opts = {}) {
       const note = st => (scene.unavailable || []).find(u => u.state === st && !u.time)?.note || NOT_AVAILABLE;
       kids.push(h('div.seg', { role: 'group', 'aria-label': 'Project state' }, STATES.map(s => h('button', { type: 'button', 'aria-pressed': String(view.state === s.id), disabled: !have.has(s.id), title: have.has(s.id) ? s.hint : `${s.label}: ${note(s.id)}`, onclick: () => setState(s.id) }, s.label))));
     }
-    if (hud.times) {
-      const inState = vs.filter(v => v.state === view.state && v.time);
-      const times = new Set(inState.map(v => v.time));
-      if (times.size > 1) kids.push(h('div.seg.seg--time', { role: 'group', 'aria-label': 'Time of day' }, TIMES.map(t => h('button', { type: 'button', 'aria-pressed': String(view.time === t.id), disabled: !times.has(t.id), title: times.has(t.id) ? t.label : `${t.label}: ${NOT_AVAILABLE}`, onclick: () => setTime(t.id) }, icon(t.icon, 15), h('span', t.label)))));
+    if (hud.times && !isPlan(asset)) {
+      // Day and Night are always offered. A real image of that time is used where the place has one; night is otherwise
+      // a simulated grade of the image on screen. Day cannot be made out of a night image, so it is offered only if real.
+      const real = new Set(vs.filter(v => v.state === view.state).map(v => v.time || 'day'));
+      const now = sim ? 'night' : (view.time || 'day');
+      const list = TIMES.filter(t => t.id !== 'sunset' || real.has('sunset'));
+      kids.push(h('div.seg.seg--time', { role: 'group', 'aria-label': 'Time of day' }, list.map(t => {
+        const can = t.id === 'night' || real.has(t.id);
+        const tip = !can ? `${t.label}: ${NOT_AVAILABLE} for this place` : t.id === 'night' && !real.has('night') ? 'Night: a night mood simulated from this image' : t.label;
+        return h('button', { type: 'button', 'aria-pressed': String(now === t.id), disabled: !can, title: tip, onclick: () => setTime(t.id) }, icon(t.icon, 15), h('span', t.label));
+      })));
     }
     // several views of the same state and time (e.g. two finish schemes): offer them by name
     const same = vs.filter(v => v.state === view.state && (v.time || null) === (view.time || null));
@@ -256,6 +316,7 @@ export function createStage(container, app, opts = {}) {
     if (infos.length) kids.push(h('button.chip', { type: 'button', title: 'Step through the details of this view', onclick: () => { const n = infos.find(x => !progress.seenSpot(`${scene.id}/${view.id}/${x.id}`)) || infos[0]; const t = hotEls.find(x => x.hs === n); activate(n, t.b, `${scene.id}/${view.id}/${n.id}`); } }, icon('plus', 14), `${infos.length} details`));
     for (const d of (scene.drawings || []).slice(0, 2)) { const a = data.asset(d.asset || d); if (a) kids.push(h('button.chip', { type: 'button', onclick: () => openPlan(a.id, d.at) }, icon('plan', 14), a.kind === 'plan' ? 'Plan' : a.title)); }
     for (const t of opts.tools || []) kids.push(h('button.chip', { type: 'button', onclick: () => t.onClick({ scene, view, stage: api }) }, t.icon ? icon(t.icon, 14) : null, t.label));
+    kids.push(h('button.chip.chip--how', { type: 'button', title: 'How to move', onclick: () => showCoach() }, icon('forward', 14), 'How to move'));
     kids.push(h('button.chip.chip--fs', { type: 'button', 'aria-label': 'Full screen', title: 'Full screen', onclick: () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); } }, icon('expand', 14)));
     set(tools, ...kids);
   }
@@ -294,9 +355,31 @@ export function createStage(container, app, opts = {}) {
       h('button.stage-rail-arrow', { type: 'button', 'aria-label': 'Next viewpoint', disabled: i >= ids.length - 1, onclick: () => go(ids[i + 1]) }, icon('arrow', 16)));
     rail.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
   }
-  let hinted = false;
+  let hinted = false, coachOff = null;
+  const knowsHow = () => { try { return localStorage.getItem('jgm.howto') === '1'; } catch (e) { return false; } };
+  /** How to move, shown in full the first time someone stands in a place, and again from the "How to move" chip. */
+  function showCoach() {
+    coachOff?.();
+    const pano = isPano(asset), touch = isTouch();
+    const nav = hotEls.find(x => x.hs.type === 'nav' && !x.b.hidden) || hotEls.find(x => x.hs.type === 'nav');
+    const box = h('div.stage-coach', { role: 'dialog', 'aria-label': 'How to move' },
+      h('span.kicker', 'How to move'),
+      h('ul',
+        h('li', h('i.stage-coach-ic.is-drag', icon(pano ? 'compass' : 'expand', 18)), h('span', h('b', pano ? 'Drag to look around' : 'Drag to move the picture'), touch ? 'Pinch to zoom in and out.' : 'Scroll to zoom in and out.')),
+        nav ? h('li', h('i.stage-coach-ic.is-walk', icon('forward', 20)), h('span', h('b', 'Press an arrow on the floor'), 'It walks you to the place written under it.')) : null,
+        getComputedStyle(navbar).display !== 'none' ? h('li', h('i.stage-coach-ic', icon('right', 16)), h('span', h('b', 'Or use the arrows on the right'), 'Turn, look up and down, zoom, and go back to the first view.')) : null,
+        h('li', h('i.stage-coach-ic.is-plus', icon('plus', 12)), h('span', h('b', 'Press a small plus'), 'It tells you what you are looking at.')),
+        h('li', h('i.stage-coach-ic', icon('moon', 16)), h('span', h('b', 'Day and Night'), 'The switch below changes the light and the sound.'))),
+      h('button.btn.btn--sm.btn--solid', { type: 'button', onclick: () => coachOff?.() }, 'Got it'));
+    el.querySelector('.stage-hud').append(box);
+    requestAnimationFrame(() => box.classList.add('on'));
+    if (nav) { nav.b.classList.add('is-coach'); if (nav.b.hidden && viewer) viewer.lookAt(isPano(asset) ? { yaw: nav.hs.yaw, pitch: (nav.hs.pitch ?? 0) * 0.4 } : { x: nav.hs.x, y: nav.hs.y }, 900); }
+    const t = setTimeout(() => coachOff?.(), 16000);
+    coachOff = () => { clearTimeout(t); coachOff = null; box.classList.remove('on'); setTimeout(() => box.remove(), 400); hotEls.forEach(x => x.b.classList.remove('is-coach')); try { localStorage.setItem('jgm.howto', '1'); } catch (e) { /* private mode */ } };
+  }
   function showHint() {
     if (!hud.hint || hinted) return; hinted = true;
+    if (!knowsHow() && !document.body.classList.contains('touring')) { showCoach(); return; }
     const pano = isPano(asset);
     set(hint, icon(pano ? 'compass' : 'expand', 16), h('span', pano ? (isTouch() ? 'Drag to look around · pinch to zoom' : 'Drag to look around · scroll to zoom') : (isTouch() ? 'Drag to move · pinch to zoom' : 'Drag to move · scroll to zoom')));
     hint.hidden = false; requestAnimationFrame(() => hint.classList.add('on'));
@@ -315,9 +398,13 @@ export function createStage(container, app, opts = {}) {
   }
   function setTime(time) {
     if (!scene) return false;
-    const v = (scene.views || []).find(x => x.state === view.state && x.time === time);
-    if (!v) { app.toast(`${TIMES.find(t => t.id === time)?.label || time}: ${NOT_AVAILABLE.toLowerCase()} for this place`); return false; }
-    return setView(v.id);
+    const vs = (scene.views || []).filter(x => x.state === view.state);
+    const real = vs.find(x => x.time === time) || (time === 'day' ? vs.find(x => !x.time) : null);
+    if (!real && time !== 'night') { app.toast(`${TIMES.find(t => t.id === time)?.label || time}: ${NOT_AVAILABLE.toLowerCase()} for this place`); return false; }
+    mood = time === 'night' || time === 'day' ? time : null; remember(mood);
+    if (time === 'night' && !real) { applyMood(); return true; }               // no night image: the mood is simulated on the one we have
+    if (real === view || (time === 'day' && (view.time || 'day') === 'day')) { applyMood(); return true; }
+    return setView(real.id);
   }
   function goStop(id) { const s = (scene?.stops || []).find(x => x.id === id); if (s && viewer) { closeInfo(); return viewer.lookAt(s, 1200); } return false; }
 
@@ -330,7 +417,7 @@ export function createStage(container, app, opts = {}) {
     get scene() { return scene; }, get view() { return view; }, get viewer() { return viewer; }, get asset() { return asset; }, get rail() { return railScenes; },
     on(evt, fn) { (listeners[evt] ||= []).push(fn); return () => { listeners[evt] = listeners[evt].filter(f => f !== fn); }; },
     setHud(part, show) { hud[part] = show; if (scene) { buildHead(); buildSwitch(); buildTools(); buildMini(); buildRail(); } },
-    destroy() { destroyed = true; token++; offChange?.(); try { viewer?.destroy(); } catch (e) { /* ignore */ } el.remove(); },
+    destroy() { destroyed = true; token++; offChange?.(); if (rainOn) app.setAudioFx?.('shower', false); app.setAudioNight?.(false); try { viewer?.destroy(); } catch (e) { /* ignore */ } el.remove(); },
   };
   return api;
 }

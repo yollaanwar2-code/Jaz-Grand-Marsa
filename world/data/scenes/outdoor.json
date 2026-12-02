@@ -2024,7 +2024,30 @@
        "topic": "planting"
       }
      ],
-     "caption": "The pool showers as a GCC concept image: an open-air shower court with a tiled wall, timber screens and a cane canopy. AI-generated concept, for discussion. It is not a site photograph and not the approved design."
+     "caption": "The pool showers as a GCC concept image: an open-air shower court with a tiled wall, timber screens and a cane canopy. AI-generated concept, for discussion. It is not a site photograph and not the approved design.",
+     "rain": {
+      "fov": 70,
+      "boxes": [
+       {
+        "yawFrom": -131,
+        "yawTo": -115,
+        "pitchFrom": -42,
+        "pitchTo": 40
+       },
+       {
+        "yawFrom": -66,
+        "yawTo": -50,
+        "pitchFrom": -42,
+        "pitchTo": 40
+       },
+       {
+        "yawFrom": -28,
+        "yawTo": -12,
+        "pitchFrom": -42,
+        "pitchTo": 40
+       }
+      ]
+     }
     }
    ],
    "unavailable": [
@@ -2040,10 +2063,10 @@
    "stops": [
     {
      "id": "shower-wall",
-     "label": "Shower wall",
-     "yaw": -76,
-     "pitch": 2,
-     "fov": 86
+     "label": "Run a shower",
+     "yaw": -58,
+     "pitch": 6,
+     "fov": 66
     },
     {
      "id": "canopy",
@@ -2506,7 +2529,7 @@
    "title": "Kids' splash pad",
    "kicker": "Pool deck · north-east",
    "summary": "The children's water games on their own pad beside the deck, with the kids' pool, the kiosk and, far off, the fountain piazza.",
-   "audio": "pool",
+   "audio": "splash",
    "map": {
     "level": "zoneb",
     "x": 50.6,
@@ -2691,7 +2714,50 @@
        "pitch": -55,
        "label": "On the master plan"
       }
-     ]
+     ],
+     "jets": [
+      {
+       "yaw": -9,
+       "pitch": -10.5,
+       "height": 8,
+       "phase": 0.1
+      },
+      {
+       "yaw": -3,
+       "pitch": -12.5,
+       "height": 10,
+       "phase": 0.55
+      },
+      {
+       "yaw": 6.5,
+       "pitch": -13,
+       "height": 8.5,
+       "phase": 0.9
+      },
+      {
+       "yaw": 17,
+       "pitch": -10.5,
+       "height": 7,
+       "phase": 0.3
+      }
+     ],
+     "rain": {
+      "always": true,
+      "boxes": [
+       {
+        "yawFrom": 9.5,
+        "yawTo": 14.5,
+        "pitchFrom": -9,
+        "pitchTo": 4.5
+       },
+       {
+        "yawFrom": 0.5,
+        "yawTo": 6,
+        "pitchFrom": -6.5,
+        "pitchTo": 0.5
+       }
+      ]
+     }
     },
     {
      "id": "sf-day-still",
@@ -2771,9 +2837,9 @@
     {
      "id": "sf-night",
      "state": "sf",
-     "time": "night",
+     "time": "sunset",
      "asset": "sf-night-splash-pad-close",
-     "label": "Close",
+     "label": "Dusk render · close",
      "initial": {
       "x": 50,
       "y": 50,
@@ -2844,9 +2910,9 @@
     {
      "id": "sf-night-wide",
      "state": "sf",
-     "time": "night",
+     "time": "sunset",
      "asset": "sf-night-kids-splash-pad",
-     "label": "With the pool",
+     "label": "Dusk render · with the pool",
      "initial": {
       "x": 50,
       "y": 50,

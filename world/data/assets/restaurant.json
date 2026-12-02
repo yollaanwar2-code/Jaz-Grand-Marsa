@@ -18,7 +18,12 @@
       "time": "sunset",
       "related": [
         "masterPlanElements:08"
-      ]
+      ],
+      "srcset": {
+        "1920": "world/media/hq/gcc-cv-restaurant-1920.webp",
+        "3840": "world/media/hq/gcc-cv-restaurant.webp"
+      },
+      "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
     },
     "gcc-roof-initial": {
       "title": "Rooftop bar: arrival and lounge",
@@ -34,7 +39,12 @@
       "area": "rooftop",
       "related": [
         "rfis:JGM-SF-RFI-004"
-      ]
+      ],
+      "srcset": {
+        "1920": "world/media/hq/gcc-roof-island-1920.webp",
+        "3840": "world/media/hq/gcc-roof-island.webp"
+      },
+      "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
     },
     "gcc-roof-sunset": {
       "title": "Rooftop bar: bar counter at sunset",

@@ -197,9 +197,14 @@ Tokens and primitives are in `world/css/world.css`: `.kicker`, `.display .h1 .h2
 `.more`, `.chip`, `.seg` (segmented control), `.tabs`, `.status--{done,now,next,wait,alert}`, `.na`, `.prov`, `.frame`, `.ratio .r-*`,
 `.facts`, `.dl`, `.reg` (register table; wrap in `.reg-scroll`), `.list-rows`, `.bullets`, `.tile`, `.card-img`, `.rel`, `.glass`, `.on-image`,
 `.wrap`, `.sec (--cream --paper --night --tight)`, `.head`, `.page-head`, `.cols-2/3/4`, `.rv` (reveal on scroll).
-Colours: ivory `--ivory`, cream `--cream`, charcoal `--ink`, GCC green `--gcc`, sea blue `--sea`, landscape green `--land`,
-terracotta `--terra`, brass `--brass`. Theme variables to use in view CSS: `--bg --fg --fg2 --dim --rule --surface --surface2`.
-Type: `var(--serif)` Cormorant Garamond for titles and numbers, `var(--sans)` Inter for text and small caps labels.
+Colours: white, near-black `--ink`, neutral greys (`--cream --sand --line --mut`), and one green in three lightness steps
+(`--gcc` deep, `--sea` mid, `--land` light). The older names `--terra --brick` now resolve to black and `--brass --ochre` to greys,
+so nothing is told apart by a second hue: alerts read by weight and solid fill, categories by lightness step plus shape or dash.
+Theme variables to use in view CSS: `--bg --fg --fg2 --dim --rule --surface --surface2`.
+Type: Geist for everything (`var(--serif)` and `var(--sans)` both resolve to it), upright only: no italics.
+Places: every image view offers Day and Night. Night uses a real night image where the place has one, otherwise a mood simulated from the
+image on screen and labelled as such. Water effects (`view.rain`, `view.jets`) are added in the walk-through, labelled, and off at night.
+Images marked `enlarged` in the asset data were enlarged from their source with an AI upscaler; nothing was added to the picture.
 Prefix a view's classes with its id (`.map-…`, `.rm-…`, `.tech-…`). Controls are at least 40 px to touch, never hover-only,
 real `<button>`/`<a>` elements with labels, visible focus. Respect `prefers-reduced-motion`. Phones first for layout
 (375 px), then enrich at 820 px and 1200 px.
