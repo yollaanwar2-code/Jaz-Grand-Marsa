@@ -197,8 +197,10 @@ export function createStage(container, app, opts = {}) {
   function place() {
     if (!viewer) return;
     const W = el.clientWidth, H = el.clientHeight;
+    // the viewer may be set in from the stage (a drawing keeps clear of the title band): markers follow the viewer
+    const vr = viewer.el.getBoundingClientRect(), sr = el.getBoundingClientRect(), ox = vr.left - sr.left, oy = vr.top - sr.top;
     for (const { hs, b } of hotEls) {
-      const p = viewer.project(hs);
+      const p = viewer.project(hs); p.x += ox; p.y += oy;
       const vis = p.visible && p.x > -40 && p.x < W + 40 && p.y > -40 && p.y < H + 40;
       if (vis) { b.style.transform = `translate3d(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px,0)`; if (b.hidden) b.hidden = false; if (hs.type === 'nav') b.style.setProperty('--dir', `${clamp((p.x - W / 2) / (W / 2) * 38, -38, 38).toFixed(0)}deg`); }
       else if (!b.hidden) b.hidden = true;
@@ -277,6 +279,7 @@ export function createStage(container, app, opts = {}) {
     if (!view) return;
     sim = mood === 'night' && view.time !== 'night' && !isPlan(asset);
     if (layer) layer.dataset.mood = sim ? 'night' : '';
+    viewer?.setLamps?.(!!view.lamps);
     viewer?.setNight?.(sim);
     viewer?.setWater?.(!isNight());
     viewer?.setJets?.(view.jets || null, view.jets && !isNight() ? 1 : 0);

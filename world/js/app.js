@@ -29,6 +29,7 @@ router
   .register('drawings/:id', V('drawings'))
   .register('design', V('design'))
   .register('design/:section', V('design'))
+  .register('film', V('film'))
   .register('journey', V('journey'))
   .register('journey/:chapter', V('journey'))
   .register('timeline', V('timeline'))

@@ -19,7 +19,7 @@ const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 const readJson = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { err(f, 'invalid JSON: ' + e.message); return null; } };
 const list = (dir, skip = []) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json') && !skip.includes(f)).sort() : []);
 
-const STATE_OF = { 'site-photo': 'current', 'site-360': 'current', satellite: 'current', 'sf-360': 'sf', 'sf-render': 'sf', 'sf-plan': 'sf', 'sf-reference': 'sf', 'gcc-concept': 'gcc', 'gcc-360': 'gcc', 'gcc-schematic': 'gcc', 'gcc-diagram': 'gcc' };
+const STATE_OF = { 'site-photo': 'current', 'site-360': 'current', satellite: 'current', 'sf-360': 'sf', 'sf-render': 'sf', 'sf-plan': 'sf', 'sf-reference': 'sf', 'gcc-concept': 'gcc', 'gcc-360': 'gcc', 'gcc-3d': 'gcc', 'gcc-schematic': 'gcc', 'gcc-diagram': 'gcc' };
 const KINDS = ['pano360', 'still', 'photo', 'plan', 'satellite', 'wide', 'reference', 'diagram'];
 const TIMES = ['day', 'sunset', 'night'];
 const HOT = ['nav', 'info', 'look', 'data', 'plan', 'link'];

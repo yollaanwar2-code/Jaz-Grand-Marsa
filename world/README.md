@@ -68,8 +68,11 @@ would mislead: wrong state for an image, a "360" label on a flat image, broken l
 ```
 `kind`: `pano360 | still | photo | plan | satellite | wide | reference | diagram`.
 `provenance` → state: `site-photo`, `satellite` → `current`; `sf-360`, `sf-render`, `sf-plan`, `sf-reference` → `sf`;
-`gcc-concept`, `gcc-360`, `gcc-schematic`, `gcc-diagram` → `gcc`. `time`: `day | sunset | night` (Studio Five's dusk renders are `night`).
+`gcc-concept`, `gcc-360`, `gcc-schematic`, `gcc-diagram` → `gcc`. `time`: `day | sunset | night`.
 `gcc-360` is an AI-generated concept panorama supplied by GCC (label: "GCC concept · AI-generated panorama · for discussion").
+`gcc-3d` is a 3D study built by GCC on a Studio Five plan (label: "GCC 3D study · on Studio Five’s plan · heights assumed"): walls and
+furniture are raised from the shapes the drawing draws, so positions follow the drawing; the cut height, furniture heights, materials and
+light are assumed. It is never a Studio Five render.
 It is not a full 360 capture, so the asset carries `limits: { yawExtent, pitchMin, pitchMax, fovMax }` and the viewer never
 shows the image edge. Never label it as a site capture, as Studio Five design or as approved design.
 

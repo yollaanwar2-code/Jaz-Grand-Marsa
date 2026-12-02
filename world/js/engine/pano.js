@@ -21,7 +21,7 @@ precision highp float;
 varying vec2 v; uniform sampler2D t; uniform float time; uniform float fade;
 uniform vec4 w0; uniform vec4 w1; uniform vec4 w2; uniform float nw;
 uniform float night; uniform vec4 r0; uniform vec4 r1; uniform float nr; uniform float rain;
-uniform vec4 j0; uniform vec4 j1; uniform vec4 j2; uniform vec4 j3; uniform float nj; uniform float jets;
+uniform vec4 j0; uniform vec4 j1; uniform vec4 j2; uniform vec4 j3; uniform float nj; uniform float jets; uniform float lamps;
 float inBox(vec4 b, vec2 q){ return step(b.x, q.x) * step(q.x, b.z) * step(b.y, q.y) * step(q.y, b.w); }
 float edge(vec4 b, vec2 q){ return smoothstep(b.x, b.x + 0.006, q.x) * smoothstep(b.z, b.z - 0.006, q.x) * smoothstep(b.y, b.y + 0.02, q.y) * smoothstep(b.w, b.w - 0.01, q.y); }
 // one ground jet: j = (x, base y, height, phase). A thin column that rises, breathes and breaks into spray at the top.
@@ -77,6 +77,11 @@ void main(){
     vec3 n = pow(c.rgb, vec3(1.22)) * vec3(0.27, 0.35, 0.58);
     float sky = smoothstep(0.04, 0.2, c.b - max(c.r, c.g) * 0.9) * smoothstep(0.52, 0.42, q.y) * smoothstep(0.35, 0.6, c.b);
     n *= mix(1.0, 0.42, sky);
+    if (lamps > 0.5) {
+      // indoors the lamps stay lit: bright warm pixels keep their light
+      float lamp = smoothstep(0.74, 0.95, dot(c.rgb, vec3(0.299, 0.587, 0.114))) * step(c.b, c.r);
+      n = mix(n, c.rgb * vec3(1.0, 0.93, 0.8), lamp);
+    }
     c.rgb = mix(c.rgb, n, night);
   }
   gl_FragColor = vec4(c.rgb * fade, 1.0);
@@ -123,7 +128,7 @@ export function createPano(container, opts = {}) {
   let vel = { yaw: 0, pitch: 0 }, dragging = false, lastMove = performance.now(), idle = false, idleOn = !!opts.idleMotion;
   let anim = null, lastDraw = 0, idleDir = 1;
   let waterOn = true, night = 0, nightTarget = opts.night ? 1 : 0, rain = 0, rainTarget = 0, rainBox = [0, 0, 0, 0], rainBox2 = [0, 0, 0, 0], nRain = 1;
-  let jets = 0, jetsTarget = 0, jetList = [];
+  let jets = 0, jetsTarget = 0, jetList = [], lampsOn = !!opts.lamps;
   night = nightTarget;
   let resolveReady, resolveFull;
   const ready = new Promise(r => (resolveReady = r));
@@ -146,7 +151,7 @@ export function createPano(container, opts = {}) {
     prog = gl.createProgram();
     gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
     gl.linkProgram(prog); gl.useProgram(prog);
-    for (const n of ['m', 't', 'time', 'fade', 'w0', 'w1', 'w2', 'nw', 'night', 'r0', 'r1', 'nr', 'rain', 'j0', 'j1', 'j2', 'j3', 'nj', 'jets']) loc[n] = gl.getUniformLocation(prog, n);
+    for (const n of ['m', 't', 'time', 'fade', 'w0', 'w1', 'w2', 'nw', 'night', 'r0', 'r1', 'nr', 'rain', 'j0', 'j1', 'j2', 'j3', 'nj', 'jets', 'lamps']) loc[n] = gl.getUniformLocation(prog, n);
     const bp = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bp); gl.bufferData(gl.ARRAY_BUFFER, mesh.pos, gl.STATIC_DRAW);
     const ap = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 3, gl.FLOAT, false, 0, 0);
     const bu = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bu); gl.bufferData(gl.ARRAY_BUFFER, mesh.uv, gl.STATIC_DRAW);
@@ -258,7 +263,7 @@ export function createPano(container, opts = {}) {
       gl.uniformMatrix4fv(loc.m, false, matrix());
       gl.uniform1f(loc.time, now / 1000); gl.uniform1f(loc.fade, fade);
       gl.uniform1f(loc.night, night); gl.uniform1f(loc.rain, reducedMotion() ? 0 : rain); gl.uniform4fv(loc.r0, rainBox); gl.uniform4fv(loc.r1, rainBox2); gl.uniform1f(loc.nr, nRain);
-      gl.uniform1f(loc.jets, reducedMotion() ? 0 : jets); gl.uniform1f(loc.nj, jetList.length); jetList.forEach((j, i) => gl.uniform4fv(loc['j' + i], j));
+      gl.uniform1f(loc.lamps, lampsOn ? 1 : 0); gl.uniform1f(loc.jets, reducedMotion() ? 0 : jets); gl.uniform1f(loc.nj, jetList.length); jetList.forEach((j, i) => gl.uniform4fv(loc['j' + i], j));
       gl.uniform1f(loc.nw, reducedMotion() || !waterOn ? 0 : nBoxes);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(loc.t, 0);
       gl.drawElements(gl.TRIANGLES, mesh.idx.length, gl.UNSIGNED_SHORT, 0);
@@ -377,6 +382,8 @@ export function createPano(container, opts = {}) {
     setNight(v, immediate = false) { nightTarget = v ? 1 : 0; if (immediate) night = nightTarget; touch(); },
     /** Water shimmer on or off (water features are switched off at night). */
     setWater(v) { waterOn = !!v; touch(); },
+    /** An interior whose lamps stay lit in the night mood. */
+    setLamps(v) { lampsOn = !!v; touch(); },
     /** Falling water inside one region, or two (an array), each {yawFrom,yawTo,pitchFrom,pitchTo}; amount 0..1. */
     setRain(box, amount) {
       const uv = b => [(b.yawFrom + 180) / 360, (90 - b.pitchTo) / 180, (b.yawTo + 180) / 360, (90 - b.pitchFrom) / 180];

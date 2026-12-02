@@ -3269,7 +3269,8 @@
        "topic": "seating"
       }
      ],
-     "caption": "The bedroom as a GCC concept image: the bed against a timber headboard wall, a desk to the left and the terrace glazing to the right. AI-generated concept, for discussion. It is not a site photograph and not the approved design."
+     "caption": "The bedroom as a GCC concept image: the bed against a timber headboard wall, a desk to the left and the terrace glazing to the right. AI-generated concept, for discussion. It is not a site photograph and not the approved design.",
+     "lamps": true
     },
     {
      "id": "gcc",

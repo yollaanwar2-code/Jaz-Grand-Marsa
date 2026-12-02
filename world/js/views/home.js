@@ -47,7 +47,7 @@ export default {
         soundChip,
         h('a.hm-chip', { href: app.href('map') }, 'Master Plan'),
         hasTour ? h('button.hm-chip', { type: 'button', onclick: () => app.startTour(tours.tours[0].id) }, 'Guided tour') : null,
-        h('a.hm-chip', { href: app.href('journey') }, icon('film', 14), h('span', 'Project film'))));
+        h('a.hm-chip', { href: app.href('film') }, icon('film', 14), h('span', 'Project film'))));
     const intro = h('div.hm-hero-in',
       h('span.kicker', 'Marsa Alam · Red Sea · Egypt'),
       h('h1.display', 'JAZ Grand', h('br'), 'Marsa'),
@@ -56,7 +56,7 @@ export default {
       h('div.hm-cta',
         canEnter ? h('button.btn.btn--solid', { type: 'button', onclick: () => arrive() }, 'Enter the resort', icon('arrow', 15)) : h('a.btn.btn--solid', { href: app.href('map') }, 'Enter the Master Plan', icon('arrow', 15)),
         canEnter ? h('a.btn', { href: app.href('map') }, 'Master Plan') : (hasTour ? h('button.btn', { type: 'button', onclick: () => app.startTour(tours.tours[0].id) }, icon('route', 15), 'Guided tour') : null),
-        h('a.btn', { href: app.href('journey') }, icon('film', 15), canEnter ? 'Project film' : 'Construction journey')));
+        h('a.btn', { href: app.href(canEnter ? 'film' : 'journey') }, icon('film', 15), canEnter ? 'Project film' : 'Construction journey')));
     const hero = h('section.hm-hero.on-image',
       frames, h('div.hm-veil'), intro, canEnter ? spotLayer : null, canEnter ? strip : null,
       prov,

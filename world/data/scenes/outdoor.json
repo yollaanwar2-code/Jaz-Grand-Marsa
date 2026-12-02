@@ -3894,7 +3894,8 @@
        "topic": "building"
       }
      ],
-     "caption": "The restaurant terrace as a GCC concept image: lounge seating, dining tables and a bar under a thatched timber roof. AI-generated concept, for discussion. It is not a site photograph and not the approved design."
+     "caption": "The restaurant terrace as a GCC concept image: lounge seating, dining tables and a bar under a thatched timber roof. AI-generated concept, for discussion. It is not a site photograph and not the approved design.",
+     "lamps": true
     },
     {
      "id": "sf-day-still",
