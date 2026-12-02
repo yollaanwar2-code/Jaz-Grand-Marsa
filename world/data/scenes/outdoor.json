@@ -3619,14 +3619,115 @@
     "y": 45.5,
     "bearing0": 90
    },
-   "defaultView": "gcc-360",
+   "defaultView": "gcc",
    "views": [
+    {
+     "id": "gcc",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gcc-restaurant-rooftop",
+     "label": "Restaurant and rooftop bar",
+     "caption": "The restaurant with the rooftop bar on its roof, as a GCC concept image. AI-generated concept, for discussion. It is not a site photograph and not the approved design.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": {
+       "x": 48,
+       "y": 52,
+       "zoom": 1
+      },
+      "to": {
+       "x": 52,
+       "y": 46,
+       "zoom": 1.08
+      }
+     },
+     "hotspots": [
+      {
+       "id": "to-hall",
+       "type": "nav",
+       "to": "restaurant-hall",
+       "x": 30,
+       "y": 68,
+       "label": "Into the restaurant"
+      },
+      {
+       "id": "to-rooftop",
+       "type": "nav",
+       "to": "rooftop-bar",
+       "x": 47,
+       "y": 21,
+       "label": "Up to the rooftop bar"
+      },
+      {
+       "id": "to-piazza",
+       "type": "nav",
+       "to": "landscape-piazza",
+       "x": 9,
+       "y": 88,
+       "label": "Back to the fountain piazza"
+      },
+      {
+       "id": "d-rfi4",
+       "type": "data",
+       "ref": "rfis:JGM-SF-RFI-004",
+       "x": 62,
+       "y": 27,
+       "label": "Rooftop bar · RFI-004"
+      },
+      {
+       "id": "d-study",
+       "type": "data",
+       "ref": "submittals:sub-2026-10-21-01",
+       "x": 20,
+       "y": 47,
+       "label": "Restaurant study · Rev 02"
+      },
+      {
+       "id": "roof-bar",
+       "type": "info",
+       "x": 54,
+       "y": 16,
+       "title": "Rooftop bar above",
+       "text": "The concept shows the rooftop bar on the restaurant roof, behind a clear balustrade and under a timber pergola.",
+       "topic": "rooftop"
+      },
+      {
+       "id": "arches",
+       "type": "info",
+       "x": 31,
+       "y": 55,
+       "title": "Arched glazing",
+       "text": "The concept shows tall arched openings with dark-framed glazing, with the dining hall and its woven pendant lamps seen inside."
+      },
+      {
+       "id": "terrace",
+       "type": "info",
+       "x": 74,
+       "y": 62,
+       "title": "Shaded dining terrace",
+       "text": "A flat timber pergola shades the dining tables set on pale paving in front of the restaurant.",
+       "topic": "terrace"
+      },
+      {
+       "id": "sea",
+       "type": "info",
+       "x": 93,
+       "y": 56,
+       "title": "Open to the sea",
+       "text": "Beyond the terrace the picture opens to palms and the sea."
+      }
+     ]
+    },
     {
      "id": "gcc-360",
      "state": "gcc",
      "time": "day",
      "asset": "gcc360-restaurant-terrace",
-     "label": "Concept panorama",
+     "label": "Bar terrace panorama",
      "initial": {
       "yaw": 20,
       "pitch": -3,
@@ -3931,29 +4032,7 @@
     }
    ],
    "unavailable": [],
-   "stops": [
-    {
-     "id": "bar",
-     "label": "Bar",
-     "yaw": 16,
-     "pitch": 0,
-     "fov": 80
-    },
-    {
-     "id": "lounge",
-     "label": "Lounge",
-     "yaw": 38,
-     "pitch": -14,
-     "fov": 84
-    },
-    {
-     "id": "screen",
-     "label": "Timber screen",
-     "yaw": -96,
-     "pitch": 2,
-     "fov": 84
-    }
-   ],
+   "stops": [],
    "facts": [
     {
      "label": "Master plan",

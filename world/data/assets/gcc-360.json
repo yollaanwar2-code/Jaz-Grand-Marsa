@@ -109,6 +109,21 @@
         "pitchMin": -32,
         "fovMax": 100
       }
+    },
+    "gcc-restaurant-rooftop": {
+      "src": "world/media/gcc-restaurant-rooftop.webp",
+      "original": "assets/gcc/gcc-restaurant-rooftop.webp",
+      "w": 1672,
+      "h": 941,
+      "kind": "still",
+      "provenance": "gcc-concept",
+      "time": "day",
+      "area": "restaurant",
+      "title": "Restaurant with the rooftop bar above",
+      "source": "AI-generated concept image supplied by the GCC project team, 1 Dec 2026",
+      "approval": "GCC concept · for discussion · not approved design",
+      "restrictions": "AI-generated concept image: always labelled GCC concept, for discussion. Never present as a site photograph, as Studio Five design or as approved design.",
+      "thumb": "world/media/thumb/gcc-restaurant-rooftop.webp"
     }
   }
 }

@@ -52,8 +52,8 @@
         },
         {
           "scene": "restaurant-terrace",
-          "view": "gcc-360",
-          "caption": "The restaurant terrace as a GCC concept image, for discussion. The Operator's brief is 500 covers seated at the same time.",
+          "view": "gcc",
+          "caption": "The restaurant with the rooftop bar on its roof, as a GCC concept image for discussion. The Operator's brief is 500 covers seated at the same time.",
           "seconds": 18
         },
         {
@@ -65,14 +65,8 @@
         {
           "scene": "rooftop-bar",
           "view": "gcc",
-          "caption": "The rooftop bar on the restaurant roof. GCC's reply to RFI-004 of 29 Nov sets about 600 m² of guest area and recommends 400 seats.",
+          "caption": "The rooftop bar on the restaurant roof, in a GCC concept image for discussion. GCC's reply to RFI-004 of 29 Nov sets about 600 m² of guest area and recommends 400 seats; Option A or B is not chosen.",
           "seconds": 19
-        },
-        {
-          "scene": "rooftop-island",
-          "view": "gcc",
-          "caption": "An island bar, which the reply allows. A GCC concept for discussion: Option A or B is not chosen and Studio Five's proposal was due on 30 Nov.",
-          "seconds": 18
         },
         {
           "scene": "room-family-entrance",
