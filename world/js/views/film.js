@@ -10,8 +10,8 @@ export default {
   id: 'film', title: 'Concept film', css: ['world/css/film.css'], theme: 'dark', immersive: true,
   mount(root, ctx, app) {
     app.setCrumbs([{ label: 'Concept film' }]);
-    const video = h('video.fm-video', { src: SRC, poster: POSTER, playsinline: '', preload: 'metadata', controls: '', 'aria-label': 'JAZ Grand Marsa concept film, 1 minute 15 seconds' });
-    const play = h('button.fm-play', { type: 'button', 'aria-label': 'Play the film' }, h('i', icon('play', 30)), h('span', 'Play the film'), h('small', '1 min 15 s · with sound'));
+    const video = h('video.fm-video', { src: SRC, poster: POSTER, playsinline: '', preload: 'metadata', controls: '', 'aria-label': 'JAZ Grand Marsa concept film, 1 minute' });
+    const play = h('button.fm-play', { type: 'button', 'aria-label': 'Play the film' }, h('i', icon('play', 30)), h('span', 'Play the film'), h('small', '1 min · with sound'));
     const start = () => {
       const sb = document.getElementById('soundBtn');            // the film carries its own sound: the ambience steps aside
       if (sb?.getAttribute('aria-pressed') === 'true') sb.click();
