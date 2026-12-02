@@ -6081,6 +6081,180 @@
      ]
     },
     {
+     "id": "gcc-3d",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gcc3d-family-day",
+     "label": "3D study",
+     "caption": "Studio Five’s family room plan, made three-dimensional by GCC. Everything stands where the drawing puts it, and the drawing is still printed on the floor. The cut height, the heights of the furniture, the materials and the light are assumed. It is not a Studio Five render and not approved design.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "p0",
+       "type": "info",
+       "x": 17.5,
+       "y": 70.1,
+       "title": "Entrance",
+       "text": "The entrance and its door swing, as drawn on the plan.",
+       "topic": "plan"
+      },
+      {
+       "id": "p1",
+       "type": "info",
+       "x": 16.3,
+       "y": 57.2,
+       "title": "Bathroom",
+       "text": "Vanity, WC and shower stand where the plan draws them. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p2",
+       "type": "info",
+       "x": 17.7,
+       "y": 72.0,
+       "title": "Wardrobe",
+       "text": "The wardrobe as drawn, shown cut at the height where the model is cut. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p3",
+       "type": "info",
+       "x": 36.2,
+       "y": 48.2,
+       "title": "Two sofa beds",
+       "text": "Two sofa beds, each marked FN-SB-01 on the plan, with side table FN-ST-01 between them. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p4",
+       "type": "info",
+       "x": 57.4,
+       "y": 42.0,
+       "title": "King bed",
+       "text": "Bed FN-BD-01 with mattress FN-MT-01, between bedside tables FN-BS-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p5",
+       "type": "info",
+       "x": 61.9,
+       "y": 59.9,
+       "title": "Desk and minibar",
+       "text": "Desk FN-DK-01 with chair FN-DC-01, and the minibar EQ-MB-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p6",
+       "type": "info",
+       "x": 70.2,
+       "y": 39.4,
+       "title": "Seating",
+       "text": "Lounge chairs FN-LC-01 at table FN-TB-01, with floor lamp LT-FL-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p7",
+       "type": "info",
+       "x": 83.8,
+       "y": 39.4,
+       "title": "Terrace",
+       "text": "Outdoor chairs FN-OC-01 at table FN-OT-01, lounger FN-OL-01 and side table FN-OS-01.",
+       "topic": "plan"
+      }
+     ]
+    },
+    {
+     "id": "gcc-3d-night",
+     "state": "gcc",
+     "time": "night",
+     "asset": "gcc3d-family-night",
+     "label": "3D study",
+     "caption": "Studio Five’s family room plan, made three-dimensional by GCC. Everything stands where the drawing puts it, and the drawing is still printed on the floor. The cut height, the heights of the furniture, the materials and the light are assumed. It is not a Studio Five render and not approved design.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "p0",
+       "type": "info",
+       "x": 17.5,
+       "y": 70.1,
+       "title": "Entrance",
+       "text": "The entrance and its door swing, as drawn on the plan.",
+       "topic": "plan"
+      },
+      {
+       "id": "p1",
+       "type": "info",
+       "x": 16.3,
+       "y": 57.2,
+       "title": "Bathroom",
+       "text": "Vanity, WC and shower stand where the plan draws them. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p2",
+       "type": "info",
+       "x": 17.7,
+       "y": 72.0,
+       "title": "Wardrobe",
+       "text": "The wardrobe as drawn, shown cut at the height where the model is cut. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p3",
+       "type": "info",
+       "x": 36.2,
+       "y": 48.2,
+       "title": "Two sofa beds",
+       "text": "Two sofa beds, each marked FN-SB-01 on the plan, with side table FN-ST-01 between them. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p4",
+       "type": "info",
+       "x": 57.4,
+       "y": 42.0,
+       "title": "King bed",
+       "text": "Bed FN-BD-01 with mattress FN-MT-01, between bedside tables FN-BS-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p5",
+       "type": "info",
+       "x": 61.9,
+       "y": 59.9,
+       "title": "Desk and minibar",
+       "text": "Desk FN-DK-01 with chair FN-DC-01, and the minibar EQ-MB-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p6",
+       "type": "info",
+       "x": 70.2,
+       "y": 39.4,
+       "title": "Seating",
+       "text": "Lounge chairs FN-LC-01 at table FN-TB-01, with floor lamp LT-FL-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p7",
+       "type": "info",
+       "x": 83.8,
+       "y": 39.4,
+       "title": "Terrace",
+       "text": "Outdoor chairs FN-OC-01 at table FN-OT-01, lounger FN-OL-01 and side table FN-OS-01.",
+       "topic": "plan"
+      }
+     ]
+    },
+    {
      "id": "gcc",
      "state": "gcc",
      "asset": "gcc-plan2d-family",
@@ -6117,7 +6291,8 @@
        "to": "room-family-entrance",
        "label": "Enter the room (Studio Five 360°)"
       }
-     ]
+     ],
+     "time": "day"
     }
    ],
    "unavailable": [
@@ -7247,6 +7422,162 @@
      ]
     },
     {
+     "id": "gcc-3d",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gcc3d-standard-day",
+     "label": "3D study",
+     "caption": "Studio Five’s standard room plan, made three-dimensional by GCC. Everything stands where the drawing puts it, and the drawing is still printed on the floor. The cut height, the heights of the furniture, the materials and the light are assumed. It is not a Studio Five render and not approved design.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "p0",
+       "type": "info",
+       "x": 22.1,
+       "y": 69.0,
+       "title": "Entrance",
+       "text": "The entrance and its door swing, as drawn on the plan.",
+       "topic": "plan"
+      },
+      {
+       "id": "p1",
+       "type": "info",
+       "x": 18.5,
+       "y": 53.0,
+       "title": "Bathroom",
+       "text": "Vanity, WC and shower stand where the plan draws them. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p2",
+       "type": "info",
+       "x": 21.6,
+       "y": 73.9,
+       "title": "Wardrobe",
+       "text": "The wardrobe as drawn, shown cut at the height where the model is cut. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p3",
+       "type": "info",
+       "x": 48.2,
+       "y": 41.6,
+       "title": "King bed",
+       "text": "Bed FN-BD-01 with mattress FN-MT-01, between bedside tables FN-BS-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p4",
+       "type": "info",
+       "x": 56.5,
+       "y": 63.4,
+       "title": "Desk and minibar",
+       "text": "Desk FN-DK-01 with chair FN-DC-01, and the minibar EQ-MB-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p5",
+       "type": "info",
+       "x": 65.3,
+       "y": 37.3,
+       "title": "Seating",
+       "text": "Lounge chairs FN-LC-01 at table FN-TB-01, with floor lamp LT-FL-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p6",
+       "type": "info",
+       "x": 82.5,
+       "y": 37.2,
+       "title": "Terrace",
+       "text": "Outdoor chairs FN-OC-01 at table FN-OT-01, lounger FN-OL-01 and side table FN-OS-01.",
+       "topic": "plan"
+      }
+     ]
+    },
+    {
+     "id": "gcc-3d-night",
+     "state": "gcc",
+     "time": "night",
+     "asset": "gcc3d-standard-night",
+     "label": "3D study",
+     "caption": "Studio Five’s standard room plan, made three-dimensional by GCC. Everything stands where the drawing puts it, and the drawing is still printed on the floor. The cut height, the heights of the furniture, the materials and the light are assumed. It is not a Studio Five render and not approved design.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "p0",
+       "type": "info",
+       "x": 22.1,
+       "y": 69.0,
+       "title": "Entrance",
+       "text": "The entrance and its door swing, as drawn on the plan.",
+       "topic": "plan"
+      },
+      {
+       "id": "p1",
+       "type": "info",
+       "x": 18.5,
+       "y": 53.0,
+       "title": "Bathroom",
+       "text": "Vanity, WC and shower stand where the plan draws them. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p2",
+       "type": "info",
+       "x": 21.6,
+       "y": 73.9,
+       "title": "Wardrobe",
+       "text": "The wardrobe as drawn, shown cut at the height where the model is cut. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p3",
+       "type": "info",
+       "x": 48.2,
+       "y": 41.6,
+       "title": "King bed",
+       "text": "Bed FN-BD-01 with mattress FN-MT-01, between bedside tables FN-BS-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p4",
+       "type": "info",
+       "x": 56.5,
+       "y": 63.4,
+       "title": "Desk and minibar",
+       "text": "Desk FN-DK-01 with chair FN-DC-01, and the minibar EQ-MB-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p5",
+       "type": "info",
+       "x": 65.3,
+       "y": 37.3,
+       "title": "Seating",
+       "text": "Lounge chairs FN-LC-01 at table FN-TB-01, with floor lamp LT-FL-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p6",
+       "type": "info",
+       "x": 82.5,
+       "y": 37.2,
+       "title": "Terrace",
+       "text": "Outdoor chairs FN-OC-01 at table FN-OT-01, lounger FN-OL-01 and side table FN-OS-01.",
+       "topic": "plan"
+      }
+     ]
+    },
+    {
      "id": "gcc",
      "state": "gcc",
      "asset": "gcc-plan2d-standard",
@@ -7283,7 +7614,8 @@
        "to": "room-standard-bedroom",
        "label": "Enter the room (Studio Five stills)"
       }
-     ]
+     ],
+     "time": "day"
     }
    ],
    "unavailable": [
@@ -7603,16 +7935,186 @@
        "label": "Accessible standard room"
       }
      ]
+    },
+    {
+     "id": "gcc-3d",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gcc3d-accfamily-day",
+     "label": "3D study",
+     "caption": "Studio Five’s accessible family room plan, made three-dimensional by GCC. Everything stands where the drawing puts it, and the drawing is still printed on the floor. The cut height, the heights of the furniture, the materials and the light are assumed. It is not a Studio Five render and not approved design.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "p0",
+       "type": "info",
+       "x": 18.2,
+       "y": 74.6,
+       "title": "Entrance",
+       "text": "The entrance and its door swing, as drawn on the plan.",
+       "topic": "plan"
+      },
+      {
+       "id": "p1",
+       "type": "info",
+       "x": 15.3,
+       "y": 57.1,
+       "title": "Accessible bathroom",
+       "text": "The plan draws a wheelchair turning circle here. Vanity, WC and rails stand where the plan draws them. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p2",
+       "type": "info",
+       "x": 24.3,
+       "y": 54.0,
+       "title": "Shower with seat",
+       "text": "The shower with its seat, as drawn on the plan. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p3",
+       "type": "info",
+       "x": 36.2,
+       "y": 48.1,
+       "title": "Two sofa beds",
+       "text": "Two sofa beds, each marked FN-SB-01 on the plan, with side table FN-ST-01 between them. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p4",
+       "type": "info",
+       "x": 48.6,
+       "y": 64.5,
+       "title": "Wardrobes",
+       "text": "The wardrobes as drawn (marked FN-WR-02), shown cut at the height where the model is cut. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p5",
+       "type": "info",
+       "x": 57.7,
+       "y": 41.3,
+       "title": "King bed",
+       "text": "Bed FN-BD-01 with mattress FN-MT-01, between bedside tables FN-BS-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p6",
+       "type": "info",
+       "x": 65.3,
+       "y": 60.3,
+       "title": "Desk and minibar",
+       "text": "Desk FN-DK-01 with chair FN-DC-01, and the minibar EQ-MB-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p7",
+       "type": "info",
+       "x": 84.0,
+       "y": 38.7,
+       "title": "Terrace",
+       "text": "Outdoor chairs FN-OC-01 at table FN-OT-01, lounger FN-OL-01 and side table FN-OS-01.",
+       "topic": "plan"
+      }
+     ]
+    },
+    {
+     "id": "gcc-3d-night",
+     "state": "gcc",
+     "time": "night",
+     "asset": "gcc3d-accfamily-night",
+     "label": "3D study",
+     "caption": "Studio Five’s accessible family room plan, made three-dimensional by GCC. Everything stands where the drawing puts it, and the drawing is still printed on the floor. The cut height, the heights of the furniture, the materials and the light are assumed. It is not a Studio Five render and not approved design.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "p0",
+       "type": "info",
+       "x": 18.2,
+       "y": 74.6,
+       "title": "Entrance",
+       "text": "The entrance and its door swing, as drawn on the plan.",
+       "topic": "plan"
+      },
+      {
+       "id": "p1",
+       "type": "info",
+       "x": 15.3,
+       "y": 57.1,
+       "title": "Accessible bathroom",
+       "text": "The plan draws a wheelchair turning circle here. Vanity, WC and rails stand where the plan draws them. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p2",
+       "type": "info",
+       "x": 24.3,
+       "y": 54.0,
+       "title": "Shower with seat",
+       "text": "The shower with its seat, as drawn on the plan. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p3",
+       "type": "info",
+       "x": 36.2,
+       "y": 48.1,
+       "title": "Two sofa beds",
+       "text": "Two sofa beds, each marked FN-SB-01 on the plan, with side table FN-ST-01 between them. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p4",
+       "type": "info",
+       "x": 48.6,
+       "y": 64.5,
+       "title": "Wardrobes",
+       "text": "The wardrobes as drawn (marked FN-WR-02), shown cut at the height where the model is cut. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p5",
+       "type": "info",
+       "x": 57.7,
+       "y": 41.3,
+       "title": "King bed",
+       "text": "Bed FN-BD-01 with mattress FN-MT-01, between bedside tables FN-BS-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p6",
+       "type": "info",
+       "x": 65.3,
+       "y": 60.3,
+       "title": "Desk and minibar",
+       "text": "Desk FN-DK-01 with chair FN-DC-01, and the minibar EQ-MB-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p7",
+       "type": "info",
+       "x": 84.0,
+       "y": 38.7,
+       "title": "Terrace",
+       "text": "Outdoor chairs FN-OC-01 at table FN-OT-01, lounger FN-OL-01 and side table FN-OS-01.",
+       "topic": "plan"
+      }
+     ]
     }
    ],
    "unavailable": [
     {
      "state": "current",
      "note": "No photograph of the existing condition on record."
-    },
-    {
-     "state": "gcc",
-     "note": "No GCC concept for this place."
     }
    ],
    "facts": [
@@ -7925,16 +8427,186 @@
        "label": "Accessible family room"
       }
      ]
+    },
+    {
+     "id": "gcc-3d",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gcc3d-accstandard-day",
+     "label": "3D study",
+     "caption": "Studio Five’s accessible standard room plan, made three-dimensional by GCC. Everything stands where the drawing puts it, and the drawing is still printed on the floor. The cut height, the heights of the furniture, the materials and the light are assumed. It is not a Studio Five render and not approved design.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "p0",
+       "type": "info",
+       "x": 20.8,
+       "y": 73.4,
+       "title": "Entrance",
+       "text": "The entrance and its door swing, as drawn on the plan.",
+       "topic": "plan"
+      },
+      {
+       "id": "p1",
+       "type": "info",
+       "x": 16.2,
+       "y": 54.5,
+       "title": "Accessible bathroom",
+       "text": "The plan draws a wheelchair turning circle here. Vanity, WC and rails stand where the plan draws them. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p2",
+       "type": "info",
+       "x": 26.7,
+       "y": 50.9,
+       "title": "Shower with seat",
+       "text": "The shower with its seat, as drawn on the plan. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p3",
+       "type": "info",
+       "x": 39.9,
+       "y": 67.7,
+       "title": "Wardrobe",
+       "text": "The wardrobe as drawn, shown cut at the height where the model is cut. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p4",
+       "type": "info",
+       "x": 46.9,
+       "y": 42.2,
+       "title": "King bed",
+       "text": "Bed FN-BD-01 with mattress FN-MT-01, between bedside tables FN-BS-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p5",
+       "type": "info",
+       "x": 55.8,
+       "y": 63.8,
+       "title": "Desk and minibar",
+       "text": "Desk FN-DK-01 with chair FN-DC-01, and the minibar EQ-MB-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p6",
+       "type": "info",
+       "x": 64.8,
+       "y": 34.8,
+       "title": "Seating",
+       "text": "Lounge chairs FN-LC-01 at table FN-TB-01, with floor lamp LT-FL-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p7",
+       "type": "info",
+       "x": 82.4,
+       "y": 37.9,
+       "title": "Terrace",
+       "text": "Outdoor chairs FN-OC-01 at table FN-OT-01, lounger FN-OL-01 and side table FN-OS-01.",
+       "topic": "plan"
+      }
+     ]
+    },
+    {
+     "id": "gcc-3d-night",
+     "state": "gcc",
+     "time": "night",
+     "asset": "gcc3d-accstandard-night",
+     "label": "3D study",
+     "caption": "Studio Five’s accessible standard room plan, made three-dimensional by GCC. Everything stands where the drawing puts it, and the drawing is still printed on the floor. The cut height, the heights of the furniture, the materials and the light are assumed. It is not a Studio Five render and not approved design.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "p0",
+       "type": "info",
+       "x": 20.8,
+       "y": 73.4,
+       "title": "Entrance",
+       "text": "The entrance and its door swing, as drawn on the plan.",
+       "topic": "plan"
+      },
+      {
+       "id": "p1",
+       "type": "info",
+       "x": 16.2,
+       "y": 54.5,
+       "title": "Accessible bathroom",
+       "text": "The plan draws a wheelchair turning circle here. Vanity, WC and rails stand where the plan draws them. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p2",
+       "type": "info",
+       "x": 26.7,
+       "y": 50.9,
+       "title": "Shower with seat",
+       "text": "The shower with its seat, as drawn on the plan. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p3",
+       "type": "info",
+       "x": 39.9,
+       "y": 67.7,
+       "title": "Wardrobe",
+       "text": "The wardrobe as drawn, shown cut at the height where the model is cut. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p4",
+       "type": "info",
+       "x": 46.9,
+       "y": 42.2,
+       "title": "King bed",
+       "text": "Bed FN-BD-01 with mattress FN-MT-01, between bedside tables FN-BS-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p5",
+       "type": "info",
+       "x": 55.8,
+       "y": 63.8,
+       "title": "Desk and minibar",
+       "text": "Desk FN-DK-01 with chair FN-DC-01, and the minibar EQ-MB-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p6",
+       "type": "info",
+       "x": 64.8,
+       "y": 34.8,
+       "title": "Seating",
+       "text": "Lounge chairs FN-LC-01 at table FN-TB-01, with floor lamp LT-FL-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p7",
+       "type": "info",
+       "x": 82.4,
+       "y": 37.9,
+       "title": "Terrace",
+       "text": "Outdoor chairs FN-OC-01 at table FN-OT-01, lounger FN-OL-01 and side table FN-OS-01.",
+       "topic": "plan"
+      }
+     ]
     }
    ],
    "unavailable": [
     {
      "state": "current",
      "note": "No photograph of the existing condition on record."
-    },
-    {
-     "state": "gcc",
-     "note": "No GCC concept for this place."
     }
    ],
    "facts": [

@@ -1,0 +1,157 @@
+{
+ "note": "GCC 3D studies of the room types, built on Studio Five’s plans. Written by the room model script; positions follow the drawings, heights and materials are assumed.",
+ "assets": {
+  "gcc3d-family-day": {
+   "src": "world/media/rooms3d/family-day.webp",
+   "w": 2600,
+   "h": 1625,
+   "kind": "still",
+   "provenance": "gcc-3d",
+   "time": "day",
+   "area": "rooms",
+   "title": "Family room · 3D study, day",
+   "caption": "Studio Five’s family room plan made three-dimensional by GCC.",
+   "source": "Built by GCC on Studio Five’s plan (assets/sf/plan/plan3_family.jpg), 2 Dec 2026",
+   "approval": "GCC study · not a Studio Five render · not approved design",
+   "restrictions": "Positions follow the drawing. The cut height, furniture heights, materials and lighting are assumed for the view. Never present as a Studio Five render or as approved design.",
+   "thumb": "world/media/thumb/gcc3d-family-day.webp",
+   "srcset": {
+    "1600": "world/media/rooms3d/family-day-1600.webp",
+    "2600": "world/media/rooms3d/family-day.webp"
+   }
+  },
+  "gcc3d-family-night": {
+   "src": "world/media/rooms3d/family-night.webp",
+   "w": 2600,
+   "h": 1625,
+   "kind": "still",
+   "provenance": "gcc-3d",
+   "time": "night",
+   "area": "rooms",
+   "title": "Family room · 3D study, night",
+   "caption": "Studio Five’s family room plan made three-dimensional by GCC, lit as at night.",
+   "source": "Built by GCC on Studio Five’s plan (assets/sf/plan/plan3_family.jpg), 2 Dec 2026",
+   "approval": "GCC study · not a Studio Five render · not approved design",
+   "restrictions": "Positions follow the drawing. The cut height, furniture heights, materials and lighting are assumed for the view. Never present as a Studio Five render or as approved design.",
+   "thumb": "world/media/thumb/gcc3d-family-night.webp",
+   "srcset": {
+    "1600": "world/media/rooms3d/family-night-1600.webp",
+    "2600": "world/media/rooms3d/family-night.webp"
+   }
+  },
+  "gcc3d-standard-day": {
+   "src": "world/media/rooms3d/standard-day.webp",
+   "w": 2400,
+   "h": 1500,
+   "kind": "still",
+   "provenance": "gcc-3d",
+   "time": "day",
+   "area": "rooms",
+   "title": "Standard room · 3D study, day",
+   "caption": "Studio Five’s standard room plan made three-dimensional by GCC.",
+   "source": "Built by GCC on Studio Five’s plan (assets/sf/plan/plan4_standard.jpg), 2 Dec 2026",
+   "approval": "GCC study · not a Studio Five render · not approved design",
+   "restrictions": "Positions follow the drawing. The cut height, furniture heights, materials and lighting are assumed for the view. Never present as a Studio Five render or as approved design.",
+   "thumb": "world/media/thumb/gcc3d-standard-day.webp",
+   "srcset": {
+    "1600": "world/media/rooms3d/standard-day-1600.webp",
+    "2400": "world/media/rooms3d/standard-day.webp"
+   }
+  },
+  "gcc3d-standard-night": {
+   "src": "world/media/rooms3d/standard-night.webp",
+   "w": 2400,
+   "h": 1500,
+   "kind": "still",
+   "provenance": "gcc-3d",
+   "time": "night",
+   "area": "rooms",
+   "title": "Standard room · 3D study, night",
+   "caption": "Studio Five’s standard room plan made three-dimensional by GCC, lit as at night.",
+   "source": "Built by GCC on Studio Five’s plan (assets/sf/plan/plan4_standard.jpg), 2 Dec 2026",
+   "approval": "GCC study · not a Studio Five render · not approved design",
+   "restrictions": "Positions follow the drawing. The cut height, furniture heights, materials and lighting are assumed for the view. Never present as a Studio Five render or as approved design.",
+   "thumb": "world/media/thumb/gcc3d-standard-night.webp",
+   "srcset": {
+    "1600": "world/media/rooms3d/standard-night-1600.webp",
+    "2400": "world/media/rooms3d/standard-night.webp"
+   }
+  },
+  "gcc3d-accfamily-day": {
+   "src": "world/media/rooms3d/accfamily-day.webp",
+   "w": 2600,
+   "h": 1625,
+   "kind": "still",
+   "provenance": "gcc-3d",
+   "time": "day",
+   "area": "rooms",
+   "title": "Accessible family room · 3D study, day",
+   "caption": "Studio Five’s accessible family room plan made three-dimensional by GCC.",
+   "source": "Built by GCC on Studio Five’s plan (assets/sf/plan/plan5_accessible_family.jpg), 2 Dec 2026",
+   "approval": "GCC study · not a Studio Five render · not approved design",
+   "restrictions": "Positions follow the drawing. The cut height, furniture heights, materials and lighting are assumed for the view. Never present as a Studio Five render or as approved design.",
+   "thumb": "world/media/thumb/gcc3d-accfamily-day.webp",
+   "srcset": {
+    "1600": "world/media/rooms3d/accfamily-day-1600.webp",
+    "2600": "world/media/rooms3d/accfamily-day.webp"
+   }
+  },
+  "gcc3d-accfamily-night": {
+   "src": "world/media/rooms3d/accfamily-night.webp",
+   "w": 2600,
+   "h": 1625,
+   "kind": "still",
+   "provenance": "gcc-3d",
+   "time": "night",
+   "area": "rooms",
+   "title": "Accessible family room · 3D study, night",
+   "caption": "Studio Five’s accessible family room plan made three-dimensional by GCC, lit as at night.",
+   "source": "Built by GCC on Studio Five’s plan (assets/sf/plan/plan5_accessible_family.jpg), 2 Dec 2026",
+   "approval": "GCC study · not a Studio Five render · not approved design",
+   "restrictions": "Positions follow the drawing. The cut height, furniture heights, materials and lighting are assumed for the view. Never present as a Studio Five render or as approved design.",
+   "thumb": "world/media/thumb/gcc3d-accfamily-night.webp",
+   "srcset": {
+    "1600": "world/media/rooms3d/accfamily-night-1600.webp",
+    "2600": "world/media/rooms3d/accfamily-night.webp"
+   }
+  },
+  "gcc3d-accstandard-day": {
+   "src": "world/media/rooms3d/accstandard-day.webp",
+   "w": 2400,
+   "h": 1500,
+   "kind": "still",
+   "provenance": "gcc-3d",
+   "time": "day",
+   "area": "rooms",
+   "title": "Accessible standard room · 3D study, day",
+   "caption": "Studio Five’s accessible standard room plan made three-dimensional by GCC.",
+   "source": "Built by GCC on Studio Five’s plan (assets/sf/plan/plan6_accessible_standard.jpg), 2 Dec 2026",
+   "approval": "GCC study · not a Studio Five render · not approved design",
+   "restrictions": "Positions follow the drawing. The cut height, furniture heights, materials and lighting are assumed for the view. Never present as a Studio Five render or as approved design.",
+   "thumb": "world/media/thumb/gcc3d-accstandard-day.webp",
+   "srcset": {
+    "1600": "world/media/rooms3d/accstandard-day-1600.webp",
+    "2400": "world/media/rooms3d/accstandard-day.webp"
+   }
+  },
+  "gcc3d-accstandard-night": {
+   "src": "world/media/rooms3d/accstandard-night.webp",
+   "w": 2400,
+   "h": 1500,
+   "kind": "still",
+   "provenance": "gcc-3d",
+   "time": "night",
+   "area": "rooms",
+   "title": "Accessible standard room · 3D study, night",
+   "caption": "Studio Five’s accessible standard room plan made three-dimensional by GCC, lit as at night.",
+   "source": "Built by GCC on Studio Five’s plan (assets/sf/plan/plan6_accessible_standard.jpg), 2 Dec 2026",
+   "approval": "GCC study · not a Studio Five render · not approved design",
+   "restrictions": "Positions follow the drawing. The cut height, furniture heights, materials and lighting are assumed for the view. Never present as a Studio Five render or as approved design.",
+   "thumb": "world/media/thumb/gcc3d-accstandard-night.webp",
+   "srcset": {
+    "1600": "world/media/rooms3d/accstandard-night-1600.webp",
+    "2400": "world/media/rooms3d/accstandard-night.webp"
+   }
+  }
+ }
+}
