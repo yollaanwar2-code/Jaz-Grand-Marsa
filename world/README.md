@@ -68,7 +68,10 @@ would mislead: wrong state for an image, a "360" label on a flat image, broken l
 ```
 `kind`: `pano360 | still | photo | plan | satellite | wide | reference | diagram`.
 `provenance` → state: `site-photo`, `satellite` → `current`; `sf-360`, `sf-render`, `sf-plan`, `sf-reference` → `sf`;
-`gcc-concept`, `gcc-schematic`, `gcc-diagram` → `gcc`. `time`: `day | sunset | night` (Studio Five's dusk renders are `night`).
+`gcc-concept`, `gcc-360`, `gcc-schematic`, `gcc-diagram` → `gcc`. `time`: `day | sunset | night` (Studio Five's dusk renders are `night`).
+`gcc-360` is an AI-generated concept panorama supplied by GCC (label: "GCC concept · AI-generated panorama · for discussion").
+It is not a full 360 capture, so the asset carries `limits: { yawExtent, pitchMin, pitchMax, fovMax }` and the viewer never
+shows the image edge. Never label it as a site capture, as Studio Five design or as approved design.
 
 ### Area (`data/areas/<id>.json`)
 Area ids are fixed: `rooms, restaurant, kitchen, rooftop, pool, landscape, spa, staff, site, utilities`.

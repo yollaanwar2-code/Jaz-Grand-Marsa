@@ -5,7 +5,9 @@
 //   pitch : degrees, 0 = horizon, positive up
 //   fov   : degrees along the LONGER side of the viewport
 //
-// const v = createPano(container, { src, lo, initial:{yaw,pitch,fov}, water:[{yawFrom,yawTo,pitchFrom,pitchTo}] })
+// const v = createPano(container, { src, lo, initial:{yaw,pitch,fov}, water:[{yawFrom,yawTo,pitchFrom,pitchTo}], limits })
+//   limits: { fovMin, fovMax, pitchMin, pitchMax, yawExtent }. yawExtent (degrees) is for an image that is not a full
+//   wrap-around capture: no part of the frame may show the image beyond +/-yawExtent, so its left/right edge is never seen.
 // Implements the common Viewer interface (see world/README.md): el, kind, ready, full, project(),
 // getView(), lookAt(), onChange(), setInteractive(), setIdleMotion(), resize(), destroy().
 import { h, clamp, lerp, ease, loadImage, reducedMotion } from '../core/dom.js';
@@ -62,6 +64,7 @@ export function createPano(container, opts = {}) {
   const { src, lo = null, initial = {}, water = [], limits = {} } = opts;
   const FOV_MIN = limits.fovMin ?? 38, FOV_MAX = limits.fovMax ?? 108;
   const PITCH_MAX = limits.pitchMax ?? 85, PITCH_MIN = limits.pitchMin ?? -85;
+  const YAW_EXT = limits.yawExtent > 0 && limits.yawExtent < 180 ? limits.yawExtent : 0;   // 0 = full turn allowed
   const el = h('div.viewer.viewer--pano', { tabindex: '0', role: 'application', 'aria-label': opts.label || '360° view. Drag to look around, scroll or pinch to zoom, arrow keys to turn.' });
   const canvas = h('canvas');
   el.append(canvas);
@@ -75,7 +78,7 @@ export function createPano(container, opts = {}) {
   let fade = 0, fadeTarget = 1;
   let tex = null, hasTex = false, isFull = false;
   let vel = { yaw: 0, pitch: 0 }, dragging = false, lastMove = performance.now(), idle = false, idleOn = !!opts.idleMotion;
-  let anim = null, lastDraw = 0;
+  let anim = null, lastDraw = 0, idleDir = 1;
   let resolveReady, resolveFull;
   const ready = new Promise(r => (resolveReady = r));
   const full = new Promise(r => (resolveFull = r));
@@ -136,6 +139,16 @@ export function createPano(container, opts = {}) {
 
   // --- matrices
   function vfov() { const a = W / H; return a >= 1 ? 2 * Math.atan(Math.tan(view.fov * D2R / 2) / a) : view.fov * D2R; }
+  /** Limited panoramas: keep the whole frame (its corners too) inside +/-YAW_EXT. Returns true when the yaw was held back. */
+  function constrain() {
+    if (!YAW_EXT) return false;
+    const tv = Math.tan(vfov() / 2), th = tv * (W / H), cp = Math.cos(view.pitch * D2R), sp = Math.sin(view.pitch * D2R);
+    let off = 0;                                   // widest yaw reached by a frame edge, from the view centre
+    for (const ny of [-tv, 0, tv]) { const d = cp - sp * ny; off = Math.max(off, d > 1e-3 ? Math.atan2(th, d) / D2R : 90); }
+    const lim = Math.max(0, YAW_EXT - off), y = clamp(view.yaw, -lim, lim);
+    if (y === view.yaw) return false;
+    view.yaw = y; return true;
+  }
   function matrix() {
     const f = 1 / Math.tan(vfov() / 2), a = W / H, n = 0.1, fa = 10;
     const cy = Math.cos(view.yaw * D2R), sy = Math.sin(view.yaw * D2R), cp = Math.cos(view.pitch * D2R), sp = Math.sin(view.pitch * D2R);
@@ -182,7 +195,8 @@ export function createPano(container, opts = {}) {
       vel.yaw *= 0.93; vel.pitch *= 0.9; moving = true;
     }
     idle = idleOn && interactive && !dragging && !anim && now - lastMove > 5200 && !reducedMotion();
-    if (idle) { view.yaw = wrap(view.yaw + 0.022); moving = true; }
+    if (idle) { view.yaw = YAW_EXT ? view.yaw + 0.022 * idleDir : wrap(view.yaw + 0.022); moving = true; }
+    if (constrain()) { vel.yaw = 0; if (idle) idleDir = -idleDir; }   // at the edge of a limited panorama: stop, and let the idle drift turn back
     if (fade !== fadeTarget) { fade = Math.abs(fadeTarget - fade) < 0.02 ? fadeTarget : lerp(fade, fadeTarget, 0.09); moving = true; }
     const animated = (water && water.length && !reducedMotion());
     // water alone (nothing else moving) is drawn at ~30 fps to spare phones and laptops
@@ -271,7 +285,7 @@ export function createPano(container, opts = {}) {
     cancelAnim(); vel = { yaw: 0, pitch: 0 };
     const from = { ...view };
     const to = { yaw: target.yaw ?? view.yaw, pitch: clamp(target.pitch ?? view.pitch, PITCH_MIN, PITCH_MAX), fov: clamp(target.fov ?? view.fov, FOV_MIN, FOV_MAX) };
-    const dy = wrap(to.yaw - from.yaw);
+    const dy = YAW_EXT ? to.yaw - from.yaw : wrap(to.yaw - from.yaw);   // a limited panorama never turns through its hidden edge
     if (ms <= 0 || reducedMotion()) { Object.assign(view, { yaw: wrap(from.yaw + dy), pitch: to.pitch, fov: to.fov }); touch(); return Promise.resolve(true); }
     return new Promise(res => {
       const t0 = performance.now(); animDone = res;

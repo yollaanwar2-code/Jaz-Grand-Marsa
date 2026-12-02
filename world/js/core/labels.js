@@ -12,6 +12,7 @@ export const PROVENANCE = {
   'sf-plan':      { state: 'sf',      label: 'Studio Five · drawing',                 short: 'Studio Five drawing',   tone: 'sf',      is360: false },
   'sf-reference': { state: 'sf',      label: 'Studio Five · design reference',        short: 'Design reference',      tone: 'sf',      is360: false },
   'gcc-concept':  { state: 'gcc',     label: 'GCC concept · for discussion',          short: 'GCC concept',           tone: 'gcc',     is360: false },
+  'gcc-360':      { state: 'gcc',     label: 'GCC concept · AI-generated panorama · for discussion', short: 'GCC concept panorama', tone: 'gcc', is360: true },
   'gcc-schematic':{ state: 'gcc',     label: 'GCC schematic · not to scale',          short: 'GCC schematic',         tone: 'gcc',     is360: false },
   'gcc-diagram':  { state: 'gcc',     label: 'Architectural visualization · schematic from the project record', short: 'Schematic', tone: 'gcc', is360: false },
 };

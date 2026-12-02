@@ -19,7 +19,7 @@ const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 const readJson = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { err(f, 'invalid JSON: ' + e.message); return null; } };
 const list = (dir, skip = []) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json') && !skip.includes(f)).sort() : []);
 
-const STATE_OF = { 'site-photo': 'current', 'site-360': 'current', satellite: 'current', 'sf-360': 'sf', 'sf-render': 'sf', 'sf-plan': 'sf', 'sf-reference': 'sf', 'gcc-concept': 'gcc', 'gcc-schematic': 'gcc', 'gcc-diagram': 'gcc' };
+const STATE_OF = { 'site-photo': 'current', 'site-360': 'current', satellite: 'current', 'sf-360': 'sf', 'sf-render': 'sf', 'sf-plan': 'sf', 'sf-reference': 'sf', 'gcc-concept': 'gcc', 'gcc-360': 'gcc', 'gcc-schematic': 'gcc', 'gcc-diagram': 'gcc' };
 const KINDS = ['pano360', 'still', 'photo', 'plan', 'satellite', 'wide', 'reference', 'diagram'];
 const TIMES = ['day', 'sunset', 'night'];
 const HOT = ['nav', 'info', 'look', 'data', 'plan', 'link'];
@@ -40,7 +40,7 @@ for (const [id, a] of Object.entries(assets)) {
   if (!STATE_OF[a.provenance]) err(w, `unknown provenance "${a.provenance}"`);
   if (!KINDS.includes(a.kind)) err(w, `unknown kind "${a.kind}"`);
   if (a.kind === 'pano360' && a.w && a.h && Math.abs(a.w / a.h - 2) > 0.02) err(w, `kind pano360 but the image is ${a.w}x${a.h} (not 2:1): this is not a 360° panorama`);
-  if (a.kind === 'pano360' && !/(-360)$/.test(a.provenance)) err(w, `kind pano360 needs a 360 provenance (sf-360 or site-360), got ${a.provenance}`);
+  if (a.kind === 'pano360' && !/(-360)$/.test(a.provenance)) err(w, `kind pano360 needs a 360 provenance (sf-360, site-360 or gcc-360), got ${a.provenance}`);
   if (/-360$/.test(a.provenance) && a.kind !== 'pano360') err(w, `provenance ${a.provenance} is only for real 2:1 panoramas`);
   if (a.kind !== 'pano360' && /360/.test(a.title || '')) err(w, `title says 360 but the image is not a panorama: "${a.title}"`);
   if (a.time && !TIMES.includes(a.time)) err(w, `unknown time "${a.time}"`);

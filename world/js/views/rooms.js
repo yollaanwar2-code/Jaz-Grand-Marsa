@@ -124,7 +124,8 @@ export default {
       return [...order, ...rest].map(id => byId.get(id));
     }
     const coverAsset = id => data.asset(data.sceneMeta(id)?.cover);
-    const isPanoPlace = id => coverAsset(id)?.kind === 'pano360';
+    // a true 360 only: a limited concept panorama (asset.limits.yawExtent) is not counted or tagged as 360°
+    const isPanoPlace = id => { const a = coverAsset(id); return a?.kind === 'pano360' && !a?.limits?.yawExtent; };
 
     function zoneModel(t) {
       const ps = placesOf(t).filter(s => s.zone && s.zone !== 'plan');

@@ -97,13 +97,14 @@ export function createStage(container, app, opts = {}) {
     pref.state = v.state; if (v.time) pref.time = v.time;
     const newLayer = h('div.stage-layer');
     layers.append(newLayer);
-    loading.hidden = false; loading.lastChild.textContent = isPano(a) ? 'Loading 360°' : 'Loading';
+    const limited = !!a.limits?.yawExtent;   // a panorama that is not a full wrap-around capture
+    loading.hidden = false; loading.lastChild.textContent = isPano(a) ? (limited ? 'Loading panorama' : 'Loading 360°') : 'Loading';
     const initial = o.look || prevView || v.initial || {};
     let nv;
     try {
       if (isPano(a)) {
         const target = { yaw: initial.yaw ?? 0, pitch: initial.pitch ?? 0, fov: initial.fov ?? 92 };
-        nv = createPano(newLayer, { src: a.src, lo: a.lo, initial: transition === 'walk' ? { ...target, fov: clamp(target.fov - 16, 38, 108) } : target, water: v.water || [], idleMotion: true, label: `${sc.title}: 360° view. Drag to look around.` });
+        nv = createPano(newLayer, { src: a.src, lo: a.lo, initial: transition === 'walk' ? { ...target, fov: clamp(target.fov - 16, 38, 108) } : target, water: v.water || [], limits: a.limits || undefined, idleMotion: true, label: `${sc.title}: ${limited ? 'panoramic view' : '360° view'}. Drag to look around.` });
         if (transition === 'walk') nv.ready.then(() => nv.lookAt(target, 1300));
       } else if (isPlan(a)) {
         nv = createPlanView(newLayer, { src: pickSrc(a, innerWidth * 2), lo: a.thumb, w: a.w, h: a.h, initial: v.initial, padding: v.sheet ? 0.015 : undefined, label: `${sc.title}: drawing. Drag to move, scroll to zoom.`, alt: a.title });

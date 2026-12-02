@@ -5,7 +5,7 @@ import { h } from '../../core/dom.js';
 import { createPano } from '../../engine/pano.js';
 
 const LABEL = {
-  concept: 'Concept 360° · AI-generated · for discussion, not approved design',
+  concept: 'GCC concept · AI-generated panorama · for discussion, not approved design',
 };
 
 export async function walkSection() {
@@ -22,7 +22,7 @@ export async function walkSection() {
   function show(it) {
     if (viewer) viewer.destroy();
     box.replaceChildren();
-    viewer = createPano(box, { src: it.src, lo: it.lo, initial: it.initial, label: it.title });
+    viewer = createPano(box, { src: it.src, lo: it.lo, initial: it.initial, limits: it.limits, label: `${it.title}: concept panorama. Drag to look around.` });
     tag.textContent = LABEL[it.kind] || LABEL.concept;
     tag.classList.add('is-concept');
     name.textContent = it.title;

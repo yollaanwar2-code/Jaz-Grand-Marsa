@@ -1,63 +1,93 @@
 {
   "items": [
     {
+      "id": "pool",
+      "kind": "concept",
+      "title": "Main pool and cabanas",
+      "src": "world/media/pano/gcc360-mainpool.webp",
+      "lo": "world/media/lo/gcc360-mainpool.webp",
+      "initial": {
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 92
+      },
+      "limits": {
+        "yawExtent": 177,
+        "pitchMax": 32,
+        "pitchMin": -32,
+        "fovMax": 100
+      }
+    },
+    {
+      "id": "showers",
+      "kind": "concept",
+      "title": "Pool showers",
+      "src": "world/media/pano/gcc360-showers.webp",
+      "lo": "world/media/lo/gcc360-showers.webp",
+      "initial": {
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 92
+      },
+      "limits": {
+        "yawExtent": 177,
+        "pitchMax": 32,
+        "pitchMin": -32,
+        "fovMax": 100
+      }
+    },
+    {
+      "id": "terrace",
+      "kind": "concept",
+      "title": "Restaurant terrace and bar",
+      "src": "world/media/pano/gcc360-restaurant-terrace.webp",
+      "lo": "world/media/lo/gcc360-restaurant-terrace.webp",
+      "initial": {
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 92
+      },
+      "limits": {
+        "yawExtent": 177,
+        "pitchMax": 32,
+        "pitchMin": -32,
+        "fovMax": 100
+      }
+    },
+    {
+      "id": "hall",
+      "kind": "concept",
+      "title": "Restaurant hall",
+      "src": "world/media/pano/gcc360-restaurant-hall.webp",
+      "lo": "world/media/lo/gcc360-restaurant-hall.webp",
+      "initial": {
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 92
+      },
+      "limits": {
+        "yawExtent": 177,
+        "pitchMax": 32,
+        "pitchMin": -32,
+        "fovMax": 100
+      }
+    },
+    {
       "id": "bedroom",
       "kind": "concept",
       "title": "Family room: bedroom",
-      "src": "world/media/walk360/bedroom.webp",
-      "lo": "world/media/walk360/bedroom-lo.webp",
+      "src": "world/media/pano/gcc360-bedroom.webp",
+      "lo": "world/media/lo/gcc360-bedroom.webp",
       "initial": {
         "yaw": 70,
         "pitch": 0,
-        "fov": 95
-      }
-    },
-    {
-      "id": "shower",
-      "kind": "concept",
-      "title": "Pool restrooms and showers",
-      "src": "world/media/walk360/shower.webp",
-      "lo": "world/media/walk360/shower-lo.webp",
-      "initial": {
-        "yaw": 0,
-        "pitch": 0,
-        "fov": 95
-      }
-    },
-    {
-      "id": "pool",
-      "kind": "concept",
-      "title": "Main pool with cabanas",
-      "src": "world/media/walk360/pool.webp",
-      "lo": "world/media/walk360/pool-lo.webp",
-      "initial": {
-        "yaw": 0,
-        "pitch": 0,
-        "fov": 95
-      }
-    },
-    {
-      "id": "kiosk",
-      "kind": "concept",
-      "title": "Pool kiosk",
-      "src": "world/media/walk360/kiosk.webp",
-      "lo": "world/media/walk360/kiosk-lo.webp",
-      "initial": {
-        "yaw": 0,
-        "pitch": 0,
-        "fov": 95
-      }
-    },
-    {
-      "id": "restaurant",
-      "kind": "concept",
-      "title": "Restaurant terrace",
-      "src": "world/media/walk360/restaurant.webp",
-      "lo": "world/media/walk360/restaurant-lo.webp",
-      "initial": {
-        "yaw": 0,
-        "pitch": 0,
-        "fov": 95
+        "fov": 92
+      },
+      "limits": {
+        "yawExtent": 177,
+        "pitchMax": 32,
+        "pitchMin": -32,
+        "fovMax": 100
       }
     }
   ]
