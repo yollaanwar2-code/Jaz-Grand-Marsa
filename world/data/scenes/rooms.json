@@ -3170,171 +3170,113 @@
     "y": 75.6,
     "bearing0": 0
    },
-   "defaultView": "sf-360",
+   "defaultView": "gcc-360",
    "views": [
     {
-     "id": "sf-360",
-     "state": "sf",
+     "id": "gcc-360",
+     "state": "gcc",
      "time": "day",
-     "asset": "sf360-room-bedroom",
-     "label": "360° view",
+     "asset": "gcc360-bedroom",
+     "label": "Concept panorama",
      "initial": {
-      "yaw": 20,
-      "pitch": -8,
-      "fov": 100
+      "yaw": 74,
+      "pitch": -3,
+      "fov": 92
      },
      "hotspots": [
       {
-       "id": "headboard",
-       "type": "info",
-       "yaw": 0,
-       "pitch": -9,
-       "title": "Bed and headboard",
-       "text": "An upholstered headboard panel is set into timber wall panelling that runs the full width of the bed wall in three bays.",
-       "topic": "bed"
-      },
-      {
-       "id": "reading-light",
-       "type": "info",
-       "yaw": 15.6,
-       "pitch": -10.6,
-       "title": "Reading light",
-       "text": "A small dark wall-mounted reading light sits beside the headboard on each side, with a dark wall plate next to it.",
-       "topic": "lighting"
-      },
-      {
-       "id": "phone",
-       "type": "info",
-       "yaw": -23.5,
-       "pitch": -13.7,
-       "title": "Bedside telephone",
-       "text": "A dark corded telephone stands on the left bedside table; the Owner and Operator asked for a telephone at the bedside.",
-       "topic": "accessory",
-       "src": "GCC project file, snapshot 28 Nov 2026"
-      },
-      {
-       "id": "lounge",
-       "type": "info",
-       "yaw": 63,
-       "pitch": -14,
-       "title": "Lounge chairs",
-       "text": "Two timber-framed lounge chairs with woven cord sides and pale cushions face a round pedestal table.",
-       "topic": "seating"
-      },
-      {
-       "id": "sheer",
-       "type": "info",
-       "yaw": 57,
-       "pitch": 8,
-       "title": "Sheer curtain",
-       "text": "A full-height white sheer hangs in front of the terrace glazing.",
-       "topic": "curtain"
-      },
-      {
-       "id": "tv",
-       "type": "info",
-       "yaw": 158,
-       "pitch": 10,
-       "title": "Television",
-       "text": "A dark flat screen on a woven-texture wall panel above the desk; the other bedroom 360 and the plan show a different desk wall, and the record does not say which is current.",
-       "topic": "media"
-      },
-      {
-       "id": "round-mirror",
-       "type": "info",
-       "yaw": -152,
-       "pitch": 12,
-       "title": "Round mirror",
-       "text": "A large round mirror with a timber rim is set into the woven-texture wall panel.",
-       "topic": "accessory"
-      },
-      {
-       "id": "coffee",
-       "type": "info",
-       "yaw": -108,
-       "pitch": -8,
-       "title": "Coffee corner",
-       "text": "A kettle, a coffee machine and a tray of cups and sachets stand on the timber unit at the end of the desk.",
-       "topic": "minibar"
-      },
-      {
-       "id": "desk-top",
-       "type": "info",
-       "yaw": 150,
-       "pitch": -45,
-       "title": "Desk top",
-       "text": "The desk top is a pale stone-look slab with grey-brown veining and a timber front edge.",
-       "topic": "desk"
-      },
-      {
-       "id": "grille",
-       "type": "info",
-       "yaw": -71,
-       "pitch": 33,
-       "title": "Air grille",
-       "text": "A linear slot grille is set high in the wall above the door to the sofa-bed zone.",
-       "topic": "hvac"
-      },
-      {
-       "id": "back",
+       "id": "to-sofabeds",
        "type": "nav",
-       "yaw": -72,
-       "pitch": -28,
+       "yaw": -8,
+       "pitch": -25,
        "to": "room-family-sofabeds",
        "label": "Back to the sofa-bed zone"
       },
       {
-       "id": "to-desk",
+       "id": "to-foot",
        "type": "nav",
-       "yaw": 49,
-       "pitch": -43,
+       "yaw": 30,
+       "pitch": -27,
        "to": "room-family-desk",
        "label": "To the foot of the bed"
       },
       {
        "id": "to-terrace",
        "type": "nav",
-       "yaw": 74.5,
-       "pitch": -21.5,
+       "yaw": 140,
+       "pitch": -9,
        "to": "room-family-terrace",
        "label": "Out to the terrace"
       },
       {
        "id": "to-bed-wall",
        "type": "nav",
-       "yaw": -10,
-       "pitch": -30,
+       "yaw": 106,
+       "pitch": -24,
        "to": "room-family-bed-wall",
        "label": "Closer: the bed wall"
       },
       {
-       "id": "rec-hvac",
+       "id": "d-hvac",
        "type": "data",
-       "yaw": -60,
-       "pitch": 40,
-       "ref": "actions:SF-14",
-       "label": "VRF or DX · study"
+       "yaw": 10,
+       "pitch": 22,
+       "label": "VRF or DX · study",
+       "ref": "actions:SF-14"
       },
       {
-       "id": "on-plan",
-       "type": "plan",
-       "yaw": 120,
-       "pitch": -60,
-       "asset": "plan-family",
-       "at": {
-        "x": 58.8,
-        "y": 75.6
-       },
-       "label": "On the plan"
+       "id": "desk",
+       "type": "info",
+       "yaw": -127,
+       "pitch": -6,
+       "title": "Curved desk and lamp",
+       "text": "The concept shows a curved desk with a pale veined top and a timber edge, carrying a table lamp with a cream shade, a small sign stand and a tray with a kettle.",
+       "topic": "desk"
+      },
+      {
+       "id": "bathroom",
+       "type": "info",
+       "yaw": -76,
+       "pitch": -2,
+       "title": "Bathroom doorway",
+       "text": "A timber-framed doorway opens to a bathroom, where a basin sits on a timber vanity under a lit mirror.",
+       "topic": "door"
+      },
+      {
+       "id": "wardrobe",
+       "type": "info",
+       "yaw": -32,
+       "pitch": 6,
+       "title": "Timber wardrobes",
+       "text": "The concept shows tall wardrobe doors in pale timber with slatted lower panels and long dark pulls. Hangers and a white robe hang on hooks beside them."
+      },
+      {
+       "id": "bed",
+       "type": "info",
+       "yaw": 74,
+       "pitch": -6,
+       "title": "Bed and headboard",
+       "text": "The concept shows a double bed in white linen with a woven throw, set against a low timber headboard wall with a bedside table and lamp on each side.",
+       "topic": "bed"
+      },
+      {
+       "id": "seating",
+       "type": "info",
+       "yaw": 122,
+       "pitch": -10,
+       "title": "Table by the glazing",
+       "text": "A round pedestal table and timber chairs with woven sides stand in the sunlight beside the curtains and the full-height glazing.",
+       "topic": "seating"
       }
-     ]
+     ],
+     "caption": "The bedroom as a GCC concept image: the bed against a timber headboard wall, a desk to the left and the terrace glazing to the right. AI-generated concept, for discussion. It is not a site photograph and not the approved design."
     },
     {
      "id": "gcc",
      "state": "gcc",
      "time": "day",
      "asset": "gcc-room-window",
-     "label": "GCC concept",
+     "label": "Concept still",
      "initial": {
       "x": 50,
       "y": 50,
@@ -3406,29 +3348,33 @@
     {
      "state": "current",
      "note": "No photograph of the existing condition on record."
+    },
+    {
+     "state": "sf",
+     "note": "Studio Five's 360° view of this bedroom is shown in Design · Studio Five."
     }
    ],
    "stops": [
     {
      "id": "bed",
      "label": "Bed",
-     "yaw": 0,
-     "pitch": -10,
-     "fov": 85
+     "yaw": 74,
+     "pitch": -6,
+     "fov": 84
     },
     {
-     "id": "terrace-side",
-     "label": "Terrace side",
-     "yaw": 62,
-     "pitch": -3,
-     "fov": 85
+     "id": "desk",
+     "label": "Desk",
+     "yaw": -120,
+     "pitch": -6,
+     "fov": 84
     },
     {
-     "id": "desk-and-tv-wall",
-     "label": "Desk and TV wall",
-     "yaw": 180,
-     "pitch": -10,
-     "fov": 100
+     "id": "bathroom-door",
+     "label": "Bathroom door",
+     "yaw": -76,
+     "pitch": -2,
+     "fov": 80
     }
    ],
    "facts": [

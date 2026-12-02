@@ -963,227 +963,130 @@
     "y": 47.6,
     "bearing0": 279
    },
-   "defaultView": "sf-day",
+   "defaultView": "gcc-360",
    "views": [
     {
-     "id": "sf-day",
-     "state": "sf",
+     "id": "gcc-360",
+     "state": "gcc",
      "time": "day",
-     "asset": "sf360-mainpool",
-     "label": "360° view",
+     "asset": "gcc360-mainpool",
+     "label": "Concept panorama",
      "initial": {
-      "yaw": 20,
-      "pitch": -6,
+      "yaw": -42,
+      "pitch": -4,
       "fov": 92
      },
-     "water": [
-      {
-       "yawFrom": -165,
-       "yawTo": -85,
-       "pitchFrom": -32,
-       "pitchTo": -1
-      },
-      {
-       "yawFrom": -25,
-       "yawTo": 105,
-       "pitchFrom": -58,
-       "pitchTo": -1
-      },
-      {
-       "yawFrom": 105,
-       "yawTo": 180,
-       "pitchFrom": -28,
-       "pitchTo": -1
-      }
-     ],
      "hotspots": [
-      {
-       "id": "footbridge",
-       "type": "info",
-       "yaw": -62,
-       "pitch": -30,
-       "title": "Glass-sided footbridge",
-       "text": "A pale planked bridge deck with clear glass balustrades on both sides crosses the pool to the palm peninsula.",
-       "topic": "deck"
-      },
-      {
-       "id": "palm-planter",
-       "type": "info",
-       "yaw": -37,
-       "pitch": -14,
-       "title": "Palm planter",
-       "text": "A circular bed of lawn and low shrubs with a single tall date palm is set into the rounded deck peninsula.",
-       "topic": "planting"
-      },
-      {
-       "id": "island",
-       "type": "info",
-       "yaw": 41,
-       "pitch": -8,
-       "title": "Flowering island",
-       "text": "A rounded island edged in pale paving carries a mound of pink-flowering shrubs around a palm trunk.",
-       "topic": "planting"
-      },
-      {
-       "id": "parasol",
-       "type": "info",
-       "yaw": -144,
-       "pitch": -18,
-       "title": "Dark-green parasol",
-       "text": "An octagonal dark-green canopy on a single centre pole shades loungers on the deck beside the water.",
-       "topic": "furniture"
-      },
-      {
-       "id": "daybeds",
-       "type": "info",
-       "yaw": -128,
-       "pitch": -36,
-       "title": "Daybed loungers",
-       "text": "Wide, low loungers on a pale timber-coloured frame carry thick dark grey-brown cushions.",
-       "topic": "furniture"
-      },
-      {
-       "id": "coping",
-       "type": "info",
-       "yaw": 54,
-       "pitch": -47,
-       "title": "Pool edge",
-       "text": "A smooth pale band follows the free-form curve above the water. AICHT decided to keep the existing pool layout (MOM-03) and to make it an overflow pool (MOM-05); the overflow edge is not detailed in this render.",
-       "topic": "pool",
-       "src": "Client action ca-mom-002-03 (MOM-03, MOM-05)",
-       "ref": "clientActions:ca-mom-002-03"
-      },
-      {
-       "id": "water",
-       "type": "info",
-       "yaw": 10,
-       "pitch": -35,
-       "title": "Deep-blue water",
-       "text": "The water reads deep navy; a fine small-tile grid and the outline of a submerged ledge show through the surface.",
-       "topic": "water"
-      },
-      {
-       "id": "deck",
-       "type": "info",
-       "yaw": 150,
-       "pitch": -60,
-       "title": "Sand-beige deck",
-       "text": "The deck is a continuous, fine-textured sand-beige surface with only a few thin joint lines.",
-       "topic": "deck"
-      },
-      {
-       "id": "block-3",
-       "type": "info",
-       "yaw": -85,
-       "pitch": 7,
-       "title": "Three-storey guest block",
-       "text": "A three-storey block in terracotta-brown render with deep recessed balconies and glass balustrades.",
-       "topic": "building"
-      },
-      {
-       "id": "wing-2",
-       "type": "info",
-       "yaw": 12,
-       "pitch": 3,
-       "title": "Two-storey guest wing",
-       "text": "A long two-storey wing in sand-ochre render, with a regular grid of recessed bays facing the pool across a lawn.",
-       "topic": "building"
-      },
-      {
-       "id": "kiosk",
-       "type": "info",
-       "yaw": 110,
-       "pitch": 2,
-       "title": "Thatched kiosk",
-       "text": "A kiosk with a conical straw-coloured roof on timber posts stands beyond the parasols on the far lawn.",
-       "topic": "kiosk"
-      },
-      {
-       "id": "play",
-       "type": "info",
-       "yaw": 131,
-       "pitch": -2,
-       "title": "Play structure",
-       "text": "A multi-coloured children's play structure with a yellow slide shows in the distance beyond the lounger rows.",
-       "topic": "play"
-      },
-      {
-       "id": "d-pool",
-       "type": "data",
-       "ref": "clientActions:ca-mom-002-03",
-       "yaw": -12,
-       "pitch": -18,
-       "label": "Pool decision · MOM-05"
-      },
-      {
-       "id": "d-mpe",
-       "type": "data",
-       "ref": "masterPlanElements:01",
-       "yaw": 72,
-       "pitch": -24,
-       "label": "Main pool · element 01"
-      },
       {
        "id": "to-side",
        "type": "nav",
+       "yaw": -65,
+       "pitch": -15,
        "to": "pool-side",
-       "yaw": 24,
-       "pitch": -5,
        "label": "To the poolside"
       },
       {
        "id": "to-kiosk",
        "type": "nav",
+       "yaw": -97,
+       "pitch": -6,
        "to": "pool-kiosk",
-       "yaw": 121,
-       "pitch": -16,
-       "label": "Over the bridge to the kiosk"
+       "label": "To the towel kiosk"
       },
       {
        "id": "to-splash",
        "type": "nav",
+       "yaw": 11,
+       "pitch": -19,
        "to": "pool-splashpad",
-       "yaw": 143,
-       "pitch": -6,
        "label": "To the splash pad"
       },
       {
-       "id": "to-restrooms",
+       "id": "to-showers",
        "type": "nav",
+       "yaw": -11,
+       "pitch": -12,
        "to": "pool-restrooms",
-       "yaw": 82,
-       "pitch": -4,
-       "label": "To the pool restrooms"
+       "label": "To the pool showers"
       },
       {
        "id": "to-gardens",
        "type": "nav",
+       "yaw": -119,
+       "pitch": -6,
        "to": "landscape-gardens",
-       "yaw": -8,
-       "pitch": -3,
        "label": "To the gardens"
       },
       {
        "id": "to-piazza",
        "type": "nav",
+       "yaw": 40,
+       "pitch": -26,
        "to": "landscape-piazza",
-       "yaw": 168,
-       "pitch": -2,
        "label": "To the fountain piazza"
       },
       {
-       "id": "on-plan",
-       "type": "plan",
-       "asset": "plan-masterplan",
-       "at": {
-        "x": 28,
-        "y": 46
-       },
-       "yaw": -100,
-       "pitch": -52,
-       "label": "On the master plan"
+       "id": "d-pool",
+       "type": "data",
+       "yaw": -137,
+       "pitch": -12,
+       "label": "Pool decision · MOM-05",
+       "ref": "clientActions:ca-mom-002-03"
+      },
+      {
+       "id": "d-mpe",
+       "type": "data",
+       "yaw": -81,
+       "pitch": -23,
+       "label": "Main pool · element 01",
+       "ref": "masterPlanElements:01"
+      },
+      {
+       "id": "water",
+       "type": "info",
+       "yaw": -108,
+       "pitch": -23,
+       "title": "Turquoise water",
+       "text": "The concept shows clear turquoise water with a rippled, sunlit surface, darkening to a deeper blue along the curved edge.",
+       "topic": "water"
+      },
+      {
+       "id": "loungers",
+       "type": "info",
+       "yaw": -36,
+       "pitch": -16,
+       "title": "Cushioned sun loungers",
+       "text": "A row of dark-framed loungers with thick sand-coloured cushions follows the curve of the pool edge, each paired with a small round side table.",
+       "topic": "furniture"
+      },
+      {
+       "id": "thatch",
+       "type": "info",
+       "yaw": -25,
+       "pitch": 18,
+       "title": "Thatched cabana roofs",
+       "text": "The concept shows shaggy straw-coloured thatch carried on dark timber posts, with palm crowns rising behind the roofs."
+      },
+      {
+       "id": "planter",
+       "type": "info",
+       "yaw": 57,
+       "pitch": -16,
+       "title": "Terracotta planter",
+       "text": "A large rounded terracotta pot holds a feathery palm with low foliage and small white flowers beneath it, set against a screen of vertical timber slats.",
+       "topic": "planting"
+      },
+      {
+       "id": "cabana-sofa",
+       "type": "info",
+       "yaw": 118,
+       "pitch": -9,
+       "title": "Cabana lounge seating",
+       "text": "The concept shows a deep corner sofa with olive and rust-coloured cushions around a low round table on a woven rug, enclosed by slatted timber screens.",
+       "topic": "furniture"
       }
-     ]
+     ],
+     "caption": "The main pool as a GCC concept image: a curved pool edge with sun loungers and thatched cabanas. AI-generated concept, for discussion. It is not a site photograph and not the approved design."
     },
     {
      "id": "sf-day-still",
@@ -1505,33 +1408,28 @@
      ]
     }
    ],
-   "unavailable": [
-    {
-     "state": "gcc",
-     "note": "No GCC concept is presented for this place."
-    }
-   ],
+   "unavailable": [],
    "stops": [
     {
-     "id": "footbridge",
-     "label": "Footbridge",
-     "yaw": -55,
-     "pitch": -18,
-     "fov": 85
+     "id": "loungers",
+     "label": "Loungers",
+     "yaw": -36,
+     "pitch": -10,
+     "fov": 82
     },
     {
-     "id": "open-water",
-     "label": "Open water",
-     "yaw": 20,
+     "id": "pool-edge",
+     "label": "Pool edge",
+     "yaw": -100,
+     "pitch": -14,
+     "fov": 86
+    },
+    {
+     "id": "cabana",
+     "label": "Cabana",
+     "yaw": 112,
      "pitch": -6,
-     "fov": 90
-    },
-    {
-     "id": "second-bridge",
-     "label": "Second bridge",
-     "yaw": 118,
-     "pitch": -8,
-     "fov": 80
+     "fov": 82
     }
    ],
    "facts": [
@@ -2043,188 +1941,123 @@
     "x": 37.4,
     "y": 31.5
    },
-   "defaultView": "sf-day",
+   "defaultView": "gcc-360",
    "views": [
     {
-     "id": "sf-day",
-     "state": "sf",
+     "id": "gcc-360",
+     "state": "gcc",
      "time": "day",
-     "asset": "sf360-restrooms",
-     "label": "360° view",
+     "asset": "gcc360-showers",
+     "label": "Concept panorama",
      "initial": {
-      "yaw": 4,
-      "pitch": 2,
-      "fov": 88
+      "yaw": -75,
+      "pitch": -2,
+      "fov": 90
      },
      "hotspots": [
       {
-       "id": "roof",
-       "type": "info",
-       "yaw": 0,
-       "pitch": 60,
-       "title": "Open slatted roof",
-       "text": "Closely spaced timber-coloured slats span overhead with sky between them. MOM-05 asks Studio Five to replace the palm-reed matting on the toilets and pool kiosk (SF-12).",
-       "topic": "pavilion",
-       "src": "Action SF-12 · MOM-05 item 5-09",
-       "ref": "actions:SF-12"
-      },
-      {
-       "id": "ceiling",
-       "type": "info",
-       "yaw": -10,
-       "pitch": 22,
-       "title": "Lower slatted ceiling",
-       "text": "At the far end by the opening, a lower flat ceiling of tightly spaced timber slats sits beneath the open roof.",
-       "topic": "pavilion"
-      },
-      {
-       "id": "basins",
-       "type": "info",
-       "yaw": 7,
-       "pitch": -6,
-       "title": "Vessel basins and taps",
-       "text": "Four irregular-rimmed vessel basins in a pale blush tone on a wall-hung timber vanity, under dark wall-mounted spouts.",
-       "topic": "wc"
-      },
-      {
-       "id": "pendants",
-       "type": "info",
-       "yaw": 5,
-       "pitch": 8,
-       "title": "Woven pendant lights",
-       "text": "Four basket-weave dome pendants hang on thin dark cords in front of the mirrors, shown lit.",
-       "topic": "lighting"
-      },
-      {
-       "id": "mirrors",
-       "type": "info",
-       "yaw": 20,
-       "pitch": 13,
-       "title": "Oval mirrors",
-       "text": "Upright oval mirrors with slim dark frames hang in a row above the vanity.",
-       "topic": "wc"
-      },
-      {
-       "id": "opening",
-       "type": "info",
-       "yaw": -15,
-       "pitch": -2,
-       "title": "Glazed opening and plant",
-       "text": "A tall, narrow glazed opening in a dark frame brings in daylight behind a spiky-leaved plant in a dark pot.",
-       "topic": "planting"
-      },
-      {
-       "id": "bench",
-       "type": "info",
-       "yaw": -68,
-       "pitch": -25,
-       "title": "Timber bench",
-       "text": "A plain rectangular bench with a timber top and open box-frame legs stands against the wall.",
-       "topic": "furniture"
-      },
-      {
-       "id": "picture",
-       "type": "info",
-       "yaw": -63,
-       "pitch": 5,
-       "title": "Framed landscape picture",
-       "text": "A large picture in a thick dark frame shows a monochrome mountain-and-water landscape above the bench.",
-       "topic": "pavilion"
-      },
-      {
-       "id": "timber-block",
-       "type": "info",
-       "yaw": 55,
-       "pitch": 5,
-       "title": "Timber-clad block",
-       "text": "A block faced in tall timber-veneer panels with fine vertical joints and a horizontal groove; what lies behind is not shown.",
-       "topic": "pavilion"
-      },
-      {
-       "id": "passage",
-       "type": "info",
-       "yaw": -112,
-       "pitch": 3,
-       "title": "Side passage",
-       "text": "A passage runs between projecting terracotta wall fins towards a sunlit end wall; no fittings are visible from here.",
-       "topic": "pavilion"
-      },
-      {
-       "id": "stripes",
-       "type": "info",
-       "yaw": 130,
-       "pitch": 15,
-       "title": "Striped sun shadows",
-       "text": "Sun through the roof slats falls in soft diagonal stripes across the terracotta-pink rendered wall.",
-       "topic": "pavilion"
-      },
-      {
-       "id": "floor",
-       "type": "info",
-       "yaw": 2,
-       "pitch": -40,
-       "title": "Pale floor",
-       "text": "The floor is a smooth, pale cream surface with a slight sheen and no visible joints.",
-       "topic": "paving"
-      },
-      {
-       "id": "d-mpe",
-       "type": "data",
-       "ref": "masterPlanElements:04",
-       "yaw": 40,
-       "pitch": -22,
-       "label": "Pool restrooms · element 04"
-      },
-      {
        "id": "to-deck",
        "type": "nav",
+       "yaw": 27,
+       "pitch": -22,
        "to": "pool-kiosk",
-       "yaw": -21,
-       "pitch": -15,
        "label": "Back out to the pool deck"
       },
       {
        "id": "to-side",
        "type": "nav",
+       "yaw": 103,
+       "pitch": -13,
        "to": "pool-side",
-       "yaw": -112,
-       "pitch": -10,
        "label": "To the poolside"
+      },
+      {
+       "id": "d-restrooms",
+       "type": "data",
+       "yaw": -2,
+       "pitch": 3,
+       "label": "Pool restrooms · element 04",
+       "ref": "masterPlanElements:04"
+      },
+      {
+       "id": "tile-wall",
+       "type": "info",
+       "yaw": -95,
+       "pitch": 6,
+       "title": "Curved terracotta wall",
+       "text": "The concept shows a curved wall faced in upright terracotta tiles with pale joints. Dark linear drains are set into the pale stone floor at its foot.",
+       "topic": "pavilion"
+      },
+      {
+       "id": "showers",
+       "type": "info",
+       "yaw": -58,
+       "pitch": 18,
+       "title": "Brass rain showers",
+       "text": "The concept shows round brass-toned rain shower heads on short arms above the wall, drawn running, with matching round controls set into the tiles."
+      },
+      {
+       "id": "canopy",
+       "type": "info",
+       "yaw": 30,
+       "pitch": 21,
+       "title": "Woven cane canopy",
+       "text": "Overhead, rows of slender cane sweep across curved timber beams, with shaggy thatch hanging along the outer edge.",
+       "topic": "pavilion"
+      },
+      {
+       "id": "screens",
+       "type": "info",
+       "yaw": 62,
+       "pitch": 3,
+       "title": "Slatted timber screens",
+       "text": "Curved screens of upright timber slats in mixed warm brown tones, crossed by thin horizontal bands, stand between the shower court and the garden.",
+       "topic": "pavilion"
+      },
+      {
+       "id": "planting",
+       "type": "info",
+       "yaw": 128,
+       "pitch": -4,
+       "title": "Tropical planting",
+       "text": "The concept shows dense palms and broad-leaved plants filling a bed at the edge of the pale floor, with a sandy path and terracotta walls glimpsed beyond.",
+       "topic": "planting"
       }
-     ]
+     ],
+     "caption": "The pool showers as a GCC concept image: an open-air shower court with a tiled wall, timber screens and a cane canopy. AI-generated concept, for discussion. It is not a site photograph and not the approved design."
     }
    ],
    "unavailable": [
     {
-     "state": "gcc",
-     "note": "No GCC concept is presented for this place."
-    },
-    {
      "state": "current",
      "note": "No photograph of the existing condition on record."
+    },
+    {
+     "state": "sf",
+     "note": "Studio Five's 360° view of the restroom pavilion is shown in Design · Studio Five."
     }
    ],
    "stops": [
     {
-     "id": "vanity",
-     "label": "Vanity",
-     "yaw": 6,
+     "id": "shower-wall",
+     "label": "Shower wall",
+     "yaw": -76,
      "pitch": 2,
-     "fov": 70
+     "fov": 86
     },
     {
-     "id": "bench",
-     "label": "Bench",
-     "yaw": -72,
+     "id": "canopy",
+     "label": "Canopy",
+     "yaw": 30,
+     "pitch": 16,
+     "fov": 90
+    },
+    {
+     "id": "planting",
+     "label": "Planting",
+     "yaw": 120,
      "pitch": -4,
-     "fov": 85
-    },
-    {
-     "id": "roof",
-     "label": "Look up",
-     "yaw": 20,
-     "pitch": 50,
-     "fov": 100
+     "fov": 82
     }
    ],
    "facts": [
@@ -3786,187 +3619,115 @@
     "y": 45.5,
     "bearing0": 90
    },
-   "defaultView": "sf-day",
+   "defaultView": "gcc-360",
    "views": [
     {
-     "id": "sf-day",
-     "state": "sf",
+     "id": "gcc-360",
+     "state": "gcc",
      "time": "day",
-     "asset": "sf360-pergola",
-     "label": "360° view",
+     "asset": "gcc360-restaurant-terrace",
+     "label": "Concept panorama",
      "initial": {
-      "yaw": 0,
-      "pitch": 0,
+      "yaw": 20,
+      "pitch": -3,
       "fov": 90
      },
-     "water": [
-      {
-       "yawFrom": -180,
-       "yawTo": -140,
-       "pitchFrom": -22,
-       "pitchTo": -2
-      },
-      {
-       "yawFrom": 145,
-       "yawTo": 180,
-       "pitchFrom": -22,
-       "pitchTo": -2
-      }
-     ],
      "hotspots": [
-      {
-       "id": "pergola",
-       "type": "info",
-       "yaw": 0,
-       "pitch": 6,
-       "title": "Timber pergola",
-       "text": "A long pergola of deep timber-coloured beams and close rafters on square posts runs across the restaurant front.",
-       "topic": "building",
-       "src": "Master plan Rev 01, element 08 (16 Nov 2026)",
-       "ref": "masterPlanElements:08"
-      },
-      {
-       "id": "tables",
-       "type": "info",
-       "yaw": -30,
-       "pitch": -6,
-       "title": "Terrace tables",
-       "text": "White chairs and small tables stand in groups under the pergola, in its striped shade.",
-       "topic": "furniture"
-      },
-      {
-       "id": "glazing",
-       "type": "info",
-       "yaw": 22,
-       "pitch": -2,
-       "title": "Glazed front",
-       "text": "Behind the posts the dining hall has a dark, fully glazed front.",
-       "topic": "building"
-      },
-      {
-       "id": "path",
-       "type": "info",
-       "yaw": 2,
-       "pitch": -24,
-       "title": "Path to the terrace",
-       "text": "A straight paved path between two lawn panels leads from the piazza to the terrace.",
-       "topic": "paving"
-      },
-      {
-       "id": "bench",
-       "type": "info",
-       "yaw": -54,
-       "pitch": -12,
-       "title": "Bench",
-       "text": "A slatted bench on the lawn faces the terrace; a second one stands opposite.",
-       "topic": "furniture"
-      },
-      {
-       "id": "post",
-       "type": "info",
-       "yaw": -22,
-       "pitch": -16,
-       "title": "Low timber post",
-       "text": "A short timber post stands at the corner of the lawn.",
-       "topic": "lighting"
-      },
-      {
-       "id": "fountain",
-       "type": "info",
-       "yaw": -172,
-       "pitch": -9,
-       "title": "Fountain behind",
-       "text": "Behind you, the fountain basin with its white rim and column sits a few steps away across the paving.",
-       "topic": "water"
-      },
-      {
-       "id": "blocks",
-       "type": "info",
-       "yaw": 130,
-       "pitch": 4,
-       "title": "Guest blocks",
-       "text": "Guest-room blocks with glass balustrades face the piazza on this side.",
-       "topic": "building"
-      },
-      {
-       "id": "block-w",
-       "type": "info",
-       "yaw": -85,
-       "pitch": 4,
-       "title": "Two-storey guest block",
-       "text": "A two-storey guest block with recessed balconies stands at the edge of the piazza.",
-       "topic": "building"
-      },
-      {
-       "id": "paving",
-       "type": "info",
-       "yaw": 60,
-       "pitch": -40,
-       "title": "Piazza paving",
-       "text": "The pale paving, with its fine circular joint, continues up to the terrace.",
-       "topic": "paving"
-      },
-      {
-       "id": "d-rfi",
-       "type": "data",
-       "ref": "rfis:JGM-SF-RFI-004",
-       "yaw": 12,
-       "pitch": 14,
-       "label": "Rooftop bar · RFI-004"
-      },
-      {
-       "id": "d-sub",
-       "type": "data",
-       "ref": "submittals:sub-2026-10-21-01",
-       "yaw": 40,
-       "pitch": -3,
-       "label": "Restaurant study · Rev 02"
-      },
       {
        "id": "to-hall",
        "type": "nav",
+       "yaw": -30,
+       "pitch": -17,
        "to": "restaurant-hall",
-       "yaw": 0,
-       "pitch": -6,
        "label": "Into the restaurant"
       },
       {
        "id": "to-rooftop",
        "type": "nav",
+       "yaw": 53,
+       "pitch": -5,
        "to": "rooftop-bar",
-       "yaw": -8,
-       "pitch": 14,
        "label": "Up to the rooftop bar"
       },
       {
        "id": "to-piazza",
        "type": "nav",
+       "yaw": 138,
+       "pitch": -13,
        "to": "landscape-piazza",
-       "yaw": -152,
-       "pitch": -15,
        "label": "Back to the fountain piazza"
       },
       {
        "id": "to-balcony",
        "type": "nav",
+       "yaw": -138,
+       "pitch": 1,
        "to": "rooms-balcony",
-       "yaw": 96,
-       "pitch": 4,
        "label": "To a guest-room balcony"
       },
       {
-       "id": "on-plan",
-       "type": "plan",
-       "asset": "plan-restaurant",
-       "at": {
-        "x": 16,
-        "y": 55
-       },
-       "yaw": 70,
-       "pitch": -55,
-       "label": "On the restaurant plan"
+       "id": "d-rfi",
+       "type": "data",
+       "yaw": -11,
+       "pitch": -3,
+       "label": "Rooftop bar · RFI-004",
+       "ref": "rfis:JGM-SF-RFI-004"
+      },
+      {
+       "id": "d-sub",
+       "type": "data",
+       "yaw": 76,
+       "pitch": -7,
+       "label": "Restaurant study · Rev 02",
+       "ref": "submittals:sub-2026-10-21-01"
+      },
+      {
+       "id": "screen",
+       "type": "info",
+       "yaw": -100,
+       "pitch": 4,
+       "title": "Slatted timber screen",
+       "text": "The concept shows a tall screen of upright timber slats closing the left side of the pavilion, with daylight showing between the slats.",
+       "topic": "building"
+      },
+      {
+       "id": "pendants",
+       "type": "info",
+       "yaw": -60,
+       "pitch": 13,
+       "title": "Woven pendant lamps",
+       "text": "A group of woven, basket-shaped pendant lamps hangs in front of a wall with a warm terracotta colour.",
+       "topic": "lighting"
+      },
+      {
+       "id": "bar",
+       "type": "info",
+       "yaw": 16,
+       "pitch": 2,
+       "title": "Bar counter",
+       "text": "The concept shows a pale bar counter with a row of stools, backed by softly lit shelving set against a rough stone wall.",
+       "topic": "furniture"
+      },
+      {
+       "id": "lounge",
+       "type": "info",
+       "yaw": 38,
+       "pitch": -19,
+       "title": "Lounge sofas",
+       "text": "Low, deep sofas in a pale sand tone with darker cushions sit around a low timber table in front of the bar.",
+       "topic": "furniture"
+      },
+      {
+       "id": "roof",
+       "type": "info",
+       "yaw": 104,
+       "pitch": 20,
+       "title": "Timber and reed roof",
+       "text": "The concept shows dark timber beams carrying a reed-lined ceiling, with a thatch fringe along the roof edge.",
+       "topic": "building"
       }
-     ]
+     ],
+     "caption": "The restaurant terrace as a GCC concept image: lounge seating, dining tables and a bar under a thatched timber roof. AI-generated concept, for discussion. It is not a site photograph and not the approved design."
     },
     {
      "id": "sf-day-still",
@@ -4169,26 +3930,28 @@
      ]
     }
    ],
-   "unavailable": [
-    {
-     "state": "gcc",
-     "note": "No GCC concept is presented for this place."
-    }
-   ],
+   "unavailable": [],
    "stops": [
     {
-     "id": "pergola",
-     "label": "Pergola",
-     "yaw": 0,
-     "pitch": 3,
-     "fov": 70
+     "id": "bar",
+     "label": "Bar",
+     "yaw": 16,
+     "pitch": 0,
+     "fov": 80
     },
     {
-     "id": "fountain",
-     "label": "Fountain",
-     "yaw": 180,
-     "pitch": -8,
-     "fov": 80
+     "id": "lounge",
+     "label": "Lounge",
+     "yaw": 38,
+     "pitch": -14,
+     "fov": 84
+    },
+    {
+     "id": "screen",
+     "label": "Timber screen",
+     "yaw": -96,
+     "pitch": 2,
+     "fov": 84
     }
    ],
    "facts": [
