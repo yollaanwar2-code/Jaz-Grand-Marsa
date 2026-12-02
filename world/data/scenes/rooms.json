@@ -8887,16 +8887,204 @@
        "label": "The standard room plan"
       }
      ]
+    },
+    {
+     "id": "gcc-3d",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gcc3d-connecting-day",
+     "label": "3D study",
+     "caption": "Studio Five’s connecting standard rooms plan, made three-dimensional by GCC. Everything stands where the drawing puts it, and the drawing is still printed on the floor. The cut height, the heights of the furniture, the materials and the light are assumed. It is not a Studio Five render and not approved design.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "p0",
+       "type": "info",
+       "x": 39.8,
+       "y": 55.5,
+       "title": "Connecting door",
+       "text": "The door in the wall between the two rooms, as drawn on the plan.",
+       "topic": "plan"
+      },
+      {
+       "id": "p1",
+       "type": "info",
+       "x": 49.7,
+       "y": 39.0,
+       "title": "Upper room · king bed",
+       "text": "Bed FN-BD-01 with mattress FN-MT-01, between bedside tables FN-BS-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p2",
+       "type": "info",
+       "x": 53.8,
+       "y": 58.1,
+       "title": "Lower room · king bed",
+       "text": "Bed FN-BD-01 with mattress FN-MT-01, between bedside tables FN-BS-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p3",
+       "type": "info",
+       "x": 25.0,
+       "y": 51.9,
+       "title": "Bathroom",
+       "text": "Vanity, WC and shower stand where the plan draws them. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p4",
+       "type": "info",
+       "x": 27.6,
+       "y": 70.3,
+       "title": "Bathroom",
+       "text": "Vanity, WC and shower stand where the plan draws them. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p5",
+       "type": "info",
+       "x": 20.4,
+       "y": 26.6,
+       "title": "Wardrobe",
+       "text": "The wardrobe as drawn, shown cut at the height where the model is cut. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p6",
+       "type": "info",
+       "x": 29.3,
+       "y": 89.8,
+       "title": "Wardrobe",
+       "text": "The wardrobe as drawn, shown cut at the height where the model is cut. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p7",
+       "type": "info",
+       "x": 72.1,
+       "y": 25.9,
+       "title": "Terrace",
+       "text": "Outdoor chairs FN-OC-01 at table FN-OT-01, lounger FN-OL-01 and side table FN-OS-01.",
+       "topic": "plan"
+      },
+      {
+       "id": "p8",
+       "type": "info",
+       "x": 80.9,
+       "y": 57.3,
+       "title": "Terrace",
+       "text": "Outdoor chairs FN-OC-01 at table FN-OT-01, lounger FN-OL-01 and side table FN-OS-01.",
+       "topic": "plan"
+      }
+     ]
+    },
+    {
+     "id": "gcc-3d-night",
+     "state": "gcc",
+     "time": "night",
+     "asset": "gcc3d-connecting-night",
+     "label": "3D study",
+     "caption": "Studio Five’s connecting standard rooms plan, made three-dimensional by GCC. Everything stands where the drawing puts it, and the drawing is still printed on the floor. The cut height, the heights of the furniture, the materials and the light are assumed. It is not a Studio Five render and not approved design.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "p0",
+       "type": "info",
+       "x": 39.8,
+       "y": 55.5,
+       "title": "Connecting door",
+       "text": "The door in the wall between the two rooms, as drawn on the plan.",
+       "topic": "plan"
+      },
+      {
+       "id": "p1",
+       "type": "info",
+       "x": 49.7,
+       "y": 39.0,
+       "title": "Upper room · king bed",
+       "text": "Bed FN-BD-01 with mattress FN-MT-01, between bedside tables FN-BS-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p2",
+       "type": "info",
+       "x": 53.8,
+       "y": 58.1,
+       "title": "Lower room · king bed",
+       "text": "Bed FN-BD-01 with mattress FN-MT-01, between bedside tables FN-BS-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p3",
+       "type": "info",
+       "x": 25.0,
+       "y": 51.9,
+       "title": "Bathroom",
+       "text": "Vanity, WC and shower stand where the plan draws them. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p4",
+       "type": "info",
+       "x": 27.6,
+       "y": 70.3,
+       "title": "Bathroom",
+       "text": "Vanity, WC and shower stand where the plan draws them. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p5",
+       "type": "info",
+       "x": 20.4,
+       "y": 26.6,
+       "title": "Wardrobe",
+       "text": "The wardrobe as drawn, shown cut at the height where the model is cut. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p6",
+       "type": "info",
+       "x": 29.3,
+       "y": 89.8,
+       "title": "Wardrobe",
+       "text": "The wardrobe as drawn, shown cut at the height where the model is cut. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p7",
+       "type": "info",
+       "x": 72.1,
+       "y": 25.9,
+       "title": "Terrace",
+       "text": "Outdoor chairs FN-OC-01 at table FN-OT-01, lounger FN-OL-01 and side table FN-OS-01.",
+       "topic": "plan"
+      },
+      {
+       "id": "p8",
+       "type": "info",
+       "x": 80.9,
+       "y": 57.3,
+       "title": "Terrace",
+       "text": "Outdoor chairs FN-OC-01 at table FN-OT-01, lounger FN-OL-01 and side table FN-OS-01.",
+       "topic": "plan"
+      }
+     ]
     }
    ],
    "unavailable": [
     {
      "state": "current",
      "note": "No photograph of the existing condition on record."
-    },
-    {
-     "state": "gcc",
-     "note": "No GCC concept for this place (the GCC schematic of connecting rooms does not match the Studio Five plan and is not shown)."
     }
    ],
    "facts": [
