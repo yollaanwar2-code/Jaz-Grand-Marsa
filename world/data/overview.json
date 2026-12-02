@@ -624,5 +624,53 @@
         }
       ]
     }
-  ]
+  ],
+  "enter": {
+    "asset": "gcc-aerial-blue",
+    "note": "Places a visitor can enter from the opening aerial. x and y are percent of the image.",
+    "spots": [
+      {
+        "id": "pool",
+        "label": "Main pool",
+        "to": "pool-main",
+        "x": 38,
+        "y": 77
+      },
+      {
+        "id": "splash",
+        "label": "Splash pad",
+        "to": "pool-splashpad",
+        "x": 54,
+        "y": 78.5
+      },
+      {
+        "id": "restaurant",
+        "label": "Restaurant",
+        "to": "restaurant-terrace",
+        "x": 73,
+        "y": 77
+      },
+      {
+        "id": "rooftop",
+        "label": "Rooftop bar",
+        "to": "rooftop-bar",
+        "x": 78.5,
+        "y": 57
+      },
+      {
+        "id": "piazza",
+        "label": "Fountain piazza",
+        "to": "landscape-piazza",
+        "x": 64.5,
+        "y": 50
+      },
+      {
+        "id": "rooms",
+        "label": "Guest rooms",
+        "to": "room-family-bedroom",
+        "x": 33,
+        "y": 62.5
+      }
+    ]
+  }
 }

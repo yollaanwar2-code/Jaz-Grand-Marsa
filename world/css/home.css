@@ -7,7 +7,7 @@
 .hm-frame.out{opacity:0}
 @keyframes hmDrift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.11) translate3d(-1.2%,-.8%,0)}}
 @media(prefers-reduced-motion:reduce){.hm-frame.on{animation:none}}
-.hm-veil{background:linear-gradient(180deg,rgba(20,19,15,.6) 0,rgba(20,19,15,.06) 26%,rgba(20,19,15,.04) 44%,rgba(20,19,15,.82) 100%),linear-gradient(90deg,rgba(20,19,15,.42) 0,rgba(20,19,15,0) 56%)}
+.hm-veil{background:linear-gradient(180deg,rgba(10,10,10,.6) 0,rgba(10,10,10,.06) 26%,rgba(10,10,10,.04) 44%,rgba(10,10,10,.82) 100%),linear-gradient(90deg,rgba(10,10,10,.42) 0,rgba(10,10,10,0) 56%)}
 .hm-hero-in{position:relative;z-index:2;width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--gut) clamp(96px,12vh,150px)}
 .hm-hero-in .display{margin:16px 0 0;text-shadow:0 2px 40px rgba(0,0,0,.35)}
 .hm-sub{margin-top:18px;font:500 12px/1 var(--sans);letter-spacing:.46em;text-transform:uppercase;color:#F2F2F2}
@@ -24,7 +24,7 @@
 @keyframes hmLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* identity line: project, day, phase, next */
-.hm-id{scroll-margin-top:var(--bar-h);background:var(--night);color:#F2F2F2;--fg:#F2F2F2;--dim:#A39C8D;--rule:rgba(242,242,242,.16);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.hm-id{scroll-margin-top:var(--bar-h);background:var(--night);color:#F2F2F2;--fg:#F2F2F2;--dim:#9C9C98;--rule:rgba(242,242,242,.16);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .hm-id-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .hm-cell{display:grid;align-content:start;gap:12px;padding:26px 18px 26px 0;border-bottom:1px solid var(--rule);min-width:0}
 .hm-cell b{font:400 clamp(30px,3.6vw,50px)/1 var(--serif);letter-spacing:.01em;overflow-wrap:anywhere}
@@ -65,3 +65,48 @@
 .hm-news .wrap > p{margin-top:22px}
 @media(min-width:1000px){.hm-news-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}}
 @media(max-width:560px){.hm-news-list li{grid-template-columns:1fr;gap:8px}}
+
+/* ---------- the way in: when the push-in arrives, the title steps aside and the places appear on the aerial ---------- */
+.hm-hero-in{transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.hm-hero.is-arrived .hm-hero-in{opacity:0;transform:translateY(14px);pointer-events:none}
+.hm-hero.is-arrived .hm-veil{background:linear-gradient(180deg,rgba(10,10,10,.5) 0,rgba(10,10,10,0) 22%,rgba(10,10,10,0) 58%,rgba(10,10,10,.78) 100%)}
+.hm-hero.is-arrived .hm-scroll{opacity:0;pointer-events:none}
+.hm-veil,.hm-scroll{transition:opacity .9s var(--ease),background .9s var(--ease)}
+.hm-spots{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .9s var(--ease) .25s}
+.hm-hero.is-arrived .hm-spots{opacity:1}
+.hm-spot{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 12px;background:rgba(10,10,10,.34);border:1px solid rgba(255,255,255,.78);color:#fff;font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .25s,border-color .25s,transform .25s var(--ease)}
+.hm-hero.is-arrived .hm-spot{pointer-events:auto}
+.hm-spot i{position:relative;display:block;width:9px;height:9px;border-radius:50%;background:#fff;flex:none}
+.hm-spot i:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(255,255,255,.7);animation:hmPing 2.6s var(--ease) infinite}
+@keyframes hmPing{0%{transform:scale(.6);opacity:.9}70%,100%{transform:scale(1.7);opacity:0}}
+.hm-spot:hover,.hm-spot:focus-visible{background:#fff;color:var(--ink);border-color:#fff;outline:none;transform:translate(-50%,-50%) scale(1.04)}
+.hm-spot:hover i,.hm-spot:focus-visible i{background:var(--ink)}
+.hm-spot:hover i:after,.hm-spot:focus-visible i:after{border-color:rgba(10,10,10,.5)}
+.hm-spot[data-off="1"]{display:none}
+.hm-spot[data-side="right"]{transform:translate(calc(-100% + 22px),-50%);flex-direction:row-reverse;padding:0 12px 0 16px}
+.hm-spot[data-side="left"]{transform:translate(-22px,-50%)}
+.hm-spot[data-side="right"]:hover,.hm-spot[data-side="right"]:focus-visible{transform:translate(calc(-100% + 22px),-50%)}
+.hm-spot[data-side="left"]:hover,.hm-spot[data-side="left"]:focus-visible{transform:translate(-22px,-50%)}
+.hm-enter{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:0 var(--gut) clamp(22px,4vh,40px);opacity:0;pointer-events:none;transition:opacity .9s var(--ease) .35s}
+.hm-hero.is-arrived .hm-enter{opacity:1;pointer-events:auto}
+.hm-enter-hint{margin:0;display:grid;gap:6px;color:#F2F2F2;max-width:46ch}
+.hm-enter-hint b{font:500 clamp(22px,2.6vw,34px)/1.1 var(--sans);letter-spacing:-.01em}
+.hm-enter-hint span{font:400 13px/1.5 var(--sans);color:rgba(242,242,242,.78)}
+.hm-enter-links{display:flex;flex-wrap:wrap;gap:8px}
+.hm-chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;background:rgba(10,10,10,.4);border:1px solid rgba(255,255,255,.4);color:#F2F2F2;font:500 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;text-decoration:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hm-chip:hover,.hm-chip:focus-visible{border-color:#fff;outline:none}
+.hm-chip[aria-pressed="true"]{background:#F2F2F2;color:var(--ink);border-color:#F2F2F2}
+.hm-hero.is-arrived .hm-prov{bottom:auto;top:calc(var(--bar-h) + 14px)}
+/* walking in: the image rushes toward the chosen place and the frame goes dark */
+.hm-frames{transition:transform .75s cubic-bezier(.5,0,.8,.4),opacity .75s ease-in}
+.hm-hero.is-leaving .hm-frames{transform:scale(2.6);opacity:0}
+.hm-hero.is-leaving .hm-spots,.hm-hero.is-leaving .hm-enter{opacity:0;transition-delay:0s;transition-duration:.3s}
+/* narrow screens show too little of the aerial to carry the buttons on it: a list instead */
+.hm-hero.is-list .hm-spots{position:absolute;inset:auto 0 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 var(--gut) 132px}
+.hm-hero.is-list .hm-spots:before{content:"Choose a place to enter";grid-column:1/-1;color:#F2F2F2;font:500 22px/1.15 var(--sans);letter-spacing:-.01em;padding-bottom:6px;text-shadow:0 1px 14px rgba(0,0,0,.5)}
+.hm-hero.is-list .hm-enter-hint{display:none}
+.hm-hero.is-list .hm-spot,.hm-hero.is-list .hm-spot[data-side]{position:static;transform:none;flex-direction:row;justify-content:flex-start;white-space:normal;min-height:48px;padding:0 12px}
+.hm-hero.is-list .hm-spot[data-off="1"]{display:inline-flex}
+.hm-hero.is-list .hm-spot:hover,.hm-hero.is-list .hm-spot:focus-visible,.hm-hero.is-list .hm-spot[data-side]:hover{transform:none}
+@media(max-width:700px){.hm-enter{padding-bottom:18px}.hm-enter-hint span{display:none}.hm-enter-hint b{font-size:20px}.hm-chip{min-height:40px;padding:0 11px}.hm-hero.is-list .hm-spots{padding-bottom:128px}}
+@media(prefers-reduced-motion:reduce){.hm-spot i:after{animation:none}.hm-frames,.hm-hero-in,.hm-spots,.hm-enter{transition:none}}

@@ -26,38 +26,110 @@ export default {
     const nextEv = (cal.events || []).filter(e => e.date && toDate(e.date) >= now && e.type === 'milestone').sort((a, b) => a.date.localeCompare(b.date))[0];
     const film = (home?.film || FILM).map(id => data.asset(id)).filter(Boolean);
 
-    /* ---------- hero ---------- */
+    /* ---------- hero ----------
+       The opening: the aerial of the whole resort, wide, then a slow push-in on our part of the site. When it
+       arrives the title steps aside and the places appear on the image as clear buttons: press one to walk in.
+       Without an aerial that carries a zoom target and places (overview.json "enter"), the hero falls back to the film. */
     const frames = h('div.hm-frames');
     const prov = h('div.hm-prov');
+    const enter = home?.enter || null;
+    const aerial = enter ? data.asset(enter.asset) : null;
+    const spots = (enter?.spots || []).filter(sp => data.sceneMeta(sp.to));
+    const canEnter = !!(aerial && aerial.zoom && spots.length);
+    const hasTour = (tours.tours || []).length > 0;
+
+    const spotLayer = h('div.hm-spots', { 'aria-label': 'Places to enter' });
+    let withSound = true;
+    const soundChip = h('button.hm-chip', { type: 'button', 'aria-pressed': 'true', onclick: () => { withSound = !withSound; soundChip.setAttribute('aria-pressed', String(withSound)); soundChip.lastChild.textContent = withSound ? 'Sound on entry' : 'Sound off'; } }, icon('sound', 14), h('span', 'Sound on entry'));
+    const strip = h('div.hm-enter',
+      h('p.hm-enter-hint', h('b', 'Choose a place to enter'), h('span', 'Drag to look around inside. Labels on the image take you on to the next place.')),
+      h('div.hm-enter-links',
+        soundChip,
+        h('a.hm-chip', { href: app.href('map') }, 'Master Plan'),
+        hasTour ? h('button.hm-chip', { type: 'button', onclick: () => app.startTour(tours.tours[0].id) }, 'Guided tour') : null,
+        h('a.hm-chip', { href: app.href('journey') }, icon('film', 14), h('span', 'Project film'))));
+    const intro = h('div.hm-hero-in',
+      h('span.kicker', 'Marsa Alam · Red Sea · Egypt'),
+      h('h1.display', 'JAZ Grand', h('br'), 'Marsa'),
+      h('p.hm-sub', 'The Project World'),
+      h('p.lead', home?.headline?.lead || 'Completing a Red Sea resort while it stays open: guest rooms, a new pool landscape, a restaurant with a rooftop bar, and staff accommodation. Explore the project as a place.'),
+      h('div.hm-cta',
+        canEnter ? h('button.btn.btn--solid', { type: 'button', onclick: () => arrive() }, 'Enter the resort', icon('arrow', 15)) : h('a.btn.btn--solid', { href: app.href('map') }, 'Enter the Master Plan', icon('arrow', 15)),
+        canEnter ? h('a.btn', { href: app.href('map') }, 'Master Plan') : (hasTour ? h('button.btn', { type: 'button', onclick: () => app.startTour(tours.tours[0].id) }, icon('route', 15), 'Guided tour') : null),
+        h('a.btn', { href: app.href('journey') }, icon('film', 15), canEnter ? 'Project film' : 'Construction journey')));
     const hero = h('section.hm-hero.on-image',
-      frames, h('div.hm-veil'),
-      h('div.hm-hero-in',
-        h('span.kicker', 'Marsa Alam · Red Sea · Egypt'),
-        h('h1.display', 'JAZ Grand', h('br'), 'Marsa'),
-        h('p.hm-sub', 'The Project World'),
-        h('p.lead', home?.headline?.lead || 'Completing a Red Sea resort while it stays open: guest rooms, a new pool landscape, a restaurant with a rooftop bar, and staff accommodation. Explore the project as a place.'),
-        h('div.hm-cta',
-          h('a.btn.btn--solid', { href: app.href('map') }, 'Enter the Master Plan', icon('arrow', 15)),
-          (tours.tours || []).length ? h('button.btn', { type: 'button', onclick: () => app.startTour(tours.tours[0].id) }, icon('route', 15), 'Guided tour') : null,
-          h('a.btn', { href: app.href('journey') }, icon('film', 15), 'Construction journey'))),
+      frames, h('div.hm-veil'), intro, canEnter ? spotLayer : null, canEnter ? strip : null,
       prov,
       h('a.hm-scroll', { href: '#hm-id', onclick: e => { e.preventDefault(); document.getElementById('hm-id')?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' }); }, 'aria-label': 'Scroll to the project' }, h('span', 'The project'), h('i')));
 
-    let fi = -1, timer = 0;
+    let fi = -1, timer = 0, arriveTimer = 0, arrived = false, leaving = false;
+    let frame = null;
+
+    /** Where a point of the aerial (percent of the image) sits in the hero once the push-in has arrived. */
+    function spotXY(sp) {
+      const r = hero.getBoundingClientRect(), W = r.width, H = r.height, z = aerial.zoom;
+      const s0 = Math.max(W / aerial.w, H / aerial.h), dw = aerial.w * s0, dh = aerial.h * s0;   // background-size: cover
+      const ex = (W - dw) * 0.5 + sp.x / 100 * dw, ey = (H - dh) * 0.55 + sp.y / 100 * dh;        // background-position: 50% 55%
+      const ox = z.x / 100 * W, oy = z.y / 100 * H;
+      return { x: ox + (ex - ox) * z.scale, y: oy + (ey - oy) * z.scale, W, H };
+    }
+    function placeSpots() {
+      if (!canEnter) return;
+      let inside = 0;
+      for (const el of spotLayer.children) {
+        const p = spotXY(el._sp);
+        const ok = p.x > 24 && p.x < p.W - 24 && p.y > 96 && p.y < p.H - 150;
+        el.style.left = p.x.toFixed(1) + 'px'; el.style.top = p.y.toFixed(1) + 'px';
+        // near a side edge the label hangs inward from its point, so it never runs off the image
+        el.dataset.side = p.x > p.W - 130 ? 'right' : p.x < 130 ? 'left' : '';
+        el.dataset.off = ok ? '0' : '1'; if (ok) inside++;
+      }
+      // a narrow screen shows too little of the aerial to carry the buttons on it: list them instead
+      hero.classList.toggle('is-list', inside < Math.min(4, spotLayer.children.length));
+    }
+    async function goIn(sp, el) {
+      if (leaving) return; leaving = true;
+      if (withSound && document.getElementById('soundBtn')?.getAttribute('aria-pressed') !== 'true') document.getElementById('soundBtn')?.click();   // this press is the gesture a browser needs before sound
+      if (!reducedMotion()) {
+        const hr = hero.getBoundingClientRect(), br = el.getBoundingClientRect();
+        frames.style.transformOrigin = `${(br.left + br.width / 2 - hr.left).toFixed(0)}px ${(br.top + br.height / 2 - hr.top).toFixed(0)}px`;
+        hero.classList.add('is-leaving');
+        await new Promise(r => setTimeout(r, 720));
+      }
+      app.go('scene/' + sp.to);
+    }
+    function arrive() {
+      if (arrived || !canEnter) return; arrived = true;
+      clearTimeout(arriveTimer);
+      if (frame) { frame.style.transition = 'opacity 2.2s cubic-bezier(.2,.7,.2,1), transform 1.1s cubic-bezier(.3,.1,.2,1)'; frame.style.transform = `scale(${aerial.zoom.scale})`; }
+      placeSpots();
+      hero.classList.add('is-arrived');
+    }
+    if (canEnter) {
+      for (const sp of spots) {
+        const el = h('button.hm-spot', { type: 'button', onclick: e => goIn(sp, e.currentTarget) }, h('i'), h('span', sp.label));
+        el._sp = sp; spotLayer.append(el);
+      }
+    }
+
     function nextFrame() {
       if (!film.length) return;
-      fi = (fi + 1) % film.length; const a = film[fi];
+      fi = (fi + 1) % film.length; const a = canEnter ? aerial : film[fi];
       // a frame with a zoom target opens wide and pushes in on our part of the site, the rest of the site stays visible around it
       const z = a.zoom && !reducedMotion() ? a.zoom : null;
-      const f = h('div.hm-frame', { style: { backgroundImage: `url("${pickSrc(a)}")`, transformOrigin: z ? `${z.x}% ${z.y}%` : null, animation: z ? 'none' : null, transition: z ? 'opacity 2.2s cubic-bezier(.2,.7,.2,1), transform 9s cubic-bezier(.45,.05,.25,1)' : null } });
-      frames.append(f); requestAnimationFrame(() => requestAnimationFrame(() => { f.classList.add('on'); if (z) f.style.transform = `scale(${z.scale})`; }));
+      const f = h('div.hm-frame', { style: { backgroundImage: `url("${pickSrc(a)}")`, transformOrigin: a.zoom ? `${a.zoom.x}% ${a.zoom.y}%` : null, animation: a.zoom ? 'none' : null, transition: z ? 'opacity 2.2s cubic-bezier(.2,.7,.2,1), transform 9s cubic-bezier(.45,.05,.25,1)' : null } });
+      frames.append(f); frame = f;
+      requestAnimationFrame(() => requestAnimationFrame(() => { f.classList.add('on'); if (z) f.style.transform = `scale(${z.scale})`; else if (a.zoom) f.style.transform = `scale(${a.zoom.scale})`; }));
       [...frames.children].slice(0, -1).forEach(o => { o.classList.add('out'); setTimeout(() => o.remove(), 2200); });
       set(prov, badge(a), h('span', a.title));
+      if (canEnter) { arriveTimer = setTimeout(arrive, z ? 8200 : 600); return; }   // the aerial stays: it is the way in, not one frame of a loop
       // warm the next image
       const n = film[(fi + 1) % film.length]; if (n) { const im = new Image(); im.src = pickSrc(n); }
-      if (!reducedMotion() && film.length > 1) timer = setTimeout(nextFrame, a.zoom && !reducedMotion() ? 10000 : 7200);
+      if (!reducedMotion() && film.length > 1) timer = setTimeout(nextFrame, 7200);
     }
     nextFrame();
+    const onResize = () => { if (arrived) placeSpots(); };
+    addEventListener('resize', onResize);
 
     /* ---------- project identity line ---------- */
     const id = h('section.hm-id#hm-id', { 'aria-label': 'Project identity' },
@@ -127,6 +199,6 @@ export default {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
     root.querySelectorAll('.hm-door,.tile,.facts > div,.hm-cell').forEach((el, i) => { el.classList.add('rv'); el.style.transitionDelay = (i % 6) * 60 + 'ms'; io.observe(el); });
     document.body.classList.add('is-film');   // the opening film runs without notices
-    return { unmount() { clearTimeout(timer); io.disconnect(); document.body.classList.remove('is-film'); } };
+    return { unmount() { clearTimeout(timer); clearTimeout(arriveTimer); removeEventListener('resize', onResize); io.disconnect(); document.body.classList.remove('is-film'); } };
   },
 };
