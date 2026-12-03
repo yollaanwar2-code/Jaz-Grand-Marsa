@@ -156,7 +156,7 @@ export function createStage(container, app, opts = {}) {
     buildHotspots(); buildHead(); buildProv(); buildSwitch(); buildTools(); buildMini();
     await buildRail();
     if (my !== token) return false;
-    offChange = nv.onChange(place); place();
+    offChange = nv.onChange(place); place(); buildWalker();
     hot.classList.remove('is-out');
     showHint();
 
@@ -193,6 +193,24 @@ export function createStage(container, app, opts = {}) {
       return { hs, b };
     });
     set(hot, ...hotEls.map(x => x.b));
+  }
+  /* a figure that moves along a route drawn on a flat picture (a wheelchair user in the accessible rooms) */
+  let walker = null, walkRaf = 0;
+  function buildWalker() {
+    cancelAnimationFrame(walkRaf); walker?.remove(); walker = null;
+    const w = view.walker; if (!w || !w.path || w.path.length < 2 || isPano(asset)) return;
+    walker = h('i.stage-walker', { title: w.label || '' }, icon('wheelchair', 18)); hot.append(walker);
+    const P = w.path, seg = P.slice(1).map((p, i) => Math.hypot(p[0] - P[i][0], p[1] - P[i][1])), total = seg.reduce((a, b) => a + b, 0), T = (w.seconds || 28) * 1000, t0 = performance.now();
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const step = now => {
+      if (!walker || destroyed || !viewer) return;
+      let d = still ? 0 : ((now - t0) % T) / T * total, i = 0; while (i < seg.length - 1 && d > seg[i]) d -= seg[i++];
+      const k = seg[i] ? Math.min(1, d / seg[i]) : 0, p = viewer.project({ x: P[i][0] + (P[i + 1][0] - P[i][0]) * k, y: P[i][1] + (P[i + 1][1] - P[i][1]) * k });
+      const vr = viewer.el.getBoundingClientRect(), sr = el.getBoundingClientRect();
+      walker.style.transform = `translate3d(${(p.x + vr.left - sr.left).toFixed(1)}px,${(p.y + vr.top - sr.top).toFixed(1)}px,0)`;
+      walkRaf = requestAnimationFrame(step);
+    };
+    walkRaf = requestAnimationFrame(step);
   }
   function place() {
     if (!viewer) return;
@@ -420,7 +438,7 @@ export function createStage(container, app, opts = {}) {
     get scene() { return scene; }, get view() { return view; }, get viewer() { return viewer; }, get asset() { return asset; }, get rail() { return railScenes; },
     on(evt, fn) { (listeners[evt] ||= []).push(fn); return () => { listeners[evt] = listeners[evt].filter(f => f !== fn); }; },
     setHud(part, show) { hud[part] = show; if (scene) { buildHead(); buildSwitch(); buildTools(); buildMini(); buildRail(); } },
-    destroy() { destroyed = true; token++; offChange?.(); if (rainOn) app.setAudioFx?.('shower', false); app.setAudioNight?.(false); try { viewer?.destroy(); } catch (e) { /* ignore */ } el.remove(); },
+    destroy() { destroyed = true; token++; cancelAnimationFrame(walkRaf); offChange?.(); if (rainOn) app.setAudioFx?.('shower', false); app.setAudioNight?.(false); try { viewer?.destroy(); } catch (e) { /* ignore */ } el.remove(); },
   };
   return api;
 }

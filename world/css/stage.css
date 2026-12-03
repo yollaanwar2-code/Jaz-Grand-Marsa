@@ -236,3 +236,6 @@
   .stage.is-light:not(.is-sheet):has(~ .scene-sheets) .viewer--plan{top:calc(var(--bar-h) + 196px);bottom:212px}
   .stage.is-light:not(.is-sheet) ~ .scene-sheets{flex-direction:row;flex-wrap:wrap;max-width:min(980px,66vw)}
 }
+/* the moving figure on a 3D study */
+.stage-walker{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;display:grid;place-items:center;border-radius:50%;background:var(--gcc);color:#fff;border:2px solid #fff;box-shadow:0 0 0 6px rgba(30,78,36,.22),0 6px 16px rgba(0,0,0,.35);pointer-events:none;will-change:transform;z-index:1}
+.stage-walker svg{stroke-width:1.8}

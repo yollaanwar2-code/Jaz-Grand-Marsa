@@ -16,76 +16,8 @@
     "y": 64.4,
     "bearing0": 270
    },
-   "defaultView": "gcc-360",
+   "defaultView": "sf-360",
    "views": [
-    {
-     "id": "gcc-360",
-     "state": "gcc",
-     "time": "day",
-     "asset": "gcc360-room-corridor",
-     "label": "Concept panorama",
-     "caption": "Entrance corridor as a GCC concept panorama: the same place and layout as Studio Five’s 360, with a new look. AI-generated concept, for discussion. It is not a site photograph and not the approved design.",
-     "initial": {
-      "yaw": -160,
-      "pitch": -3,
-      "fov": 100
-     },
-     "hotspots": [
-      {
-       "id": "to-sofabeds",
-       "type": "nav",
-       "yaw": -176,
-       "pitch": -30,
-       "to": "room-family-sofabeds",
-       "label": "Into the sofa-bed zone"
-      },
-      {
-       "id": "to-bathroom",
-       "type": "nav",
-       "yaw": 52,
-       "pitch": -47,
-       "to": "room-family-bathroom",
-       "label": "Into the bathroom"
-      },
-      {
-       "id": "to-door",
-       "type": "nav",
-       "yaw": 4,
-       "pitch": -20,
-       "to": "room-family-door",
-       "label": "Closer: door and lock"
-      },
-      {
-       "id": "to-wardrobe",
-       "type": "nav",
-       "yaw": -100,
-       "pitch": -22,
-       "to": "room-family-wardrobe",
-       "label": "Open the wardrobe"
-      },
-      {
-       "id": "rec-emech",
-       "type": "data",
-       "yaw": 26,
-       "pitch": -14,
-       "ref": "actions:GCC-17",
-       "label": "Electrical review awaited"
-      },
-      {
-       "id": "on-plan",
-       "type": "plan",
-       "yaw": -130,
-       "pitch": -62,
-       "asset": "plan-family",
-       "at": {
-        "x": 18.1,
-        "y": 64.4
-       },
-       "label": "On the plan"
-      }
-     ],
-     "lamps": true
-    },
     {
      "id": "sf-360",
      "state": "sf",
@@ -242,6 +174,74 @@
        "label": "On the plan"
       }
      ]
+    },
+    {
+     "id": "gcc-360",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gcc360-room-corridor",
+     "label": "Concept panorama",
+     "caption": "Entrance corridor as a GCC concept panorama: the same place and layout as Studio Five’s 360, with a new look. AI-generated concept, for discussion. It is not a site photograph and not the approved design.",
+     "initial": {
+      "yaw": -160,
+      "pitch": -3,
+      "fov": 100
+     },
+     "hotspots": [
+      {
+       "id": "to-sofabeds",
+       "type": "nav",
+       "yaw": -176,
+       "pitch": -30,
+       "to": "room-family-sofabeds",
+       "label": "Into the sofa-bed zone"
+      },
+      {
+       "id": "to-bathroom",
+       "type": "nav",
+       "yaw": 52,
+       "pitch": -47,
+       "to": "room-family-bathroom",
+       "label": "Into the bathroom"
+      },
+      {
+       "id": "to-door",
+       "type": "nav",
+       "yaw": 4,
+       "pitch": -20,
+       "to": "room-family-door",
+       "label": "Closer: door and lock"
+      },
+      {
+       "id": "to-wardrobe",
+       "type": "nav",
+       "yaw": -100,
+       "pitch": -22,
+       "to": "room-family-wardrobe",
+       "label": "Open the wardrobe"
+      },
+      {
+       "id": "rec-emech",
+       "type": "data",
+       "yaw": 26,
+       "pitch": -14,
+       "ref": "actions:GCC-17",
+       "label": "Electrical review awaited"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "yaw": -130,
+       "pitch": -62,
+       "asset": "plan-family",
+       "at": {
+        "x": 18.1,
+        "y": 64.4
+       },
+       "label": "On the plan"
+      }
+     ],
+     "lamps": true
     },
     {
      "id": "current",
@@ -1305,92 +1305,8 @@
     "y": 35.5,
     "bearing0": 270
    },
-   "defaultView": "gcc-360",
+   "defaultView": "sf-360",
    "views": [
-    {
-     "id": "gcc-360",
-     "state": "gcc",
-     "time": "day",
-     "asset": "gcc360-room-bathroom",
-     "label": "Concept panorama",
-     "caption": "Bathroom as a GCC concept panorama: the same place and layout as Studio Five’s 360, with a new look. AI-generated concept, for discussion. It is not a site photograph and not the approved design.",
-     "initial": {
-      "yaw": 82,
-      "pitch": -5,
-      "fov": 95
-     },
-     "hotspots": [
-      {
-       "id": "back",
-       "type": "nav",
-       "yaw": -88,
-       "pitch": -56,
-       "to": "room-family-entrance",
-       "label": "Back to the room"
-      },
-      {
-       "id": "to-vanity",
-       "type": "nav",
-       "yaw": 70,
-       "pitch": -34,
-       "to": "room-family-vanity",
-       "label": "Closer: the vanity"
-      },
-      {
-       "id": "to-bath-view",
-       "type": "nav",
-       "yaw": 108,
-       "pitch": -30,
-       "to": "room-family-bath-view",
-       "label": "Along the vanity"
-      },
-      {
-       "id": "to-shower",
-       "type": "nav",
-       "yaw": 158,
-       "pitch": -14,
-       "to": "room-family-shower",
-       "label": "Into the shower"
-      },
-      {
-       "id": "to-wc",
-       "type": "nav",
-       "yaw": -14,
-       "pitch": -50,
-       "to": "room-family-wc",
-       "label": "Closer: the WC"
-      },
-      {
-       "id": "rec-d03",
-       "type": "data",
-       "yaw": -40,
-       "pitch": -72,
-       "ref": "decisions:D-03",
-       "label": "Anti-slip floors · D-03"
-      },
-      {
-       "id": "rec-ca5",
-       "type": "data",
-       "yaw": 96,
-       "pitch": -42,
-       "ref": "clientActions:ca-mom-005-01",
-       "label": "Marble vanity, floor drains"
-      },
-      {
-       "id": "on-plan",
-       "type": "plan",
-       "yaw": -150,
-       "pitch": -70,
-       "asset": "plan-family",
-       "at": {
-        "x": 14.2,
-        "y": 35.5
-       },
-       "label": "On the plan"
-      }
-     ],
-     "lamps": true
-    },
     {
      "id": "sf-360",
      "state": "sf",
@@ -1573,6 +1489,90 @@
        "label": "On the plan"
       }
      ]
+    },
+    {
+     "id": "gcc-360",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gcc360-room-bathroom",
+     "label": "Concept panorama",
+     "caption": "Bathroom as a GCC concept panorama: the same place and layout as Studio Five’s 360, with a new look. AI-generated concept, for discussion. It is not a site photograph and not the approved design.",
+     "initial": {
+      "yaw": 82,
+      "pitch": -5,
+      "fov": 95
+     },
+     "hotspots": [
+      {
+       "id": "back",
+       "type": "nav",
+       "yaw": -88,
+       "pitch": -56,
+       "to": "room-family-entrance",
+       "label": "Back to the room"
+      },
+      {
+       "id": "to-vanity",
+       "type": "nav",
+       "yaw": 70,
+       "pitch": -34,
+       "to": "room-family-vanity",
+       "label": "Closer: the vanity"
+      },
+      {
+       "id": "to-bath-view",
+       "type": "nav",
+       "yaw": 108,
+       "pitch": -30,
+       "to": "room-family-bath-view",
+       "label": "Along the vanity"
+      },
+      {
+       "id": "to-shower",
+       "type": "nav",
+       "yaw": 158,
+       "pitch": -14,
+       "to": "room-family-shower",
+       "label": "Into the shower"
+      },
+      {
+       "id": "to-wc",
+       "type": "nav",
+       "yaw": -14,
+       "pitch": -50,
+       "to": "room-family-wc",
+       "label": "Closer: the WC"
+      },
+      {
+       "id": "rec-d03",
+       "type": "data",
+       "yaw": -40,
+       "pitch": -72,
+       "ref": "decisions:D-03",
+       "label": "Anti-slip floors · D-03"
+      },
+      {
+       "id": "rec-ca5",
+       "type": "data",
+       "yaw": 96,
+       "pitch": -42,
+       "ref": "clientActions:ca-mom-005-01",
+       "label": "Marble vanity, floor drains"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "yaw": -150,
+       "pitch": -70,
+       "asset": "plan-family",
+       "at": {
+        "x": 14.2,
+        "y": 35.5
+       },
+       "label": "On the plan"
+      }
+     ],
+     "lamps": true
     },
     {
      "id": "current",
@@ -3933,60 +3933,8 @@
     "y": 68.5,
     "bearing0": 0
    },
-   "defaultView": "gcc-360",
+   "defaultView": "sf-360",
    "views": [
-    {
-     "id": "gcc-360",
-     "state": "gcc",
-     "time": "day",
-     "asset": "gcc360-room-sofabeds",
-     "label": "Concept panorama",
-     "caption": "Sofa-bed zone as a GCC concept panorama: the same place and layout as Studio Five’s 360, with a new look. AI-generated concept, for discussion. It is not a site photograph and not the approved design.",
-     "initial": {
-      "yaw": 0,
-      "pitch": -5,
-      "fov": 95
-     },
-     "hotspots": [
-      {
-       "id": "back",
-       "type": "nav",
-       "yaw": -86,
-       "pitch": -33,
-       "to": "room-family-entrance",
-       "label": "Back to the entrance corridor"
-      },
-      {
-       "id": "to-bedroom",
-       "type": "nav",
-       "yaw": 84,
-       "pitch": -34,
-       "to": "room-family-bedroom",
-       "label": "Into the bedroom"
-      },
-      {
-       "id": "rec-fw",
-       "type": "data",
-       "yaw": -62,
-       "pitch": -24,
-       "ref": "forwardingCheck:fw-2026-11-09-01",
-       "label": "Operator comments · sofa bed"
-      },
-      {
-       "id": "on-plan",
-       "type": "plan",
-       "yaw": 180,
-       "pitch": -66,
-       "asset": "plan-family",
-       "at": {
-        "x": 34.6,
-        "y": 68.5
-       },
-       "label": "On the plan"
-      }
-     ],
-     "lamps": true
-    },
     {
      "id": "sf-360",
      "state": "sf",
@@ -4135,6 +4083,58 @@
        "label": "On the plan"
       }
      ]
+    },
+    {
+     "id": "gcc-360",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gcc360-room-sofabeds",
+     "label": "Concept panorama",
+     "caption": "Sofa-bed zone as a GCC concept panorama: the same place and layout as Studio Five’s 360, with a new look. AI-generated concept, for discussion. It is not a site photograph and not the approved design.",
+     "initial": {
+      "yaw": 0,
+      "pitch": -5,
+      "fov": 95
+     },
+     "hotspots": [
+      {
+       "id": "back",
+       "type": "nav",
+       "yaw": -86,
+       "pitch": -33,
+       "to": "room-family-entrance",
+       "label": "Back to the entrance corridor"
+      },
+      {
+       "id": "to-bedroom",
+       "type": "nav",
+       "yaw": 84,
+       "pitch": -34,
+       "to": "room-family-bedroom",
+       "label": "Into the bedroom"
+      },
+      {
+       "id": "rec-fw",
+       "type": "data",
+       "yaw": -62,
+       "pitch": -24,
+       "ref": "forwardingCheck:fw-2026-11-09-01",
+       "label": "Operator comments · sofa bed"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "yaw": 180,
+       "pitch": -66,
+       "asset": "plan-family",
+       "at": {
+        "x": 34.6,
+        "y": 68.5
+       },
+       "label": "On the plan"
+      }
+     ],
+     "lamps": true
     },
     {
      "id": "still",
@@ -6306,76 +6306,8 @@
     "y": 63.3,
     "bearing0": 270
    },
-   "defaultView": "gcc-360",
+   "defaultView": "sf-360",
    "views": [
-    {
-     "id": "gcc-360",
-     "state": "gcc",
-     "time": "day",
-     "asset": "gcc360-room-desk",
-     "label": "Concept panorama",
-     "caption": "Bedroom, desk side as a GCC concept panorama: the same place and layout as Studio Five’s 360, with a new look. AI-generated concept, for discussion. It is not a site photograph and not the approved design.",
-     "initial": {
-      "yaw": -70,
-      "pitch": -3,
-      "fov": 95
-     },
-     "hotspots": [
-      {
-       "id": "to-bedroom",
-       "type": "nav",
-       "yaw": -41,
-       "pitch": -43,
-       "to": "room-family-bedroom",
-       "label": "To the desk edge"
-      },
-      {
-       "id": "to-terrace",
-       "type": "nav",
-       "yaw": -178,
-       "pitch": -28,
-       "to": "room-family-terrace",
-       "label": "Out to the terrace"
-      },
-      {
-       "id": "to-sofabeds",
-       "type": "nav",
-       "yaw": -3,
-       "pitch": -21,
-       "to": "room-family-sofabeds",
-       "label": "Back to the sofa-bed zone"
-      },
-      {
-       "id": "to-desk-wall",
-       "type": "nav",
-       "yaw": -108,
-       "pitch": -26,
-       "to": "room-family-desk-wall",
-       "label": "Closer: the desk wall"
-      },
-      {
-       "id": "rec-hvac",
-       "type": "data",
-       "yaw": 12,
-       "pitch": 30,
-       "ref": "actions:SF-14",
-       "label": "VRF or DX · study"
-      },
-      {
-       "id": "on-plan",
-       "type": "plan",
-       "yaw": 90,
-       "pitch": -62,
-       "asset": "plan-family",
-       "at": {
-        "x": 66.2,
-        "y": 63.3
-       },
-       "label": "On the plan"
-      }
-     ],
-     "lamps": true
-    },
     {
      "id": "sf-360",
      "state": "sf",
@@ -6532,6 +6464,74 @@
        "label": "On the plan"
       }
      ]
+    },
+    {
+     "id": "gcc-360",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gcc360-room-desk",
+     "label": "Concept panorama",
+     "caption": "Bedroom, desk side as a GCC concept panorama: the same place and layout as Studio Five’s 360, with a new look. AI-generated concept, for discussion. It is not a site photograph and not the approved design.",
+     "initial": {
+      "yaw": -70,
+      "pitch": -3,
+      "fov": 95
+     },
+     "hotspots": [
+      {
+       "id": "to-bedroom",
+       "type": "nav",
+       "yaw": -41,
+       "pitch": -43,
+       "to": "room-family-bedroom",
+       "label": "To the desk edge"
+      },
+      {
+       "id": "to-terrace",
+       "type": "nav",
+       "yaw": -178,
+       "pitch": -28,
+       "to": "room-family-terrace",
+       "label": "Out to the terrace"
+      },
+      {
+       "id": "to-sofabeds",
+       "type": "nav",
+       "yaw": -3,
+       "pitch": -21,
+       "to": "room-family-sofabeds",
+       "label": "Back to the sofa-bed zone"
+      },
+      {
+       "id": "to-desk-wall",
+       "type": "nav",
+       "yaw": -108,
+       "pitch": -26,
+       "to": "room-family-desk-wall",
+       "label": "Closer: the desk wall"
+      },
+      {
+       "id": "rec-hvac",
+       "type": "data",
+       "yaw": 12,
+       "pitch": 30,
+       "ref": "actions:SF-14",
+       "label": "VRF or DX · study"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "yaw": 90,
+       "pitch": -62,
+       "asset": "plan-family",
+       "at": {
+        "x": 66.2,
+        "y": 63.3
+       },
+       "label": "On the plan"
+      }
+     ],
+     "lamps": true
     },
     {
      "id": "current",
@@ -7654,39 +7654,8 @@
     "y": 66.5,
     "bearing0": 307
    },
-   "defaultView": "gcc-360",
+   "defaultView": "sf-360",
    "views": [
-    {
-     "id": "gcc-360",
-     "state": "gcc",
-     "time": "day",
-     "asset": "gcc360-balcony",
-     "label": "Concept panorama",
-     "caption": "Balcony view as a GCC concept panorama: the same place and layout as Studio Five’s 360, with a new look. AI-generated concept, for discussion. It is not a site photograph and not the approved design.",
-     "initial": {
-      "yaw": 20,
-      "pitch": -5,
-      "fov": 100
-     },
-     "hotspots": [
-      {
-       "id": "inside",
-       "type": "nav",
-       "yaw": -135,
-       "pitch": -30,
-       "to": "room-family-desk",
-       "label": "Back inside"
-      },
-      {
-       "id": "rec-ca5",
-       "type": "data",
-       "yaw": 160,
-       "pitch": -40,
-       "ref": "clientActions:ca-mom-005-01",
-       "label": "Metal terrace furniture · MOM-05"
-      }
-     ]
-    },
     {
      "id": "sf-360",
      "state": "sf",
@@ -7798,6 +7767,37 @@
        "text": "A strip of water shows on the horizon between two rendered buildings.",
        "topic": "view"
       },
+      {
+       "id": "inside",
+       "type": "nav",
+       "yaw": -135,
+       "pitch": -30,
+       "to": "room-family-desk",
+       "label": "Back inside"
+      },
+      {
+       "id": "rec-ca5",
+       "type": "data",
+       "yaw": 160,
+       "pitch": -40,
+       "ref": "clientActions:ca-mom-005-01",
+       "label": "Metal terrace furniture · MOM-05"
+      }
+     ]
+    },
+    {
+     "id": "gcc-360",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gcc360-balcony",
+     "label": "Concept panorama",
+     "caption": "Balcony view as a GCC concept panorama: the same place and layout as Studio Five’s 360, with a new look. AI-generated concept, for discussion. It is not a site photograph and not the approved design.",
+     "initial": {
+      "yaw": 20,
+      "pitch": -5,
+      "fov": 100
+     },
+     "hotspots": [
       {
        "id": "inside",
        "type": "nav",
@@ -10115,180 +10115,6 @@
      ]
     },
     {
-     "id": "gcc-3d",
-     "state": "gcc",
-     "time": "day",
-     "asset": "gcc3d-accfamily-day",
-     "label": "3D study",
-     "caption": "Studio Five’s accessible family room plan, made three-dimensional by GCC. Everything stands where the drawing puts it, and the drawing is still printed on the floor. The cut height, the heights of the furniture, the materials and the light are assumed. It is not a Studio Five render and not approved design.",
-     "initial": {
-      "x": 50,
-      "y": 50,
-      "zoom": 1
-     },
-     "hotspots": [
-      {
-       "id": "p0",
-       "type": "info",
-       "x": 18.2,
-       "y": 74.6,
-       "title": "Entrance",
-       "text": "The entrance and its door swing, as drawn on the plan.",
-       "topic": "plan"
-      },
-      {
-       "id": "p1",
-       "type": "info",
-       "x": 15.3,
-       "y": 57.1,
-       "title": "Accessible bathroom",
-       "text": "The plan draws a wheelchair turning circle here. Vanity, WC and rails stand where the plan draws them. Its height in this model is assumed.",
-       "topic": "plan"
-      },
-      {
-       "id": "p2",
-       "type": "info",
-       "x": 24.3,
-       "y": 54.0,
-       "title": "Shower with seat",
-       "text": "The shower with its seat, as drawn on the plan. Its height in this model is assumed.",
-       "topic": "plan"
-      },
-      {
-       "id": "p3",
-       "type": "info",
-       "x": 36.2,
-       "y": 48.1,
-       "title": "Two sofa beds",
-       "text": "Two sofa beds, each marked FN-SB-01 on the plan, with side table FN-ST-01 between them. Its height in this model is assumed.",
-       "topic": "plan"
-      },
-      {
-       "id": "p4",
-       "type": "info",
-       "x": 48.6,
-       "y": 64.5,
-       "title": "Wardrobes",
-       "text": "The wardrobes as drawn (marked FN-WR-02), shown cut at the height where the model is cut. Its height in this model is assumed.",
-       "topic": "plan"
-      },
-      {
-       "id": "p5",
-       "type": "info",
-       "x": 57.7,
-       "y": 41.3,
-       "title": "King bed",
-       "text": "Bed FN-BD-01 with mattress FN-MT-01, between bedside tables FN-BS-01. Its height in this model is assumed.",
-       "topic": "plan"
-      },
-      {
-       "id": "p6",
-       "type": "info",
-       "x": 65.3,
-       "y": 60.3,
-       "title": "Desk and minibar",
-       "text": "Desk FN-DK-01 with chair FN-DC-01, and the minibar EQ-MB-01. Its height in this model is assumed.",
-       "topic": "plan"
-      },
-      {
-       "id": "p7",
-       "type": "info",
-       "x": 84.0,
-       "y": 38.7,
-       "title": "Terrace",
-       "text": "Outdoor chairs FN-OC-01 at table FN-OT-01, lounger FN-OL-01 and side table FN-OS-01.",
-       "topic": "plan"
-      }
-     ]
-    },
-    {
-     "id": "gcc-3d-night",
-     "state": "gcc",
-     "time": "night",
-     "asset": "gcc3d-accfamily-night",
-     "label": "3D study",
-     "caption": "Studio Five’s accessible family room plan, made three-dimensional by GCC. Everything stands where the drawing puts it, and the drawing is still printed on the floor. The cut height, the heights of the furniture, the materials and the light are assumed. It is not a Studio Five render and not approved design.",
-     "initial": {
-      "x": 50,
-      "y": 50,
-      "zoom": 1
-     },
-     "hotspots": [
-      {
-       "id": "p0",
-       "type": "info",
-       "x": 18.2,
-       "y": 74.6,
-       "title": "Entrance",
-       "text": "The entrance and its door swing, as drawn on the plan.",
-       "topic": "plan"
-      },
-      {
-       "id": "p1",
-       "type": "info",
-       "x": 15.3,
-       "y": 57.1,
-       "title": "Accessible bathroom",
-       "text": "The plan draws a wheelchair turning circle here. Vanity, WC and rails stand where the plan draws them. Its height in this model is assumed.",
-       "topic": "plan"
-      },
-      {
-       "id": "p2",
-       "type": "info",
-       "x": 24.3,
-       "y": 54.0,
-       "title": "Shower with seat",
-       "text": "The shower with its seat, as drawn on the plan. Its height in this model is assumed.",
-       "topic": "plan"
-      },
-      {
-       "id": "p3",
-       "type": "info",
-       "x": 36.2,
-       "y": 48.1,
-       "title": "Two sofa beds",
-       "text": "Two sofa beds, each marked FN-SB-01 on the plan, with side table FN-ST-01 between them. Its height in this model is assumed.",
-       "topic": "plan"
-      },
-      {
-       "id": "p4",
-       "type": "info",
-       "x": 48.6,
-       "y": 64.5,
-       "title": "Wardrobes",
-       "text": "The wardrobes as drawn (marked FN-WR-02), shown cut at the height where the model is cut. Its height in this model is assumed.",
-       "topic": "plan"
-      },
-      {
-       "id": "p5",
-       "type": "info",
-       "x": 57.7,
-       "y": 41.3,
-       "title": "King bed",
-       "text": "Bed FN-BD-01 with mattress FN-MT-01, between bedside tables FN-BS-01. Its height in this model is assumed.",
-       "topic": "plan"
-      },
-      {
-       "id": "p6",
-       "type": "info",
-       "x": 65.3,
-       "y": 60.3,
-       "title": "Desk and minibar",
-       "text": "Desk FN-DK-01 with chair FN-DC-01, and the minibar EQ-MB-01. Its height in this model is assumed.",
-       "topic": "plan"
-      },
-      {
-       "id": "p7",
-       "type": "info",
-       "x": 84.0,
-       "y": 38.7,
-       "title": "Terrace",
-       "text": "Outdoor chairs FN-OC-01 at table FN-OT-01, lounger FN-OL-01 and side table FN-OS-01.",
-       "topic": "plan"
-      }
-     ]
-    },
-    {
      "id": "current",
      "state": "current",
      "asset": "site-room-block-facade",
@@ -10299,6 +10125,304 @@
       "zoom": 1
      },
      "hotspots": []
+    },
+    {
+     "id": "gcc-3d",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gcc3d-accfamily-day",
+     "label": "3D study",
+     "caption": "Studio Five’s accessible family room plan, made three-dimensional by GCC. Everything stands where the drawing puts it, and the drawing is still printed on the floor. The cut height, the heights of the furniture, the materials and the light are assumed. It is not a Studio Five render and not approved design. The moving figure shows a wheelchair user’s way through the room; the turning circles on the floor are the ones Studio Five’s plan draws.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "p0",
+       "type": "info",
+       "x": 18.2,
+       "y": 74.6,
+       "title": "Entrance",
+       "text": "The entrance and its door swing, as drawn on the plan.",
+       "topic": "plan"
+      },
+      {
+       "id": "p1",
+       "type": "info",
+       "x": 15.3,
+       "y": 57.1,
+       "title": "Accessible bathroom",
+       "text": "The plan draws a wheelchair turning circle here. Vanity, WC and rails stand where the plan draws them. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p2",
+       "type": "info",
+       "x": 24.3,
+       "y": 54.0,
+       "title": "Shower with seat",
+       "text": "The shower with its seat, as drawn on the plan. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p3",
+       "type": "info",
+       "x": 36.2,
+       "y": 48.1,
+       "title": "Two sofa beds",
+       "text": "Two sofa beds, each marked FN-SB-01 on the plan, with side table FN-ST-01 between them. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p4",
+       "type": "info",
+       "x": 48.6,
+       "y": 64.5,
+       "title": "Wardrobes",
+       "text": "The wardrobes as drawn (marked FN-WR-02), shown cut at the height where the model is cut. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p5",
+       "type": "info",
+       "x": 57.7,
+       "y": 41.3,
+       "title": "King bed",
+       "text": "Bed FN-BD-01 with mattress FN-MT-01, between bedside tables FN-BS-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p6",
+       "type": "info",
+       "x": 65.3,
+       "y": 60.3,
+       "title": "Desk and minibar",
+       "text": "Desk FN-DK-01 with chair FN-DC-01, and the minibar EQ-MB-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p7",
+       "type": "info",
+       "x": 84.0,
+       "y": 38.7,
+       "title": "Terrace",
+       "text": "Outdoor chairs FN-OC-01 at table FN-OT-01, lounger FN-OL-01 and side table FN-OS-01.",
+       "topic": "plan"
+      }
+     ],
+     "walker": {
+      "path": [
+       [
+        8.9,
+        75.3
+       ],
+       [
+        17.0,
+        73.47
+       ],
+       [
+        21.2,
+        73.55
+       ],
+       [
+        18.4,
+        65.84
+       ],
+       [
+        17.1,
+        58.67
+       ],
+       [
+        18.4,
+        65.84
+       ],
+       [
+        21.2,
+        73.55
+       ],
+       [
+        29.5,
+        68.05
+       ],
+       [
+        38.2,
+        65.0
+       ],
+       [
+        47.2,
+        61.8
+       ],
+       [
+        57.9,
+        58.06
+       ],
+       [
+        70.2,
+        51.27
+       ],
+       [
+        75.9,
+        45.85
+       ],
+       [
+        82.5,
+        43.56
+       ]
+      ],
+      "seconds": 30,
+      "label": "A wheelchair user moving through the room"
+     }
+    },
+    {
+     "id": "gcc-3d-night",
+     "state": "gcc",
+     "time": "night",
+     "asset": "gcc3d-accfamily-night",
+     "label": "3D study",
+     "caption": "Studio Five’s accessible family room plan, made three-dimensional by GCC. Everything stands where the drawing puts it, and the drawing is still printed on the floor. The cut height, the heights of the furniture, the materials and the light are assumed. It is not a Studio Five render and not approved design. The moving figure shows a wheelchair user’s way through the room; the turning circles on the floor are the ones Studio Five’s plan draws.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "p0",
+       "type": "info",
+       "x": 18.2,
+       "y": 74.6,
+       "title": "Entrance",
+       "text": "The entrance and its door swing, as drawn on the plan.",
+       "topic": "plan"
+      },
+      {
+       "id": "p1",
+       "type": "info",
+       "x": 15.3,
+       "y": 57.1,
+       "title": "Accessible bathroom",
+       "text": "The plan draws a wheelchair turning circle here. Vanity, WC and rails stand where the plan draws them. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p2",
+       "type": "info",
+       "x": 24.3,
+       "y": 54.0,
+       "title": "Shower with seat",
+       "text": "The shower with its seat, as drawn on the plan. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p3",
+       "type": "info",
+       "x": 36.2,
+       "y": 48.1,
+       "title": "Two sofa beds",
+       "text": "Two sofa beds, each marked FN-SB-01 on the plan, with side table FN-ST-01 between them. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p4",
+       "type": "info",
+       "x": 48.6,
+       "y": 64.5,
+       "title": "Wardrobes",
+       "text": "The wardrobes as drawn (marked FN-WR-02), shown cut at the height where the model is cut. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p5",
+       "type": "info",
+       "x": 57.7,
+       "y": 41.3,
+       "title": "King bed",
+       "text": "Bed FN-BD-01 with mattress FN-MT-01, between bedside tables FN-BS-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p6",
+       "type": "info",
+       "x": 65.3,
+       "y": 60.3,
+       "title": "Desk and minibar",
+       "text": "Desk FN-DK-01 with chair FN-DC-01, and the minibar EQ-MB-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p7",
+       "type": "info",
+       "x": 84.0,
+       "y": 38.7,
+       "title": "Terrace",
+       "text": "Outdoor chairs FN-OC-01 at table FN-OT-01, lounger FN-OL-01 and side table FN-OS-01.",
+       "topic": "plan"
+      }
+     ],
+     "walker": {
+      "path": [
+       [
+        8.9,
+        75.3
+       ],
+       [
+        17.0,
+        73.47
+       ],
+       [
+        21.2,
+        73.55
+       ],
+       [
+        18.4,
+        65.84
+       ],
+       [
+        17.1,
+        58.67
+       ],
+       [
+        18.4,
+        65.84
+       ],
+       [
+        21.2,
+        73.55
+       ],
+       [
+        29.5,
+        68.05
+       ],
+       [
+        38.2,
+        65.0
+       ],
+       [
+        47.2,
+        61.8
+       ],
+       [
+        57.9,
+        58.06
+       ],
+       [
+        70.2,
+        51.27
+       ],
+       [
+        75.9,
+        45.85
+       ],
+       [
+        82.5,
+        43.56
+       ]
+      ],
+      "seconds": 30,
+      "label": "A wheelchair user moving through the room"
+     }
     }
    ],
    "facts": [
@@ -10613,180 +10737,6 @@
      ]
     },
     {
-     "id": "gcc-3d",
-     "state": "gcc",
-     "time": "day",
-     "asset": "gcc3d-accstandard-day",
-     "label": "3D study",
-     "caption": "Studio Five’s accessible standard room plan, made three-dimensional by GCC. Everything stands where the drawing puts it, and the drawing is still printed on the floor. The cut height, the heights of the furniture, the materials and the light are assumed. It is not a Studio Five render and not approved design.",
-     "initial": {
-      "x": 50,
-      "y": 50,
-      "zoom": 1
-     },
-     "hotspots": [
-      {
-       "id": "p0",
-       "type": "info",
-       "x": 20.8,
-       "y": 73.4,
-       "title": "Entrance",
-       "text": "The entrance and its door swing, as drawn on the plan.",
-       "topic": "plan"
-      },
-      {
-       "id": "p1",
-       "type": "info",
-       "x": 16.2,
-       "y": 54.5,
-       "title": "Accessible bathroom",
-       "text": "The plan draws a wheelchair turning circle here. Vanity, WC and rails stand where the plan draws them. Its height in this model is assumed.",
-       "topic": "plan"
-      },
-      {
-       "id": "p2",
-       "type": "info",
-       "x": 26.7,
-       "y": 50.9,
-       "title": "Shower with seat",
-       "text": "The shower with its seat, as drawn on the plan. Its height in this model is assumed.",
-       "topic": "plan"
-      },
-      {
-       "id": "p3",
-       "type": "info",
-       "x": 39.9,
-       "y": 67.7,
-       "title": "Wardrobe",
-       "text": "The wardrobe as drawn, shown cut at the height where the model is cut. Its height in this model is assumed.",
-       "topic": "plan"
-      },
-      {
-       "id": "p4",
-       "type": "info",
-       "x": 46.9,
-       "y": 42.2,
-       "title": "King bed",
-       "text": "Bed FN-BD-01 with mattress FN-MT-01, between bedside tables FN-BS-01. Its height in this model is assumed.",
-       "topic": "plan"
-      },
-      {
-       "id": "p5",
-       "type": "info",
-       "x": 55.8,
-       "y": 63.8,
-       "title": "Desk and minibar",
-       "text": "Desk FN-DK-01 with chair FN-DC-01, and the minibar EQ-MB-01. Its height in this model is assumed.",
-       "topic": "plan"
-      },
-      {
-       "id": "p6",
-       "type": "info",
-       "x": 64.8,
-       "y": 34.8,
-       "title": "Seating",
-       "text": "Lounge chairs FN-LC-01 at table FN-TB-01, with floor lamp LT-FL-01. Its height in this model is assumed.",
-       "topic": "plan"
-      },
-      {
-       "id": "p7",
-       "type": "info",
-       "x": 82.4,
-       "y": 37.9,
-       "title": "Terrace",
-       "text": "Outdoor chairs FN-OC-01 at table FN-OT-01, lounger FN-OL-01 and side table FN-OS-01.",
-       "topic": "plan"
-      }
-     ]
-    },
-    {
-     "id": "gcc-3d-night",
-     "state": "gcc",
-     "time": "night",
-     "asset": "gcc3d-accstandard-night",
-     "label": "3D study",
-     "caption": "Studio Five’s accessible standard room plan, made three-dimensional by GCC. Everything stands where the drawing puts it, and the drawing is still printed on the floor. The cut height, the heights of the furniture, the materials and the light are assumed. It is not a Studio Five render and not approved design.",
-     "initial": {
-      "x": 50,
-      "y": 50,
-      "zoom": 1
-     },
-     "hotspots": [
-      {
-       "id": "p0",
-       "type": "info",
-       "x": 20.8,
-       "y": 73.4,
-       "title": "Entrance",
-       "text": "The entrance and its door swing, as drawn on the plan.",
-       "topic": "plan"
-      },
-      {
-       "id": "p1",
-       "type": "info",
-       "x": 16.2,
-       "y": 54.5,
-       "title": "Accessible bathroom",
-       "text": "The plan draws a wheelchair turning circle here. Vanity, WC and rails stand where the plan draws them. Its height in this model is assumed.",
-       "topic": "plan"
-      },
-      {
-       "id": "p2",
-       "type": "info",
-       "x": 26.7,
-       "y": 50.9,
-       "title": "Shower with seat",
-       "text": "The shower with its seat, as drawn on the plan. Its height in this model is assumed.",
-       "topic": "plan"
-      },
-      {
-       "id": "p3",
-       "type": "info",
-       "x": 39.9,
-       "y": 67.7,
-       "title": "Wardrobe",
-       "text": "The wardrobe as drawn, shown cut at the height where the model is cut. Its height in this model is assumed.",
-       "topic": "plan"
-      },
-      {
-       "id": "p4",
-       "type": "info",
-       "x": 46.9,
-       "y": 42.2,
-       "title": "King bed",
-       "text": "Bed FN-BD-01 with mattress FN-MT-01, between bedside tables FN-BS-01. Its height in this model is assumed.",
-       "topic": "plan"
-      },
-      {
-       "id": "p5",
-       "type": "info",
-       "x": 55.8,
-       "y": 63.8,
-       "title": "Desk and minibar",
-       "text": "Desk FN-DK-01 with chair FN-DC-01, and the minibar EQ-MB-01. Its height in this model is assumed.",
-       "topic": "plan"
-      },
-      {
-       "id": "p6",
-       "type": "info",
-       "x": 64.8,
-       "y": 34.8,
-       "title": "Seating",
-       "text": "Lounge chairs FN-LC-01 at table FN-TB-01, with floor lamp LT-FL-01. Its height in this model is assumed.",
-       "topic": "plan"
-      },
-      {
-       "id": "p7",
-       "type": "info",
-       "x": 82.4,
-       "y": 37.9,
-       "title": "Terrace",
-       "text": "Outdoor chairs FN-OC-01 at table FN-OT-01, lounger FN-OL-01 and side table FN-OS-01.",
-       "topic": "plan"
-      }
-     ]
-    },
-    {
      "id": "current",
      "state": "current",
      "asset": "site-room-block-facade",
@@ -10797,6 +10747,304 @@
       "zoom": 1
      },
      "hotspots": []
+    },
+    {
+     "id": "gcc-3d",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gcc3d-accstandard-day",
+     "label": "3D study",
+     "caption": "Studio Five’s accessible standard room plan, made three-dimensional by GCC. Everything stands where the drawing puts it, and the drawing is still printed on the floor. The cut height, the heights of the furniture, the materials and the light are assumed. It is not a Studio Five render and not approved design. The moving figure shows a wheelchair user’s way through the room; the turning circles on the floor are the ones Studio Five’s plan draws.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "p0",
+       "type": "info",
+       "x": 20.8,
+       "y": 73.4,
+       "title": "Entrance",
+       "text": "The entrance and its door swing, as drawn on the plan.",
+       "topic": "plan"
+      },
+      {
+       "id": "p1",
+       "type": "info",
+       "x": 16.2,
+       "y": 54.5,
+       "title": "Accessible bathroom",
+       "text": "The plan draws a wheelchair turning circle here. Vanity, WC and rails stand where the plan draws them. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p2",
+       "type": "info",
+       "x": 26.7,
+       "y": 50.9,
+       "title": "Shower with seat",
+       "text": "The shower with its seat, as drawn on the plan. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p3",
+       "type": "info",
+       "x": 39.9,
+       "y": 67.7,
+       "title": "Wardrobe",
+       "text": "The wardrobe as drawn, shown cut at the height where the model is cut. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p4",
+       "type": "info",
+       "x": 46.9,
+       "y": 42.2,
+       "title": "King bed",
+       "text": "Bed FN-BD-01 with mattress FN-MT-01, between bedside tables FN-BS-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p5",
+       "type": "info",
+       "x": 55.8,
+       "y": 63.8,
+       "title": "Desk and minibar",
+       "text": "Desk FN-DK-01 with chair FN-DC-01, and the minibar EQ-MB-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p6",
+       "type": "info",
+       "x": 64.8,
+       "y": 34.8,
+       "title": "Seating",
+       "text": "Lounge chairs FN-LC-01 at table FN-TB-01, with floor lamp LT-FL-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p7",
+       "type": "info",
+       "x": 82.4,
+       "y": 37.9,
+       "title": "Terrace",
+       "text": "Outdoor chairs FN-OC-01 at table FN-OT-01, lounger FN-OL-01 and side table FN-OS-01.",
+       "topic": "plan"
+      }
+     ],
+     "walker": {
+      "path": [
+       [
+        9.2,
+        74.87
+       ],
+       [
+        18.2,
+        73.73
+       ],
+       [
+        23.1,
+        73.29
+       ],
+       [
+        19.8,
+        64.49
+       ],
+       [
+        18.5,
+        56.04
+       ],
+       [
+        19.8,
+        64.49
+       ],
+       [
+        23.1,
+        73.29
+       ],
+       [
+        31.1,
+        68.62
+       ],
+       [
+        41.1,
+        63.08
+       ],
+       [
+        51.1,
+        58.59
+       ],
+       [
+        60.4,
+        52.34
+       ],
+       [
+        68.1,
+        47.68
+       ],
+       [
+        73.2,
+        44.95
+       ],
+       [
+        80.9,
+        43.28
+       ]
+      ],
+      "seconds": 30,
+      "label": "A wheelchair user moving through the room"
+     }
+    },
+    {
+     "id": "gcc-3d-night",
+     "state": "gcc",
+     "time": "night",
+     "asset": "gcc3d-accstandard-night",
+     "label": "3D study",
+     "caption": "Studio Five’s accessible standard room plan, made three-dimensional by GCC. Everything stands where the drawing puts it, and the drawing is still printed on the floor. The cut height, the heights of the furniture, the materials and the light are assumed. It is not a Studio Five render and not approved design. The moving figure shows a wheelchair user’s way through the room; the turning circles on the floor are the ones Studio Five’s plan draws.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "p0",
+       "type": "info",
+       "x": 20.8,
+       "y": 73.4,
+       "title": "Entrance",
+       "text": "The entrance and its door swing, as drawn on the plan.",
+       "topic": "plan"
+      },
+      {
+       "id": "p1",
+       "type": "info",
+       "x": 16.2,
+       "y": 54.5,
+       "title": "Accessible bathroom",
+       "text": "The plan draws a wheelchair turning circle here. Vanity, WC and rails stand where the plan draws them. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p2",
+       "type": "info",
+       "x": 26.7,
+       "y": 50.9,
+       "title": "Shower with seat",
+       "text": "The shower with its seat, as drawn on the plan. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p3",
+       "type": "info",
+       "x": 39.9,
+       "y": 67.7,
+       "title": "Wardrobe",
+       "text": "The wardrobe as drawn, shown cut at the height where the model is cut. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p4",
+       "type": "info",
+       "x": 46.9,
+       "y": 42.2,
+       "title": "King bed",
+       "text": "Bed FN-BD-01 with mattress FN-MT-01, between bedside tables FN-BS-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p5",
+       "type": "info",
+       "x": 55.8,
+       "y": 63.8,
+       "title": "Desk and minibar",
+       "text": "Desk FN-DK-01 with chair FN-DC-01, and the minibar EQ-MB-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p6",
+       "type": "info",
+       "x": 64.8,
+       "y": 34.8,
+       "title": "Seating",
+       "text": "Lounge chairs FN-LC-01 at table FN-TB-01, with floor lamp LT-FL-01. Its height in this model is assumed.",
+       "topic": "plan"
+      },
+      {
+       "id": "p7",
+       "type": "info",
+       "x": 82.4,
+       "y": 37.9,
+       "title": "Terrace",
+       "text": "Outdoor chairs FN-OC-01 at table FN-OT-01, lounger FN-OL-01 and side table FN-OS-01.",
+       "topic": "plan"
+      }
+     ],
+     "walker": {
+      "path": [
+       [
+        9.2,
+        74.87
+       ],
+       [
+        18.2,
+        73.73
+       ],
+       [
+        23.1,
+        73.29
+       ],
+       [
+        19.8,
+        64.49
+       ],
+       [
+        18.5,
+        56.04
+       ],
+       [
+        19.8,
+        64.49
+       ],
+       [
+        23.1,
+        73.29
+       ],
+       [
+        31.1,
+        68.62
+       ],
+       [
+        41.1,
+        63.08
+       ],
+       [
+        51.1,
+        58.59
+       ],
+       [
+        60.4,
+        52.34
+       ],
+       [
+        68.1,
+        47.68
+       ],
+       [
+        73.2,
+        44.95
+       ],
+       [
+        80.9,
+        43.28
+       ]
+      ],
+      "seconds": 30,
+      "label": "A wheelchair user moving through the room"
+     }
     }
    ],
    "facts": [
@@ -11079,6 +11327,18 @@
      ]
     },
     {
+     "id": "current",
+     "state": "current",
+     "asset": "site-room-block-facade",
+     "caption": "A guest block as it stands today, from outside. No photograph of this part of a room is on record.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
+    },
+    {
      "id": "gcc-3d",
      "state": "gcc",
      "time": "day",
@@ -11269,18 +11529,6 @@
        "topic": "plan"
       }
      ]
-    },
-    {
-     "id": "current",
-     "state": "current",
-     "asset": "site-room-block-facade",
-     "caption": "A guest block as it stands today, from outside. No photograph of this part of a room is on record.",
-     "initial": {
-      "x": 50,
-      "y": 50,
-      "zoom": 1
-     },
-     "hotspots": []
     }
    ],
    "facts": [

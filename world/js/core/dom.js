@@ -137,6 +137,7 @@ const ICONS = {
   expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   forward: '<path d="M6 12.5l6-6 6 6M6 18.5l6-6 6 6"/>',
+  wheelchair: '<circle cx="9.5" cy="4.2" r="1.7"/><path d="M9.5 7.2v6.3h5.2l2.6 5.2M9.5 10h4.6"/><path d="M7.4 12.2a4.6 4.6 0 107.2 5.4"/>',
   up: '<path d="M6 15l6-6 6 6"/>',
   down: '<path d="M6 9l6 6 6-6"/>',
   left: '<path d="M15 6l-6 6 6 6"/>',
