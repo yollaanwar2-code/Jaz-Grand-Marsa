@@ -22,13 +22,21 @@
      "asset": "sf-staff-allocation-floors",
      "label": "Three buildings · three floors",
      "sheet": true
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-staff-block-structure",
+     "caption": "A staff building as it stands today: concrete frame over block walls.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "unavailable": [
-    {
-     "state": "current",
-     "note": "A drawing: the existing frames are in the site photographs of this area."
-    },
     {
      "state": "gcc",
      "note": "No GCC concept for this drawing."
@@ -86,13 +94,21 @@
      "asset": "sf-staff-proto-level45",
      "label": "Level 04/05",
      "sheet": true
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-staff-block-structure",
+     "caption": "A staff building as it stands today: concrete frame over block walls.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "unavailable": [
-    {
-     "state": "current",
-     "note": "A drawing: the existing frames are in the site photographs of this area."
-    },
     {
      "state": "gcc",
      "note": "No GCC concept for this drawing."

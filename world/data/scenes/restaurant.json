@@ -386,12 +386,18 @@
        "label": "Back to the piazza"
       }
      ]
-    }
-   ],
-   "unavailable": [
+    },
     {
+     "id": "current",
      "state": "current",
-     "note": "No restaurant building on site yet: the restaurant and kitchen are new works, and no photograph of the plot is on record."
+     "asset": "site-room-blocks-and-pergola",
+     "caption": "Open land in Area B today (GCC site visit, Aug 2026). Viewpoint approximate: the workspace tour register pairs this photograph with the restaurant terrace.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "facts": [
@@ -629,13 +635,21 @@
        "label": "On the master plan"
       }
      ]
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-room-blocks-and-pergola",
+     "caption": "Open land in Area B today (GCC site visit, Aug 2026). Viewpoint approximate: the workspace tour register pairs this photograph with the restaurant terrace.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "unavailable": [
-    {
-     "state": "current",
-     "note": "No kitchen building on site yet: it is new works, and no photograph of the plot is on record."
-    },
     {
      "state": "gcc",
      "note": "No GCC concept for this place."
@@ -854,16 +868,31 @@
        "label": "Rooftop bar · RFI-004"
       }
      ]
-    }
-   ],
-   "unavailable": [
-    {
-     "state": "current",
-     "note": "Nothing is built: the restaurant and its roof are new works."
     },
     {
+     "id": "current",
+     "state": "current",
+     "asset": "site-room-blocks-and-pergola",
+     "caption": "Open land in Area B today (GCC site visit, Aug 2026). Viewpoint approximate: the workspace tour register pairs this photograph with the restaurant terrace.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
+    },
+    {
+     "id": "sf",
      "state": "sf",
-     "note": "Studio Five renders of the rooftop bar are not available yet: its rooftop proposal was due on 30 Nov 2026 (see MISSING-VIEWS)."
+     "asset": "plan-restaurant",
+     "caption": "Studio Five’s restaurant and kitchen layout, the Studio Five drawing on record for this building. It draws the ground floor, not the rooftop.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [],
+     "label": "Restaurant layout"
     }
    ],
    "facts": [

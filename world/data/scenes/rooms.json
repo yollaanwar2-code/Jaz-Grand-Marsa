@@ -174,13 +174,21 @@
        "label": "On the plan"
       }
      ]
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-room-block-facade",
+     "caption": "A guest block as it stands today, from outside. No photograph of this part of a room is on record.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "unavailable": [
-    {
-     "state": "current",
-     "note": "No photograph of the existing condition on record."
-    },
     {
      "state": "gcc",
      "note": "No GCC concept for this place."
@@ -594,13 +602,171 @@
        "label": "Back to the corridor 360°"
       }
      ]
+    },
+    {
+     "id": "sf-360",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf360-room-corridor",
+     "label": "360° of this zone",
+     "initial": {
+      "yaw": -160,
+      "pitch": -3,
+      "fov": 100
+     },
+     "hotspots": [
+      {
+       "id": "wardrobe",
+       "type": "info",
+       "yaw": -78,
+       "pitch": 10,
+       "title": "Full-height wardrobe",
+       "text": "Timber-look wardrobe doors run floor to ceiling along the whole corridor wall, in pairs with a slim shadow gap between leaves.",
+       "topic": "joinery"
+      },
+      {
+       "id": "fluted-base",
+       "type": "info",
+       "yaw": -78,
+       "pitch": -36,
+       "title": "Fluted base panels",
+       "text": "The bottom third of each wardrobe door is finished in fine vertical fluting under a plain rail.",
+       "topic": "joinery"
+      },
+      {
+       "id": "pulls",
+       "type": "info",
+       "yaw": -122.5,
+       "pitch": 0,
+       "title": "Long pull handles",
+       "text": "Each pair of wardrobe doors has two long, slim, dark vertical pull handles.",
+       "topic": "joinery"
+      },
+      {
+       "id": "lock",
+       "type": "info",
+       "yaw": 9,
+       "pitch": -3,
+       "title": "Entrance door lock",
+       "text": "A dark reader panel sits above a lever handle on one long metal backplate on the entrance door.",
+       "topic": "door"
+      },
+      {
+       "id": "closer",
+       "type": "info",
+       "yaw": -9.5,
+       "pitch": 27,
+       "title": "Door closer",
+       "text": "An overhead closer with a folding arm is fixed at the top of the entrance door.",
+       "topic": "door"
+      },
+      {
+       "id": "switches",
+       "type": "info",
+       "yaw": 18,
+       "pitch": -0.5,
+       "title": "Switch plates by the door",
+       "text": "Two slim switch plates in a bronze-brown finish are stacked on the wall beside the entrance door.",
+       "topic": "electrical"
+      },
+      {
+       "id": "mirror",
+       "type": "info",
+       "yaw": 115,
+       "pitch": 5,
+       "title": "Full-height mirror",
+       "text": "A floor-to-ceiling mirror in a timber frame faces the wardrobe and reflects it.",
+       "topic": "accessory"
+      },
+      {
+       "id": "bath-handle",
+       "type": "info",
+       "yaw": 36.3,
+       "pitch": -4,
+       "title": "Bathroom door handle",
+       "text": "Dark lever handle on a square rose with a separate square escutcheon below it.",
+       "topic": "door"
+      },
+      {
+       "id": "ceiling",
+       "type": "info",
+       "yaw": -40,
+       "pitch": 62,
+       "title": "Grooved ceiling",
+       "text": "The corridor ceiling is drawn with regular parallel grooves and recessed downlights.",
+       "topic": "ceiling"
+      },
+      {
+       "id": "floor",
+       "type": "info",
+       "yaw": -40,
+       "pitch": -55,
+       "title": "Floor tiles",
+       "text": "Large-format light tiles with thin joints run from the corridor into the room; the Rev 04 board gives the floor as rough-finish anti-slip porcelain.",
+       "topic": "floor",
+       "src": "Studio Five Rev 04 material board"
+      },
+      {
+       "id": "to-sofabeds",
+       "type": "nav",
+       "yaw": -176,
+       "pitch": -30,
+       "to": "room-family-sofabeds",
+       "label": "Into the sofa-bed zone"
+      },
+      {
+       "id": "to-bathroom",
+       "type": "nav",
+       "yaw": 52,
+       "pitch": -47,
+       "to": "room-family-bathroom",
+       "label": "Into the bathroom"
+      },
+      {
+       "id": "to-wardrobe",
+       "type": "nav",
+       "yaw": -100,
+       "pitch": -22,
+       "to": "room-family-wardrobe",
+       "label": "Open the wardrobe"
+      },
+      {
+       "id": "rec-emech",
+       "type": "data",
+       "yaw": 26,
+       "pitch": -14,
+       "ref": "actions:GCC-17",
+       "label": "Electrical review awaited"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "yaw": -130,
+       "pitch": -62,
+       "asset": "plan-family",
+       "at": {
+        "x": 18.1,
+        "y": 64.4
+       },
+       "label": "On the plan"
+      }
+     ],
+     "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint."
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-room-block-facade",
+     "caption": "A guest block as it stands today, from outside. No photograph of this part of a room is on record.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "unavailable": [
-    {
-     "state": "current",
-     "note": "No photograph of the existing condition on record."
-    },
     {
      "state": "gcc",
      "note": "No GCC concept for this place."
@@ -861,13 +1027,171 @@
        "label": "To the sofa-bed zone"
       }
      ]
+    },
+    {
+     "id": "sf-360",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf360-room-corridor",
+     "label": "360° of this zone",
+     "initial": {
+      "yaw": -160,
+      "pitch": -3,
+      "fov": 100
+     },
+     "hotspots": [
+      {
+       "id": "wardrobe",
+       "type": "info",
+       "yaw": -78,
+       "pitch": 10,
+       "title": "Full-height wardrobe",
+       "text": "Timber-look wardrobe doors run floor to ceiling along the whole corridor wall, in pairs with a slim shadow gap between leaves.",
+       "topic": "joinery"
+      },
+      {
+       "id": "fluted-base",
+       "type": "info",
+       "yaw": -78,
+       "pitch": -36,
+       "title": "Fluted base panels",
+       "text": "The bottom third of each wardrobe door is finished in fine vertical fluting under a plain rail.",
+       "topic": "joinery"
+      },
+      {
+       "id": "pulls",
+       "type": "info",
+       "yaw": -122.5,
+       "pitch": 0,
+       "title": "Long pull handles",
+       "text": "Each pair of wardrobe doors has two long, slim, dark vertical pull handles.",
+       "topic": "joinery"
+      },
+      {
+       "id": "lock",
+       "type": "info",
+       "yaw": 9,
+       "pitch": -3,
+       "title": "Entrance door lock",
+       "text": "A dark reader panel sits above a lever handle on one long metal backplate on the entrance door.",
+       "topic": "door"
+      },
+      {
+       "id": "closer",
+       "type": "info",
+       "yaw": -9.5,
+       "pitch": 27,
+       "title": "Door closer",
+       "text": "An overhead closer with a folding arm is fixed at the top of the entrance door.",
+       "topic": "door"
+      },
+      {
+       "id": "switches",
+       "type": "info",
+       "yaw": 18,
+       "pitch": -0.5,
+       "title": "Switch plates by the door",
+       "text": "Two slim switch plates in a bronze-brown finish are stacked on the wall beside the entrance door.",
+       "topic": "electrical"
+      },
+      {
+       "id": "mirror",
+       "type": "info",
+       "yaw": 115,
+       "pitch": 5,
+       "title": "Full-height mirror",
+       "text": "A floor-to-ceiling mirror in a timber frame faces the wardrobe and reflects it.",
+       "topic": "accessory"
+      },
+      {
+       "id": "bath-handle",
+       "type": "info",
+       "yaw": 36.3,
+       "pitch": -4,
+       "title": "Bathroom door handle",
+       "text": "Dark lever handle on a square rose with a separate square escutcheon below it.",
+       "topic": "door"
+      },
+      {
+       "id": "ceiling",
+       "type": "info",
+       "yaw": -40,
+       "pitch": 62,
+       "title": "Grooved ceiling",
+       "text": "The corridor ceiling is drawn with regular parallel grooves and recessed downlights.",
+       "topic": "ceiling"
+      },
+      {
+       "id": "floor",
+       "type": "info",
+       "yaw": -40,
+       "pitch": -55,
+       "title": "Floor tiles",
+       "text": "Large-format light tiles with thin joints run from the corridor into the room; the Rev 04 board gives the floor as rough-finish anti-slip porcelain.",
+       "topic": "floor",
+       "src": "Studio Five Rev 04 material board"
+      },
+      {
+       "id": "to-sofabeds",
+       "type": "nav",
+       "yaw": -176,
+       "pitch": -30,
+       "to": "room-family-sofabeds",
+       "label": "Into the sofa-bed zone"
+      },
+      {
+       "id": "to-bathroom",
+       "type": "nav",
+       "yaw": 52,
+       "pitch": -47,
+       "to": "room-family-bathroom",
+       "label": "Into the bathroom"
+      },
+      {
+       "id": "to-door",
+       "type": "nav",
+       "yaw": 4,
+       "pitch": -20,
+       "to": "room-family-door",
+       "label": "Closer: door and lock"
+      },
+      {
+       "id": "rec-emech",
+       "type": "data",
+       "yaw": 26,
+       "pitch": -14,
+       "ref": "actions:GCC-17",
+       "label": "Electrical review awaited"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "yaw": -130,
+       "pitch": -62,
+       "asset": "plan-family",
+       "at": {
+        "x": 18.1,
+        "y": 64.4
+       },
+       "label": "On the plan"
+      }
+     ],
+     "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint."
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-room-block-facade",
+     "caption": "A guest block as it stands today, from outside. No photograph of this part of a room is on record.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "unavailable": [
-    {
-     "state": "current",
-     "note": "No photograph of the existing condition on record."
-    },
     {
      "state": "gcc",
      "note": "No GCC concept for this place."
@@ -1103,13 +1427,21 @@
        "label": "On the plan"
       }
      ]
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-room-block-facade",
+     "caption": "A guest block as it stands today, from outside. No photograph of this part of a room is on record.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "unavailable": [
-    {
-     "state": "current",
-     "note": "No photograph of the existing condition on record."
-    },
     {
      "state": "gcc",
      "note": "The GCC bathroom concept is shown at the vanity."
@@ -1611,12 +1943,194 @@
        "label": "Studio Five bathroom 360°"
       }
      ]
-    }
-   ],
-   "unavailable": [
+    },
     {
+     "id": "sf-360",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf360-room-bathroom",
+     "label": "360° of this zone",
+     "initial": {
+      "yaw": 82,
+      "pitch": -5,
+      "fov": 95
+     },
+     "hotspots": [
+      {
+       "id": "vanity-top",
+       "type": "info",
+       "yaw": 80,
+       "pitch": -18,
+       "title": "Vanity top and basin",
+       "text": "A thick pale stone-look counter carries a rectangular white basin with a single-lever mixer and floats clear of the floor.",
+       "topic": "vanity"
+      },
+      {
+       "id": "mirror",
+       "type": "info",
+       "yaw": 82,
+       "pitch": 20,
+       "title": "Mirror and lighting",
+       "text": "A large rectangular mirror in a thin dark frame hangs over the vanity under a pair of ceiling downlights.",
+       "topic": "vanity"
+      },
+      {
+       "id": "niche",
+       "type": "info",
+       "yaw": 27,
+       "pitch": 8,
+       "title": "Lit niche shelves",
+       "text": "A tall recessed niche with warm concealed lighting holds folded towels and tumblers, with a tissue slot below it.",
+       "topic": "lighting"
+      },
+      {
+       "id": "phone",
+       "type": "info",
+       "yaw": -30,
+       "pitch": 10,
+       "title": "Wall telephone",
+       "text": "A cream wall telephone with a coiled cord is fixed beside the WC; the Owner and Operator asked for a telephone in the bathroom.",
+       "topic": "accessory",
+       "src": "GCC project file, snapshot 28 Nov 2026"
+      },
+      {
+       "id": "wc",
+       "type": "info",
+       "yaw": 0,
+       "pitch": -35,
+       "title": "Wall-hung WC",
+       "text": "A white wall-hung WC with a slim seat is fixed to the tiled wall, clear of the floor.",
+       "topic": "wc"
+      },
+      {
+       "id": "flush",
+       "type": "info",
+       "yaw": -1,
+       "pitch": -13,
+       "title": "Flush plate",
+       "text": "A metal flush plate with two round buttons is set into the wall above the WC.",
+       "topic": "wc"
+      },
+      {
+       "id": "glass",
+       "type": "info",
+       "yaw": 145,
+       "pitch": 22,
+       "title": "Shower glass",
+       "text": "A clear glass screen in a slim metal edge stands on a tiled low wall and reaches close to the ceiling.",
+       "topic": "shower"
+      },
+      {
+       "id": "rain",
+       "type": "info",
+       "yaw": 140,
+       "pitch": 42,
+       "title": "Overhead shower head",
+       "text": "A square overhead shower head hangs from a short arm at ceiling level.",
+       "topic": "shower"
+      },
+      {
+       "id": "controls",
+       "type": "info",
+       "yaw": 132.5,
+       "pitch": -2.5,
+       "title": "Shower controls",
+       "text": "Three round controls are stacked vertically on the shower wall, with a slim vertical bar beside them.",
+       "topic": "shower"
+      },
+      {
+       "id": "towels",
+       "type": "info",
+       "yaw": -152,
+       "pitch": 25,
+       "title": "Towel rack",
+       "text": "A metal towel shelf with a hanging bar carries folded towels above and hung towels below.",
+       "topic": "accessory"
+      },
+      {
+       "id": "tiles",
+       "type": "info",
+       "yaw": 30,
+       "pitch": -70,
+       "title": "Floor and wall tiles",
+       "text": "Large-format grey stone-look tiles cover the floor and walls; the Operator asked for anti-slip flooring in the bathroom, which a render cannot show.",
+       "topic": "floor",
+       "src": "Decision D-03 (Operator, 15 Nov 2026)"
+      },
+      {
+       "id": "back",
+       "type": "nav",
+       "yaw": -88,
+       "pitch": -56,
+       "to": "room-family-entrance",
+       "label": "Back to the room"
+      },
+      {
+       "id": "to-bath-view",
+       "type": "nav",
+       "yaw": 108,
+       "pitch": -30,
+       "to": "room-family-bath-view",
+       "label": "Along the vanity"
+      },
+      {
+       "id": "to-shower",
+       "type": "nav",
+       "yaw": 158,
+       "pitch": -14,
+       "to": "room-family-shower",
+       "label": "Into the shower"
+      },
+      {
+       "id": "to-wc",
+       "type": "nav",
+       "yaw": -14,
+       "pitch": -50,
+       "to": "room-family-wc",
+       "label": "Closer: the WC"
+      },
+      {
+       "id": "rec-d03",
+       "type": "data",
+       "yaw": -40,
+       "pitch": -72,
+       "ref": "decisions:D-03",
+       "label": "Anti-slip floors · D-03"
+      },
+      {
+       "id": "rec-ca5",
+       "type": "data",
+       "yaw": 96,
+       "pitch": -42,
+       "ref": "clientActions:ca-mom-005-01",
+       "label": "Marble vanity, floor drains"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "yaw": -150,
+       "pitch": -70,
+       "asset": "plan-family",
+       "at": {
+        "x": 14.2,
+        "y": 35.5
+       },
+       "label": "On the plan"
+      }
+     ],
+     "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint."
+    },
+    {
+     "id": "current",
      "state": "current",
-     "note": "No photograph of the existing condition on record."
+     "asset": "site-room-block-facade",
+     "caption": "A guest block as it stands today, from outside. No photograph of this part of a room is on record.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "facts": [
@@ -1971,13 +2485,197 @@
        "label": "Door: back to the room"
       }
      ]
+    },
+    {
+     "id": "sf-360",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf360-room-bathroom",
+     "label": "360° of this zone",
+     "initial": {
+      "yaw": 82,
+      "pitch": -5,
+      "fov": 95
+     },
+     "hotspots": [
+      {
+       "id": "vanity-top",
+       "type": "info",
+       "yaw": 80,
+       "pitch": -18,
+       "title": "Vanity top and basin",
+       "text": "A thick pale stone-look counter carries a rectangular white basin with a single-lever mixer and floats clear of the floor.",
+       "topic": "vanity"
+      },
+      {
+       "id": "mirror",
+       "type": "info",
+       "yaw": 82,
+       "pitch": 20,
+       "title": "Mirror and lighting",
+       "text": "A large rectangular mirror in a thin dark frame hangs over the vanity under a pair of ceiling downlights.",
+       "topic": "vanity"
+      },
+      {
+       "id": "niche",
+       "type": "info",
+       "yaw": 27,
+       "pitch": 8,
+       "title": "Lit niche shelves",
+       "text": "A tall recessed niche with warm concealed lighting holds folded towels and tumblers, with a tissue slot below it.",
+       "topic": "lighting"
+      },
+      {
+       "id": "phone",
+       "type": "info",
+       "yaw": -30,
+       "pitch": 10,
+       "title": "Wall telephone",
+       "text": "A cream wall telephone with a coiled cord is fixed beside the WC; the Owner and Operator asked for a telephone in the bathroom.",
+       "topic": "accessory",
+       "src": "GCC project file, snapshot 28 Nov 2026"
+      },
+      {
+       "id": "wc",
+       "type": "info",
+       "yaw": 0,
+       "pitch": -35,
+       "title": "Wall-hung WC",
+       "text": "A white wall-hung WC with a slim seat is fixed to the tiled wall, clear of the floor.",
+       "topic": "wc"
+      },
+      {
+       "id": "flush",
+       "type": "info",
+       "yaw": -1,
+       "pitch": -13,
+       "title": "Flush plate",
+       "text": "A metal flush plate with two round buttons is set into the wall above the WC.",
+       "topic": "wc"
+      },
+      {
+       "id": "glass",
+       "type": "info",
+       "yaw": 145,
+       "pitch": 22,
+       "title": "Shower glass",
+       "text": "A clear glass screen in a slim metal edge stands on a tiled low wall and reaches close to the ceiling.",
+       "topic": "shower"
+      },
+      {
+       "id": "rain",
+       "type": "info",
+       "yaw": 140,
+       "pitch": 42,
+       "title": "Overhead shower head",
+       "text": "A square overhead shower head hangs from a short arm at ceiling level.",
+       "topic": "shower"
+      },
+      {
+       "id": "controls",
+       "type": "info",
+       "yaw": 132.5,
+       "pitch": -2.5,
+       "title": "Shower controls",
+       "text": "Three round controls are stacked vertically on the shower wall, with a slim vertical bar beside them.",
+       "topic": "shower"
+      },
+      {
+       "id": "towels",
+       "type": "info",
+       "yaw": -152,
+       "pitch": 25,
+       "title": "Towel rack",
+       "text": "A metal towel shelf with a hanging bar carries folded towels above and hung towels below.",
+       "topic": "accessory"
+      },
+      {
+       "id": "tiles",
+       "type": "info",
+       "yaw": 30,
+       "pitch": -70,
+       "title": "Floor and wall tiles",
+       "text": "Large-format grey stone-look tiles cover the floor and walls; the Operator asked for anti-slip flooring in the bathroom, which a render cannot show.",
+       "topic": "floor",
+       "src": "Decision D-03 (Operator, 15 Nov 2026)"
+      },
+      {
+       "id": "back",
+       "type": "nav",
+       "yaw": -88,
+       "pitch": -56,
+       "to": "room-family-entrance",
+       "label": "Back to the room"
+      },
+      {
+       "id": "to-vanity",
+       "type": "nav",
+       "yaw": 70,
+       "pitch": -34,
+       "to": "room-family-vanity",
+       "label": "Closer: the vanity"
+      },
+      {
+       "id": "to-shower",
+       "type": "nav",
+       "yaw": 158,
+       "pitch": -14,
+       "to": "room-family-shower",
+       "label": "Into the shower"
+      },
+      {
+       "id": "to-wc",
+       "type": "nav",
+       "yaw": -14,
+       "pitch": -50,
+       "to": "room-family-wc",
+       "label": "Closer: the WC"
+      },
+      {
+       "id": "rec-d03",
+       "type": "data",
+       "yaw": -40,
+       "pitch": -72,
+       "ref": "decisions:D-03",
+       "label": "Anti-slip floors · D-03"
+      },
+      {
+       "id": "rec-ca5",
+       "type": "data",
+       "yaw": 96,
+       "pitch": -42,
+       "ref": "clientActions:ca-mom-005-01",
+       "label": "Marble vanity, floor drains"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "yaw": -150,
+       "pitch": -70,
+       "asset": "plan-family",
+       "at": {
+        "x": 14.2,
+        "y": 35.5
+       },
+       "label": "On the plan"
+      }
+     ],
+     "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint."
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-room-block-facade",
+     "caption": "A guest block as it stands today, from outside. No photograph of this part of a room is on record.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "unavailable": [
-    {
-     "state": "current",
-     "note": "No photograph of the existing condition on record."
-    },
     {
      "state": "gcc",
      "note": "No GCC concept for this place."
@@ -2299,13 +2997,197 @@
        "label": "Anti-slip floors · D-03"
       }
      ]
+    },
+    {
+     "id": "sf-360",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf360-room-bathroom",
+     "label": "360° of this zone",
+     "initial": {
+      "yaw": 82,
+      "pitch": -5,
+      "fov": 95
+     },
+     "hotspots": [
+      {
+       "id": "vanity-top",
+       "type": "info",
+       "yaw": 80,
+       "pitch": -18,
+       "title": "Vanity top and basin",
+       "text": "A thick pale stone-look counter carries a rectangular white basin with a single-lever mixer and floats clear of the floor.",
+       "topic": "vanity"
+      },
+      {
+       "id": "mirror",
+       "type": "info",
+       "yaw": 82,
+       "pitch": 20,
+       "title": "Mirror and lighting",
+       "text": "A large rectangular mirror in a thin dark frame hangs over the vanity under a pair of ceiling downlights.",
+       "topic": "vanity"
+      },
+      {
+       "id": "niche",
+       "type": "info",
+       "yaw": 27,
+       "pitch": 8,
+       "title": "Lit niche shelves",
+       "text": "A tall recessed niche with warm concealed lighting holds folded towels and tumblers, with a tissue slot below it.",
+       "topic": "lighting"
+      },
+      {
+       "id": "phone",
+       "type": "info",
+       "yaw": -30,
+       "pitch": 10,
+       "title": "Wall telephone",
+       "text": "A cream wall telephone with a coiled cord is fixed beside the WC; the Owner and Operator asked for a telephone in the bathroom.",
+       "topic": "accessory",
+       "src": "GCC project file, snapshot 28 Nov 2026"
+      },
+      {
+       "id": "wc",
+       "type": "info",
+       "yaw": 0,
+       "pitch": -35,
+       "title": "Wall-hung WC",
+       "text": "A white wall-hung WC with a slim seat is fixed to the tiled wall, clear of the floor.",
+       "topic": "wc"
+      },
+      {
+       "id": "flush",
+       "type": "info",
+       "yaw": -1,
+       "pitch": -13,
+       "title": "Flush plate",
+       "text": "A metal flush plate with two round buttons is set into the wall above the WC.",
+       "topic": "wc"
+      },
+      {
+       "id": "glass",
+       "type": "info",
+       "yaw": 145,
+       "pitch": 22,
+       "title": "Shower glass",
+       "text": "A clear glass screen in a slim metal edge stands on a tiled low wall and reaches close to the ceiling.",
+       "topic": "shower"
+      },
+      {
+       "id": "rain",
+       "type": "info",
+       "yaw": 140,
+       "pitch": 42,
+       "title": "Overhead shower head",
+       "text": "A square overhead shower head hangs from a short arm at ceiling level.",
+       "topic": "shower"
+      },
+      {
+       "id": "controls",
+       "type": "info",
+       "yaw": 132.5,
+       "pitch": -2.5,
+       "title": "Shower controls",
+       "text": "Three round controls are stacked vertically on the shower wall, with a slim vertical bar beside them.",
+       "topic": "shower"
+      },
+      {
+       "id": "towels",
+       "type": "info",
+       "yaw": -152,
+       "pitch": 25,
+       "title": "Towel rack",
+       "text": "A metal towel shelf with a hanging bar carries folded towels above and hung towels below.",
+       "topic": "accessory"
+      },
+      {
+       "id": "tiles",
+       "type": "info",
+       "yaw": 30,
+       "pitch": -70,
+       "title": "Floor and wall tiles",
+       "text": "Large-format grey stone-look tiles cover the floor and walls; the Operator asked for anti-slip flooring in the bathroom, which a render cannot show.",
+       "topic": "floor",
+       "src": "Decision D-03 (Operator, 15 Nov 2026)"
+      },
+      {
+       "id": "back",
+       "type": "nav",
+       "yaw": -88,
+       "pitch": -56,
+       "to": "room-family-entrance",
+       "label": "Back to the room"
+      },
+      {
+       "id": "to-vanity",
+       "type": "nav",
+       "yaw": 70,
+       "pitch": -34,
+       "to": "room-family-vanity",
+       "label": "Closer: the vanity"
+      },
+      {
+       "id": "to-bath-view",
+       "type": "nav",
+       "yaw": 108,
+       "pitch": -30,
+       "to": "room-family-bath-view",
+       "label": "Along the vanity"
+      },
+      {
+       "id": "to-wc",
+       "type": "nav",
+       "yaw": -14,
+       "pitch": -50,
+       "to": "room-family-wc",
+       "label": "Closer: the WC"
+      },
+      {
+       "id": "rec-d03",
+       "type": "data",
+       "yaw": -40,
+       "pitch": -72,
+       "ref": "decisions:D-03",
+       "label": "Anti-slip floors · D-03"
+      },
+      {
+       "id": "rec-ca5",
+       "type": "data",
+       "yaw": 96,
+       "pitch": -42,
+       "ref": "clientActions:ca-mom-005-01",
+       "label": "Marble vanity, floor drains"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "yaw": -150,
+       "pitch": -70,
+       "asset": "plan-family",
+       "at": {
+        "x": 14.2,
+        "y": 35.5
+       },
+       "label": "On the plan"
+      }
+     ],
+     "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint."
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-room-block-facade",
+     "caption": "A guest block as it stands today, from outside. No photograph of this part of a room is on record.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "unavailable": [
-    {
-     "state": "current",
-     "note": "No photograph of the existing condition on record."
-    },
     {
      "state": "gcc",
      "note": "No GCC concept for this place."
@@ -2667,13 +3549,197 @@
        "label": "Step back · bathroom 360°"
       }
      ]
+    },
+    {
+     "id": "sf-360",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf360-room-bathroom",
+     "label": "360° of this zone",
+     "initial": {
+      "yaw": 82,
+      "pitch": -5,
+      "fov": 95
+     },
+     "hotspots": [
+      {
+       "id": "vanity-top",
+       "type": "info",
+       "yaw": 80,
+       "pitch": -18,
+       "title": "Vanity top and basin",
+       "text": "A thick pale stone-look counter carries a rectangular white basin with a single-lever mixer and floats clear of the floor.",
+       "topic": "vanity"
+      },
+      {
+       "id": "mirror",
+       "type": "info",
+       "yaw": 82,
+       "pitch": 20,
+       "title": "Mirror and lighting",
+       "text": "A large rectangular mirror in a thin dark frame hangs over the vanity under a pair of ceiling downlights.",
+       "topic": "vanity"
+      },
+      {
+       "id": "niche",
+       "type": "info",
+       "yaw": 27,
+       "pitch": 8,
+       "title": "Lit niche shelves",
+       "text": "A tall recessed niche with warm concealed lighting holds folded towels and tumblers, with a tissue slot below it.",
+       "topic": "lighting"
+      },
+      {
+       "id": "phone",
+       "type": "info",
+       "yaw": -30,
+       "pitch": 10,
+       "title": "Wall telephone",
+       "text": "A cream wall telephone with a coiled cord is fixed beside the WC; the Owner and Operator asked for a telephone in the bathroom.",
+       "topic": "accessory",
+       "src": "GCC project file, snapshot 28 Nov 2026"
+      },
+      {
+       "id": "wc",
+       "type": "info",
+       "yaw": 0,
+       "pitch": -35,
+       "title": "Wall-hung WC",
+       "text": "A white wall-hung WC with a slim seat is fixed to the tiled wall, clear of the floor.",
+       "topic": "wc"
+      },
+      {
+       "id": "flush",
+       "type": "info",
+       "yaw": -1,
+       "pitch": -13,
+       "title": "Flush plate",
+       "text": "A metal flush plate with two round buttons is set into the wall above the WC.",
+       "topic": "wc"
+      },
+      {
+       "id": "glass",
+       "type": "info",
+       "yaw": 145,
+       "pitch": 22,
+       "title": "Shower glass",
+       "text": "A clear glass screen in a slim metal edge stands on a tiled low wall and reaches close to the ceiling.",
+       "topic": "shower"
+      },
+      {
+       "id": "rain",
+       "type": "info",
+       "yaw": 140,
+       "pitch": 42,
+       "title": "Overhead shower head",
+       "text": "A square overhead shower head hangs from a short arm at ceiling level.",
+       "topic": "shower"
+      },
+      {
+       "id": "controls",
+       "type": "info",
+       "yaw": 132.5,
+       "pitch": -2.5,
+       "title": "Shower controls",
+       "text": "Three round controls are stacked vertically on the shower wall, with a slim vertical bar beside them.",
+       "topic": "shower"
+      },
+      {
+       "id": "towels",
+       "type": "info",
+       "yaw": -152,
+       "pitch": 25,
+       "title": "Towel rack",
+       "text": "A metal towel shelf with a hanging bar carries folded towels above and hung towels below.",
+       "topic": "accessory"
+      },
+      {
+       "id": "tiles",
+       "type": "info",
+       "yaw": 30,
+       "pitch": -70,
+       "title": "Floor and wall tiles",
+       "text": "Large-format grey stone-look tiles cover the floor and walls; the Operator asked for anti-slip flooring in the bathroom, which a render cannot show.",
+       "topic": "floor",
+       "src": "Decision D-03 (Operator, 15 Nov 2026)"
+      },
+      {
+       "id": "back",
+       "type": "nav",
+       "yaw": -88,
+       "pitch": -56,
+       "to": "room-family-entrance",
+       "label": "Back to the room"
+      },
+      {
+       "id": "to-vanity",
+       "type": "nav",
+       "yaw": 70,
+       "pitch": -34,
+       "to": "room-family-vanity",
+       "label": "Closer: the vanity"
+      },
+      {
+       "id": "to-bath-view",
+       "type": "nav",
+       "yaw": 108,
+       "pitch": -30,
+       "to": "room-family-bath-view",
+       "label": "Along the vanity"
+      },
+      {
+       "id": "to-shower",
+       "type": "nav",
+       "yaw": 158,
+       "pitch": -14,
+       "to": "room-family-shower",
+       "label": "Into the shower"
+      },
+      {
+       "id": "rec-d03",
+       "type": "data",
+       "yaw": -40,
+       "pitch": -72,
+       "ref": "decisions:D-03",
+       "label": "Anti-slip floors · D-03"
+      },
+      {
+       "id": "rec-ca5",
+       "type": "data",
+       "yaw": 96,
+       "pitch": -42,
+       "ref": "clientActions:ca-mom-005-01",
+       "label": "Marble vanity, floor drains"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "yaw": -150,
+       "pitch": -70,
+       "asset": "plan-family",
+       "at": {
+        "x": 14.2,
+        "y": 35.5
+       },
+       "label": "On the plan"
+      }
+     ],
+     "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint."
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-room-block-facade",
+     "caption": "A guest block as it stands today, from outside. No photograph of this part of a room is on record.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "unavailable": [
-    {
-     "state": "current",
-     "note": "No photograph of the existing condition on record."
-    },
     {
      "state": "gcc",
      "note": "No GCC concept for this place."
@@ -3091,13 +4157,21 @@
        "label": "To the corridor"
       }
      ]
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-room-block-facade",
+     "caption": "A guest block as it stands today, from outside. No photograph of this part of a room is on record.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "unavailable": [
-    {
-     "state": "current",
-     "note": "No photograph of the existing condition on record."
-    },
     {
      "state": "gcc",
      "note": "No GCC concept for this place."
@@ -3343,16 +4417,175 @@
        "label": "To the foot of the bed (Studio Five 360°)"
       }
      ]
-    }
-   ],
-   "unavailable": [
-    {
-     "state": "current",
-     "note": "No photograph of the existing condition on record."
     },
     {
+     "id": "sf-360",
      "state": "sf",
-     "note": "Studio Five's 360° view of this bedroom is shown in Design · Studio Five."
+     "time": "day",
+     "asset": "sf360-room-bedroom",
+     "label": "360° view",
+     "initial": {
+      "yaw": 20,
+      "pitch": -8,
+      "fov": 100
+     },
+     "hotspots": [
+      {
+       "id": "headboard",
+       "type": "info",
+       "yaw": 0,
+       "pitch": -9,
+       "title": "Bed and headboard",
+       "text": "An upholstered headboard panel is set into timber wall panelling that runs the full width of the bed wall in three bays.",
+       "topic": "bed"
+      },
+      {
+       "id": "reading-light",
+       "type": "info",
+       "yaw": 15.6,
+       "pitch": -10.6,
+       "title": "Reading light",
+       "text": "A small dark wall-mounted reading light sits beside the headboard on each side, with a dark wall plate next to it.",
+       "topic": "lighting"
+      },
+      {
+       "id": "phone",
+       "type": "info",
+       "yaw": -23.5,
+       "pitch": -13.7,
+       "title": "Bedside telephone",
+       "text": "A dark corded telephone stands on the left bedside table; the Owner and Operator asked for a telephone at the bedside.",
+       "topic": "accessory",
+       "src": "GCC project file, snapshot 28 Nov 2026"
+      },
+      {
+       "id": "lounge",
+       "type": "info",
+       "yaw": 63,
+       "pitch": -14,
+       "title": "Lounge chairs",
+       "text": "Two timber-framed lounge chairs with woven cord sides and pale cushions face a round pedestal table.",
+       "topic": "seating"
+      },
+      {
+       "id": "sheer",
+       "type": "info",
+       "yaw": 57,
+       "pitch": 8,
+       "title": "Sheer curtain",
+       "text": "A full-height white sheer hangs in front of the terrace glazing.",
+       "topic": "curtain"
+      },
+      {
+       "id": "tv",
+       "type": "info",
+       "yaw": 158,
+       "pitch": 10,
+       "title": "Television",
+       "text": "A dark flat screen on a woven-texture wall panel above the desk; the other bedroom 360 and the plan show a different desk wall, and the record does not say which is current.",
+       "topic": "media"
+      },
+      {
+       "id": "round-mirror",
+       "type": "info",
+       "yaw": -152,
+       "pitch": 12,
+       "title": "Round mirror",
+       "text": "A large round mirror with a timber rim is set into the woven-texture wall panel.",
+       "topic": "accessory"
+      },
+      {
+       "id": "coffee",
+       "type": "info",
+       "yaw": -108,
+       "pitch": -8,
+       "title": "Coffee corner",
+       "text": "A kettle, a coffee machine and a tray of cups and sachets stand on the timber unit at the end of the desk.",
+       "topic": "minibar"
+      },
+      {
+       "id": "desk-top",
+       "type": "info",
+       "yaw": 150,
+       "pitch": -45,
+       "title": "Desk top",
+       "text": "The desk top is a pale stone-look slab with grey-brown veining and a timber front edge.",
+       "topic": "desk"
+      },
+      {
+       "id": "grille",
+       "type": "info",
+       "yaw": -71,
+       "pitch": 33,
+       "title": "Air grille",
+       "text": "A linear slot grille is set high in the wall above the door to the sofa-bed zone.",
+       "topic": "hvac"
+      },
+      {
+       "id": "back",
+       "type": "nav",
+       "yaw": -72,
+       "pitch": -28,
+       "to": "room-family-sofabeds",
+       "label": "Back to the sofa-bed zone"
+      },
+      {
+       "id": "to-desk",
+       "type": "nav",
+       "yaw": 49,
+       "pitch": -43,
+       "to": "room-family-desk",
+       "label": "To the foot of the bed"
+      },
+      {
+       "id": "to-terrace",
+       "type": "nav",
+       "yaw": 74.5,
+       "pitch": -21.5,
+       "to": "room-family-terrace",
+       "label": "Out to the terrace"
+      },
+      {
+       "id": "to-bed-wall",
+       "type": "nav",
+       "yaw": -10,
+       "pitch": -30,
+       "to": "room-family-bed-wall",
+       "label": "Closer: the bed wall"
+      },
+      {
+       "id": "rec-hvac",
+       "type": "data",
+       "yaw": -60,
+       "pitch": 40,
+       "ref": "actions:SF-14",
+       "label": "VRF or DX · study"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "yaw": 120,
+       "pitch": -60,
+       "asset": "plan-family",
+       "at": {
+        "x": 58.8,
+        "y": 75.6
+       },
+       "label": "On the plan"
+      }
+     ]
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-now-room-twin",
+     "caption": "A twin guest room as built today. It is an existing room of the resort, not this room type and not the proposed design.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "stops": [
@@ -3863,13 +5096,171 @@
        "label": "Step back · bedroom 360°"
       }
      ]
+    },
+    {
+     "id": "sf-360",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf360-room-bedroom",
+     "label": "360° of this zone",
+     "initial": {
+      "yaw": 20,
+      "pitch": -8,
+      "fov": 100
+     },
+     "hotspots": [
+      {
+       "id": "headboard",
+       "type": "info",
+       "yaw": 0,
+       "pitch": -9,
+       "title": "Bed and headboard",
+       "text": "An upholstered headboard panel is set into timber wall panelling that runs the full width of the bed wall in three bays.",
+       "topic": "bed"
+      },
+      {
+       "id": "reading-light",
+       "type": "info",
+       "yaw": 15.6,
+       "pitch": -10.6,
+       "title": "Reading light",
+       "text": "A small dark wall-mounted reading light sits beside the headboard on each side, with a dark wall plate next to it.",
+       "topic": "lighting"
+      },
+      {
+       "id": "phone",
+       "type": "info",
+       "yaw": -23.5,
+       "pitch": -13.7,
+       "title": "Bedside telephone",
+       "text": "A dark corded telephone stands on the left bedside table; the Owner and Operator asked for a telephone at the bedside.",
+       "topic": "accessory",
+       "src": "GCC project file, snapshot 28 Nov 2026"
+      },
+      {
+       "id": "lounge",
+       "type": "info",
+       "yaw": 63,
+       "pitch": -14,
+       "title": "Lounge chairs",
+       "text": "Two timber-framed lounge chairs with woven cord sides and pale cushions face a round pedestal table.",
+       "topic": "seating"
+      },
+      {
+       "id": "sheer",
+       "type": "info",
+       "yaw": 57,
+       "pitch": 8,
+       "title": "Sheer curtain",
+       "text": "A full-height white sheer hangs in front of the terrace glazing.",
+       "topic": "curtain"
+      },
+      {
+       "id": "tv",
+       "type": "info",
+       "yaw": 158,
+       "pitch": 10,
+       "title": "Television",
+       "text": "A dark flat screen on a woven-texture wall panel above the desk; the other bedroom 360 and the plan show a different desk wall, and the record does not say which is current.",
+       "topic": "media"
+      },
+      {
+       "id": "round-mirror",
+       "type": "info",
+       "yaw": -152,
+       "pitch": 12,
+       "title": "Round mirror",
+       "text": "A large round mirror with a timber rim is set into the woven-texture wall panel.",
+       "topic": "accessory"
+      },
+      {
+       "id": "coffee",
+       "type": "info",
+       "yaw": -108,
+       "pitch": -8,
+       "title": "Coffee corner",
+       "text": "A kettle, a coffee machine and a tray of cups and sachets stand on the timber unit at the end of the desk.",
+       "topic": "minibar"
+      },
+      {
+       "id": "desk-top",
+       "type": "info",
+       "yaw": 150,
+       "pitch": -45,
+       "title": "Desk top",
+       "text": "The desk top is a pale stone-look slab with grey-brown veining and a timber front edge.",
+       "topic": "desk"
+      },
+      {
+       "id": "grille",
+       "type": "info",
+       "yaw": -71,
+       "pitch": 33,
+       "title": "Air grille",
+       "text": "A linear slot grille is set high in the wall above the door to the sofa-bed zone.",
+       "topic": "hvac"
+      },
+      {
+       "id": "back",
+       "type": "nav",
+       "yaw": -72,
+       "pitch": -28,
+       "to": "room-family-sofabeds",
+       "label": "Back to the sofa-bed zone"
+      },
+      {
+       "id": "to-desk",
+       "type": "nav",
+       "yaw": 49,
+       "pitch": -43,
+       "to": "room-family-desk",
+       "label": "To the foot of the bed"
+      },
+      {
+       "id": "to-terrace",
+       "type": "nav",
+       "yaw": 74.5,
+       "pitch": -21.5,
+       "to": "room-family-terrace",
+       "label": "Out to the terrace"
+      },
+      {
+       "id": "rec-hvac",
+       "type": "data",
+       "yaw": -60,
+       "pitch": 40,
+       "ref": "actions:SF-14",
+       "label": "VRF or DX · study"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "yaw": 120,
+       "pitch": -60,
+       "asset": "plan-family",
+       "at": {
+        "x": 58.8,
+        "y": 75.6
+       },
+       "label": "On the plan"
+      }
+     ],
+     "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint."
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-now-room-twin",
+     "caption": "A twin guest room as built today. It is an existing room of the resort, not this room type and not the proposed design.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "unavailable": [
-    {
-     "state": "current",
-     "note": "No photograph of the existing condition on record."
-    },
     {
      "state": "gcc",
      "note": "No GCC concept for this place."
@@ -4512,12 +5903,176 @@
        "label": "Out to the terrace (Studio Five)"
       }
      ]
-    }
-   ],
-   "unavailable": [
+    },
     {
+     "id": "sf-360",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf360-room-bedroom",
+     "label": "360° of this zone",
+     "initial": {
+      "yaw": 20,
+      "pitch": -8,
+      "fov": 100
+     },
+     "hotspots": [
+      {
+       "id": "headboard",
+       "type": "info",
+       "yaw": 0,
+       "pitch": -9,
+       "title": "Bed and headboard",
+       "text": "An upholstered headboard panel is set into timber wall panelling that runs the full width of the bed wall in three bays.",
+       "topic": "bed"
+      },
+      {
+       "id": "reading-light",
+       "type": "info",
+       "yaw": 15.6,
+       "pitch": -10.6,
+       "title": "Reading light",
+       "text": "A small dark wall-mounted reading light sits beside the headboard on each side, with a dark wall plate next to it.",
+       "topic": "lighting"
+      },
+      {
+       "id": "phone",
+       "type": "info",
+       "yaw": -23.5,
+       "pitch": -13.7,
+       "title": "Bedside telephone",
+       "text": "A dark corded telephone stands on the left bedside table; the Owner and Operator asked for a telephone at the bedside.",
+       "topic": "accessory",
+       "src": "GCC project file, snapshot 28 Nov 2026"
+      },
+      {
+       "id": "lounge",
+       "type": "info",
+       "yaw": 63,
+       "pitch": -14,
+       "title": "Lounge chairs",
+       "text": "Two timber-framed lounge chairs with woven cord sides and pale cushions face a round pedestal table.",
+       "topic": "seating"
+      },
+      {
+       "id": "sheer",
+       "type": "info",
+       "yaw": 57,
+       "pitch": 8,
+       "title": "Sheer curtain",
+       "text": "A full-height white sheer hangs in front of the terrace glazing.",
+       "topic": "curtain"
+      },
+      {
+       "id": "tv",
+       "type": "info",
+       "yaw": 158,
+       "pitch": 10,
+       "title": "Television",
+       "text": "A dark flat screen on a woven-texture wall panel above the desk; the other bedroom 360 and the plan show a different desk wall, and the record does not say which is current.",
+       "topic": "media"
+      },
+      {
+       "id": "round-mirror",
+       "type": "info",
+       "yaw": -152,
+       "pitch": 12,
+       "title": "Round mirror",
+       "text": "A large round mirror with a timber rim is set into the woven-texture wall panel.",
+       "topic": "accessory"
+      },
+      {
+       "id": "coffee",
+       "type": "info",
+       "yaw": -108,
+       "pitch": -8,
+       "title": "Coffee corner",
+       "text": "A kettle, a coffee machine and a tray of cups and sachets stand on the timber unit at the end of the desk.",
+       "topic": "minibar"
+      },
+      {
+       "id": "desk-top",
+       "type": "info",
+       "yaw": 150,
+       "pitch": -45,
+       "title": "Desk top",
+       "text": "The desk top is a pale stone-look slab with grey-brown veining and a timber front edge.",
+       "topic": "desk"
+      },
+      {
+       "id": "grille",
+       "type": "info",
+       "yaw": -71,
+       "pitch": 33,
+       "title": "Air grille",
+       "text": "A linear slot grille is set high in the wall above the door to the sofa-bed zone.",
+       "topic": "hvac"
+      },
+      {
+       "id": "back",
+       "type": "nav",
+       "yaw": -72,
+       "pitch": -28,
+       "to": "room-family-sofabeds",
+       "label": "Back to the sofa-bed zone"
+      },
+      {
+       "id": "to-desk",
+       "type": "nav",
+       "yaw": 49,
+       "pitch": -43,
+       "to": "room-family-desk",
+       "label": "To the foot of the bed"
+      },
+      {
+       "id": "to-terrace",
+       "type": "nav",
+       "yaw": 74.5,
+       "pitch": -21.5,
+       "to": "room-family-terrace",
+       "label": "Out to the terrace"
+      },
+      {
+       "id": "to-bed-wall",
+       "type": "nav",
+       "yaw": -10,
+       "pitch": -30,
+       "to": "room-family-bed-wall",
+       "label": "Closer: the bed wall"
+      },
+      {
+       "id": "rec-hvac",
+       "type": "data",
+       "yaw": -60,
+       "pitch": 40,
+       "ref": "actions:SF-14",
+       "label": "VRF or DX · study"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "yaw": 120,
+       "pitch": -60,
+       "asset": "plan-family",
+       "at": {
+        "x": 58.8,
+        "y": 75.6
+       },
+       "label": "On the plan"
+      }
+     ],
+     "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint."
+    },
+    {
+     "id": "current",
      "state": "current",
-     "note": "No photograph of the existing condition on record."
+     "asset": "site-now-room-twin",
+     "caption": "A twin guest room as built today. It is an existing room of the resort, not this room type and not the proposed design.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "facts": [
@@ -4723,13 +6278,21 @@
        "label": "On the plan"
       }
      ]
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-room-block-facade",
+     "caption": "A guest block as it stands today, from outside. No photograph of this part of a room is on record.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "unavailable": [
-    {
-     "state": "current",
-     "note": "No photograph of the existing condition on record."
-    },
     {
      "state": "gcc",
      "note": "No GCC concept for this place."
@@ -5207,13 +6770,171 @@
        "label": "Step back · desk-side 360°"
       }
      ]
+    },
+    {
+     "id": "sf-360",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf360-room-desk",
+     "label": "360° of this zone",
+     "initial": {
+      "yaw": -70,
+      "pitch": -3,
+      "fov": 95
+     },
+     "hotspots": [
+      {
+       "id": "desk",
+       "type": "info",
+       "yaw": -60,
+       "pitch": -19,
+       "title": "Desk",
+       "text": "A long desk with a pale stone-look top and timber drawer fronts runs along the wall under the mirror and TV (plan tag FN-DK-01).",
+       "topic": "desk"
+      },
+      {
+       "id": "chair",
+       "type": "info",
+       "yaw": -90,
+       "pitch": -38,
+       "title": "Desk chair",
+       "text": "A curved timber armchair with a pale upholstered seat is tucked under the desk (plan tag FN-DC-01).",
+       "topic": "seating"
+      },
+      {
+       "id": "mirror",
+       "type": "info",
+       "yaw": -87,
+       "pitch": 10,
+       "title": "Framed mirror",
+       "text": "A rectangular mirror in a wide timber surround sits above the desk beside the TV (plan tag AW-MR-04).",
+       "topic": "accessory"
+      },
+      {
+       "id": "tv",
+       "type": "info",
+       "yaw": -53,
+       "pitch": 5,
+       "title": "Television",
+       "text": "A dark flat screen is mounted on a timber-look back panel above the desk.",
+       "topic": "media"
+      },
+      {
+       "id": "lamp",
+       "type": "info",
+       "yaw": -68,
+       "pitch": -7,
+       "title": "Desk lamp",
+       "text": "Table lamp with a rounded terracotta-coloured base and a cream shade.",
+       "topic": "lighting"
+      },
+      {
+       "id": "sockets",
+       "type": "info",
+       "yaw": -78.5,
+       "pitch": -11,
+       "title": "Desk sockets",
+       "text": "A dark double socket plate is set into the timber panel just above the desk top.",
+       "topic": "electrical"
+      },
+      {
+       "id": "coffee",
+       "type": "info",
+       "yaw": -28,
+       "pitch": -5,
+       "title": "Coffee corner",
+       "text": "A kettle, a coffee machine and cups stand on a tray on the closed timber cabinet at the end of the desk; the Owner and Operator asked for the mini-bar inside the joinery.",
+       "topic": "minibar",
+       "src": "GCC project file, snapshot 28 Nov 2026"
+      },
+      {
+       "id": "art",
+       "type": "info",
+       "yaw": -126,
+       "pitch": 8,
+       "title": "Artwork",
+       "text": "A tall framed painting of a coastline in orange, teal and sand tones hangs between the desk and the curtain (plan tag AW-AR-02).",
+       "topic": "art"
+      },
+      {
+       "id": "grille",
+       "type": "info",
+       "yaw": -3,
+       "pitch": 24.5,
+       "title": "Air grille",
+       "text": "A linear slot grille is set high in the wall above the door to the sofa-bed zone.",
+       "topic": "hvac"
+      },
+      {
+       "id": "rug",
+       "type": "info",
+       "yaw": 0,
+       "pitch": -50,
+       "title": "Rug and floor",
+       "text": "A flat-woven striped rug runs past the foot of the bed over large-format light floor tiles (plan tag FC-RG-01).",
+       "topic": "floor"
+      },
+      {
+       "id": "to-bedroom",
+       "type": "nav",
+       "yaw": -41,
+       "pitch": -43,
+       "to": "room-family-bedroom",
+       "label": "To the desk edge"
+      },
+      {
+       "id": "to-terrace",
+       "type": "nav",
+       "yaw": -178,
+       "pitch": -28,
+       "to": "room-family-terrace",
+       "label": "Out to the terrace"
+      },
+      {
+       "id": "to-sofabeds",
+       "type": "nav",
+       "yaw": -3,
+       "pitch": -21,
+       "to": "room-family-sofabeds",
+       "label": "Back to the sofa-bed zone"
+      },
+      {
+       "id": "rec-hvac",
+       "type": "data",
+       "yaw": 12,
+       "pitch": 30,
+       "ref": "actions:SF-14",
+       "label": "VRF or DX · study"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "yaw": 90,
+       "pitch": -62,
+       "asset": "plan-family",
+       "at": {
+        "x": 66.2,
+        "y": 63.3
+       },
+       "label": "On the plan"
+      }
+     ],
+     "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint."
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-room-block-facade",
+     "caption": "A guest block as it stands today, from outside. No photograph of this part of a room is on record.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "unavailable": [
-    {
-     "state": "current",
-     "note": "No photograph of the existing condition on record."
-    },
     {
      "state": "gcc",
      "note": "No GCC concept for this place."
@@ -5488,13 +7209,151 @@
        "label": "Metal terrace furniture · MOM-05"
       }
      ]
+    },
+    {
+     "id": "sf-360",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf360-balcony",
+     "label": "360° of this zone",
+     "initial": {
+      "yaw": 20,
+      "pitch": -5,
+      "fov": 100
+     },
+     "hotspots": [
+      {
+       "id": "door",
+       "type": "info",
+       "yaw": -108,
+       "pitch": 2,
+       "title": "Sliding door",
+       "text": "A two-panel sliding door in dark frames opens the room to the balcony.",
+       "topic": "door"
+      },
+      {
+       "id": "parapet",
+       "type": "info",
+       "yaw": 0,
+       "pitch": -46,
+       "title": "Solid parapet",
+       "text": "The garden side is closed by a thick rendered parapet with a flat top, in the terracotta tone of the walls.",
+       "topic": "view"
+      },
+      {
+       "id": "balustrade",
+       "type": "info",
+       "yaw": 105,
+       "pitch": -45,
+       "title": "Glass balustrade",
+       "text": "The adjoining side has a clear glass balustrade with a slim top edge, over a strip of clipped shrubs.",
+       "topic": "view"
+      },
+      {
+       "id": "soffit",
+       "type": "info",
+       "yaw": -60,
+       "pitch": 70,
+       "title": "Soffit",
+       "text": "The balcony is covered by a plain rendered soffit; no light fitting is drawn on it.",
+       "topic": "ceiling"
+      },
+      {
+       "id": "floor",
+       "type": "info",
+       "yaw": 180,
+       "pitch": -60,
+       "title": "Balcony floor",
+       "text": "The floor is drawn as a plain brown-terracotta surface; no balcony furniture is drawn in this 360.",
+       "topic": "floor"
+      },
+      {
+       "id": "fountain",
+       "type": "info",
+       "yaw": 16,
+       "pitch": -3,
+       "title": "Fountain court",
+       "text": "A round fountain with benches around it sits where the garden paths meet.",
+       "topic": "view"
+      },
+      {
+       "id": "play",
+       "type": "info",
+       "yaw": -14,
+       "pitch": -3,
+       "title": "Play area",
+       "text": "A children's play structure with coloured slides stands among the palms.",
+       "topic": "view"
+      },
+      {
+       "id": "block",
+       "type": "info",
+       "yaw": -48,
+       "pitch": -3,
+       "title": "Guest-room block",
+       "text": "A two-storey rendered block with a tiled roof edge has recessed balconies with glass fronts and outdoor chairs.",
+       "topic": "view"
+      },
+      {
+       "id": "pergola",
+       "type": "info",
+       "yaw": 62,
+       "pitch": -8,
+       "title": "Pergola terrace",
+       "text": "A single-storey building has a slatted pergola over a paved terrace set with tables and chairs.",
+       "topic": "view"
+      },
+      {
+       "id": "lawns",
+       "type": "info",
+       "yaw": 10,
+       "pitch": -33,
+       "title": "Lawns and paths",
+       "text": "Lawn panels are separated by pale curving paths with low post lights and benches.",
+       "topic": "view"
+      },
+      {
+       "id": "horizon",
+       "type": "info",
+       "yaw": 139,
+       "pitch": -2,
+       "title": "Water on the horizon",
+       "text": "A strip of water shows on the horizon between two rendered buildings.",
+       "topic": "view"
+      },
+      {
+       "id": "inside",
+       "type": "nav",
+       "yaw": -135,
+       "pitch": -30,
+       "to": "room-family-desk",
+       "label": "Back inside"
+      },
+      {
+       "id": "rec-ca5",
+       "type": "data",
+       "yaw": 160,
+       "pitch": -40,
+       "ref": "clientActions:ca-mom-005-01",
+       "label": "Metal terrace furniture · MOM-05"
+      }
+     ],
+     "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint."
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-room-block-facade",
+     "caption": "A guest block as it stands today, from outside. No photograph of this part of a room is on record.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "unavailable": [
-    {
-     "state": "current",
-     "note": "No photograph of the existing condition on record."
-    },
     {
      "state": "gcc",
      "note": "The GCC balcony concept is shown with the balcony 360°."
@@ -5849,12 +7708,18 @@
        "label": "Back inside (Studio Five 360°)"
       }
      ]
-    }
-   ],
-   "unavailable": [
+    },
     {
+     "id": "current",
      "state": "current",
-     "note": "No photograph of the existing condition on record."
+     "asset": "site-room-block-facade",
+     "caption": "A guest block as it stands today, from outside. No photograph of this part of a room is on record.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "stops": [
@@ -6293,12 +8158,18 @@
       }
      ],
      "time": "day"
-    }
-   ],
-   "unavailable": [
+    },
     {
+     "id": "current",
      "state": "current",
-     "note": "No photograph of the existing condition on record."
+     "asset": "site-room-block-facade",
+     "caption": "A guest block as it stands today, from outside. No photograph of this part of a room is on record.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "facts": [
@@ -6877,12 +8748,18 @@
        "label": "Out to the terrace (Studio Five)"
       }
      ]
-    }
-   ],
-   "unavailable": [
+    },
     {
+     "id": "current",
      "state": "current",
-     "note": "No photograph of the existing condition on record."
+     "asset": "site-now-room-twin",
+     "caption": "A twin guest room as built today. It is an existing room of the resort, not this room type and not the proposed design.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "facts": [
@@ -7080,13 +8957,21 @@
        "label": "Back to the bed wall"
       }
      ]
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-now-room-twin",
+     "caption": "A twin guest room as built today. It is an existing room of the resort, not this room type and not the proposed design.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "unavailable": [
-    {
-     "state": "current",
-     "note": "No photograph of the existing condition on record."
-    },
     {
      "state": "gcc",
      "note": "No GCC concept for this place."
@@ -7243,13 +9128,21 @@
        "label": "Metal terrace furniture · MOM-05"
       }
      ]
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-room-block-facade",
+     "caption": "A guest block as it stands today, from outside. No photograph of this part of a room is on record.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "unavailable": [
-    {
-     "state": "current",
-     "note": "No photograph of the existing condition on record."
-    },
     {
      "state": "gcc",
      "note": "No GCC concept for this place."
@@ -7616,12 +9509,18 @@
       }
      ],
      "time": "day"
-    }
-   ],
-   "unavailable": [
+    },
     {
+     "id": "current",
      "state": "current",
-     "note": "No photograph of the existing condition on record."
+     "asset": "site-room-block-facade",
+     "caption": "A guest block as it stands today, from outside. No photograph of this part of a room is on record.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "facts": [
@@ -8109,12 +10008,18 @@
        "topic": "plan"
       }
      ]
-    }
-   ],
-   "unavailable": [
+    },
     {
+     "id": "current",
      "state": "current",
-     "note": "No photograph of the existing condition on record."
+     "asset": "site-room-block-facade",
+     "caption": "A guest block as it stands today, from outside. No photograph of this part of a room is on record.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "facts": [
@@ -8601,12 +10506,18 @@
        "topic": "plan"
       }
      ]
-    }
-   ],
-   "unavailable": [
+    },
     {
+     "id": "current",
      "state": "current",
-     "note": "No photograph of the existing condition on record."
+     "asset": "site-room-block-facade",
+     "caption": "A guest block as it stands today, from outside. No photograph of this part of a room is on record.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "facts": [
@@ -9079,12 +10990,18 @@
        "topic": "plan"
       }
      ]
-    }
-   ],
-   "unavailable": [
+    },
     {
+     "id": "current",
      "state": "current",
-     "note": "No photograph of the existing condition on record."
+     "asset": "site-room-block-facade",
+     "caption": "A guest block as it stands today, from outside. No photograph of this part of a room is on record.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
    ],
    "facts": [
