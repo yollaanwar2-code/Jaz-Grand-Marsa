@@ -509,8 +509,67 @@
     "y": 45.2,
     "bearing0": 90
    },
-   "defaultView": "sf-day",
+   "defaultView": "gcc-360",
    "views": [
+    {
+     "id": "gcc-360",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gcc360-lawnpaths",
+     "label": "Concept panorama",
+     "caption": "Gardens and paths as a GCC concept panorama: the same place and layout as Studio Five’s 360, with a new look. AI-generated concept, for discussion. It is not a site photograph and not the approved design.",
+     "initial": {
+      "yaw": 0,
+      "pitch": -6,
+      "fov": 95
+     },
+     "hotspots": [
+      {
+       "id": "d-l",
+       "type": "data",
+       "ref": "zones:L",
+       "yaw": 40,
+       "pitch": -34,
+       "label": "Masterplan and landscape · zone L"
+      },
+      {
+       "id": "to-main",
+       "type": "nav",
+       "to": "pool-main",
+       "yaw": 4,
+       "pitch": -8,
+       "label": "To the main pool"
+      },
+      {
+       "id": "to-side",
+       "type": "nav",
+       "to": "pool-side",
+       "yaw": -24,
+       "pitch": -7,
+       "label": "To the poolside"
+      },
+      {
+       "id": "to-room",
+       "type": "nav",
+       "to": "room-family-entrance",
+       "yaw": 108,
+       "pitch": -6,
+       "label": "Into a family room"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "asset": "plan-masterplan",
+       "at": {
+        "x": 16.7,
+        "y": 45.2
+       },
+       "yaw": 180,
+       "pitch": -55,
+       "label": "On the master plan"
+      }
+     ]
+    },
     {
      "id": "sf-day",
      "state": "sf",
@@ -904,12 +963,6 @@
      ]
     }
    ],
-   "unavailable": [
-    {
-     "state": "gcc",
-     "note": "No GCC concept is presented for this place."
-    }
-   ],
    "stops": [
     {
      "id": "pool-axis",
@@ -963,8 +1016,99 @@
     "y": 47.6,
     "bearing0": 279
    },
-   "defaultView": "gcc",
+   "defaultView": "gcc-360",
    "views": [
+    {
+     "id": "gcc-360",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gcc360-mainpool",
+     "label": "Concept panorama",
+     "caption": "Main pool as a GCC concept panorama: the same place and layout as Studio Five’s 360, with a new look. AI-generated concept, for discussion. It is not a site photograph and not the approved design.",
+     "initial": {
+      "yaw": 20,
+      "pitch": -6,
+      "fov": 92
+     },
+     "hotspots": [
+      {
+       "id": "d-pool",
+       "type": "data",
+       "ref": "clientActions:ca-mom-002-03",
+       "yaw": -12,
+       "pitch": -18,
+       "label": "Pool decision · MOM-05"
+      },
+      {
+       "id": "d-mpe",
+       "type": "data",
+       "ref": "masterPlanElements:01",
+       "yaw": 72,
+       "pitch": -24,
+       "label": "Main pool · element 01"
+      },
+      {
+       "id": "to-side",
+       "type": "nav",
+       "to": "pool-side",
+       "yaw": 24,
+       "pitch": -5,
+       "label": "To the poolside"
+      },
+      {
+       "id": "to-kiosk",
+       "type": "nav",
+       "to": "pool-kiosk",
+       "yaw": 121,
+       "pitch": -16,
+       "label": "Over the bridge to the kiosk"
+      },
+      {
+       "id": "to-splash",
+       "type": "nav",
+       "to": "pool-splashpad",
+       "yaw": 143,
+       "pitch": -6,
+       "label": "To the splash pad"
+      },
+      {
+       "id": "to-restrooms",
+       "type": "nav",
+       "to": "pool-restrooms",
+       "yaw": 82,
+       "pitch": -4,
+       "label": "To the pool restrooms"
+      },
+      {
+       "id": "to-gardens",
+       "type": "nav",
+       "to": "landscape-gardens",
+       "yaw": -8,
+       "pitch": -3,
+       "label": "To the gardens"
+      },
+      {
+       "id": "to-piazza",
+       "type": "nav",
+       "to": "landscape-piazza",
+       "yaw": 168,
+       "pitch": -2,
+       "label": "To the fountain piazza"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "asset": "plan-masterplan",
+       "at": {
+        "x": 28,
+        "y": 46
+       },
+       "yaw": -100,
+       "pitch": -52,
+       "label": "On the master plan"
+      }
+     ]
+    },
     {
      "id": "gcc",
      "state": "gcc",
@@ -1655,8 +1799,75 @@
     "y": 38,
     "bearing0": 65
    },
-   "defaultView": "sf-day",
+   "defaultView": "gcc-360",
    "views": [
+    {
+     "id": "gcc-360",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gcc360-poolside",
+     "label": "Concept panorama",
+     "caption": "Poolside as a GCC concept panorama: the same place and layout as Studio Five’s 360, with a new look. AI-generated concept, for discussion. It is not a site photograph and not the approved design.",
+     "initial": {
+      "yaw": 70,
+      "pitch": -10,
+      "fov": 92
+     },
+     "hotspots": [
+      {
+       "id": "d-mpe",
+       "type": "data",
+       "ref": "masterPlanElements:01",
+       "yaw": 138,
+       "pitch": -10,
+       "label": "Main pool · element 01"
+      },
+      {
+       "id": "to-main",
+       "type": "nav",
+       "to": "pool-main",
+       "yaw": 66,
+       "pitch": -10,
+       "label": "To the main pool"
+      },
+      {
+       "id": "to-kiosk",
+       "type": "nav",
+       "to": "pool-kiosk",
+       "yaw": 24,
+       "pitch": -7,
+       "label": "To the towel kiosk"
+      },
+      {
+       "id": "to-restrooms",
+       "type": "nav",
+       "to": "pool-restrooms",
+       "yaw": 0,
+       "pitch": -8,
+       "label": "Into the restroom pavilion"
+      },
+      {
+       "id": "to-gardens",
+       "type": "nav",
+       "to": "landscape-gardens",
+       "yaw": -170,
+       "pitch": -8,
+       "label": "To the gardens"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "asset": "plan-masterplan",
+       "at": {
+        "x": 30.5,
+        "y": 38
+       },
+       "yaw": 160,
+       "pitch": -55,
+       "label": "On the master plan"
+      }
+     ]
+    },
     {
      "id": "sf-day",
      "state": "sf",
@@ -2061,12 +2272,6 @@
      ]
     }
    ],
-   "unavailable": [
-    {
-     "state": "gcc",
-     "note": "No GCC concept is presented for this place."
-    }
-   ],
    "stops": [
     {
      "id": "in-water",
@@ -2454,8 +2659,75 @@
     "y": 38.7,
     "bearing0": 12.9
    },
-   "defaultView": "sf-day",
+   "defaultView": "gcc-360",
    "views": [
+    {
+     "id": "gcc-360",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gcc360-kiosk",
+     "label": "Concept panorama",
+     "caption": "Towel kiosk as a GCC concept panorama: the same place and layout as Studio Five’s 360, with a new look. AI-generated concept, for discussion. It is not a site photograph and not the approved design.",
+     "initial": {
+      "yaw": 3,
+      "pitch": 0,
+      "fov": 85
+     },
+     "hotspots": [
+      {
+       "id": "d-mpe",
+       "type": "data",
+       "ref": "masterPlanElements:06",
+       "yaw": 19,
+       "pitch": -9,
+       "label": "Towel kiosk · element 06"
+      },
+      {
+       "id": "to-main",
+       "type": "nav",
+       "to": "pool-main",
+       "yaw": -150,
+       "pitch": -4,
+       "label": "To the main pool"
+      },
+      {
+       "id": "to-side",
+       "type": "nav",
+       "to": "pool-side",
+       "yaw": -117,
+       "pitch": -8,
+       "label": "To the poolside"
+      },
+      {
+       "id": "to-restrooms",
+       "type": "nav",
+       "to": "pool-restrooms",
+       "yaw": -79,
+       "pitch": -3,
+       "label": "Into the restroom pavilion"
+      },
+      {
+       "id": "to-splash",
+       "type": "nav",
+       "to": "pool-splashpad",
+       "yaw": 54,
+       "pitch": -6,
+       "label": "To the splash pad"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "asset": "plan-masterplan",
+       "at": {
+        "x": 42.8,
+        "y": 31.8
+       },
+       "yaw": 160,
+       "pitch": -55,
+       "label": "On the master plan"
+      }
+     ]
+    },
     {
      "id": "sf-day",
      "state": "sf",
@@ -2800,12 +3072,6 @@
      ]
     }
    ],
-   "unavailable": [
-    {
-     "state": "gcc",
-     "note": "No GCC concept is presented for this place."
-    }
-   ],
    "stops": [
     {
      "id": "kiosk",
@@ -2865,8 +3131,110 @@
     "y": 35.1,
     "bearing0": 328.4
    },
-   "defaultView": "sf-day",
+   "defaultView": "gcc-360",
    "views": [
+    {
+     "id": "gcc-360",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gcc360-splashpad",
+     "label": "Concept panorama",
+     "caption": "Kids' splash pad as a GCC concept panorama: the same place and layout as Studio Five’s 360, with a new look. AI-generated concept, for discussion. It is not a site photograph and not the approved design.",
+     "initial": {
+      "yaw": 3,
+      "pitch": -6,
+      "fov": 82
+     },
+     "hotspots": [
+      {
+       "id": "d-mpe",
+       "type": "data",
+       "ref": "masterPlanElements:03",
+       "yaw": -22,
+       "pitch": -14,
+       "label": "Kids' water games · element 03"
+      },
+      {
+       "id": "to-kiosk",
+       "type": "nav",
+       "to": "pool-kiosk",
+       "yaw": -48,
+       "pitch": -8,
+       "label": "To the towel kiosk"
+      },
+      {
+       "id": "to-main",
+       "type": "nav",
+       "to": "pool-main",
+       "yaw": -100,
+       "pitch": -6,
+       "label": "To the main pool"
+      },
+      {
+       "id": "to-piazza",
+       "type": "nav",
+       "to": "landscape-piazza",
+       "yaw": 134,
+       "pitch": -9,
+       "label": "To the fountain piazza"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "asset": "plan-masterplan",
+       "at": {
+        "x": 49,
+        "y": 30.5
+       },
+       "yaw": -170,
+       "pitch": -55,
+       "label": "On the master plan"
+      }
+     ],
+     "jets": [
+      {
+       "yaw": -9,
+       "pitch": -10.5,
+       "height": 8,
+       "phase": 0.1
+      },
+      {
+       "yaw": -3,
+       "pitch": -12.5,
+       "height": 10,
+       "phase": 0.55
+      },
+      {
+       "yaw": 6.5,
+       "pitch": -13,
+       "height": 8.5,
+       "phase": 0.9
+      },
+      {
+       "yaw": 17,
+       "pitch": -10.5,
+       "height": 7,
+       "phase": 0.3
+      }
+     ],
+     "rain": {
+      "always": true,
+      "boxes": [
+       {
+        "yawFrom": 9.5,
+        "yawTo": 14.5,
+        "pitchFrom": -9,
+        "pitchTo": 4.5
+       },
+       {
+        "yawFrom": 0.5,
+        "yawTo": 6,
+        "pitchFrom": -6.5,
+        "pitchTo": 0.5
+       }
+      ]
+     }
+    },
     {
      "id": "sf-day",
      "state": "sf",
@@ -3374,12 +3742,6 @@
      ]
     }
    ],
-   "unavailable": [
-    {
-     "state": "gcc",
-     "note": "No GCC concept is presented for this place."
-    }
-   ],
    "stops": [
     {
      "id": "pad",
@@ -3446,8 +3808,91 @@
     "y": 45.5,
     "bearing0": 270
    },
-   "defaultView": "sf-day",
+   "defaultView": "gcc-360",
    "views": [
+    {
+     "id": "gcc-360",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gcc360-fountain",
+     "label": "Concept panorama",
+     "caption": "Main piazza and fountain as a GCC concept panorama: the same place and layout as Studio Five’s 360, with a new look. AI-generated concept, for discussion. It is not a site photograph and not the approved design.",
+     "initial": {
+      "yaw": -2,
+      "pitch": -8,
+      "fov": 90
+     },
+     "hotspots": [
+      {
+       "id": "d-sf18",
+       "type": "data",
+       "ref": "actions:SF-18",
+       "yaw": -32,
+       "pitch": -20,
+       "label": "Night terrace · SF-18"
+      },
+      {
+       "id": "d-sf19",
+       "type": "data",
+       "ref": "actions:SF-19",
+       "yaw": 172,
+       "pitch": -32,
+       "label": "Area to the restaurant · SF-19"
+      },
+      {
+       "id": "d-mpe",
+       "type": "data",
+       "ref": "masterPlanElements:07",
+       "yaw": 32,
+       "pitch": -16,
+       "label": "Piazza · element 07"
+      },
+      {
+       "id": "to-terrace",
+       "type": "nav",
+       "to": "restaurant-terrace",
+       "yaw": 160,
+       "pitch": -10,
+       "label": "To the restaurant terrace"
+      },
+      {
+       "id": "to-main",
+       "type": "nav",
+       "to": "pool-main",
+       "yaw": 1,
+       "pitch": -5,
+       "label": "To the main pool"
+      },
+      {
+       "id": "to-splash",
+       "type": "nav",
+       "to": "pool-splashpad",
+       "yaw": 28,
+       "pitch": -6,
+       "label": "To the splash pad"
+      },
+      {
+       "id": "to-balcony",
+       "type": "nav",
+       "to": "rooms-balcony",
+       "yaw": -106,
+       "pitch": 4,
+       "label": "To a guest-room balcony"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "asset": "plan-masterplan",
+       "at": {
+        "x": 66.5,
+        "y": 45.5
+       },
+       "yaw": -125,
+       "pitch": -55,
+       "label": "On the master plan"
+      }
+     ]
+    },
     {
      "id": "sf-day",
      "state": "sf",
@@ -3934,12 +4379,6 @@
        "topic": "paving"
       }
      ]
-    }
-   ],
-   "unavailable": [
-    {
-     "state": "gcc",
-     "note": "No GCC concept is presented for this place."
     }
    ],
    "stops": [

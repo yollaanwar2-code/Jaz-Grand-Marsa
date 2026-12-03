@@ -71,6 +71,42 @@
     "pitchMin": -32,
     "fovMax": 100
    }
+  },
+  {
+   "id": "gcc360-mainpool",
+   "kind": "concept",
+   "title": "Main pool",
+   "src": "world/media/pano/gcc360-mainpool.webp",
+   "lo": "world/media/lo/gcc360-mainpool.webp",
+   "initial": {
+    "yaw": 0,
+    "pitch": -4,
+    "fov": 92
+   }
+  },
+  {
+   "id": "gcc360-poolside",
+   "kind": "concept",
+   "title": "Poolside",
+   "src": "world/media/pano/gcc360-poolside.webp",
+   "lo": "world/media/lo/gcc360-poolside.webp",
+   "initial": {
+    "yaw": 0,
+    "pitch": -4,
+    "fov": 92
+   }
+  },
+  {
+   "id": "gcc360-fountain",
+   "kind": "concept",
+   "title": "Fountain piazza",
+   "src": "world/media/pano/gcc360-fountain.webp",
+   "lo": "world/media/lo/gcc360-fountain.webp",
+   "initial": {
+    "yaw": 0,
+    "pitch": -4,
+    "fov": 92
+   }
   }
  ]
 }
