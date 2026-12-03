@@ -110,3 +110,14 @@
 .hm-hero.is-list .hm-spot:hover,.hm-hero.is-list .hm-spot:focus-visible,.hm-hero.is-list .hm-spot[data-side]:hover{transform:none}
 @media(max-width:700px){.hm-enter{padding-bottom:18px}.hm-enter-hint span{display:none}.hm-enter-hint b{font-size:20px}.hm-chip{min-height:40px;padding:0 11px}.hm-hero.is-list .hm-spots{padding-bottom:128px}}
 @media(prefers-reduced-motion:reduce){.hm-spot i:after{animation:none}.hm-frames,.hm-hero-in,.hm-spots,.hm-enter{transition:none}}
+
+/* the film is the entrance: it fills the first screen, nothing is written over it, the places to enter sit under it */
+.hm-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.hm-hero.has-film .hm-frames,.hm-hero.has-film .hm-hero-in,.hm-hero.has-film .hm-spots,.hm-hero.has-film .hm-enter:not(.hm-enter--film),.hm-hero.has-film .hm-scroll,.hm-hero.has-film .hm-prov{display:none}
+.hm-hero.has-film .hm-veil{background:linear-gradient(180deg,rgba(10,10,10,.42) 0,rgba(10,10,10,0) 16%,rgba(10,10,10,0) 70%,rgba(10,10,10,.72) 100%)}
+.hm-hero.has-film .hm-enter--film{opacity:1;pointer-events:auto;align-items:center}
+.hm-enter-lab{font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#F2F2F2;margin-right:6px;align-self:center}
+.hm-chip--go{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.7)}
+.hm-chip--go:hover{background:#F2F2F2;color:#0A0A0A}
+@media(max-width:700px){.hm-hero.has-film .hm-enter--film{gap:10px;padding-bottom:18px}.hm-hero.has-film .hm-enter--film .hm-enter-links{overflow-x:auto;flex-wrap:nowrap;max-width:100%;scrollbar-width:none}}
+.hm-enter--film .hm-chip{white-space:nowrap}

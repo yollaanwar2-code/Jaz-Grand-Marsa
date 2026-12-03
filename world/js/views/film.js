@@ -10,8 +10,8 @@ export default {
   id: 'film', title: 'Concept film', css: ['world/css/film.css'], theme: 'dark', immersive: true,
   mount(root, ctx, app) {
     app.setCrumbs([{ label: 'Concept film' }]);
-    const video = h('video.fm-video', { src: SRC, poster: POSTER, playsinline: '', preload: 'metadata', controls: '', 'aria-label': 'JAZ Grand Marsa concept film, 1 minute' });
-    const play = h('button.fm-play', { type: 'button', 'aria-label': 'Play the film' }, h('i', icon('play', 30)), h('span', 'Play the film'), h('small', '1 min · with sound'));
+    const video = h('video.fm-video', { src: SRC, poster: POSTER, playsinline: '', preload: 'metadata', controls: '', 'aria-label': 'JAZ Grand Marsa concept film, 1 minute 26 seconds' });
+    const play = h('button.fm-play', { type: 'button', 'aria-label': 'Play the film' }, h('i', icon('play', 30)), h('span', 'Play the film'), h('small', '1 min 26 s · with sound'));
     const start = () => {
       const sb = document.getElementById('soundBtn');            // the film carries its own sound: the ambience steps aside
       if (sb?.getAttribute('aria-pressed') === 'true') sb.click();
@@ -21,7 +21,7 @@ export default {
     video.addEventListener('play', () => root.querySelector('.fm')?.classList.add('is-playing'));
     video.addEventListener('ended', () => root.querySelector('.fm')?.classList.remove('is-playing'));
     video.addEventListener('error', () => { play.hidden = true; note.textContent = 'The film could not be loaded on this connection. Use the download link below.'; });
-    const note = h('p.fm-note', 'Concept visuals for discussion, not approved design. GCC concept images and panoramas are AI-generated; Studio Five’s proposed design appears where it is labelled. The camera movement, the moving water and the night were added in making the film.');
+    const note = h('p.fm-note', 'Studio Five’s proposed design (their dusk aerial and their 360 views) together with GCC concept panoramas for the showers, the dining hall, the bar and the bedroom, which are AI-generated. For discussion, not approved design. The camera movement, the moving water and the night were added in making the film.');
     root.append(h('section.fm',
       h('div.fm-stage', video, play),
       h('div.fm-foot',

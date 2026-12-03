@@ -57,11 +57,19 @@ export default {
         canEnter ? h('button.btn.btn--solid', { type: 'button', onclick: () => arrive() }, 'Enter the resort', icon('arrow', 15)) : h('a.btn.btn--solid', { href: app.href('map') }, 'Enter the Master Plan', icon('arrow', 15)),
         canEnter ? h('a.btn', { href: app.href('map') }, 'Master Plan') : (hasTour ? h('button.btn', { type: 'button', onclick: () => app.startTour(tours.tours[0].id) }, icon('route', 15), 'Guided tour') : null),
         h('a.btn', { href: app.href(canEnter ? 'film' : 'journey') }, icon('film', 15), canEnter ? 'Project film' : 'Construction journey')));
-    const hero = h('section.hm-hero.on-image',
-      frames, h('div.hm-veil'), intro, canEnter ? spotLayer : null, canEnter ? strip : null,
+    const filmEl = h('video.hm-film', { src: 'world/media/film/jgm-concept-film.mp4', poster: 'world/media/film/jgm-concept-film-poster.webp', playsinline: '', loop: '', preload: 'auto', 'aria-label': 'The project film' });
+    filmEl.muted = true; filmEl.autoplay = true;
+    const filmSound = h('button.hm-chip', { type: 'button', 'aria-pressed': 'false', onclick: () => { filmEl.muted = !filmEl.muted; if (!filmEl.muted) { const sb = document.getElementById('soundBtn'); if (sb?.getAttribute('aria-pressed') === 'true') sb.click(); filmEl.play().catch(() => {}); } filmSound.setAttribute('aria-pressed', String(!filmEl.muted)); filmSound.lastChild.textContent = filmEl.muted ? 'Film sound' : 'Sound on'; } }, icon('sound', 14), h('span', 'Film sound'));
+    const filmStrip = h('div.hm-enter.hm-enter--film',
+      h('div.hm-enter-links', h('b.hm-enter-lab', 'Enter'), ...spots.map(sp => h('a.hm-chip.hm-chip--go', { href: app.href('scene/' + sp.to) }, sp.label))),
+      h('div.hm-enter-links', filmSound, h('a.hm-chip', { href: app.href('map') }, 'Master Plan'), hasTour ? h('button.hm-chip', { type: 'button', onclick: () => app.startTour(tours.tours[0].id) }, 'Guided tour') : null, h('a.hm-chip', { href: app.href('film') }, icon('film', 14), h('span', 'Full screen'))));
+    const hero = h('section.hm-hero.on-image.has-film',
+      frames, filmEl, h('div.hm-veil'), intro, canEnter ? spotLayer : null, canEnter ? strip : null, filmStrip,
       prov,
       h('a.hm-scroll', { href: '#hm-id', onclick: e => { e.preventDefault(); document.getElementById('hm-id')?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' }); }, 'aria-label': 'Scroll to the project' }, h('span', 'The project'), h('i')));
 
+    filmEl.addEventListener('error', () => { hero.classList.remove('has-film'); filmEl.remove(); filmStrip.remove(); });      // no film: the aerial entrance as before
+    filmEl.play?.().catch(() => {});
     let fi = -1, timer = 0, arriveTimer = 0, arrived = false, leaving = false;
     let frame = null;
 
