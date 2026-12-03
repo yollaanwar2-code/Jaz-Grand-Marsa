@@ -145,10 +145,17 @@ export function createStage(container, app, opts = {}) {
     nv.full.then(() => { if (viewer === nv) loading.hidden = true; });
 
     // cross-fade layers
-    requestAnimationFrame(() => newLayer.classList.add('on'));
-    if (prev.viewer) {
-      prev.offChange?.(); prev.layer.classList.add('is-leaving');
-      const old = prev; setTimeout(() => { old.viewer.destroy(); old.layer.remove(); }, transition === 'cut' ? 0 : 900);
+    // From the site as it stands to a design of the same place: the new picture rises over the old one from the ground up, as if built.
+    const build = !!prev.viewer && prev.view?.state === 'current' && v.state !== 'current' && sameScene && !reducedMotion();
+    if (build) {
+      newLayer.classList.add('on', 'is-build'); const line = h('i.stage-buildline'); el.append(line);
+      prev.offChange?.(); const old = prev; setTimeout(() => { old.viewer.destroy(); old.layer.remove(); line.remove(); newLayer.classList.remove('is-build'); }, 2700);
+    } else {
+      requestAnimationFrame(() => newLayer.classList.add('on'));
+      if (prev.viewer) {
+        prev.offChange?.(); prev.layer.classList.add('is-leaving');
+        const old = prev; setTimeout(() => { old.viewer.destroy(); old.layer.remove(); }, transition === 'cut' ? 0 : 900);
+      }
     }
     el.classList.remove('has-error');
     $('.stage-error', el)?.remove();
@@ -337,6 +344,8 @@ export function createStage(container, app, opts = {}) {
     if (infos.length) kids.push(h('button.chip', { type: 'button', title: 'Step through the details of this view', onclick: () => { const n = infos.find(x => !progress.seenSpot(`${scene.id}/${view.id}/${x.id}`)) || infos[0]; const t = hotEls.find(x => x.hs === n); activate(n, t.b, `${scene.id}/${view.id}/${n.id}`); } }, icon('plus', 14), `${infos.length} details`));
     for (const d of (scene.drawings || []).slice(0, 2)) { const a = data.asset(d.asset || d); if (a) kids.push(h('button.chip', { type: 'button', onclick: () => openPlan(a.id, d.at) }, icon('plan', 14), a.kind === 'plan' ? 'Plan' : a.title)); }
     for (const t of opts.tools || []) kids.push(h('button.chip', { type: 'button', onclick: () => t.onClick({ scene, view, stage: api }) }, t.icon ? icon(t.icon, 14) : null, t.label));
+    const before = (scene.views || []).find(x => x.state === 'current'), after = (scene.views || []).find(x => x.id === 'gcc-after') || (scene.views || []).find(x => x.state !== 'current' && !isPlan(data.asset(x.asset)));
+    if (before && after) kids.push(h('button.chip.chip--build', { type: 'button', title: 'See the site as it stands, then the design rise over it', onclick: async () => { await setView(before.id); setTimeout(() => setView(after.id), 1100); } }, icon('layers', 14), 'Before → after'));
     kids.push(h('button.chip.chip--how', { type: 'button', title: 'How to move', onclick: () => showCoach() }, icon('forward', 14), 'How to move'));
     kids.push(h('button.chip.chip--fs', { type: 'button', 'aria-label': 'Full screen', title: 'Full screen', onclick: () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); } }, icon('expand', 14)));
     set(tools, ...kids);

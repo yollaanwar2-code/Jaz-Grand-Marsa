@@ -239,3 +239,8 @@
 /* the moving figure on a 3D study */
 .stage-walker{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;display:grid;place-items:center;border-radius:50%;background:var(--gcc);color:#fff;border:2px solid #fff;box-shadow:0 0 0 6px rgba(30,78,36,.22),0 6px 16px rgba(0,0,0,.35);pointer-events:none;will-change:transform;z-index:1}
 .stage-walker svg{stroke-width:1.8}
+/* from the site as it stands to the design: the new picture rises from the ground up, as if built */
+.stage-layer.is-build{opacity:1;transition:none;animation:stageBuild 2.5s cubic-bezier(.65,.02,.3,1) both}
+@keyframes stageBuild{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+.stage-buildline{position:absolute;left:0;right:0;height:2px;background:#fff;box-shadow:0 0 22px 5px rgba(255,255,255,.75);z-index:1;pointer-events:none;animation:stageBuildLine 2.5s cubic-bezier(.65,.02,.3,1) both}
+@keyframes stageBuildLine{from{top:100%;opacity:1}92%{opacity:1}to{top:0;opacity:0}}

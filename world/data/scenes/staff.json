@@ -121,12 +121,37 @@
      },
      "hotspots": [],
      "label": "Allocation sheet"
-    }
-   ],
-   "unavailable": [
+    },
     {
+     "id": "gcc-after",
      "state": "gcc",
-     "note": "No GCC concept for this place."
+     "time": "day",
+     "asset": "gccafter-staff-approach",
+     "label": "After · concept",
+     "caption": "From the road, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 53,
+      "y": 50,
+      "zoom": 1.6
+     },
+     "hotspots": [
+      {
+       "id": "to-entrance",
+       "type": "nav",
+       "to": "staff-entrance",
+       "x": 44,
+       "y": 55,
+       "label": "Walk to the buildings"
+      },
+      {
+       "id": "zone-s",
+       "type": "data",
+       "ref": "zones:S",
+       "x": 57,
+       "y": 47.5,
+       "label": "Project zone S · staff buildings"
+      }
+     ]
     }
    ],
    "stops": [
@@ -490,12 +515,53 @@
      },
      "hotspots": [],
      "label": "Allocation sheet"
-    }
-   ],
-   "unavailable": [
+    },
     {
+     "id": "gcc-after",
      "state": "gcc",
-     "note": "No GCC concept for this place."
+     "time": "day",
+     "asset": "gccafter-staff-stairs",
+     "label": "After · concept",
+     "caption": "The stair, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 40,
+      "y": 45,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "to-roof",
+       "type": "nav",
+       "to": "staff-roof",
+       "x": 44,
+       "y": 36,
+       "label": "Up the stair to the roof"
+      },
+      {
+       "id": "to-frame",
+       "type": "nav",
+       "to": "staff-frame",
+       "x": 88,
+       "y": 60,
+       "label": "Along the wall"
+      },
+      {
+       "id": "to-entrance",
+       "type": "nav",
+       "to": "staff-entrance",
+       "x": 8,
+       "y": 62,
+       "label": "Back to the entrance"
+      },
+      {
+       "id": "r-05",
+       "type": "data",
+       "ref": "risks:R-05",
+       "x": 16,
+       "y": 55,
+       "label": "R-05 · structural condition"
+      }
+     ]
     }
    ],
    "stops": [
@@ -670,12 +736,53 @@
      },
      "hotspots": [],
      "label": "Allocation sheet"
-    }
-   ],
-   "unavailable": [
+    },
     {
+     "id": "gcc-after",
      "state": "gcc",
-     "note": "No GCC concept for this place."
+     "time": "day",
+     "asset": "gccafter-staff-frame",
+     "label": "After · concept",
+     "caption": "The frame, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 55,
+      "y": 56,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "to-inside",
+       "type": "nav",
+       "to": "staff-inside",
+       "x": 66,
+       "y": 64,
+       "label": "Look inside"
+      },
+      {
+       "id": "to-stairs",
+       "type": "nav",
+       "to": "staff-stairs",
+       "x": 6,
+       "y": 64,
+       "label": "Back to the stair"
+      },
+      {
+       "id": "cd-1020",
+       "type": "data",
+       "ref": "p6Sf:CD-1020",
+       "x": 90,
+       "y": 52,
+       "label": "Condition assessment · CD-1020"
+      },
+      {
+       "id": "gt-07",
+       "type": "data",
+       "ref": "estimatePackages:gt-07-staff-buildings-b2-b3",
+       "x": 20,
+       "y": 50,
+       "label": "GCC estimate · B2 + B3"
+      }
+     ]
     }
    ],
    "stops": [
@@ -860,12 +967,53 @@
      },
      "hotspots": [],
      "label": "Allocation sheet"
-    }
-   ],
-   "unavailable": [
+    },
     {
+     "id": "gcc-after",
      "state": "gcc",
-     "note": "No GCC concept for this place."
+     "time": "day",
+     "asset": "gccafter-staff-inside",
+     "label": "After · concept",
+     "caption": "Ground floor, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "to-entrance",
+       "type": "nav",
+       "to": "staff-entrance",
+       "x": 12,
+       "y": 80,
+       "label": "Back out to the entrance"
+      },
+      {
+       "id": "to-stairs",
+       "type": "nav",
+       "to": "staff-stairs",
+       "x": 93,
+       "y": 64,
+       "label": "To the stair"
+      },
+      {
+       "id": "sf-06",
+       "type": "data",
+       "ref": "actions:SF-06",
+       "x": 40,
+       "y": 30,
+       "label": "Furnished layout · SF-06"
+      },
+      {
+       "id": "sf-36",
+       "type": "data",
+       "ref": "actions:SF-36",
+       "x": 64,
+       "y": 33,
+       "label": "Metal furniture · 7-4-3"
+      }
+     ]
     }
    ],
    "stops": [
@@ -1025,12 +1173,37 @@
      },
      "hotspots": [],
      "label": "Allocation sheet"
-    }
-   ],
-   "unavailable": [
+    },
     {
+     "id": "gcc-after",
      "state": "gcc",
-     "note": "No GCC concept for this place."
+     "time": "day",
+     "asset": "gccafter-staff-courtyard",
+     "label": "After · concept",
+     "caption": "The courtyard, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 50,
+      "y": 56,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "to-roof",
+       "type": "nav",
+       "to": "staff-roof",
+       "x": 86,
+       "y": 70,
+       "label": "Back across the roof"
+      },
+      {
+       "id": "fw-keep-design",
+       "type": "data",
+       "ref": "forwardingCheck:fw-2026-11-11-03",
+       "x": 70,
+       "y": 44,
+       "label": "Operator: keep the building design"
+      }
+     ]
     }
    ],
    "stops": [
@@ -1208,12 +1381,53 @@
      },
      "hotspots": [],
      "label": "Allocation sheet"
-    }
-   ],
-   "unavailable": [
+    },
     {
+     "id": "gcc-after",
      "state": "gcc",
-     "note": "No GCC concept for this place."
+     "time": "day",
+     "asset": "gccafter-staff-roof",
+     "label": "After · concept",
+     "caption": "Roof level, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 50,
+      "y": 46,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "to-stairs",
+       "type": "nav",
+       "to": "staff-stairs",
+       "x": 20,
+       "y": 80,
+       "label": "Down the stair"
+      },
+      {
+       "id": "to-seaview",
+       "type": "nav",
+       "to": "staff-seaview",
+       "x": 18,
+       "y": 41,
+       "label": "To the view of the sea"
+      },
+      {
+       "id": "to-courtyard",
+       "type": "nav",
+       "to": "staff-courtyard",
+       "x": 97,
+       "y": 45,
+       "label": "To the courtyard"
+      },
+      {
+       "id": "building-mep",
+       "type": "data",
+       "ref": "costLines:ck-staff-electrical-light-current-hvac-plumbing-in-buildings",
+       "x": 77,
+       "y": 30,
+       "label": "Building MEP · cost line"
+      }
+     ]
     }
    ],
    "stops": [
@@ -1388,12 +1602,45 @@
      },
      "hotspots": [],
      "label": "Allocation sheet"
-    }
-   ],
-   "unavailable": [
+    },
     {
+     "id": "gcc-after",
      "state": "gcc",
-     "note": "No GCC concept for this place."
+     "time": "day",
+     "asset": "gccafter-staff-seaview",
+     "label": "After · concept",
+     "caption": "The sea beyond, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 50,
+      "y": 40,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "to-roof",
+       "type": "nav",
+       "to": "staff-roof",
+       "x": 90,
+       "y": 50,
+       "label": "Back to the roof"
+      },
+      {
+       "id": "to-surroundings",
+       "type": "nav",
+       "to": "staff-surroundings",
+       "x": 19,
+       "y": 38,
+       "label": "Turn inland"
+      },
+      {
+       "id": "gph-gcc",
+       "type": "data",
+       "ref": "programmePhases:gph-gcc-construction-staff-accommodation",
+       "x": 88,
+       "y": 36,
+       "label": "Construction · GCC schedule"
+      }
+     ]
     }
    ],
    "stops": [

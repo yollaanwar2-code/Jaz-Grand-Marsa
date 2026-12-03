@@ -143,12 +143,57 @@
      },
      "hotspots": [],
      "label": "Master plan"
-    }
-   ],
-   "unavailable": [
+    },
     {
+     "id": "gcc-after",
      "state": "gcc",
-     "note": "No GCC concept for this place."
+     "time": "day",
+     "asset": "gccafter-site-arrival",
+     "label": "After · concept",
+     "caption": "The main entrance, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 50,
+      "y": 48,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "to-areab",
+       "type": "nav",
+       "to": "site-areab",
+       "x": 24,
+       "y": 56,
+       "label": "Turn left · Area B"
+      },
+      {
+       "id": "to-spa",
+       "type": "nav",
+       "to": "spa-plot",
+       "x": 51,
+       "y": 50,
+       "label": "Through the lobby · spa plot"
+      },
+      {
+       "id": "main-building",
+       "type": "data",
+       "ref": "masterPlanElements:10",
+       "x": 15,
+       "y": 33,
+       "label": "Main building · plan element 10"
+      },
+      {
+       "id": "on-satellite",
+       "type": "plan",
+       "asset": "sat-layout",
+       "at": {
+        "x": 40.3,
+        "y": 47.3
+       },
+       "x": 30,
+       "y": 14,
+       "label": "On the satellite image"
+      }
+     ]
     }
    ],
    "stops": [
@@ -369,12 +414,81 @@
      },
      "hotspots": [],
      "label": "Master plan"
-    }
-   ],
-   "unavailable": [
+    },
     {
+     "id": "gcc-after",
      "state": "gcc",
-     "note": "No GCC concept for this place."
+     "time": "day",
+     "asset": "gccafter-site-areab",
+     "label": "After · concept",
+     "caption": "Area B today, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 55,
+      "y": 55,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "to-pool",
+       "type": "nav",
+       "to": "site-pool-bridge",
+       "x": 46,
+       "y": 58,
+       "label": "Down to the pool shell"
+      },
+      {
+       "id": "to-path",
+       "type": "nav",
+       "to": "site-land-path",
+       "x": 37,
+       "y": 70,
+       "label": "Along the path"
+      },
+      {
+       "id": "to-blocks",
+       "type": "nav",
+       "to": "site-room-blocks",
+       "x": 87,
+       "y": 54,
+       "label": "To the guest blocks"
+      },
+      {
+       "id": "to-entrance",
+       "type": "nav",
+       "to": "site-arrival",
+       "x": 10,
+       "y": 44,
+       "label": "Back to the main entrance"
+      },
+      {
+       "id": "rise",
+       "type": "nav",
+       "to": "site-from-above",
+       "x": 50,
+       "y": 20,
+       "label": "Rise above the site"
+      },
+      {
+       "id": "zone-l",
+       "type": "data",
+       "ref": "zones:L",
+       "x": 72,
+       "y": 74,
+       "label": "Masterplan and landscape · zone record"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "asset": "plan-masterplan",
+       "at": {
+        "x": 40,
+        "y": 47
+       },
+       "x": 24,
+       "y": 26,
+       "label": "Zone B on the master plan"
+      }
+     ]
     }
    ],
    "stops": [
@@ -725,12 +839,53 @@
      },
      "hotspots": [],
      "label": "Master plan"
-    }
-   ],
-   "unavailable": [
+    },
     {
+     "id": "gcc-after",
      "state": "gcc",
-     "note": "No GCC concept for this place."
+     "time": "day",
+     "asset": "gccafter-site-room-blocks",
+     "label": "After · concept",
+     "caption": "Guest blocks across the open land, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 52,
+      "y": 48,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "to-facade",
+       "type": "nav",
+       "to": "site-block-facade",
+       "x": 86,
+       "y": 54,
+       "label": "To a block facade"
+      },
+      {
+       "id": "to-pavilion",
+       "type": "nav",
+       "to": "site-land-pergola",
+       "x": 19,
+       "y": 48,
+       "label": "To the pavilion"
+      },
+      {
+       "id": "back",
+       "type": "nav",
+       "to": "site-land-path",
+       "x": 93,
+       "y": 72,
+       "label": "Back along the path"
+      },
+      {
+       "id": "r05",
+       "type": "data",
+       "ref": "risks:R-05",
+       "x": 27,
+       "y": 34,
+       "label": "R-05 · structural tests"
+      }
+     ]
     }
    ],
    "facts": [
@@ -1036,12 +1191,45 @@
      },
      "hotspots": [],
      "label": "Master plan"
-    }
-   ],
-   "unavailable": [
+    },
     {
+     "id": "gcc-after",
      "state": "gcc",
-     "note": "No GCC concept for this place."
+     "time": "day",
+     "asset": "gccafter-site-block-facade",
+     "label": "After · concept",
+     "caption": "A guest block, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 50,
+      "y": 54,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "inside",
+       "type": "nav",
+       "to": "room-family-entrance",
+       "x": 52,
+       "y": 61,
+       "label": "Inside · proposed guest room"
+      },
+      {
+       "id": "back",
+       "type": "nav",
+       "to": "site-room-blocks",
+       "x": 10,
+       "y": 66,
+       "label": "Back to the open land"
+      },
+      {
+       "id": "r05",
+       "type": "data",
+       "ref": "risks:R-05",
+       "x": 86,
+       "y": 49,
+       "label": "R-05 · structural tests"
+      }
+     ]
     }
    ],
    "facts": [
@@ -1205,12 +1393,45 @@
      },
      "hotspots": [],
      "label": "Master plan"
-    }
-   ],
-   "unavailable": [
+    },
     {
+     "id": "gcc-after",
      "state": "gcc",
-     "note": "No GCC concept for this place."
+     "time": "day",
+     "asset": "gccafter-site-pool-bridge",
+     "label": "After · concept",
+     "caption": "The pool edge from the sand, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 50,
+      "y": 40,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "to-shell",
+       "type": "nav",
+       "to": "site-pool-shell",
+       "x": 43,
+       "y": 27,
+       "label": "To the pool shell"
+      },
+      {
+       "id": "proposed",
+       "type": "nav",
+       "to": "pool-main",
+       "x": 66,
+       "y": 18,
+       "label": "The proposed pool"
+      },
+      {
+       "id": "back",
+       "type": "nav",
+       "to": "site-areab",
+       "x": 6,
+       "y": 60,
+       "label": "Back to the overview"
+      }
+     ]
     }
    ],
    "links": [
@@ -1377,12 +1598,53 @@
      },
      "hotspots": [],
      "label": "Master plan"
-    }
-   ],
-   "unavailable": [
+    },
     {
+     "id": "gcc-after",
      "state": "gcc",
-     "note": "No GCC concept for this place."
+     "time": "day",
+     "asset": "gccafter-site-pool-shell",
+     "label": "After · concept",
+     "caption": "The pool shell, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 50,
+      "y": 46,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "to-platform",
+       "type": "nav",
+       "to": "site-pool-wall",
+       "x": 61,
+       "y": 37,
+       "label": "To the round platform"
+      },
+      {
+       "id": "proposed",
+       "type": "nav",
+       "to": "pool-main",
+       "x": 27,
+       "y": 45,
+       "label": "The proposed pool"
+      },
+      {
+       "id": "back",
+       "type": "nav",
+       "to": "site-pool-bridge",
+       "x": 8,
+       "y": 50,
+       "label": "Back to the sand edge"
+      },
+      {
+       "id": "zone-pl",
+       "type": "data",
+       "ref": "zones:PL",
+       "x": 24,
+       "y": 40,
+       "label": "Pool and amenities · zone record"
+      }
+     ]
     }
    ],
    "facts": [
@@ -1545,12 +1807,37 @@
      },
      "hotspots": [],
      "label": "Master plan"
-    }
-   ],
-   "unavailable": [
+    },
     {
+     "id": "gcc-after",
      "state": "gcc",
-     "note": "No GCC concept for this place."
+     "time": "day",
+     "asset": "gccafter-site-pool-wall",
+     "label": "After · concept",
+     "caption": "The round wall, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "back",
+       "type": "nav",
+       "to": "site-pool-shell",
+       "x": 12,
+       "y": 70,
+       "label": "Back to the basin"
+      },
+      {
+       "id": "to-edge",
+       "type": "nav",
+       "to": "site-garden-edge",
+       "x": 50.5,
+       "y": 30,
+       "label": "To the edge of the gardens"
+      }
+     ]
     }
    ],
    "links": [
@@ -1796,12 +2083,37 @@
      },
      "hotspots": [],
      "label": "Master plan"
-    }
-   ],
-   "unavailable": [
+    },
     {
+     "id": "gcc-after",
      "state": "gcc",
-     "note": "No GCC concept for this place."
+     "time": "day",
+     "asset": "gccafter-site-garden-edge",
+     "label": "After · concept",
+     "caption": "Edge of the gardens, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 50,
+      "y": 45,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "back",
+       "type": "nav",
+       "to": "site-areab",
+       "x": 6,
+       "y": 62,
+       "label": "Back into Area B"
+      },
+      {
+       "id": "to-entrance",
+       "type": "nav",
+       "to": "site-arrival",
+       "x": 88,
+       "y": 34,
+       "label": "Across the gardens · entrance"
+      }
+     ]
     }
    ],
    "links": [
