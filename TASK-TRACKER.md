@@ -28,7 +28,7 @@ A render or a written plan alone does not complete a task.
 |---|---|---|---|---|---|
 | M-01 | Exclude Staff Accommodation from the current masterplan | P1 | — | Testing | Removed the Staff group from the Master Plan list (`world/js/views/map.js`), the Staff pin on the satellite (`world/data/areas.json`, `staff.map`) and its label (`world/data/map.json`). The record stays as a future workstream. Browser check and QA run pending |
 | M-02 | Correct the masterplan to Studio Five Rev 03 (30 Nov 2026) | P1 | R-03, R-04, R-05 | Blocked | The masterplan picture is still Rev 01 (16 Nov). The connector gives text only, so the Rev 03 page images and DWG geometry cannot be traced into the container yet |
-| M-03 | Check the element list against the site data | P1 | R-03 | In Progress | See §8 below |
+| M-03 | Check the element list against the site data | P1 | R-03 | In Progress | Text search of the site data: restaurant 506 and hall 354 covers appear. Piazza 288 covers does not appear. Open piazza 128 appears in one file only. Medical aid, towel kiosk, shower points, accessible toilet and kids' area appear. Drawing-level comparison waits on M-02 |
 | M-04 | Restaurant and piazza figures | P2 | R-03 | Not Started | Rev 03: restaurant 506 covers (354 hall, 152 terrace); piazza 288 (160 shaded, 128 open). Check the site copy against these |
 | M-05 | Entrance and circulation rebuilt as a visual introduction | P2 | M-02 | Not Started | Plan-based entrance still in place |
 
@@ -130,6 +130,7 @@ A render or a written plan alone does not complete a task.
 9. The Google Earth captures are top-down only.
 10. The earlier GCC AI concept images are judged weak by the client and have not been replaced.
 11. The first-person walking experience (EX-01 to EX-03) does not exist yet.
+12. Rev 03 gives a piazza of 288 covers (160 shaded, 128 open). The site data has no 288 figure.
 
 ## 13 · Decisions
 
