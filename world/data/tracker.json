@@ -12,10 +12,10 @@
   "total": 62,
   "counts": {
     "Not Started": 31,
-    "In Progress": 13,
+    "In Progress": 14,
     "Under Review": 6,
-    "Testing": 2,
-    "Completed": 7,
+    "Testing": 6,
+    "Completed": 2,
     "Blocked": 3
   },
   "sections": [
@@ -30,7 +30,7 @@
           "title": "GitHub repository",
           "access": "push works",
           "status": "Completed",
-          "evidence": "Branch and gh-pages publish used throughout"
+          "evidence": "Checked 4 Dec 2026 with git ls-remote origin: gh-pages answers at 9d7ab01. Re-check at each publish"
         },
         {
           "id": "R-02",
@@ -72,7 +72,7 @@
           "title": "Google Drive project ZIP",
           "access": "downloaded",
           "status": "In Progress",
-          "evidence": "Batch 1 inventoried (scratchpad/zipin/out/inventory.json). Later batches pending"
+          "evidence": "Batch 1 inventoried (inventory kept outside the repo). Later batches pending"
         },
         {
           "id": "R-08",
@@ -86,7 +86,7 @@
           "title": "Studio Five website (studio-five.net)",
           "access": "not fetched yet",
           "status": "Not Started",
-          "evidence": "Address taken from the 1 Dec email signature"
+          "evidence": "Address taken from the Studio Five correspondence"
         },
         {
           "id": "R-10",
@@ -117,8 +117,8 @@
           "title": "Exclude Staff Accommodation from the current masterplan",
           "priority": "P1",
           "depends": "—",
-          "status": "Completed",
-          "evidence": "Removed the Staff group from the Master Plan list (world/js/views/map.js), the Staff pin on the satellite (source world/data/areas/staff.json, its map block; world/data/areas.json is regenerated from it) and the Staff label (world/data/map.json). The record stays as a future workstream. QA: 169 checks, 0 failures. Browser check: no Staff group, pin or label on the satellite. Commit 087ccd9"
+          "status": "Testing",
+          "evidence": "Removed the Staff group from the Master Plan list (world/js/views/map.js), the Staff pin on the satellite (source world/data/areas/staff.json, its map block; world/data/areas.json is regenerated from it) and the Staff label (world/data/map.json). The record stays as a future workstream. QA: 169 checks, 0 failures (run 4 Dec 2026). The satellite check (no Staff group, pin or label) was not saved, so repeat it and keep the result before Completed. Commit 087ccd9"
         },
         {
           "id": "M-02",
@@ -167,8 +167,8 @@
           "title": "3D studies of the five room types, day and night, built from Studio Five plans",
           "priority": "P1",
           "depends": "—",
-          "status": "Completed",
-          "evidence": "Family, standard, accessible family, accessible standard, connecting. Stills only. Commit history and world/data/assets/rooms3d.json"
+          "status": "Testing",
+          "evidence": "Family, standard, accessible family, accessible standard, connecting. Stills only. Commits dc54d41 and a806a60 touch world/data/assets/rooms3d.json; the images are in world/media/rooms3d. The room model script credited in rooms3d.json is not in the repo, so the studies cannot be rebuilt from it. No test recorded"
         },
         {
           "id": "RM-02",
@@ -192,7 +192,7 @@
           "priority": "P2",
           "depends": "client",
           "status": "Blocked",
-          "evidence": "Studio Five (1 Dec email) asks for room numbers from the AutoCAD plan first"
+          "evidence": "Studio Five needs room numbers from the AutoCAD plan first"
         },
         {
           "id": "RM-05",
@@ -233,8 +233,8 @@
           "title": "Rooftop bar stacked above the restaurant (3D study)",
           "priority": "P1",
           "depends": "—",
-          "status": "Completed",
-          "evidence": "Study in commit da721c1. Interior and 360 of the rooftop not done"
+          "status": "In Progress",
+          "evidence": "Stacked 3D study (day and night) in commit da721c1. Interior and 360 of the rooftop not done"
         },
         {
           "id": "RS-02",
@@ -267,8 +267,8 @@
           "title": "Fountain architectural base restored",
           "priority": "P1",
           "depends": "—",
-          "status": "Completed",
-          "evidence": "Commit da721c1"
+          "status": "Testing",
+          "evidence": "Commit da721c1 restores the stone base in the fountain study. No on-site check recorded yet"
         },
         {
           "id": "PL-02",
@@ -276,7 +276,7 @@
           "priority": "P1",
           "depends": "decision",
           "status": "Under Review",
-          "evidence": "Rev 03 p.01 draws in-water loungers along the west lobe of the main pool. This conflicts with the directive's rule. See §9"
+          "evidence": "Rev 03 p.01 draws in-water loungers along the west lobe of the main pool. This conflicts with the directive's rule. See §13"
         },
         {
           "id": "PL-03",
@@ -309,8 +309,8 @@
           "title": "Location-based sound zones (sea, pool, splash pad, shower, night)",
           "priority": "P1",
           "depends": "—",
-          "status": "Completed",
-          "evidence": "Synthesised in the browser by place"
+          "status": "Testing",
+          "evidence": "Sound zones coded in world/js/engine/audio.js. No playback test recorded. Test each zone before Completed"
         },
         {
           "id": "AU-02",
@@ -384,7 +384,7 @@
           "priority": "P1",
           "depends": "EX-01, EX-02, CS-03, RM-01",
           "status": "Not Started",
-          "evidence": "Named as the first prototype in the 4 Dec brief. None of it exists in the site yet"
+          "evidence": "Named as the first working prototype in the 4 Dec screenshots (RF-01). Those are AI-chat replies shared by the client, not a verified brief. No walkable zone exists yet. Guest-room stills exist (RM-01)"
         }
       ],
       "gaps": [],
@@ -491,7 +491,7 @@
           "title": "Remove people from architectural renders",
           "priority": "P1",
           "depends": "—",
-          "status": "Under Review",
+          "status": "Not Started",
           "evidence": "New 3D stills contain no people. Existing AI concept images have not been scanned, and no detector has been run"
         },
         {
@@ -550,7 +550,7 @@
           "priority": "P2",
           "depends": "client",
           "status": "Under Review",
-          "evidence": "Read as the tracker page. The attached payment certificate is not used (see RF-02). The reading needs the client's confirmation"
+          "evidence": "Read as the tracker page. The reading needs the client's confirmation"
         },
         {
           "id": "WB-06",
@@ -663,11 +663,11 @@
         },
         {
           "n": 15,
-          "text": "A payment certificate uploaded on 4 Dec belongs to another project. It is not used."
+          "text": "A document received on 4 Dec belongs to another project. It is not used, and its contents are not stored here or on the site."
         },
         {
           "n": 16,
-          "text": "PL-04 (day and night water) has no recorded test, so it is back at Testing."
+          "text": "PL-04 (day and night water) is at Testing: no test is recorded yet."
         }
       ],
       "decisions": []
@@ -686,27 +686,27 @@
         },
         {
           "title": "\"Back kitchen & staff zone\"",
-          "text": "on the Rev 03 masterplan is the restaurant's kitchen staff, not Staff Accommodation. It is kept."
+          "text": "on the Rev 03 masterplan is read as the restaurant's kitchen staff, not Staff Accommodation. It is kept. The repo's record of it cites Rev 01, and the Rev 03 wording is not in the repo, so this reading needs checking against the drawing (M-02)."
         },
         {
           "title": "In-water loungers (PL-02)",
-          "text": "are a conflict between the client's directive and Studio Five's drawing. The directive's rule is used until the client decides otherwise."
+          "text": "conflict between the client's directive and Studio Five's drawing. The directive's rule applies. The site still shows in-water loungers in the main-pool caption (world/data/assets/outdoor.json:109); that fix is not done yet, and the drawing conflict goes to the client."
         },
         {
           "title": "Dashboard (WB-04)",
-          "text": "reads this file through tools/build-tracker.js. It shows each status as recorded here. A task reads Completed only when this file says so, and the build refuses a Completed task with no evidence."
+          "text": "reads this file through tools/build-tracker.js. It shows each status as recorded here. A task reads Completed only when this file says so. The build refuses a Completed task with no evidence, or with a placeholder such as a dash."
         },
         {
-          "title": "Imagined results of 4 Dec",
-          "text": "map to tasks that already exist: the first-person site to EX-01 to EX-03; the construction and MEP simulator to CS-03 and CS-04; the GCC architectural experience to SF-01, SF-02 and RM-01; the pool and landscape transformation to PL-01 to PL-03; before, construction and after to CS-08, CS-02 and CS-07. The first working prototype is EX-05."
+          "title": "Imagined results (4 Dec screenshots, RF-01)",
+          "text": "map to existing tasks: the first-person site to EX-01 to EX-03; the construction and MEP simulator to CS-03 and CS-04; the GCC architectural experience to SF-01, SF-02 and RM-01; the pool and landscape transformation to PL-01 to PL-03; before, construction and after to CS-08, CS-02 and CS-07. The first working prototype is EX-05."
         },
         {
-          "title": "Reference images (RF-01)",
+          "title": "Reference images (RF-01) and the reference pack (RF-02)",
           "text": "are inspiration only. They are not copied into the site and are not records of JGM."
         },
         {
-          "title": "The payment certificate (RF-02)",
-          "text": "belongs to another project. Its names and amounts are not stored in this repository or on the site."
+          "title": "Another project's document",
+          "text": "received on 4 Dec is not used. Nothing from it is stored in this repository or on the site."
         }
       ]
     },
@@ -718,17 +718,17 @@
       "rows": [
         {
           "id": "RF-01",
-          "title": "14 images uploaded 4 Dec 2026: 7 phone screenshots of AI chat prompts, 6 site photos and 1 coloured 3D services render",
+          "title": "14 images uploaded 4 Dec 2026: 7 phone screenshots of AI chat replies, 6 photos or renders of unknown origin, 1 coloured 3D services render",
           "access": "files in the upload folder",
           "status": "Under Review",
-          "evidence": "Inspiration only. The source, date and location of each image are unknown, so none is treated as a record of JGM. The screenshots' written requirements appear to repeat items already in the directive and tracked here"
+          "evidence": "Inspiration only. Source, date and location unknown, so none is treated as a record of JGM. Some look computer-generated. The written requirements in the screenshots repeat items already in the directive and tracked here"
         },
         {
           "id": "RF-02",
-          "title": "Payment certificate PC 04 for another project (Word file, 4 Dec 2026)",
+          "title": "Reference pack, 4 Dec 2026 (PDF, 3 pages read): 5 visual categories, 12 source pages",
           "access": "file in the upload folder",
-          "status": "Not Started",
-          "evidence": "Another project. Not used. Its names and amounts are not stored here or on the site"
+          "status": "Under Review",
+          "evidence": "The source pages are not the original image links from the earlier reply, and they have not been opened. Visual inspiration only. Some sources need permission or a licence before any reuse"
         }
       ],
       "gaps": [],

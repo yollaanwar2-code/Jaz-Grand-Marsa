@@ -4,7 +4,9 @@
 //
 // Refuses to write when: the tracker's legend does not name the six statuses; a row has a status
 // outside those six; an ID is not like "AB-12" or "A-12" or is used twice; a row's cells do not match its
-// table's header; a gap item is not numbered in order; a task is Completed with no evidence.
+// table's header; a table row sits outside a "## N ·" section; a gap item is not numbered in order; a
+// decision is not a bold title line; a "depends on" ID is not a task in the file; a task is Completed
+// with no evidence, or with a placeholder for evidence (a dash, "n/a", "tbc").
 // The tracker's own rule: a task is Completed only when it has been implemented and tested, with
 // the evidence written in the file.
 const fs = require('fs');
@@ -15,6 +17,7 @@ const SRC = path.join(ROOT, 'TASK-TRACKER.md');
 const OUT = path.join(ROOT, 'world/data/tracker.json');
 
 const STATUSES = ['Not Started', 'In Progress', 'Under Review', 'Testing', 'Completed', 'Blocked'];
+const PLACEHOLDER = /^(n\/a|none|tbc|tbd|todo|[-–—]+)$/i;
 const COLUMN = {
   id: 'id', task: 'title', resource: 'title', item: 'title', access: 'access', priority: 'priority',
   'depends on': 'depends', status: 'status', 'evidence / remaining': 'evidence',
@@ -52,7 +55,10 @@ function parse(text) {
       header = null; sepPending = false;
       return;
     }
-    if (!sec) return;
+    if (!sec) {
+      if (line.startsWith('|')) bad(ln, 'table row before the first "## N ·" section');
+      return;
+    }
 
     if (line.startsWith('|')) {
       const cells = line.replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
@@ -72,7 +78,7 @@ function parse(text) {
       else seen.set(row.id, ln);
       if (!STATUSES.includes(row.status)) bad(ln, `${row.id}: status "${row.status}" is not one of the six`);
       if (!row.title) bad(ln, `${row.id}: no task text`);
-      if (row.status === 'Completed' && !row.evidence) bad(ln, `${row.id}: Completed with no evidence`);
+      if (row.status === 'Completed' && (!row.evidence || PLACEHOLDER.test(row.evidence))) bad(ln, `${row.id}: Completed with no evidence`);
       sec.rows.push(row);
       return;
     }
@@ -84,11 +90,18 @@ function parse(text) {
       sec.gaps.push({ n: Number(g[1]), text: plain(g[2]) });
       return;
     }
-    const d = line.match(/^- \*\*(.+?)\*\*\s*(.*)$/);
-    if (d && /decision/i.test(sec.title)) {
-      sec.decisions.push({ title: plain(d[1]), text: plain(d[2]) });
+    if (/decision/i.test(sec.title) && line.startsWith('- ')) {
+      const d = line.match(/^- \*\*(.+?)\*\*\s*(.*)$/);
+      if (d) sec.decisions.push({ title: plain(d[1]), text: plain(d[2]) });
+      else bad(ln, 'a decision must start with a bold title: "- **Title** text"');
     }
   });
+
+  for (const s of sections) for (const r of s.rows) {
+    for (const id of (r.depends || '').match(/\b[A-Z]{1,2}-\d{2}\b/g) || []) {
+      if (!seen.has(id)) bad(seen.get(r.id) || 1, `${r.id}: depends on ${id}, which is not a task in this file`);
+    }
+  }
 
   return { updated, sections };
 }

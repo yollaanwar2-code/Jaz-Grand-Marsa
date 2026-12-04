@@ -10,15 +10,15 @@ A render or a written plan alone does not complete a task.
 
 | ID | Resource | Access | Status | Evidence / remaining |
 |---|---|---|---|---|
-| R-01 | GitHub repository | push works | Completed | Branch and gh-pages publish used throughout |
+| R-01 | GitHub repository | push works | Completed | Checked 4 Dec 2026 with `git ls-remote origin`: gh-pages answers at `9d7ab01`. Re-check at each publish |
 | R-02 | Outlook, Studio Five correspondence | works | In Progress | 1 Dec 2026 masterplan email and attachments found. Other threads not searched |
 | R-03 | Studio Five Rev 03 PDF, 30 Nov 2026 (103 pp, 21.7 MB) | text only through the connector | Under Review | Text read (contents, element list, room list, covers). Drawings are images and were not inspected |
 | R-04 | Studio Five DWG, guest room layouts (3.06 MB) | attachment exists | Not Started | Not opened. Needs a DWG reader in the container |
 | R-05 | Studio Five DWG, resort masterplan and restaurant (1.61 MB) | attachment exists | Not Started | Not opened. Needs a DWG reader in the container |
 | R-06 | SharePoint project folders | works | In Progress | 171 hits. Only the first page has been read |
-| R-07 | Google Drive project ZIP | downloaded | In Progress | Batch 1 inventoried (`scratchpad/zipin/out/inventory.json`). Later batches pending |
+| R-07 | Google Drive project ZIP | downloaded | In Progress | Batch 1 inventoried (inventory kept outside the repo). Later batches pending |
 | R-08 | Google Earth Web | works | In Progress | Top-down captures only. Oblique view not available |
-| R-09 | Studio Five website (studio-five.net) | not fetched yet | Not Started | Address taken from the 1 Dec email signature |
+| R-09 | Studio Five website (studio-five.net) | not fetched yet | Not Started | Address taken from the Studio Five correspondence |
 | R-10 | OneDrive link | 403 | Blocked | Needs access from the owner |
 | R-11 | Dropbox / WeTransfer links | reachable | Not Started | Not reviewed |
 
@@ -26,7 +26,7 @@ A render or a written plan alone does not complete a task.
 
 | ID | Task | Priority | Depends on | Status | Evidence / remaining |
 |---|---|---|---|---|---|
-| M-01 | Exclude Staff Accommodation from the current masterplan | P1 | — | Completed | Removed the Staff group from the Master Plan list (`world/js/views/map.js`), the Staff pin on the satellite (source `world/data/areas/staff.json`, its `map` block; `world/data/areas.json` is regenerated from it) and the Staff label (`world/data/map.json`). The record stays as a future workstream. QA: 169 checks, 0 failures. Browser check: no Staff group, pin or label on the satellite. Commit `087ccd9` |
+| M-01 | Exclude Staff Accommodation from the current masterplan | P1 | — | Testing | Removed the Staff group from the Master Plan list (`world/js/views/map.js`), the Staff pin on the satellite (source `world/data/areas/staff.json`, its `map` block; `world/data/areas.json` is regenerated from it) and the Staff label (`world/data/map.json`). The record stays as a future workstream. QA: 169 checks, 0 failures (run 4 Dec 2026). The satellite check (no Staff group, pin or label) was not saved, so repeat it and keep the result before Completed. Commit `087ccd9` |
 | M-02 | Correct the masterplan to Studio Five Rev 03 (30 Nov 2026) | P1 | R-03, R-04, R-05 | Blocked | The masterplan picture is still Rev 01 (16 Nov). The connector gives text only, so the Rev 03 page images and DWG geometry cannot be traced into the container yet |
 | M-03 | Check the element list against the site data | P1 | R-03 | In Progress | Text search of the site data: restaurant 506 and hall 354 covers appear. Piazza 288 covers does not appear. Open piazza 128 appears in one file only. Medical aid, towel kiosk, shower points, accessible toilet and kids' area appear. Drawing-level comparison waits on M-02 |
 | M-04 | Restaurant and piazza figures | P2 | R-03 | Not Started | Rev 03: restaurant 506 covers (354 hall, 152 terrace); piazza 288 (160 shaded, 128 open). Check the site copy against these |
@@ -36,10 +36,10 @@ A render or a written plan alone does not complete a task.
 
 | ID | Task | Priority | Depends on | Status | Evidence / remaining |
 |---|---|---|---|---|---|
-| RM-01 | 3D studies of the five room types, day and night, built from Studio Five plans | P1 | — | Completed | Family, standard, accessible family, accessible standard, connecting. Stills only. Commit history and `world/data/assets/rooms3d.json` |
+| RM-01 | 3D studies of the five room types, day and night, built from Studio Five plans | P1 | — | Testing | Family, standard, accessible family, accessible standard, connecting. Stills only. Commits `dc54d41` and `a806a60` touch `world/data/assets/rooms3d.json`; the images are in `world/media/rooms3d`. The room model script credited in `rooms3d.json` is not in the repo, so the studies cannot be rebuilt from it. No test recorded |
 | RM-02 | Accessible bathroom studied on its own | P1 | R-03 | Not Started | Rev 03 treats it as common to both accessible rooms |
 | RM-03 | Wheelchair clearance test (door width, turning circle, toilet, shower, bed) | P1 | RM-01 | In Progress | Route drawn on the 2D plan only. No measured test yet |
-| RM-04 | King and twin allocation for connecting standard rooms | P2 | client | Blocked | Studio Five (1 Dec email) asks for room numbers from the AutoCAD plan first |
+| RM-04 | King and twin allocation for connecting standard rooms | P2 | client | Blocked | Studio Five needs room numbers from the AutoCAD plan first |
 | RM-05 | Walkthrough and 360° for every room type | P2 | RM-01 | Not Started | |
 | RM-06 | Corridors between rooms, with lift lobbies and stairs | P2 | R-04 | Not Started | Corridor data not in the record yet |
 | RM-07 | Wheelchair avatar that can be controlled | P1 | EX-01 | Not Started | Current walker is a 2D route, not a controllable avatar |
@@ -48,7 +48,7 @@ A render or a written plan alone does not complete a task.
 
 | ID | Task | Priority | Depends on | Status | Evidence / remaining |
 |---|---|---|---|---|---|
-| RS-01 | Rooftop bar stacked above the restaurant (3D study) | P1 | — | Completed | Study in commit `da721c1`. Interior and 360 of the rooftop not done |
+| RS-01 | Rooftop bar stacked above the restaurant (3D study) | P1 | — | In Progress | Stacked 3D study (day and night) in commit `da721c1`. Interior and 360 of the rooftop not done |
 | RS-02 | Restaurant interior and 360 | P1 | R-03 | In Progress | 360 of the hall exists. Rev 03 furniture and bar layout not yet matched |
 | RS-03 | Kitchen layout, equipment, back-of-house routes | P2 | R-03, R-04 | Not Started | Rev 03 has three kitchen plans. The Operator's equipment list is still awaited |
 
@@ -56,8 +56,8 @@ A render or a written plan alone does not complete a task.
 
 | ID | Task | Priority | Depends on | Status | Evidence / remaining |
 |---|---|---|---|---|---|
-| PL-01 | Fountain architectural base restored | P1 | — | Completed | Commit `da721c1` |
-| PL-02 | Sunbeds not submerged in pool water | P1 | decision | Under Review | Rev 03 p.01 draws in-water loungers along the west lobe of the main pool. This conflicts with the directive's rule. See §9 |
+| PL-01 | Fountain architectural base restored | P1 | — | Testing | Commit `da721c1` restores the stone base in the fountain study. No on-site check recorded yet |
+| PL-02 | Sunbeds not submerged in pool water | P1 | decision | Under Review | Rev 03 p.01 draws in-water loungers along the west lobe of the main pool. This conflicts with the directive's rule. See §13 |
 | PL-03 | Pool construction sequence, stages 01–15 | P2 | structural and MEP pool drawings | Not Started | Pool drawings not yet inventoried |
 | PL-04 | Water animation and day/night operation | P1 | — | Testing | Jets, rain and water features switch with the day/night setting. No test is recorded for it. Check in the browser at day and at night before it is Completed |
 
@@ -65,7 +65,7 @@ A render or a written plan alone does not complete a task.
 
 | ID | Task | Priority | Depends on | Status | Evidence / remaining |
 |---|---|---|---|---|---|
-| AU-01 | Location-based sound zones (sea, pool, splash pad, shower, night) | P1 | — | Completed | Synthesised in the browser by place |
+| AU-01 | Location-based sound zones (sea, pool, splash pad, shower, night) | P1 | — | Testing | Sound zones coded in `world/js/engine/audio.js`. No playback test recorded. Test each zone before Completed |
 | AU-02 | Footsteps that change with the ground surface | P2 | EX-01 | Not Started | |
 | AU-03 | Construction-site and spa ambience | P2 | CS-02 | Not Started | Sounds must come from licensed or original sources |
 | AU-04 | Positional 3D audio and distance attenuation | P2 | EX-01 | Not Started | |
@@ -78,7 +78,7 @@ A render or a written plan alone does not complete a task.
 | EX-02 | Collision detection (walls, furniture, equipment) | P1 | EX-01 | Not Started | |
 | EX-03 | Keyboard, mouse, touch and gamepad input | P2 | EX-01 | Not Started | |
 | EX-04 | Third-person follow camera | P3 | EX-01 | Not Started | |
-| EX-05 | First working prototype: one integrated zone (corridor, guest room, MEP, building) | P1 | EX-01, EX-02, CS-03, RM-01 | Not Started | Named as the first prototype in the 4 Dec brief. None of it exists in the site yet |
+| EX-05 | First working prototype: one integrated zone (corridor, guest room, MEP, building) | P1 | EX-01, EX-02, CS-03, RM-01 | Not Started | Named as the first working prototype in the 4 Dec screenshots (RF-01). Those are AI-chat replies shared by the client, not a verified brief. No walkable zone exists yet. Guest-room stills exist (RM-01) |
 
 ## 8 · Construction, MEP, demolition (directive §20, §21, §27.3, §27.5–27.11)
 
@@ -99,7 +99,7 @@ A render or a written plan alone does not complete a task.
 |---|---|---|---|---|---|
 | SF-01 | Study the Studio Five package: concept, materials, room types, restaurant | P1 | R-03 | In Progress | Rev 03 text read (cover, contents, masterplan, restaurant, room list). Drawings not yet inspected |
 | SF-02 | Original GCC Concept as the primary reference (bedroom) | P1 | — | In Progress | Used for the room studies. Full bedroom match not checked |
-| SF-03 | Remove people from architectural renders | P1 | — | Under Review | New 3D stills contain no people. Existing AI concept images have not been scanned, and no detector has been run |
+| SF-03 | Remove people from architectural renders | P1 | — | Not Started | New 3D stills contain no people. Existing AI concept images have not been scanned, and no detector has been run |
 | SF-04 | Replace weak AI concept images | P2 | client direction | Not Started | Client judged them weak |
 
 ## 10 · Website and delivery (directive §04–06, §J, §24 phase 6)
@@ -110,7 +110,7 @@ A render or a written plan alone does not complete a task.
 | WB-02 | Google Earth context section | P2 | R-08 | In Progress | Captures exist. Oblique view not available |
 | WB-03 | Publish changes to gh-pages | P1 | — | Testing | Previous publishes followed the same fast-forward method |
 | WB-04 | Task tracker as a dashboard page (`tracker.html`), read from this file | P1 | — | Completed | Built by `tools/build-tracker.js` into `world/data/tracker.json`. Checked in a browser at 430 px and 1280 px: no horizontal scroll, regular weight only, no images or boxes, row counts match the data. It shows the file as it stood at the last build, so it updates at each publish, not in real time |
-| WB-05 | Reading of the 4 Dec request "website as dashboard": a plain dashboard of this tracker | P2 | client | Under Review | Read as the tracker page. The attached payment certificate is not used (see RF-02). The reading needs the client's confirmation |
+| WB-05 | Reading of the 4 Dec request "website as dashboard": a plain dashboard of this tracker | P2 | client | Under Review | Read as the tracker page. The reading needs the client's confirmation |
 | WB-06 | Apply the white page brief (pure white, small regular type, no cards, charts or images, tiny GCC green touches) to JGM pages | P2 | client | Under Review | Set out for the GCC proposal page on 3 Dec. Applied to the tracker page only, until the client confirms it for JGM |
 
 ## 11 · Process (directive §23, §29)
@@ -137,22 +137,22 @@ A render or a written plan alone does not complete a task.
 12. Rev 03 gives a piazza of 288 covers (160 shaded, 128 open). The site data has no 288 figure.
 13. The 14 reference images uploaded on 4 Dec have no source, date or location. None is a verified JGM record.
 14. Whether the white page brief (3 Dec, for the GCC proposal page) applies to the JGM site is not confirmed. It is applied to the tracker page only.
-15. A payment certificate uploaded on 4 Dec belongs to another project. It is not used.
-16. PL-04 (day and night water) has no recorded test, so it is back at Testing.
+15. A document received on 4 Dec belongs to another project. It is not used, and its contents are not stored here or on the site.
+16. PL-04 (day and night water) is at Testing: no test is recorded yet.
 
 ## 13 · Decisions
 
 - **Staff Accommodation** stays in the data as a future workstream. It is hidden from the current masterplan, and no replacement location is invented.
-- **"Back kitchen & staff zone"** on the Rev 03 masterplan is the restaurant's kitchen staff, not Staff Accommodation. It is kept.
-- **In-water loungers (PL-02)** are a conflict between the client's directive and Studio Five's drawing. The directive's rule is used until the client decides otherwise.
-- **Dashboard (WB-04)** reads this file through `tools/build-tracker.js`. It shows each status as recorded here. A task reads Completed only when this file says so, and the build refuses a Completed task with no evidence.
-- **Imagined results of 4 Dec** map to tasks that already exist: the first-person site to EX-01 to EX-03; the construction and MEP simulator to CS-03 and CS-04; the GCC architectural experience to SF-01, SF-02 and RM-01; the pool and landscape transformation to PL-01 to PL-03; before, construction and after to CS-08, CS-02 and CS-07. The first working prototype is EX-05.
-- **Reference images (RF-01)** are inspiration only. They are not copied into the site and are not records of JGM.
-- **The payment certificate (RF-02)** belongs to another project. Its names and amounts are not stored in this repository or on the site.
+- **"Back kitchen & staff zone"** on the Rev 03 masterplan is read as the restaurant's kitchen staff, not Staff Accommodation. It is kept. The repo's record of it cites Rev 01, and the Rev 03 wording is not in the repo, so this reading needs checking against the drawing (M-02).
+- **In-water loungers (PL-02)** conflict between the client's directive and Studio Five's drawing. The directive's rule applies. The site still shows in-water loungers in the main-pool caption (`world/data/assets/outdoor.json:109`); that fix is not done yet, and the drawing conflict goes to the client.
+- **Dashboard (WB-04)** reads this file through `tools/build-tracker.js`. It shows each status as recorded here. A task reads Completed only when this file says so. The build refuses a Completed task with no evidence, or with a placeholder such as a dash.
+- **Imagined results (4 Dec screenshots, RF-01)** map to existing tasks: the first-person site to EX-01 to EX-03; the construction and MEP simulator to CS-03 and CS-04; the GCC architectural experience to SF-01, SF-02 and RM-01; the pool and landscape transformation to PL-01 to PL-03; before, construction and after to CS-08, CS-02 and CS-07. The first working prototype is EX-05.
+- **Reference images (RF-01) and the reference pack (RF-02)** are inspiration only. They are not copied into the site and are not records of JGM.
+- **Another project's document** received on 4 Dec is not used. Nothing from it is stored in this repository or on the site.
 
 ## 14 · Reference material received (not site records)
 
 | ID | Item | Access | Status | Evidence / remaining |
 |---|---|---|---|---|
-| RF-01 | 14 images uploaded 4 Dec 2026: 7 phone screenshots of AI chat prompts, 6 site photos and 1 coloured 3D services render | files in the upload folder | Under Review | Inspiration only. The source, date and location of each image are unknown, so none is treated as a record of JGM. The screenshots' written requirements appear to repeat items already in the directive and tracked here |
-| RF-02 | Payment certificate PC 04 for another project (Word file, 4 Dec 2026) | file in the upload folder | Not Started | Another project. Not used. Its names and amounts are not stored here or on the site |
+| RF-01 | 14 images uploaded 4 Dec 2026: 7 phone screenshots of AI chat replies, 6 photos or renders of unknown origin, 1 coloured 3D services render | files in the upload folder | Under Review | Inspiration only. Source, date and location unknown, so none is treated as a record of JGM. Some look computer-generated. The written requirements in the screenshots repeat items already in the directive and tracked here |
+| RF-02 | Reference pack, 4 Dec 2026 (PDF, 3 pages read): 5 visual categories, 12 source pages | file in the upload folder | Under Review | The source pages are not the original image links from the earlier reply, and they have not been opened. Visual inspiration only. Some sources need permission or a licence before any reuse |

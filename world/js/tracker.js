@@ -86,11 +86,13 @@ function render(d) {
   const key = (location.hash || '#overview').slice(1);
   const pages = pagesOf(d);
   const page = pages.find(p => p.key === key) || pages[0];
-  tabs.replaceChildren(...pages.map(p => el('a', {
-    href: '#' + p.key,
-    'aria-current': p.key === page.key ? 'page' : null,
-    text: p.label,
-  })));
+  if (!tabs.childElementCount) {
+    tabs.replaceChildren(...pages.map(p => el('a', { href: '#' + p.key, 'data-key': p.key, text: p.label })));
+  }
+  for (const a of tabs.querySelectorAll('a')) {
+    if (a.dataset.key === page.key) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  }
   main.replaceChildren(...page.build());
   document.title = page.title + ' · JGM Task Tracker';
   window.scrollTo(0, 0);
