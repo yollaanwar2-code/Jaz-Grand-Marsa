@@ -97,6 +97,11 @@
    "ref": "meetings:MOM-08"
   },
   {
+   "date": "2026-12-01",
+   "title": "Mock-up room IFT package Rev 01 issued, with the priced BOQs",
+   "ref": "submittals:sub-2026-12-01-01"
+  },
+  {
    "date": "2026-12-13",
    "title": "Schematic design submitted, Studio Five programme",
    "ref": "programmeMilestones:tk-schematic-design-submitted"

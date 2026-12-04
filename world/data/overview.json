@@ -344,10 +344,12 @@
           ]
         },
         {
-          "text": "Studio Five's updated IFT package with rate-only alternatives and the priced mock-up BOQ were due on 30 Nov 2026.",
-          "src": "TP01 tender steps, step 5; MOM-07 item 7-3.1-1; BOQ tracker",
+          "text": "Studio Five's updated IFT package and the priced mock-up BOQ, due on 30 Nov 2026, are on file with documents dated 1 Dec 2026. The priced totals leave Divisions 01 and 02 unpriced; GCC's review is due 7 Dec.",
+          "src": "Studio Five Package 3 IFT, Rev 01 (1 Dec 2026); MOM-07 item 7-3.1-1; BOQ tracker",
           "refs": [
+            "submittals:sub-2026-12-01-01",
             "actions:SF-29",
+            "actions:GCC-11",
             "boqTracker:bq-p0-02",
             "issues:I-03"
           ],
