@@ -732,8 +732,36 @@
     "x": 83,
     "y": 55
    },
-   "defaultView": "gcc",
+   "defaultView": "gcc-stack",
    "views": [
+    {
+     "id": "gcc-stack",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gccmodel-stack-day",
+     "label": "Rooftop bar, stacked above the restaurant",
+     "caption": "One building, as the design intends: the restaurant on the ground floor and the rooftop bar directly above it, the same footprint and axis. GCC design study: massing and heights are assumed. It is not the approved design and not a site photograph.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
+    },
+    {
+     "id": "gcc-stack-night",
+     "state": "gcc",
+     "time": "night",
+     "asset": "gccmodel-stack-night",
+     "label": "Rooftop bar, stacked above the restaurant · night",
+     "caption": "One building, as the design intends: the restaurant on the ground floor and the rooftop bar directly above it, the same footprint and axis. GCC design study: massing and heights are assumed. It is not the approved design and not a site photograph.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
+    },
     {
      "id": "gcc",
      "state": "gcc",

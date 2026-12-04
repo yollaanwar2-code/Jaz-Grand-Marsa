@@ -14,6 +14,7 @@ export const PROVENANCE = {
   'gcc-concept':  { state: 'gcc',     label: 'GCC concept · for discussion',          short: 'GCC concept',           tone: 'gcc',     is360: false },
   'gcc-360':      { state: 'gcc',     label: 'GCC concept · AI-generated panorama · for discussion', short: 'GCC concept panorama', tone: 'gcc', is360: true },
   'gcc-schematic':{ state: 'gcc',     label: 'GCC schematic · not to scale',          short: 'GCC schematic',         tone: 'gcc',     is360: false },
+  'gcc-model':  { state: 'gcc',     label: 'GCC design study · 3D model · massing and heights assumed', short: 'GCC design study', tone: 'gcc', is360: false },
   'gcc-3d':       { state: 'gcc',     label: 'GCC 3D study · on Studio Five’s plan · heights assumed', short: 'GCC 3D study', tone: 'gcc', is360: false },
   'gcc-diagram':  { state: 'gcc',     label: 'Architectural visualization · schematic from the project record', short: 'Schematic', tone: 'gcc', is360: false },
 };

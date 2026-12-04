@@ -3811,6 +3811,34 @@
    "defaultView": "sf-day",
    "views": [
     {
+     "id": "gcc-fountain",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gccmodel-fountain-day",
+     "label": "Fountain with its stone base",
+     "caption": "The piazza fountain with its two-step stone base restored. GCC design study: heights are assumed; water is shown still. Not the approved design.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
+    },
+    {
+     "id": "gcc-fountain-night",
+     "state": "gcc",
+     "time": "night",
+     "asset": "gccmodel-fountain-night",
+     "label": "Fountain with its stone base · night",
+     "caption": "The piazza fountain with its two-step stone base restored. GCC design study: heights are assumed; water is shown still. Not the approved design.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
+    },
+    {
      "id": "sf-day",
      "state": "sf",
      "time": "day",
@@ -4493,8 +4521,36 @@
     "y": 45.5,
     "bearing0": 90
    },
-   "defaultView": "gcc",
+   "defaultView": "gcc-stack",
    "views": [
+    {
+     "id": "gcc-stack",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gccmodel-stack-day",
+     "label": "Restaurant with the rooftop bar above",
+     "caption": "One building, as the design intends: the restaurant on the ground floor and the rooftop bar directly above it, the same footprint and axis. GCC design study: massing and heights are assumed. It is not the approved design and not a site photograph.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
+    },
+    {
+     "id": "gcc-stack-night",
+     "state": "gcc",
+     "time": "night",
+     "asset": "gccmodel-stack-night",
+     "label": "Restaurant with the rooftop bar above · night",
+     "caption": "One building, as the design intends: the restaurant on the ground floor and the rooftop bar directly above it, the same footprint and axis. GCC design study: massing and heights are assumed. It is not the approved design and not a site photograph.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
+    },
     {
      "id": "gcc",
      "state": "gcc",

@@ -1,0 +1,65 @@
+{
+ "note": "GCC design studies built in 3D for the restaurant with the rooftop bar, and the piazza fountain. Massing, heights and materials are assumed.",
+ "assets": {
+  "gccmodel-stack-day": {
+   "src": "world/media/hq/gcc-model-restaurant-stack-day.webp",
+   "w": 1600,
+   "h": 900,
+   "kind": "still",
+   "provenance": "gcc-model",
+   "time": "day",
+   "area": null,
+   "title": "Restaurant with the rooftop bar above, day",
+   "caption": "One building: the restaurant on the ground floor and the rooftop bar directly above it, seen from a guest balcony across the terrace.",
+   "source": "Built by GCC as a 3D design study (Blender, CPU render, 2 Dec 2026). Massing, proportions and materials are the study's own; not taken from any drawing.",
+   "approval": "GCC design study · not approved design",
+   "restrictions": "3D design study: massing and heights are assumed, not measured, and no people are shown. Never present as a site photograph, as Studio Five's design or as the approved design.",
+   "thumb": "world/media/thumb/gcc-model-restaurant-stack-day.webp"
+  },
+  "gccmodel-stack-night": {
+   "src": "world/media/hq/gcc-model-restaurant-stack-night.webp",
+   "w": 1600,
+   "h": 900,
+   "kind": "still",
+   "provenance": "gcc-model",
+   "time": "night",
+   "area": null,
+   "title": "Restaurant with the rooftop bar above, night",
+   "caption": "The same building at night: warm light in the restaurant and at the bar, the pergolas and the glass rail against the sky.",
+   "source": "Built by GCC as a 3D design study (Blender, CPU render, 2 Dec 2026). Massing, proportions and materials are the study's own; not taken from any drawing.",
+   "approval": "GCC design study · not approved design",
+   "restrictions": "3D design study: massing and heights are assumed, not measured, and no people are shown. Never present as a site photograph, as Studio Five's design or as the approved design.",
+   "thumb": "world/media/thumb/gcc-model-restaurant-stack-night.webp"
+  },
+  "gccmodel-fountain-day": {
+   "src": "world/media/hq/gcc-model-fountain-day.webp",
+   "w": 1600,
+   "h": 900,
+   "kind": "still",
+   "provenance": "gcc-model",
+   "time": "day",
+   "area": null,
+   "title": "Piazza fountain with its stone base, day",
+   "caption": "The piazza fountain with its two-step stone base restored, basin, column and bowl. Water is shown as still; no jets are modelled.",
+   "source": "Built by GCC as a 3D design study (Blender, CPU render, 2 Dec 2026). Massing, proportions and materials are the study's own; not taken from any drawing.",
+   "approval": "GCC design study · not approved design",
+   "restrictions": "3D design study: massing and heights are assumed, not measured, and no people are shown. Never present as a site photograph, as Studio Five's design or as the approved design.",
+   "thumb": "world/media/thumb/gcc-model-fountain-day.webp"
+  },
+  "gccmodel-fountain-night": {
+   "src": "world/media/hq/gcc-model-fountain-night.webp",
+   "w": 1600,
+   "h": 900,
+   "kind": "still",
+   "provenance": "gcc-model",
+   "time": "night",
+   "area": null,
+   "title": "Piazza fountain with its stone base, night",
+   "caption": "The same fountain at night, lit from the paving.",
+   "source": "Built by GCC as a 3D design study (Blender, CPU render, 2 Dec 2026). Massing, proportions and materials are the study's own; not taken from any drawing.",
+   "approval": "GCC design study · not approved design",
+   "restrictions": "3D design study: massing and heights are assumed, not measured, and no people are shown. Never present as a site photograph, as Studio Five's design or as the approved design.",
+   "thumb": "world/media/thumb/gcc-model-fountain-night.webp"
+  }
+ }
+}
