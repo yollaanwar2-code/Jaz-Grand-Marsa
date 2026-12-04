@@ -1,0 +1,738 @@
+{
+  "source": "TASK-TRACKER.md",
+  "updated": "4 Dec 2026",
+  "statuses": [
+    "Not Started",
+    "In Progress",
+    "Under Review",
+    "Testing",
+    "Completed",
+    "Blocked"
+  ],
+  "total": 62,
+  "counts": {
+    "Not Started": 31,
+    "In Progress": 13,
+    "Under Review": 6,
+    "Testing": 2,
+    "Completed": 7,
+    "Blocked": 3
+  },
+  "sections": [
+    {
+      "n": 1,
+      "title": "Connected resources",
+      "slug": "connected-resources",
+      "ref": "directive §01, §29.9",
+      "rows": [
+        {
+          "id": "R-01",
+          "title": "GitHub repository",
+          "access": "push works",
+          "status": "Completed",
+          "evidence": "Branch and gh-pages publish used throughout"
+        },
+        {
+          "id": "R-02",
+          "title": "Outlook, Studio Five correspondence",
+          "access": "works",
+          "status": "In Progress",
+          "evidence": "1 Dec 2026 masterplan email and attachments found. Other threads not searched"
+        },
+        {
+          "id": "R-03",
+          "title": "Studio Five Rev 03 PDF, 30 Nov 2026 (103 pp, 21.7 MB)",
+          "access": "text only through the connector",
+          "status": "Under Review",
+          "evidence": "Text read (contents, element list, room list, covers). Drawings are images and were not inspected"
+        },
+        {
+          "id": "R-04",
+          "title": "Studio Five DWG, guest room layouts (3.06 MB)",
+          "access": "attachment exists",
+          "status": "Not Started",
+          "evidence": "Not opened. Needs a DWG reader in the container"
+        },
+        {
+          "id": "R-05",
+          "title": "Studio Five DWG, resort masterplan and restaurant (1.61 MB)",
+          "access": "attachment exists",
+          "status": "Not Started",
+          "evidence": "Not opened. Needs a DWG reader in the container"
+        },
+        {
+          "id": "R-06",
+          "title": "SharePoint project folders",
+          "access": "works",
+          "status": "In Progress",
+          "evidence": "171 hits. Only the first page has been read"
+        },
+        {
+          "id": "R-07",
+          "title": "Google Drive project ZIP",
+          "access": "downloaded",
+          "status": "In Progress",
+          "evidence": "Batch 1 inventoried (scratchpad/zipin/out/inventory.json). Later batches pending"
+        },
+        {
+          "id": "R-08",
+          "title": "Google Earth Web",
+          "access": "works",
+          "status": "In Progress",
+          "evidence": "Top-down captures only. Oblique view not available"
+        },
+        {
+          "id": "R-09",
+          "title": "Studio Five website (studio-five.net)",
+          "access": "not fetched yet",
+          "status": "Not Started",
+          "evidence": "Address taken from the 1 Dec email signature"
+        },
+        {
+          "id": "R-10",
+          "title": "OneDrive link",
+          "access": "403",
+          "status": "Blocked",
+          "evidence": "Needs access from the owner"
+        },
+        {
+          "id": "R-11",
+          "title": "Dropbox / WeTransfer links",
+          "access": "reachable",
+          "status": "Not Started",
+          "evidence": "Not reviewed"
+        }
+      ],
+      "gaps": [],
+      "decisions": []
+    },
+    {
+      "n": 2,
+      "title": "Masterplan",
+      "slug": "masterplan",
+      "ref": "directive §07, phase 2",
+      "rows": [
+        {
+          "id": "M-01",
+          "title": "Exclude Staff Accommodation from the current masterplan",
+          "priority": "P1",
+          "depends": "—",
+          "status": "Completed",
+          "evidence": "Removed the Staff group from the Master Plan list (world/js/views/map.js), the Staff pin on the satellite (source world/data/areas/staff.json, its map block; world/data/areas.json is regenerated from it) and the Staff label (world/data/map.json). The record stays as a future workstream. QA: 169 checks, 0 failures. Browser check: no Staff group, pin or label on the satellite. Commit 087ccd9"
+        },
+        {
+          "id": "M-02",
+          "title": "Correct the masterplan to Studio Five Rev 03 (30 Nov 2026)",
+          "priority": "P1",
+          "depends": "R-03, R-04, R-05",
+          "status": "Blocked",
+          "evidence": "The masterplan picture is still Rev 01 (16 Nov). The connector gives text only, so the Rev 03 page images and DWG geometry cannot be traced into the container yet"
+        },
+        {
+          "id": "M-03",
+          "title": "Check the element list against the site data",
+          "priority": "P1",
+          "depends": "R-03",
+          "status": "In Progress",
+          "evidence": "Text search of the site data: restaurant 506 and hall 354 covers appear. Piazza 288 covers does not appear. Open piazza 128 appears in one file only. Medical aid, towel kiosk, shower points, accessible toilet and kids' area appear. Drawing-level comparison waits on M-02"
+        },
+        {
+          "id": "M-04",
+          "title": "Restaurant and piazza figures",
+          "priority": "P2",
+          "depends": "R-03",
+          "status": "Not Started",
+          "evidence": "Rev 03: restaurant 506 covers (354 hall, 152 terrace); piazza 288 (160 shaded, 128 open). Check the site copy against these"
+        },
+        {
+          "id": "M-05",
+          "title": "Entrance and circulation rebuilt as a visual introduction",
+          "priority": "P2",
+          "depends": "M-02",
+          "status": "Not Started",
+          "evidence": "Plan-based entrance still in place"
+        }
+      ],
+      "gaps": [],
+      "decisions": []
+    },
+    {
+      "n": 3,
+      "title": "Rooms and accessibility",
+      "slug": "rooms-and-accessibility",
+      "ref": "directive §08–10, §09",
+      "rows": [
+        {
+          "id": "RM-01",
+          "title": "3D studies of the five room types, day and night, built from Studio Five plans",
+          "priority": "P1",
+          "depends": "—",
+          "status": "Completed",
+          "evidence": "Family, standard, accessible family, accessible standard, connecting. Stills only. Commit history and world/data/assets/rooms3d.json"
+        },
+        {
+          "id": "RM-02",
+          "title": "Accessible bathroom studied on its own",
+          "priority": "P1",
+          "depends": "R-03",
+          "status": "Not Started",
+          "evidence": "Rev 03 treats it as common to both accessible rooms"
+        },
+        {
+          "id": "RM-03",
+          "title": "Wheelchair clearance test (door width, turning circle, toilet, shower, bed)",
+          "priority": "P1",
+          "depends": "RM-01",
+          "status": "In Progress",
+          "evidence": "Route drawn on the 2D plan only. No measured test yet"
+        },
+        {
+          "id": "RM-04",
+          "title": "King and twin allocation for connecting standard rooms",
+          "priority": "P2",
+          "depends": "client",
+          "status": "Blocked",
+          "evidence": "Studio Five (1 Dec email) asks for room numbers from the AutoCAD plan first"
+        },
+        {
+          "id": "RM-05",
+          "title": "Walkthrough and 360° for every room type",
+          "priority": "P2",
+          "depends": "RM-01",
+          "status": "Not Started",
+          "evidence": ""
+        },
+        {
+          "id": "RM-06",
+          "title": "Corridors between rooms, with lift lobbies and stairs",
+          "priority": "P2",
+          "depends": "R-04",
+          "status": "Not Started",
+          "evidence": "Corridor data not in the record yet"
+        },
+        {
+          "id": "RM-07",
+          "title": "Wheelchair avatar that can be controlled",
+          "priority": "P1",
+          "depends": "EX-01",
+          "status": "Not Started",
+          "evidence": "Current walker is a 2D route, not a controllable avatar"
+        }
+      ],
+      "gaps": [],
+      "decisions": []
+    },
+    {
+      "n": 4,
+      "title": "Restaurant, rooftop, kitchen",
+      "slug": "restaurant-rooftop-kitchen",
+      "ref": "directive §11, §12",
+      "rows": [
+        {
+          "id": "RS-01",
+          "title": "Rooftop bar stacked above the restaurant (3D study)",
+          "priority": "P1",
+          "depends": "—",
+          "status": "Completed",
+          "evidence": "Study in commit da721c1. Interior and 360 of the rooftop not done"
+        },
+        {
+          "id": "RS-02",
+          "title": "Restaurant interior and 360",
+          "priority": "P1",
+          "depends": "R-03",
+          "status": "In Progress",
+          "evidence": "360 of the hall exists. Rev 03 furniture and bar layout not yet matched"
+        },
+        {
+          "id": "RS-03",
+          "title": "Kitchen layout, equipment, back-of-house routes",
+          "priority": "P2",
+          "depends": "R-03, R-04",
+          "status": "Not Started",
+          "evidence": "Rev 03 has three kitchen plans. The Operator's equipment list is still awaited"
+        }
+      ],
+      "gaps": [],
+      "decisions": []
+    },
+    {
+      "n": 5,
+      "title": "Pools, water, landscape",
+      "slug": "pools-water-landscape",
+      "ref": "directive §14, §15, §26",
+      "rows": [
+        {
+          "id": "PL-01",
+          "title": "Fountain architectural base restored",
+          "priority": "P1",
+          "depends": "—",
+          "status": "Completed",
+          "evidence": "Commit da721c1"
+        },
+        {
+          "id": "PL-02",
+          "title": "Sunbeds not submerged in pool water",
+          "priority": "P1",
+          "depends": "decision",
+          "status": "Under Review",
+          "evidence": "Rev 03 p.01 draws in-water loungers along the west lobe of the main pool. This conflicts with the directive's rule. See §9"
+        },
+        {
+          "id": "PL-03",
+          "title": "Pool construction sequence, stages 01–15",
+          "priority": "P2",
+          "depends": "structural and MEP pool drawings",
+          "status": "Not Started",
+          "evidence": "Pool drawings not yet inventoried"
+        },
+        {
+          "id": "PL-04",
+          "title": "Water animation and day/night operation",
+          "priority": "P1",
+          "depends": "—",
+          "status": "Testing",
+          "evidence": "Jets, rain and water features switch with the day/night setting. No test is recorded for it. Check in the browser at day and at night before it is Completed"
+        }
+      ],
+      "gaps": [],
+      "decisions": []
+    },
+    {
+      "n": 6,
+      "title": "Audio",
+      "slug": "audio",
+      "ref": "directive §17, §27.4",
+      "rows": [
+        {
+          "id": "AU-01",
+          "title": "Location-based sound zones (sea, pool, splash pad, shower, night)",
+          "priority": "P1",
+          "depends": "—",
+          "status": "Completed",
+          "evidence": "Synthesised in the browser by place"
+        },
+        {
+          "id": "AU-02",
+          "title": "Footsteps that change with the ground surface",
+          "priority": "P2",
+          "depends": "EX-01",
+          "status": "Not Started",
+          "evidence": ""
+        },
+        {
+          "id": "AU-03",
+          "title": "Construction-site and spa ambience",
+          "priority": "P2",
+          "depends": "CS-02",
+          "status": "Not Started",
+          "evidence": "Sounds must come from licensed or original sources"
+        },
+        {
+          "id": "AU-04",
+          "title": "Positional 3D audio and distance attenuation",
+          "priority": "P2",
+          "depends": "EX-01",
+          "status": "Not Started",
+          "evidence": ""
+        }
+      ],
+      "gaps": [],
+      "decisions": []
+    },
+    {
+      "n": 7,
+      "title": "Experience engine",
+      "slug": "experience-engine",
+      "ref": "directive §19, §27.1–27.2, §27.14",
+      "rows": [
+        {
+          "id": "EX-01",
+          "title": "First-person walking: forward, back, strafe, turn, look up and down, eye height",
+          "priority": "P1",
+          "depends": "—",
+          "status": "Not Started",
+          "evidence": "Current engine moves between fixed views, not through space"
+        },
+        {
+          "id": "EX-02",
+          "title": "Collision detection (walls, furniture, equipment)",
+          "priority": "P1",
+          "depends": "EX-01",
+          "status": "Not Started",
+          "evidence": ""
+        },
+        {
+          "id": "EX-03",
+          "title": "Keyboard, mouse, touch and gamepad input",
+          "priority": "P2",
+          "depends": "EX-01",
+          "status": "Not Started",
+          "evidence": ""
+        },
+        {
+          "id": "EX-04",
+          "title": "Third-person follow camera",
+          "priority": "P3",
+          "depends": "EX-01",
+          "status": "Not Started",
+          "evidence": ""
+        },
+        {
+          "id": "EX-05",
+          "title": "First working prototype: one integrated zone (corridor, guest room, MEP, building)",
+          "priority": "P1",
+          "depends": "EX-01, EX-02, CS-03, RM-01",
+          "status": "Not Started",
+          "evidence": "Named as the first prototype in the 4 Dec brief. None of it exists in the site yet"
+        }
+      ],
+      "gaps": [],
+      "decisions": []
+    },
+    {
+      "n": 8,
+      "title": "Construction, MEP, demolition",
+      "slug": "construction-mep-demolition",
+      "ref": "directive §20, §21, §27.3, §27.5–27.11",
+      "rows": [
+        {
+          "id": "CS-01",
+          "title": "Existing site reconstruction as a walkable scene",
+          "priority": "P1",
+          "depends": "R-08, site photos",
+          "status": "Not Started",
+          "evidence": "The site photos are unverified as to location (see gaps)"
+        },
+        {
+          "id": "CS-02",
+          "title": "Construction sequence for each building",
+          "priority": "P1",
+          "depends": "programme data",
+          "status": "Not Started",
+          "evidence": "Programme phases exist in the record, not as a sequence per building"
+        },
+        {
+          "id": "CS-03",
+          "title": "Electrical walkthrough: panels, routes, fixtures",
+          "priority": "P2",
+          "depends": "electrical drawings",
+          "status": "Not Started",
+          "evidence": "Electrical drawings not yet inventoried"
+        },
+        {
+          "id": "CS-04",
+          "title": "MEP coordination, open-ceiling view",
+          "priority": "P2",
+          "depends": "CS-03",
+          "status": "Not Started",
+          "evidence": ""
+        },
+        {
+          "id": "CS-05",
+          "title": "Demolition and replacement, with what is kept, removed and added",
+          "priority": "P2",
+          "depends": "verified decisions",
+          "status": "Not Started",
+          "evidence": "Needs a verified decision list. No demolition is invented"
+        },
+        {
+          "id": "CS-06",
+          "title": "Open-building inspection: structure, floor build-ups, ducts, pipes",
+          "priority": "P3",
+          "depends": "CS-04",
+          "status": "Not Started",
+          "evidence": ""
+        },
+        {
+          "id": "CS-07",
+          "title": "Construction film",
+          "priority": "P2",
+          "depends": "CS-02",
+          "status": "Not Started",
+          "evidence": "The existing concept film is not a construction record"
+        },
+        {
+          "id": "CS-08",
+          "title": "Before / during / after comparison",
+          "priority": "P2",
+          "depends": "CS-02",
+          "status": "In Progress",
+          "evidence": "Before and after renders exist. \"During\" missing"
+        }
+      ],
+      "gaps": [],
+      "decisions": []
+    },
+    {
+      "n": 9,
+      "title": "Studio Five study and GCC identity",
+      "slug": "studio-five-study-and-gcc-identity",
+      "ref": "directive §02, §03, §29.5",
+      "rows": [
+        {
+          "id": "SF-01",
+          "title": "Study the Studio Five package: concept, materials, room types, restaurant",
+          "priority": "P1",
+          "depends": "R-03",
+          "status": "In Progress",
+          "evidence": "Rev 03 text read (cover, contents, masterplan, restaurant, room list). Drawings not yet inspected"
+        },
+        {
+          "id": "SF-02",
+          "title": "Original GCC Concept as the primary reference (bedroom)",
+          "priority": "P1",
+          "depends": "—",
+          "status": "In Progress",
+          "evidence": "Used for the room studies. Full bedroom match not checked"
+        },
+        {
+          "id": "SF-03",
+          "title": "Remove people from architectural renders",
+          "priority": "P1",
+          "depends": "—",
+          "status": "Under Review",
+          "evidence": "New 3D stills contain no people. Existing AI concept images have not been scanned, and no detector has been run"
+        },
+        {
+          "id": "SF-04",
+          "title": "Replace weak AI concept images",
+          "priority": "P2",
+          "depends": "client direction",
+          "status": "Not Started",
+          "evidence": "Client judged them weak"
+        }
+      ],
+      "gaps": [],
+      "decisions": []
+    },
+    {
+      "n": 10,
+      "title": "Website and delivery",
+      "slug": "website-and-delivery",
+      "ref": "directive §04–06, §J, §24 phase 6",
+      "rows": [
+        {
+          "id": "WB-01",
+          "title": "Minimal GCC website redesign",
+          "priority": "P2",
+          "depends": "—",
+          "status": "Not Started",
+          "evidence": ""
+        },
+        {
+          "id": "WB-02",
+          "title": "Google Earth context section",
+          "priority": "P2",
+          "depends": "R-08",
+          "status": "In Progress",
+          "evidence": "Captures exist. Oblique view not available"
+        },
+        {
+          "id": "WB-03",
+          "title": "Publish changes to gh-pages",
+          "priority": "P1",
+          "depends": "—",
+          "status": "Testing",
+          "evidence": "Previous publishes followed the same fast-forward method"
+        },
+        {
+          "id": "WB-04",
+          "title": "Task tracker as a dashboard page (tracker.html), read from this file",
+          "priority": "P1",
+          "depends": "—",
+          "status": "Completed",
+          "evidence": "Built by tools/build-tracker.js into world/data/tracker.json. Checked in a browser at 430 px and 1280 px: no horizontal scroll, regular weight only, no images or boxes, row counts match the data. It shows the file as it stood at the last build, so it updates at each publish, not in real time"
+        },
+        {
+          "id": "WB-05",
+          "title": "Reading of the 4 Dec request \"website as dashboard\": a plain dashboard of this tracker",
+          "priority": "P2",
+          "depends": "client",
+          "status": "Under Review",
+          "evidence": "Read as the tracker page. The attached payment certificate is not used (see RF-02). The reading needs the client's confirmation"
+        },
+        {
+          "id": "WB-06",
+          "title": "Apply the white page brief (pure white, small regular type, no cards, charts or images, tiny GCC green touches) to JGM pages",
+          "priority": "P2",
+          "depends": "client",
+          "status": "Under Review",
+          "evidence": "Set out for the GCC proposal page on 3 Dec. Applied to the tracker page only, until the client confirms it for JGM"
+        }
+      ],
+      "gaps": [],
+      "decisions": []
+    },
+    {
+      "n": 11,
+      "title": "Process",
+      "slug": "process",
+      "ref": "directive §23, §29",
+      "rows": [
+        {
+          "id": "PR-01",
+          "title": "Master project knowledge register",
+          "priority": "P1",
+          "depends": "R-06, R-07",
+          "status": "In Progress",
+          "evidence": "Batch 1 only"
+        },
+        {
+          "id": "PR-02",
+          "title": "Gaps and errors list",
+          "priority": "P1",
+          "depends": "—",
+          "status": "In Progress",
+          "evidence": "See §12"
+        },
+        {
+          "id": "PR-03",
+          "title": "Sheet-by-sheet drawing review",
+          "priority": "P1",
+          "depends": "R-04, R-05",
+          "status": "Not Started",
+          "evidence": "No drawing has been reviewed visually yet"
+        }
+      ],
+      "gaps": [],
+      "decisions": []
+    },
+    {
+      "n": 12,
+      "title": "Gaps and errors",
+      "slug": "gaps-and-errors",
+      "ref": "",
+      "rows": [],
+      "gaps": [
+        {
+          "n": 1,
+          "text": "The masterplan picture is Rev 01, and Rev 03 (30 Nov) is not yet on it."
+        },
+        {
+          "n": 2,
+          "text": "The \"Current site\" photos are not verified as this site. Earlier notes say they do not show today's site."
+        },
+        {
+          "n": 3,
+          "text": "Studio Five's Rev 03 shows in-water loungers. The directive says sunbeds must not be submerged."
+        },
+        {
+          "n": 4,
+          "text": "The Studio Five DWG files have not been opened."
+        },
+        {
+          "n": 5,
+          "text": "SharePoint has 171 hits, and only the first page has been read."
+        },
+        {
+          "n": 6,
+          "text": "OneDrive returns 403."
+        },
+        {
+          "n": 7,
+          "text": "The electrical, structural, MEP, kitchen-equipment and pool drawings are not yet inventoried."
+        },
+        {
+          "n": 8,
+          "text": "The king and twin allocation for connecting rooms is waiting on Studio Five's room numbers."
+        },
+        {
+          "n": 9,
+          "text": "The Google Earth captures are top-down only."
+        },
+        {
+          "n": 10,
+          "text": "The earlier GCC AI concept images are judged weak by the client and have not been replaced."
+        },
+        {
+          "n": 11,
+          "text": "The first-person walking experience (EX-01 to EX-03) does not exist yet."
+        },
+        {
+          "n": 12,
+          "text": "Rev 03 gives a piazza of 288 covers (160 shaded, 128 open). The site data has no 288 figure."
+        },
+        {
+          "n": 13,
+          "text": "The 14 reference images uploaded on 4 Dec have no source, date or location. None is a verified JGM record."
+        },
+        {
+          "n": 14,
+          "text": "Whether the white page brief (3 Dec, for the GCC proposal page) applies to the JGM site is not confirmed. It is applied to the tracker page only."
+        },
+        {
+          "n": 15,
+          "text": "A payment certificate uploaded on 4 Dec belongs to another project. It is not used."
+        },
+        {
+          "n": 16,
+          "text": "PL-04 (day and night water) has no recorded test, so it is back at Testing."
+        }
+      ],
+      "decisions": []
+    },
+    {
+      "n": 13,
+      "title": "Decisions",
+      "slug": "decisions",
+      "ref": "",
+      "rows": [],
+      "gaps": [],
+      "decisions": [
+        {
+          "title": "Staff Accommodation",
+          "text": "stays in the data as a future workstream. It is hidden from the current masterplan, and no replacement location is invented."
+        },
+        {
+          "title": "\"Back kitchen & staff zone\"",
+          "text": "on the Rev 03 masterplan is the restaurant's kitchen staff, not Staff Accommodation. It is kept."
+        },
+        {
+          "title": "In-water loungers (PL-02)",
+          "text": "are a conflict between the client's directive and Studio Five's drawing. The directive's rule is used until the client decides otherwise."
+        },
+        {
+          "title": "Dashboard (WB-04)",
+          "text": "reads this file through tools/build-tracker.js. It shows each status as recorded here. A task reads Completed only when this file says so, and the build refuses a Completed task with no evidence."
+        },
+        {
+          "title": "Imagined results of 4 Dec",
+          "text": "map to tasks that already exist: the first-person site to EX-01 to EX-03; the construction and MEP simulator to CS-03 and CS-04; the GCC architectural experience to SF-01, SF-02 and RM-01; the pool and landscape transformation to PL-01 to PL-03; before, construction and after to CS-08, CS-02 and CS-07. The first working prototype is EX-05."
+        },
+        {
+          "title": "Reference images (RF-01)",
+          "text": "are inspiration only. They are not copied into the site and are not records of JGM."
+        },
+        {
+          "title": "The payment certificate (RF-02)",
+          "text": "belongs to another project. Its names and amounts are not stored in this repository or on the site."
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "title": "Reference material received (not site records)",
+      "slug": "reference-material-received-not-site-records",
+      "ref": "",
+      "rows": [
+        {
+          "id": "RF-01",
+          "title": "14 images uploaded 4 Dec 2026: 7 phone screenshots of AI chat prompts, 6 site photos and 1 coloured 3D services render",
+          "access": "files in the upload folder",
+          "status": "Under Review",
+          "evidence": "Inspiration only. The source, date and location of each image are unknown, so none is treated as a record of JGM. The screenshots' written requirements appear to repeat items already in the directive and tracked here"
+        },
+        {
+          "id": "RF-02",
+          "title": "Payment certificate PC 04 for another project (Word file, 4 Dec 2026)",
+          "access": "file in the upload folder",
+          "status": "Not Started",
+          "evidence": "Another project. Not used. Its names and amounts are not stored here or on the site"
+        }
+      ],
+      "gaps": [],
+      "decisions": []
+    }
+  ]
+}

@@ -103,6 +103,7 @@ function buildChrome() {
       h('ul', items.map(([label, path, hint]) => h('li', h('a', { href: router.href(path) }, h('b', label), h('span', hint)))))))),
     h('div.sheet-foot',
       h('a', { href: 'resort/calendar.html' }, 'Project calendar'),
+      h('a', { href: 'tracker.html' }, 'Task tracker'),
       h('a', { href: 'workspace.html' }, 'Document workspace'),
       h('a', { href: 'lite/index.html' }, 'Light, text-only version'),
       h('span.sheet-prog', { id: 'sheetProg' })),
