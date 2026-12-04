@@ -13,8 +13,7 @@
         { "x": 60, "y": 9, "text": "Operating resort · not in scope" },
         { "x": 45, "y": 78, "text": "Zone B · 208 keys" },
         { "x": 33, "y": 58, "text": "Entrance drive" },
-        { "x": 87, "y": 8.5, "text": "Zone A · spa plot" },
-        { "x": 11, "y": 9, "text": "Staff complex · about 1.8 km north-west, off the image" }
+        { "x": 87, "y": 8.5, "text": "Zone A · spa plot" }
       ],
       "regions": [ { "id": "to-zoneb", "label": "Master plan of Zone B", "pin": { "x": 62, "y": 88 }, "to": "map/zoneb" } ] }
   ]

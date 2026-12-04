@@ -14,7 +14,8 @@ import { statusTone, NOT_AVAILABLE } from '../core/format.js';
 import { createPlanView } from '../engine/flat.js';
 import { pickSrc } from '../engine/stage.js';
 
-const GROUPS = [['resort', 'The resort · Zone B'], ['staff', 'Staff'], ['site', 'Site'], ['technical', 'Infrastructure']];
+// Staff Accommodation is outside the current resort masterplan (a separate future workstream), so its group is not listed here.
+const GROUPS = [['resort', 'The resort · Zone B'], ['site', 'Site'], ['technical', 'Infrastructure']];
 const poly = pts => pts.map(p => p.join(',')).join(' ');
 const SVGNS = 'http://www.w3.org/2000/svg';
 

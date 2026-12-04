@@ -9,14 +9,6 @@
  "entry": "staff-approach",
  "audio": "staff",
  "cover": "site-staff-block-entrance",
- "map": {
-  "level": "site",
-  "pin": {
-   "x": 3.5,
-   "y": 4
-  },
-  "zoom": 1.5
- },
  "facts": [
   {
    "label": "Location",

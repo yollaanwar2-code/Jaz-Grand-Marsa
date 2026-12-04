@@ -1,0 +1,138 @@
+# JGM · Live task tracker
+
+Updated 4 Dec 2026 · branch `claude/jaz-grand-marsa-build-03jcav`
+
+Statuses: Not Started · In Progress · Under Review · Testing · Completed · Blocked.
+A task is Completed only when it has been implemented and tested, with evidence listed here.
+A render or a written plan alone does not complete a task.
+
+## 1 · Connected resources (directive §01, §29.9)
+
+| ID | Resource | Access | Status | Evidence / remaining |
+|---|---|---|---|---|
+| R-01 | GitHub repository | push works | Completed | Branch and gh-pages publish used throughout |
+| R-02 | Outlook, Studio Five correspondence | works | In Progress | 1 Dec 2026 masterplan email and attachments found. Other threads not searched |
+| R-03 | Studio Five Rev 03 PDF, 30 Nov 2026 (103 pp, 21.7 MB) | text only through the connector | Under Review | Text read (contents, element list, room list, covers). Drawings are images and were not inspected |
+| R-04 | Studio Five DWG, guest room layouts (3.06 MB) | attachment exists | Not Started | Not opened. Needs a DWG reader in the container |
+| R-05 | Studio Five DWG, resort masterplan and restaurant (1.61 MB) | attachment exists | Not Started | Not opened. Needs a DWG reader in the container |
+| R-06 | SharePoint project folders | works | In Progress | 171 hits. Only the first page has been read |
+| R-07 | Google Drive project ZIP | downloaded | In Progress | Batch 1 inventoried (`scratchpad/zipin/out/inventory.json`). Later batches pending |
+| R-08 | Google Earth Web | works | In Progress | Top-down captures only. Oblique view not available |
+| R-09 | Studio Five website (studio-five.net) | not fetched yet | Not Started | Address taken from the 1 Dec email signature |
+| R-10 | OneDrive link | 403 | Blocked | Needs access from the owner |
+| R-11 | Dropbox / WeTransfer links | reachable | Not Started | Not reviewed |
+
+## 2 · Masterplan (directive §07, phase 2)
+
+| ID | Task | Priority | Depends on | Status | Evidence / remaining |
+|---|---|---|---|---|---|
+| M-01 | Exclude Staff Accommodation from the current masterplan | P1 | — | Testing | Removed the Staff group from the Master Plan list (`world/js/views/map.js`), the Staff pin on the satellite (`world/data/areas.json`, `staff.map`) and its label (`world/data/map.json`). The record stays as a future workstream. Browser check and QA run pending |
+| M-02 | Correct the masterplan to Studio Five Rev 03 (30 Nov 2026) | P1 | R-03, R-04, R-05 | Blocked | The masterplan picture is still Rev 01 (16 Nov). The connector gives text only, so the Rev 03 page images and DWG geometry cannot be traced into the container yet |
+| M-03 | Check the element list against the site data | P1 | R-03 | In Progress | See §8 below |
+| M-04 | Restaurant and piazza figures | P2 | R-03 | Not Started | Rev 03: restaurant 506 covers (354 hall, 152 terrace); piazza 288 (160 shaded, 128 open). Check the site copy against these |
+| M-05 | Entrance and circulation rebuilt as a visual introduction | P2 | M-02 | Not Started | Plan-based entrance still in place |
+
+## 3 · Rooms and accessibility (directive §08–10, §09)
+
+| ID | Task | Priority | Depends on | Status | Evidence / remaining |
+|---|---|---|---|---|---|
+| RM-01 | 3D studies of the five room types, day and night, built from Studio Five plans | P1 | — | Completed | Family, standard, accessible family, accessible standard, connecting. Stills only. Commit history and `world/data/assets/rooms3d.json` |
+| RM-02 | Accessible bathroom studied on its own | P1 | R-03 | Not Started | Rev 03 treats it as common to both accessible rooms |
+| RM-03 | Wheelchair clearance test (door width, turning circle, toilet, shower, bed) | P1 | RM-01 | In Progress | Route drawn on the 2D plan only. No measured test yet |
+| RM-04 | King and twin allocation for connecting standard rooms | P2 | client | Blocked | Studio Five (1 Dec email) asks for room numbers from the AutoCAD plan first |
+| RM-05 | Walkthrough and 360° for every room type | P2 | RM-01 | Not Started | |
+| RM-06 | Corridors between rooms, with lift lobbies and stairs | P2 | R-04 | Not Started | Corridor data not in the record yet |
+| RM-07 | Wheelchair avatar that can be controlled | P1 | EX-01 | Not Started | Current walker is a 2D route, not a controllable avatar |
+
+## 4 · Restaurant, rooftop, kitchen (directive §11, §12)
+
+| ID | Task | Priority | Depends on | Status | Evidence / remaining |
+|---|---|---|---|---|---|
+| RS-01 | Rooftop bar stacked above the restaurant (3D study) | P1 | — | Completed | Study in commit `da721c1`. Interior and 360 of the rooftop not done |
+| RS-02 | Restaurant interior and 360 | P1 | R-03 | In Progress | 360 of the hall exists. Rev 03 furniture and bar layout not yet matched |
+| RS-03 | Kitchen layout, equipment, back-of-house routes | P2 | R-03, R-04 | Not Started | Rev 03 has three kitchen plans. The Operator's equipment list is still awaited |
+
+## 5 · Pools, water, landscape (directive §14, §15, §26)
+
+| ID | Task | Priority | Depends on | Status | Evidence / remaining |
+|---|---|---|---|---|---|
+| PL-01 | Fountain architectural base restored | P1 | — | Completed | Commit `da721c1` |
+| PL-02 | Sunbeds not submerged in pool water | P1 | decision | Under Review | Rev 03 p.01 draws in-water loungers along the west lobe of the main pool. This conflicts with the directive's rule. See §9 |
+| PL-03 | Pool construction sequence, stages 01–15 | P2 | structural and MEP pool drawings | Not Started | Pool drawings not yet inventoried |
+| PL-04 | Water animation and day/night operation | P1 | — | Completed | Jets, rain and water features switch with the day/night setting |
+
+## 6 · Audio (directive §17, §27.4)
+
+| ID | Task | Priority | Depends on | Status | Evidence / remaining |
+|---|---|---|---|---|---|
+| AU-01 | Location-based sound zones (sea, pool, splash pad, shower, night) | P1 | — | Completed | Synthesised in the browser by place |
+| AU-02 | Footsteps that change with the ground surface | P2 | EX-01 | Not Started | |
+| AU-03 | Construction-site and spa ambience | P2 | CS-02 | Not Started | Sounds must come from licensed or original sources |
+| AU-04 | Positional 3D audio and distance attenuation | P2 | EX-01 | Not Started | |
+
+## 7 · Experience engine (directive §19, §27.1–27.2, §27.14)
+
+| ID | Task | Priority | Depends on | Status | Evidence / remaining |
+|---|---|---|---|---|---|
+| EX-01 | First-person walking: forward, back, strafe, turn, look up and down, eye height | P1 | — | Not Started | Current engine moves between fixed views, not through space |
+| EX-02 | Collision detection (walls, furniture, equipment) | P1 | EX-01 | Not Started | |
+| EX-03 | Keyboard, mouse, touch and gamepad input | P2 | EX-01 | Not Started | |
+| EX-04 | Third-person follow camera | P3 | EX-01 | Not Started | |
+
+## 8 · Construction, MEP, demolition (directive §20, §21, §27.3, §27.5–27.11)
+
+| ID | Task | Priority | Depends on | Status | Evidence / remaining |
+|---|---|---|---|---|---|
+| CS-01 | Existing site reconstruction as a walkable scene | P1 | R-08, site photos | Not Started | The site photos are unverified as to location (see gaps) |
+| CS-02 | Construction sequence for each building | P1 | programme data | Not Started | Programme phases exist in the record, not as a sequence per building |
+| CS-03 | Electrical walkthrough: panels, routes, fixtures | P2 | electrical drawings | Not Started | Electrical drawings not yet inventoried |
+| CS-04 | MEP coordination, open-ceiling view | P2 | CS-03 | Not Started | |
+| CS-05 | Demolition and replacement, with what is kept, removed and added | P2 | verified decisions | Not Started | Needs a verified decision list. No demolition is invented |
+| CS-06 | Open-building inspection: structure, floor build-ups, ducts, pipes | P3 | CS-04 | Not Started | |
+| CS-07 | Construction film | P2 | CS-02 | Not Started | The existing concept film is not a construction record |
+| CS-08 | Before / during / after comparison | P2 | CS-02 | In Progress | Before and after renders exist. "During" missing |
+
+## 9 · Studio Five study and GCC identity (directive §02, §03, §29.5)
+
+| ID | Task | Priority | Depends on | Status | Evidence / remaining |
+|---|---|---|---|---|---|
+| SF-01 | Study the Studio Five package: concept, materials, room types, restaurant | P1 | R-03 | In Progress | Rev 03 text read (cover, contents, masterplan, restaurant, room list). Drawings not yet inspected |
+| SF-02 | Original GCC Concept as the primary reference (bedroom) | P1 | — | In Progress | Used for the room studies. Full bedroom match not checked |
+| SF-03 | Remove people from architectural renders | P1 | — | Under Review | New 3D stills contain no people. Existing AI concept images have not been scanned, and no detector has been run |
+| SF-04 | Replace weak AI concept images | P2 | client direction | Not Started | Client judged them weak |
+
+## 10 · Website and delivery (directive §04–06, §J, §24 phase 6)
+
+| ID | Task | Priority | Depends on | Status | Evidence / remaining |
+|---|---|---|---|---|---|
+| WB-01 | Minimal GCC website redesign | P2 | — | Not Started | |
+| WB-02 | Google Earth context section | P2 | R-08 | In Progress | Captures exist. Oblique view not available |
+| WB-03 | Publish changes to gh-pages | P1 | — | Testing | Previous publishes followed the same fast-forward method |
+
+## 11 · Process (directive §23, §29)
+
+| ID | Task | Priority | Depends on | Status | Evidence / remaining |
+|---|---|---|---|---|---|
+| PR-01 | Master project knowledge register | P1 | R-06, R-07 | In Progress | Batch 1 only |
+| PR-02 | Gaps and errors list | P1 | — | In Progress | See §12 |
+| PR-03 | Sheet-by-sheet drawing review | P1 | R-04, R-05 | Not Started | No drawing has been reviewed visually yet |
+
+## 12 · Gaps and errors
+
+1. The masterplan picture is Rev 01, and Rev 03 (30 Nov) is not yet on it.
+2. The "Current site" photos are not verified as this site. Earlier notes say they do not show today's site.
+3. Studio Five's Rev 03 shows in-water loungers. The directive says sunbeds must not be submerged.
+4. The Studio Five DWG files have not been opened.
+5. SharePoint has 171 hits, and only the first page has been read.
+6. OneDrive returns 403.
+7. The electrical, structural, MEP, kitchen-equipment and pool drawings are not yet inventoried.
+8. The king and twin allocation for connecting rooms is waiting on Studio Five's room numbers.
+9. The Google Earth captures are top-down only.
+10. The earlier GCC AI concept images are judged weak by the client and have not been replaced.
+11. The first-person walking experience (EX-01 to EX-03) does not exist yet.
+
+## 13 · Decisions
+
+- **Staff Accommodation** stays in the data as a future workstream. It is hidden from the current masterplan, and no replacement location is invented.
+- **"Back kitchen & staff zone"** on the Rev 03 masterplan is the restaurant's kitchen staff, not Staff Accommodation. It is kept.
+- **In-water loungers (PL-02)** are a conflict between the client's directive and Studio Five's drawing. The directive's rule is used until the client decides otherwise.
