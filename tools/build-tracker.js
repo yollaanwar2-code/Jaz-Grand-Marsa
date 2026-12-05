@@ -126,9 +126,30 @@ function build(parsed) {
   };
 }
 
+// The tracker's CSS keeps its own copy of the site's colour tokens. Each token it declares must exist in
+// world/css/world.css with the same value, so the two copies cannot drift apart without the build failing.
+function paletteOf(file) {
+  const css = fs.readFileSync(path.join(ROOT, file), 'utf8');
+  const out = new Map();
+  for (const m of css.matchAll(/--([a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{6})\s*;/g)) {
+    if (!out.has(m[1])) out.set(m[1], m[2].toUpperCase());
+  }
+  return out;
+}
+function checkPalette() {
+  const site = paletteOf('world/css/world.css');
+  for (const [name, value] of paletteOf('world/css/tracker.css')) {
+    if (!site.has(name)) errors.push(`world/css/tracker.css: --${name} is not a token in world/css/world.css`);
+    else if (site.get(name) !== value) {
+      errors.push(`world/css/tracker.css: --${name} is ${value}, but world/css/world.css has ${site.get(name)}`);
+    }
+  }
+}
+
 const check = process.argv.includes('--check');
 const parsed = parse(fs.readFileSync(SRC, 'utf8'));
 if (!parsed.sections.length) bad(1, 'no "## N · Title" sections found');
+checkPalette();
 if (errors.length) {
   console.error(errors.join('\n'));
   console.error(`\n${errors.length} problem(s). ${path.relative(ROOT, OUT)} was not written.`);

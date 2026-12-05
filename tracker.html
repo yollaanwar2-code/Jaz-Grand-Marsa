@@ -3,23 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>JGM Task Tracker</title>
+<title>Overview · JGM Task Tracker</title>
 <meta name="description" content="The JAZ Grand Marsa task tracker: every task, its status and its evidence, as recorded in TASK-TRACKER.md.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="world/css/tracker.css">
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="back" href="index.html">JAZ Grand Marsa</a>
-    <span class="meta" id="updated"></span>
-  </header>
-  <nav class="tabs" id="tabs" aria-label="Pages"></nav>
-  <main id="main" tabindex="-1"><p class="muted">Loading…</p></main>
-  <footer class="foot">Read from TASK-TRACKER.md at the last publish, so it shows the file as it stood then. A task is Completed only when it has been implemented and tested.</footer>
+<a class="skip" href="#main">Skip to content</a>
+<div class="app">
+  <!-- Left navigation. On a phone this becomes a top bar, and the Menu button opens the list full width. -->
+  <aside class="side" id="side">
+    <div class="side-top">
+      <a class="brand" href="index.html">JAZ Grand Marsa</a>
+      <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 4.5h12M2 8h12M2 11.5h12"/></svg>
+        Menu
+      </button>
+    </div>
+    <!-- The page links, filled in by world/js/tracker.js -->
+    <nav class="nav" id="nav" aria-label="Pages"></nav>
+  </aside>
+
+  <div class="page">
+    <div class="wrap">
+      <!-- Header: breadcrumb, page title, update date and the search field. Filled in by world/js/tracker.js. -->
+      <header class="head">
+        <nav class="crumb" id="crumb" aria-label="Breadcrumb"></nav>
+        <div class="titlebar">
+          <h1 id="title">JGM Task Tracker</h1>
+          <p class="updated" id="updated"></p>
+        </div>
+        <form class="search" id="search" role="search">
+          <label for="q">Search</label>
+          <input id="q" type="search" autocomplete="off" placeholder="ID, task, status or evidence">
+        </form>
+      </header>
+
+      <main id="main" tabindex="-1"><p class="muted">Loading...</p></main>
+      <footer class="foot" id="foot"></footer>
+    </div>
+  </div>
 </div>
 <script type="module" src="world/js/tracker.js"></script>
 </body>

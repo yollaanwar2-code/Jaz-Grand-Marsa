@@ -1,61 +1,255 @@
-/* Task tracker page (tracker.html). Brief: pure white, very small regular type, no cards, no bullets,
-   no charts, no images, no gradients, subtle grey, and only tiny touches of GCC green (#003D00). */
-:root { --ink: #111111; --mut: #6b6b6b; --line: #ebebeb; --gcc: #003d00; --dot: #bdbdbd; }
-* { box-sizing: border-box; }
-html, body { margin: 0; background: #ffffff; color: var(--ink); }
+/* Task tracker page (tracker.html), in the project's own visual system.
+   The tokens below are copied from the :root of world/css/world.css. tools/build-tracker.js checks that each copy
+   matches world.css and fails the build when one changes without the other.
+   Geist at 400 and 500 only. White, near-black and neutral greys, hairlines, no shadows, images or gradients.
+   Green (--gcc) is used for three things only: the Completed mark, the active nav item and the active status filter. */
+:root {
+  --paper: #FFFFFF;   /* world.css --paper: page */
+  --cream: #F1F1EF;   /* world.css --cream: row and link hover */
+  --sand: #E2E2DF;    /* world.css --sand: hairlines */
+  --line2: #C9C9C5;   /* world.css --line2: chip borders, table heads */
+  --ink: #0A0A0A;     /* world.css --ink: text and status marks */
+  --ink2: #2B2B2B;    /* world.css --ink2: secondary text */
+  --mut: #6B6B68;     /* world.css --mut: labels and notes */
+  --mut2: #9A9A96;    /* world.css --mut2: spare neutral */
+  --gcc: #1E4E24;     /* world.css --gcc: Completed mark, active nav item, active status filter */
+  --gcc-l: #E4EDE5;   /* world.css --gcc-l: active nav item background */
+  color-scheme: light;
+}
+
+/* ---- Base ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--paper); }
 body {
-  font: 400 14px/1.55 Geist, system-ui, -apple-system, "Segoe UI", sans-serif;
-  -webkit-text-size-adjust: 100%;
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 14px/1.5 Geist, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-h1, h2, p, div, span, a, button, nav { font-weight: 400; }
-.wrap { max-width: 680px; margin: 0 auto; padding: 22px 16px 56px; }
-
-.top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 16px; flex-wrap: wrap; }
-.back { color: var(--ink); text-decoration: none; font-size: 13px; }
-.back:hover { text-decoration: underline; text-decoration-color: var(--gcc); text-underline-offset: 3px; }
-.meta { color: var(--mut); font-size: 12px; }
-
-.tabs { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 22px 0 0; }
-.tabs a { color: var(--mut); text-decoration: none; font-size: 13px; padding: 2px 0; border-bottom: 1px solid transparent; }
-.tabs a:hover { color: var(--ink); }
-.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--gcc); }
-.tabs a:focus-visible, .back:focus-visible { outline: 1px solid var(--gcc); outline-offset: 3px; }
-
+h1, h2, p, dl, dd, dt { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+svg { display: block; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 main:focus { outline: none; }
-h1 { font-size: 20px; line-height: 1.3; margin: 34px 0 4px; }
-.ref { color: var(--mut); font-size: 12px; margin: 0 0 18px; min-height: 1em; }
-.lead { color: var(--mut); font-size: 13px; margin: 0 0 22px; max-width: 60ch; }
-.muted { color: var(--mut); }
 
-.count {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
-  padding: 10px 0; border-top: 1px solid var(--line);
+/* Skip link: hidden until it takes keyboard focus */
+.skip {
+  position: absolute; left: 12px; top: -80px; z-index: 50;
+  background: var(--ink); color: var(--paper); padding: 10px 14px;
+  font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
 }
-.count .num { font-variant-numeric: tabular-nums; color: var(--ink); }
+.skip:focus { top: 12px; }
 
-.row { padding: 12px 0; border-top: 1px solid var(--line); }
-.row .id { color: var(--mut); font-size: 12px; font-variant-numeric: tabular-nums; }
-.row .t { margin: 2px 0 4px; }
-.row .st { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--mut); }
-.row .st::before { content: ""; width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--dot); flex: none; }
-.row .st.s-in-progress::before { border-color: var(--mut); }
-.row .st.s-under-review::before { border-color: var(--mut); background: var(--mut); opacity: .35; }
-.row .st.s-testing::before { border-color: var(--mut); background: var(--mut); opacity: .7; }
-.row .st.s-completed { color: var(--ink); }
-.row .st.s-completed::before { background: var(--gcc); border-color: var(--gcc); }
-.row .st.s-blocked { color: var(--ink); }
-.row .st.s-blocked::before { background: var(--ink); border-color: var(--ink); }
-.row .ev { color: var(--mut); font-size: 13px; margin: 4px 0 0; }
+/* ---- Frame: a top bar with a Menu button on a phone, a fixed left navigation from 900px ---- */
+.app { min-height: 100vh; }
+.side { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--sand); }
+.side.open { position: static; }
+.side-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; }
+.brand { font-size: 14px; font-weight: 500; }
+/* Chip: 999px radius, 30px minimum height, 1px border, as on the site */
+.menu {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 30px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 999px; font-size: 13px;
+}
+.menu[aria-expanded="true"] { background: var(--cream); }
+.menu svg { width: 16px; height: 16px; }
+.menu path { stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; fill: none; }
+.nav { display: none; padding: 4px 0 20px; border-top: 1px solid var(--sand); }
+.side.open .nav { display: block; }
 
-.gap { display: grid; grid-template-columns: 26px 1fr; padding: 10px 0; border-top: 1px solid var(--line); }
-.gap .n { color: var(--mut); font-variant-numeric: tabular-nums; }
+/* Navigation: three groups, each with a small label; each item shows its count */
+.nav-group { margin-top: 18px; }
+.nav-label {
+  padding: 0 20px 6px; font-size: 12px; font-weight: 500; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--mut);
+}
+.nav a {
+  position: relative; display: flex; align-items: baseline; gap: 10px;
+  padding: 8px 20px; font-size: 14px; color: var(--ink2);
+}
+.nav a:hover { background: var(--cream); color: var(--ink); }
+/* The active item: green text on a light green tint, with a green bar at its left edge */
+.nav a[aria-current="page"] { color: var(--gcc); background: var(--gcc-l); font-weight: 500; }
+.nav a[aria-current="page"]::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--gcc); }
+.nav .num { width: 16px; font-size: 12px; color: var(--mut); font-variant-numeric: tabular-nums; }
+.nav .name { flex: 1; min-width: 0; }
+.nav .count { font-size: 12px; color: var(--mut); font-variant-numeric: tabular-nums; }
+.nav a[aria-current="page"] .num, .nav a[aria-current="page"] .count { color: var(--gcc); }
 
-.dec { padding: 12px 0; border-top: 1px solid var(--line); }
-.dec p { margin: 3px 0 0; color: var(--mut); }
+/* Content column: head, main and foot share one inner width, so their rules and the tables line up */
+.page { min-width: 0; }
+.wrap { max-width: 1120px; padding: 0 16px; }
+.head { padding: 20px 0 18px; border-bottom: 1px solid var(--sand); }
+main { padding: 24px 0 56px; }
+.foot { padding: 14px 0 36px; border-top: 1px solid var(--sand); font-size: 12px; color: var(--mut); }
 
-.foot { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--mut); font-size: 12px; }
+@media (min-width: 900px) {
+  .app { display: grid; grid-template-columns: 240px minmax(0, 1fr); }
+  .side {
+    height: 100vh; overflow-y: auto;
+    border-right: 1px solid var(--sand); border-bottom: 0; padding: 26px 0 28px;
+  }
+  .side-top { display: block; padding: 0 20px; margin-bottom: 8px; }
+  .menu { display: none; }
+  .nav { display: block; padding: 0; border-top: 0; }
+  .wrap { padding: 0 48px; }
+  .head { padding: 34px 0 22px; }
+  main { padding: 26px 0 72px; }
+  .foot { padding-bottom: 40px; }
+}
 
-@media (max-width: 430px) {
-  .wrap { padding: 18px 16px 48px; }
-  h1 { margin-top: 28px; }
+/* ---- Header: breadcrumb, title, update date, search ---- */
+.crumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--mut); }
+.crumb li { display: inline-flex; align-items: center; gap: 6px; }
+.crumb a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.crumb .chev { width: 12px; height: 12px; color: var(--mut); }
+
+.titlebar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-top: 10px; }
+h1 { font-size: 22px; font-weight: 500; line-height: 1.25; letter-spacing: -.01em; }
+.updated { font-size: 12px; color: var(--mut); font-variant-numeric: tabular-nums; }
+
+.search { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+.search label { font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--mut); }
+/* Chip-shaped field: 999px radius, 30px minimum height, 1px border */
+.search input {
+  flex: 1 1 220px; min-width: 0; max-width: 360px; min-height: 30px; padding: 4px 14px;
+  border: 1px solid var(--line2); border-radius: 999px; background: var(--paper); font-size: 14px;
+}
+.search input::placeholder { color: var(--mut); }
+
+/* ---- Text blocks ---- */
+.lead { max-width: 64ch; color: var(--ink2); }
+.ref, .muted { font-size: 13px; color: var(--mut); }
+/* Section headings step down from the page title: 16px, medium weight */
+h2 { margin-top: 40px; font-size: 16px; font-weight: 500; line-height: 1.3; }
+
+/* ---- Summary row: Total and the six statuses, divided by hairlines, not boxed ---- */
+.figs {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 26px; border-bottom: 1px solid var(--sand);
+}
+.fig { min-width: 0; padding: 14px 0 16px; border-top: 1px solid var(--sand); }
+.fig dt {
+  font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--mut); overflow-wrap: anywhere;
+}
+.fig dd { margin-top: 4px; font-size: 22px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+/* Phone: Total spans both columns, so the six statuses sit in two columns of three */
+.fig:first-child { grid-column: 1 / -1; }
+@media (max-width: 899px) {
+  .fig:nth-child(2n+1):not(:first-child) { padding-left: 16px; border-left: 1px solid var(--sand); }
+}
+@media (min-width: 900px) {
+  .figs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .fig:first-child { grid-column: auto; }
+  .fig:nth-child(4n+2), .fig:nth-child(4n+3), .fig:nth-child(4n) { padding-left: 18px; border-left: 1px solid var(--sand); }
+}
+@media (min-width: 1240px) {
+  .figs { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .fig:nth-child(n+2) { padding-left: 18px; border-left: 1px solid var(--sand); }
+}
+
+/* ---- Legend: the key for the status marks ---- */
+.legend { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 22px; font-size: 13px; color: var(--ink2); }
+.legend li { display: inline-flex; align-items: center; gap: 8px; }
+
+/* ---- Status marks: one ink hue; fill, ring and shape tell the states apart. Completed is the only green mark. ---- */
+.mark { width: 12px; height: 12px; flex: none; color: var(--ink); }
+.s-completed .mark { color: var(--gcc); }
+.st { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 13px; color: var(--ink2); }
+
+/* ---- Status filters: text links above a table; the active one is underlined in green ---- */
+.filters {
+  display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 24px;
+  border-bottom: 1px solid var(--sand);
+}
+.filters button { position: relative; padding: 8px 0 10px; font-size: 13px; color: var(--mut); white-space: nowrap; }
+.filters button:hover { color: var(--ink); }
+.filters button[aria-pressed="true"] { color: var(--ink); font-weight: 500; }
+.filters button[aria-pressed="true"]::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--gcc);
+}
+.filters .n { margin-left: 6px; font-size: 12px; color: var(--mut); font-variant-numeric: tabular-nums; }
+/* A note that sits under the status filters (see unrecordedNote in tracker.js) gets room below the rule */
+.filters + .ref { margin-top: 14px; }
+
+/* ---- Tables ---- */
+/* A table that is wider than its box (By section on a phone) scrolls inside its own box, never the page */
+.tblwrap { overflow-x: auto; }
+.tbl { width: 100%; border-collapse: collapse; }
+.tbl th, .tbl td {
+  text-align: left; vertical-align: top; padding: 12px 20px 12px 0;
+  border-bottom: 1px solid var(--sand); font-size: 14px; font-weight: 400; overflow-wrap: anywhere;
+}
+.tbl thead th {
+  padding: 10px 20px 10px 0; font-size: 12px; font-weight: 500; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--mut); white-space: nowrap; border-bottom-color: var(--line2);
+}
+.tbl tbody tr:hover > th, .tbl tbody tr:hover > td { background: var(--cream); }
+.tbl .id { width: 1%; white-space: nowrap; font-size: 13px; color: var(--mut); font-variant-numeric: tabular-nums; }
+.tbl .stc { width: 1%; white-space: nowrap; }
+.tbl .t { display: block; color: var(--ink); }
+.tbl .sub { display: block; margin-top: 4px; font-size: 13px; color: var(--mut); line-height: 1.5; }
+.tbl .rt { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tbl thead th.rt { text-align: right; }
+.tbl tbody th, .tbl tfoot th { color: var(--ink); }
+.tbl tfoot th, .tbl tfoot td { font-weight: 500; border-top: 1px solid var(--line2); border-bottom: 0; }
+.tbl a { text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 3px; }
+.tbl a:hover { text-decoration-color: var(--ink); }
+.tbl .pre { display: inline-block; width: 22px; font-size: 13px; color: var(--mut); font-variant-numeric: tabular-nums; }
+
+.empty { padding: 20px 0; color: var(--mut); border-bottom: 1px solid var(--sand); }
+
+/* ---- Decisions: a list of title and text ---- */
+/* The header's hairline is the only rule above the list; each item has its own rule below */
+.decs { margin-top: 0; }
+.dec {
+  display: grid; grid-template-columns: minmax(180px, 280px) minmax(0, 1fr); gap: 6px 32px;
+  padding: 16px 0; border-bottom: 1px solid var(--sand);
+}
+.dec dt { font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
+.dec dd { color: var(--ink2); max-width: 72ch; overflow-wrap: anywhere; }
+
+/* ---- Phone (below 900px) ---- */
+@media (max-width: 899px) {
+  .search input { max-width: none; flex-basis: 100%; }
+  .dec { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+
+  /* Task tables: each row is a block. Line 1: ID and status. Then the task with its access and evidence
+     lines, then the meta values (priority, depends on) on one line. The header row stays for
+     screen readers only. */
+  .tasks thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .tasks, .tasks tbody { display: block; width: 100%; }
+  .tasks tr {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px;
+    padding: 14px 0; border-bottom: 1px solid var(--sand);
+  }
+  .tbl.tasks td { display: block; border: 0; padding: 0; width: auto; }
+  .tbl.tasks tbody tr:hover > td { background: none; }
+  .tbl.tasks .id { order: 1; width: auto; }
+  .tbl.tasks .stc { order: 2; width: auto; margin-left: auto; }
+  .tbl.tasks .task { order: 3; flex: 1 1 100%; }
+  .tbl.tasks .meta { order: 4; font-size: 13px; color: var(--ink2); }
+  .tbl.tasks .meta::before {
+    content: attr(data-label); margin-right: 6px;
+    font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--mut);
+  }
+  /* A blank Priority or Depends on is left out on a phone; the line above the table already says it is not recorded */
+  .tbl.tasks td.blank { display: none; }
+
+  /* By section on a phone: the same table as on a desktop, in smaller type. It is at least 600px wide, so on a
+     phone it scrolls inside its own box; its words are never broken mid-word to fit the width. */
+  .tbl.sum { min-width: 600px; }
+  .tbl.sum th, .tbl.sum td { padding: 10px 10px 10px 0; font-size: 13px; overflow-wrap: normal; }
+  .tbl.sum thead th { font-size: 11px; letter-spacing: .06em; padding-bottom: 8px; white-space: normal; }
+  .tbl.sum tbody th { min-width: 130px; }
+
+  /* Numbered gaps stay a two-column table; the number column stays narrow */
+  .gaps th.id { width: 1%; }
 }

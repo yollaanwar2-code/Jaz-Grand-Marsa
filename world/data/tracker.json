@@ -13,9 +13,9 @@
   "counts": {
     "Not Started": 31,
     "In Progress": 14,
-    "Under Review": 6,
+    "Under Review": 7,
     "Testing": 6,
-    "Completed": 2,
+    "Completed": 1,
     "Blocked": 3
   },
   "sections": [
@@ -541,8 +541,8 @@
           "title": "Task tracker as a dashboard page (tracker.html), read from this file",
           "priority": "P1",
           "depends": "—",
-          "status": "Completed",
-          "evidence": "Built by tools/build-tracker.js into world/data/tracker.json. Checked in a browser at 430 px and 1280 px: no horizontal scroll, regular weight only, no images or boxes, row counts match the data. It shows the file as it stood at the last build, so it updates at each publish, not in real time"
+          "status": "Under Review",
+          "evidence": "Built by tools/build-tracker.js into world/data/tracker.json. Left navigation, status table and search, in the site's palette (world/css/world.css). Browser check on 5 Dec 2026 at 390 px and 1440 px: no console errors, no page scroll, By section columns add up to Tasks. Held at Under Review: a check proves the code runs, not that the design is accepted, and the client has not yet reviewed this layout. It shows the file as it stood at the last build, so it updates at each publish, not in real time"
         },
         {
           "id": "WB-05",
@@ -558,7 +558,7 @@
           "priority": "P2",
           "depends": "client",
           "status": "Under Review",
-          "evidence": "Set out for the GCC proposal page on 3 Dec. Applied to the tracker page only, until the client confirms it for JGM"
+          "evidence": "Set out for the GCC proposal page on 3 Dec. The 3 Dec white brief was applied to the tracker page without the client's confirmation, which was wrong. The tracker now uses the site's palette (world/css/world.css), following master prompt section 04 (restrained colour, generous white space, no cards, no decorative elements). The client confirms which brief applies to JGM pages"
         }
       ],
       "gaps": [],
