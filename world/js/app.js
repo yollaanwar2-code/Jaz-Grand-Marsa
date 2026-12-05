@@ -30,6 +30,7 @@ router
   .register('design', V('design'))
   .register('design/:section', V('design'))
   .register('film', V('film'))
+  .register('walk', V('walk'))
   .register('journey', V('journey'))
   .register('journey/:chapter', V('journey'))
   .register('timeline', V('timeline'))
@@ -60,6 +61,7 @@ const MENU = [
     ['Staff Accommodation', 'area/staff', 'The priority package'],
     ['Landscape', 'area/landscape', 'Gardens, piazza, paths'],
     ['Site Works & Utilities', 'area/site', 'Existing site, roads, networks'],
+    ['Walk test', 'walk', 'First-person movement on a plain test ground, no project geometry'],
   ]],
   ['Understand', [
     ['Project Overview', 'overview', 'What, where, done, next, decisions'],
