@@ -10,8 +10,8 @@ export default {
 
     const canvas = h('canvas.wk-canvas', {
       tabindex: '0',
-      role: 'img',
-      'aria-label': 'First-person test ground: a plain grid with no project geometry. Click it, then use the keys.',
+      role: 'application',
+      'aria-label': 'First-person test ground with no project geometry. Click the view, then use the keys.',
     });
     const hudRoot = h('dl.wk-hud', { 'aria-label': 'Position and view' });
     const hud = {
@@ -22,10 +22,10 @@ export default {
       eye: h('dd', { text: '' }),
     };
     hudRoot.append(
-      h('dt', { text: 'Position' }), hud.pos,
-      h('dt', { text: 'Heading' }), hud.heading,
+      h('dt', { text: 'Position (grid)' }), hud.pos,
+      h('dt', { text: 'Heading (grid)' }), hud.heading,
       h('dt', { text: 'Look' }), hud.look,
-      h('dt', { text: 'Eye height' }), hud.eye);
+      h('dt', { text: 'Eye height (reference)' }), hud.eye);
 
     const stage = h('div.wk-stage', canvas, hudRoot);
     const keys = [
@@ -39,20 +39,21 @@ export default {
     ];
     const foot = h('div.wk-foot',
       h('div.wk-head',
-        h('span.kicker', { text: 'Walk test · EX-01' }),
+        h('span.kicker', { text: 'Walk test' }),
         h('h1.wk-title', { text: 'Walk on the test ground' })),
       h('p.wk-note', {
-        text: 'A plain ground with a metre grid, to test the walking controls. It holds no project geometry: '
-          + 'no building, wall or route is shown here. Walls and collision come next (EX-02).',
+        text: 'Click the view first, then use the keys. The ground is plain, with a metre grid, to test the walking controls. '
+          + 'It holds no project geometry: no building, wall or route is shown here, and walls and collision are not in this test yet.',
       }),
+      h('div.wk-actions', h('a.btn', { href: app.href('map') }, 'Master Plan')),
       h('dl.wk-keys', keys.map(([k, v]) => h('div.wk-key', h('dt', h('kbd', { text: k })), h('dd', { text: v })))),
-      h('p.wk-phone', { text: 'On a phone you can look around by dragging. Walking by touch comes with EX-03.' }),
-      h('div.wk-actions', h('a.btn', { href: app.href('map') }, 'Master Plan')));
+      h('p.wk-phone', { text: 'On a phone, drag to look around. Walking by touch is not in this test yet.' }));
 
     root.append(h('section.wk', stage, foot));
 
     const walk = createWalk(canvas, hud);
     if (!walk) {
+      hudRoot.remove();
       canvas.replaceWith(h('p.wk-nogl', { text: 'This browser cannot show the test ground, because it has no WebGL.' }));
     }
     return {

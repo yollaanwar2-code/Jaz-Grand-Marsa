@@ -1,6 +1,6 @@
 # JGM · Live task tracker
 
-Updated 4 Dec 2026 · branch `claude/jaz-grand-marsa-build-03jcav`
+Updated 5 Dec 2026 · branch `claude/jaz-grand-marsa-build-03jcav`
 
 Statuses: Not Started · In Progress · Under Review · Testing · Completed · Blocked.
 A task is Completed only when it has been implemented and tested, with evidence listed here.
@@ -74,9 +74,9 @@ A render or a written plan alone does not complete a task.
 
 | ID | Task | Priority | Depends on | Status | Evidence / remaining |
 |---|---|---|---|---|---|
-| EX-01 | First-person walking: forward, back, strafe, turn, look up and down, eye height | P1 | — | Not Started | Current engine moves between fixed views, not through space |
-| EX-02 | Collision detection (walls, furniture, equipment) | P1 | EX-01 | Not Started | |
-| EX-03 | Keyboard, mouse, touch and gamepad input | P2 | EX-01 | Not Started | |
+| EX-01 | First-person walking: forward, back, strafe, turn, look up and down, eye height | P1 | — | Testing | Built in `world/js/engine/walk.js`, `world/js/views/walk.js`, `world/css/walk.css`, route `walk` in `world/js/app.js`. Test: `node tools/qa-walk.cjs <output dir>` (36 headless checks at 1440×900 and 390×844: speeds, turns, limits, drag, focus-gated keys, Ctrl and Cmd shortcuts, HUD, context loss, screen density, reach of the Master Plan button), 36/36 on 5 Dec 2026. Site QA `tools/qa-world.cjs --quick`: 169 checks, 0 failures. No project geometry; eye height is a reference value only. Not yet tried on a real phone or touch screen. Completed only after a person has walked it |
+| EX-02 | Collision detection (walls, furniture, equipment) | P1 | EX-01 | Not Started | Needs wall data for the test ground and the project, which the repo does not hold yet |
+| EX-03 | Keyboard, mouse, touch and gamepad input | P2 | EX-01 | In Progress | Keyboard and mouse drag work in EX-01 and are covered by its checks. Walking by touch and gamepad are not started |
 | EX-04 | Third-person follow camera | P3 | EX-01 | Not Started | |
 | EX-05 | First working prototype: one integrated zone (corridor, guest room, MEP, building) | P1 | EX-01, EX-02, CS-03, RM-01 | Not Started | Named as the first working prototype in the 4 Dec screenshots (RF-01). Those are AI-chat replies shared by the client, not a verified brief. No walkable zone exists yet. Guest-room stills exist (RM-01) |
 

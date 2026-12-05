@@ -1,6 +1,6 @@
 {
   "source": "TASK-TRACKER.md",
-  "updated": "4 Dec 2026",
+  "updated": "5 Dec 2026",
   "statuses": [
     "Not Started",
     "In Progress",
@@ -11,10 +11,10 @@
   ],
   "total": 62,
   "counts": {
-    "Not Started": 31,
-    "In Progress": 14,
+    "Not Started": 29,
+    "In Progress": 15,
     "Under Review": 7,
-    "Testing": 6,
+    "Testing": 7,
     "Completed": 1,
     "Blocked": 3
   },
@@ -351,8 +351,8 @@
           "title": "First-person walking: forward, back, strafe, turn, look up and down, eye height",
           "priority": "P1",
           "depends": "—",
-          "status": "Not Started",
-          "evidence": "Current engine moves between fixed views, not through space"
+          "status": "Testing",
+          "evidence": "Built in world/js/engine/walk.js, world/js/views/walk.js, world/css/walk.css, route walk in world/js/app.js. Test: node tools/qa-walk.cjs <output dir> (36 headless checks at 1440×900 and 390×844: speeds, turns, limits, drag, focus-gated keys, Ctrl and Cmd shortcuts, HUD, context loss, screen density, reach of the Master Plan button), 36/36 on 5 Dec 2026. Site QA tools/qa-world.cjs --quick: 169 checks, 0 failures. No project geometry; eye height is a reference value only. Not yet tried on a real phone or touch screen. Completed only after a person has walked it"
         },
         {
           "id": "EX-02",
@@ -360,15 +360,15 @@
           "priority": "P1",
           "depends": "EX-01",
           "status": "Not Started",
-          "evidence": ""
+          "evidence": "Needs wall data for the test ground and the project, which the repo does not hold yet"
         },
         {
           "id": "EX-03",
           "title": "Keyboard, mouse, touch and gamepad input",
           "priority": "P2",
           "depends": "EX-01",
-          "status": "Not Started",
-          "evidence": ""
+          "status": "In Progress",
+          "evidence": "Keyboard and mouse drag work in EX-01 and are covered by its checks. Walking by touch and gamepad are not started"
         },
         {
           "id": "EX-04",

@@ -4,7 +4,8 @@
 // What it does not do: there is no project geometry here. The ground is a metre grid with a 10 m line; nothing
 // in it is a building, wall, route or level. Walls and collision are EX-02. Touch walking is EX-03.
 //
-// Controls
+// Controls. The keys work only while the canvas has focus, so click the view first. Ctrl, Cmd and Alt
+// combinations belong to the browser and are left alone.
 //   W / S         walk forward / back            (Shift to run)
 //   A / D         strafe left / right
 //   ← / →         turn left / right
@@ -27,8 +28,8 @@ const EYE_MIN = 0.6;
 const EYE_MAX = 1.8;
 const EYE_RATE = 0.5;        // m/s with Q or E
 const FOV = 65 * Math.PI / 180;
-const BOUND = 200;           // the walk stops at 200 m from the centre of the ground
-const GROUND = 300;          // the ground is drawn to 300 m; the fog hides its edge
+const BOUND = 150;           // the walk stops 150 m from the centre of the ground
+const GROUND = 400;          // the ground is drawn to 400 m from the centre, so its edge is at least 250 m from any walk position
 const KEYS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'ShiftLeft', 'ShiftRight',
   'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']);
 const COMPASS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
@@ -61,6 +62,8 @@ void main() {
   vec3 col = vec3(0.105, 0.105, 0.098);
   col = mix(col, vec3(0.27, 0.27, 0.26), minor * 0.9);
   col = mix(col, vec3(0.52, 0.52, 0.50), major);
+  // Fog fades to the background colour from 40 m and is complete from 160 m, which is inside the 250 m
+  // minimum distance to the ground edge, so the edge is never seen.
   col = mix(col, vec3(0.06, 0.06, 0.055), smoothstep(40.0, 160.0, d));
   gl_FragColor = vec4(col, 1.0);
 }`;
@@ -96,7 +99,6 @@ function mul(a, b) {
 }
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const isEditable = t => !!t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
 
 function compile(gl, type, src) {
   const sh = gl.createShader(type);
@@ -113,40 +115,47 @@ export function createWalk(canvas, hud = {}) {
     || canvas.getContext('experimental-webgl');
   if (!gl) return null;
 
-  const prog = gl.createProgram();
-  gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VS));
-  gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, FS));
-  gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
-  gl.useProgram(prog);
+  // The GPU program and buffers. They are built again if the browser drops the context and restores it.
+  let uVP = null, uEye = null;
+  function setupGL() {
+    const prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VS));
+    gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    gl.useProgram(prog);
 
-  const buf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
-    -GROUND, 0, -GROUND, GROUND, 0, -GROUND, -GROUND, 0, GROUND,
-    -GROUND, 0, GROUND, GROUND, 0, -GROUND, GROUND, 0, GROUND,
-  ]), gl.STATIC_DRAW);
-  const aPos = gl.getAttribLocation(prog, 'aPos');
-  gl.enableVertexAttribArray(aPos);
-  gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
-  const uVP = gl.getUniformLocation(prog, 'uVP');
-  const uEye = gl.getUniformLocation(prog, 'uEye');
-  gl.clearColor(0.06, 0.06, 0.055, 1);
-  gl.enable(gl.DEPTH_TEST);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+      -GROUND, 0, -GROUND, GROUND, 0, -GROUND, -GROUND, 0, GROUND,
+      -GROUND, 0, GROUND, GROUND, 0, -GROUND, GROUND, 0, GROUND,
+    ]), gl.STATIC_DRAW);
+    const aPos = gl.getAttribLocation(prog, 'aPos');
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+    uVP = gl.getUniformLocation(prog, 'uVP');
+    uEye = gl.getUniformLocation(prog, 'uEye');
+    gl.clearColor(0.06, 0.06, 0.055, 1);
+    gl.enable(gl.DEPTH_TEST);
+  }
+  setupGL();
 
   // Position: x, z on the ground, heading (yaw) in radians, pitch in radians, eye height in metres.
   const s = { x: 0, z: 0, yaw: 0, pitch: 0, eye: EYE_DEFAULT };
   const keys = new Set();
-  let drag = null, raf = 0, last = 0, hudAt = 0, destroyed = false;
+  let drag = null, raf = 0, last = 0, hudAt = 0, lastDpr = 0, lost = false, destroyed = false;
 
   function resize() {
     const r = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpi = window.devicePixelRatio || 1;
+    lastDpr = dpi;
+    const dpr = Math.min(dpi, 2);
     const w = Math.max(1, Math.round(r.width * dpr)), hgt = Math.max(1, Math.round(r.height * dpr));
     if (canvas.width !== w || canvas.height !== hgt) { canvas.width = w; canvas.height = hgt; }
     gl.viewport(0, 0, w, hgt);
   }
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => resize());
   ro.observe(canvas);
   resize();
 
@@ -185,23 +194,26 @@ export function createWalk(canvas, hud = {}) {
     gl.drawArrays(gl.TRIANGLES, 0, 6);
   }
 
+  const fmt1 = v => (Math.abs(v) < 0.05 ? 0 : v).toFixed(1);   // never "-0.0"
   function showHud() {
-    const deg = rad => ((rad * 180 / Math.PI) % 360 + 360) % 360;
-    const heading = deg(s.yaw);
+    const heading = Math.round(((s.yaw * 180 / Math.PI) % 360 + 360) % 360) % 360;   // whole degrees, never 360
     const pitchDeg = s.pitch * 180 / Math.PI;
+    const look = Math.round(pitchDeg) || 0;
     const values = {
-      x: s.x.toFixed(1), z: s.z.toFixed(1), heading: heading.toFixed(0), look: pitchDeg.toFixed(0), eye: s.eye.toFixed(2),
+      x: fmt1(s.x), z: fmt1(s.z), heading: String(heading), look: String(look), eye: s.eye.toFixed(2),
     };
     if (hud.root) for (const [k, v] of Object.entries(values)) hud.root.dataset[k] = v;
     if (hud.pos) hud.pos.textContent = `x ${values.x} m, z ${values.z} m`;
-    if (hud.heading) hud.heading.textContent = `${values.heading}° ${COMPASS[Math.round(heading / 45) % 8]}`;
-    if (hud.look) hud.look.textContent = Math.abs(pitchDeg) < 0.5 ? 'level' : `${Math.abs(pitchDeg).toFixed(0)}° ${pitchDeg > 0 ? 'up' : 'down'}`;
+    if (hud.heading) hud.heading.textContent = `${heading}° ${COMPASS[Math.round(heading / 45) % 8]}`;
+    if (hud.look) hud.look.textContent = Math.abs(pitchDeg) < 0.5 ? 'level' : `${Math.abs(look)}° ${pitchDeg > 0 ? 'up' : 'down'}`;
     if (hud.eye) hud.eye.textContent = `${values.eye} m`;
   }
 
   function frame(t) {
     raf = 0;
-    if (destroyed) return;
+    if (destroyed || lost) return;
+    // A move to a screen with another pixel density changes the drawing buffer size.
+    if ((window.devicePixelRatio || 1) !== lastDpr) resize();
     const dt = last ? Math.min(0.05, (t - last) / 1000) : 0;
     last = t;
     step(dt);
@@ -210,17 +222,37 @@ export function createWalk(canvas, hud = {}) {
     raf = requestAnimationFrame(frame);
   }
 
+  // If the browser drops the GPU context, stop drawing. When it is restored, rebuild the GPU objects and carry on.
+  const onLost = e => {
+    e.preventDefault();
+    lost = true;
+    cancelAnimationFrame(raf);
+    raf = 0;
+  };
+  const onRestored = () => {
+    lost = false;
+    setupGL();
+    resize();
+    last = 0;
+    if (!destroyed) raf = requestAnimationFrame(frame);
+  };
+
   // ---- input ----
+  // Keys count only while the canvas has focus, so the rest of the page keeps its own keys.
+  // A Ctrl, Cmd or Alt combination belongs to the browser: it clears the held keys and is otherwise left alone.
   const onKeyDown = e => {
-    if (!KEYS.has(e.code) || isEditable(e.target)) return;
+    if (document.activeElement !== canvas) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) { keys.clear(); return; }
+    if (!KEYS.has(e.code)) return;
     keys.add(e.code);
-    e.preventDefault();   // the arrows and Space must not scroll the page while walking
+    e.preventDefault();   // the arrows must not scroll the page while the view is being walked
   };
   const onKeyUp = e => keys.delete(e.code);
   const clearKeys = () => keys.clear();
 
   const onDown = e => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (drag) return;     // a second finger does not take the look from the first
     drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
     try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* not every browser allows it */ }
     canvas.focus({ preventScroll: true });
@@ -237,15 +269,18 @@ export function createWalk(canvas, hud = {}) {
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
   window.addEventListener('blur', clearKeys);
+  canvas.addEventListener('blur', clearKeys);
   canvas.addEventListener('pointerdown', onDown);
   canvas.addEventListener('pointermove', onMove);
   canvas.addEventListener('pointerup', onUp);
   canvas.addEventListener('pointercancel', onUp);
+  canvas.addEventListener('webglcontextlost', onLost);
+  canvas.addEventListener('webglcontextrestored', onRestored);
 
   raf = requestAnimationFrame(frame);
 
   return {
-    state: () => ({ ...s, yaw: s.yaw, pitch: s.pitch }),
+    state: () => ({ ...s }),
     destroy() {
       destroyed = true;
       cancelAnimationFrame(raf);
@@ -253,10 +288,13 @@ export function createWalk(canvas, hud = {}) {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', clearKeys);
+      canvas.removeEventListener('blur', clearKeys);
       canvas.removeEventListener('pointerdown', onDown);
       canvas.removeEventListener('pointermove', onMove);
       canvas.removeEventListener('pointerup', onUp);
       canvas.removeEventListener('pointercancel', onUp);
+      canvas.removeEventListener('webglcontextlost', onLost);
+      canvas.removeEventListener('webglcontextrestored', onRestored);
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     },
   };
