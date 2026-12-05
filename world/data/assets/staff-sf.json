@@ -1,0 +1,108 @@
+{
+ "assets": {
+  "sf-staff-allocation": {
+   "src": "world/media/staff/staff-allocation.webp",
+   "w": 2813,
+   "h": 1988,
+   "kind": "plan",
+   "provenance": "sf-plan",
+   "area": "staff",
+   "title": "Requirement and allocation",
+   "source": "Studio Five · Staff Housing – Unit Allocation, Client Summary Rev 01 · Nov 2026 (file JGM - Staff Complex - REV 01 - 15.11.2026)",
+   "approval": "Concept stage · Rev 01 submitted 15 Nov 2026; Operator comments of 25 Nov and GCC clarifications of 29 Nov apply",
+   "restrictions": "Studio Five design material: proposed design only.",
+   "thumb": "world/media/thumb/sf-staff-allocation.webp"
+  },
+  "sf-staff-allocation-floors": {
+   "src": "world/media/staff/staff-allocation-floors.webp",
+   "w": 2813,
+   "h": 1988,
+   "kind": "plan",
+   "provenance": "sf-plan",
+   "area": "staff",
+   "title": "Three buildings · three floors",
+   "source": "Studio Five · Staff Housing – Unit Allocation, Client Summary Rev 01 · Nov 2026 (file JGM - Staff Complex - REV 01 - 15.11.2026)",
+   "approval": "Concept stage · Rev 01 submitted 15 Nov 2026; Operator comments of 25 Nov and GCC clarifications of 29 Nov apply",
+   "restrictions": "Studio Five design material: proposed design only.",
+   "thumb": "world/media/thumb/sf-staff-allocation-floors.webp"
+  },
+  "sf-staff-prototypes": {
+   "src": "world/media/staff/staff-prototypes.webp",
+   "w": 2813,
+   "h": 1988,
+   "kind": "plan",
+   "provenance": "sf-plan",
+   "area": "staff",
+   "title": "Five room prototypes",
+   "source": "Studio Five · Staff Housing – Unit Prototypes Rev 00 · Nov 2026 (file JGM - Staff Accommodation Prototypes - 29.11.2026)",
+   "approval": "Concept stage · Rev 00, on file 29 Nov 2026 (no transmittal found) · not approved design",
+   "restrictions": "Studio Five design material: proposed design only.",
+   "thumb": "world/media/thumb/sf-staff-prototypes.webp"
+  },
+  "sf-staff-proto-executive": {
+   "src": "world/media/staff/staff-proto-executive.webp",
+   "w": 2813,
+   "h": 1988,
+   "kind": "plan",
+   "provenance": "sf-plan",
+   "area": "staff",
+   "title": "Prototype 01 · Executive level (Level 0 family apartment)",
+   "source": "Studio Five · Staff Housing – Unit Prototypes Rev 00 · Nov 2026 (file JGM - Staff Accommodation Prototypes - 29.11.2026)",
+   "approval": "Concept stage · Rev 00, on file 29 Nov 2026 (no transmittal found) · not approved design",
+   "restrictions": "Studio Five design material: proposed design only.",
+   "thumb": "world/media/thumb/sf-staff-proto-executive.webp"
+  },
+  "sf-staff-proto-level1": {
+   "src": "world/media/staff/staff-proto-level1.webp",
+   "w": 2813,
+   "h": 1988,
+   "kind": "plan",
+   "provenance": "sf-plan",
+   "area": "staff",
+   "title": "Prototype 02 · Level 01 single room",
+   "source": "Studio Five · Staff Housing – Unit Prototypes Rev 00 · Nov 2026 (file JGM - Staff Accommodation Prototypes - 29.11.2026)",
+   "approval": "Concept stage · Rev 00, on file 29 Nov 2026 (no transmittal found) · not approved design",
+   "restrictions": "Studio Five design material: proposed design only.",
+   "thumb": "world/media/thumb/sf-staff-proto-level1.webp"
+  },
+  "sf-staff-proto-level2": {
+   "src": "world/media/staff/staff-proto-level2.webp",
+   "w": 2813,
+   "h": 1988,
+   "kind": "plan",
+   "provenance": "sf-plan",
+   "area": "staff",
+   "title": "Prototype 03 · Level 02 / Outsource double room",
+   "source": "Studio Five · Staff Housing – Unit Prototypes Rev 00 · Nov 2026 (file JGM - Staff Accommodation Prototypes - 29.11.2026)",
+   "approval": "Concept stage · Rev 00, on file 29 Nov 2026 (no transmittal found) · not approved design",
+   "restrictions": "Studio Five design material: proposed design only.",
+   "thumb": "world/media/thumb/sf-staff-proto-level2.webp"
+  },
+  "sf-staff-proto-level3": {
+   "src": "world/media/staff/staff-proto-level3.webp",
+   "w": 2813,
+   "h": 1988,
+   "kind": "plan",
+   "provenance": "sf-plan",
+   "area": "staff",
+   "title": "Prototype 04 · Level 03 triple room",
+   "source": "Studio Five · Staff Housing – Unit Prototypes Rev 00 · Nov 2026 (file JGM - Staff Accommodation Prototypes - 29.11.2026)",
+   "approval": "Concept stage · Rev 00, on file 29 Nov 2026 (no transmittal found) · not approved design",
+   "restrictions": "Studio Five design material: proposed design only.",
+   "thumb": "world/media/thumb/sf-staff-proto-level3.webp"
+  },
+  "sf-staff-proto-level45": {
+   "src": "world/media/staff/staff-proto-level45.webp",
+   "w": 2813,
+   "h": 1988,
+   "kind": "plan",
+   "provenance": "sf-plan",
+   "area": "staff",
+   "title": "Prototype 05 · Level 04/05, six per room",
+   "source": "Studio Five · Staff Housing – Unit Prototypes Rev 00 · Nov 2026 (file JGM - Staff Accommodation Prototypes - 29.11.2026)",
+   "approval": "Concept stage · Rev 00, on file 29 Nov 2026 (no transmittal found) · not approved design",
+   "restrictions": "Studio Five design material: proposed design only.",
+   "thumb": "world/media/thumb/sf-staff-proto-level45.webp"
+  }
+ }
+}

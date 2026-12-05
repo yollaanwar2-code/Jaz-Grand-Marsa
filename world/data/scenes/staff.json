@@ -1,0 +1,1857 @@
+{
+ "scenes": [
+  {
+   "id": "staff-approach",
+   "area": "staff",
+   "title": "From the road",
+   "kicker": "Staff complex · about 1.8 km north-west",
+   "summary": "A bare frame, a block-walled building and a rendered one, across open desert.",
+   "audio": "staff",
+   "defaultView": "current",
+   "views": [
+    {
+     "id": "current",
+     "state": "current",
+     "time": "day",
+     "asset": "site-staff-site-from-road",
+     "initial": {
+      "x": 53,
+      "y": 50,
+      "zoom": 1.6
+     },
+     "drift": {
+      "from": [
+       0,
+       8,
+       100,
+       80
+      ],
+      "to": [
+       22,
+       38,
+       62,
+       24
+      ],
+      "ms": 16000
+     },
+     "hotspots": [
+      {
+       "id": "to-entrance",
+       "type": "nav",
+       "to": "staff-entrance",
+       "x": 44,
+       "y": 55,
+       "label": "Walk to the buildings"
+      },
+      {
+       "id": "frame",
+       "type": "info",
+       "x": 38.5,
+       "y": 51,
+       "title": "Bare concrete frame",
+       "text": "A three-storey reinforced concrete frame with open upper floors; small frames rise above the roof at both ends. It is one of the two partly built buildings, B2 or B3; which one is not identified.",
+       "topic": "Building",
+       "src": "Five buildings on record: GCC register of replies to the AICHT legal comments, 29 Nov 2026 (comment 8)"
+      },
+      {
+       "id": "block-building",
+       "type": "info",
+       "x": 61.5,
+       "y": 51.5,
+       "title": "Block-walled building",
+       "text": "Beside the frame stands a building of the same height with its outer walls built in block and left unrendered; the record does not say which building it is.",
+       "topic": "Building"
+      },
+      {
+       "id": "rendered-building",
+       "type": "info",
+       "x": 78,
+       "y": 51,
+       "title": "Rendered building",
+       "text": "Further right, a finished building in ochre render with a row of trees along its front; no photograph or drawing in the record names it.",
+       "topic": "Building"
+      },
+      {
+       "id": "spoil",
+       "type": "info",
+       "x": 30,
+       "y": 58,
+       "title": "Spoil and dug ground",
+       "text": "Mounds of earth and debris lie between the road and the buildings.",
+       "topic": "Ground"
+      },
+      {
+       "id": "desert",
+       "type": "info",
+       "x": 21,
+       "y": 71,
+       "title": "Open desert",
+       "text": "Sand and low scrub with scattered rubbish fill the ground in front of the complex; no boundary wall is visible from the road.",
+       "topic": "Ground"
+      },
+      {
+       "id": "own-plot",
+       "type": "info",
+       "x": 7,
+       "y": 52,
+       "title": "On its own plot",
+       "text": "The complex stands on its own plot, about 1.8 km north-west of the resort, at 25.60423° N, 34.59715° E.",
+       "topic": "Location",
+       "src": "Workspace · Site location (Project B: staff accommodation site)"
+      },
+      {
+       "id": "zone-s",
+       "type": "data",
+       "ref": "zones:S",
+       "x": 57,
+       "y": 47.5,
+       "label": "Project zone S · staff buildings"
+      }
+     ]
+    },
+    {
+     "id": "sf",
+     "state": "sf",
+     "asset": "sf-staff-allocation",
+     "caption": "Studio Five’s requirement and allocation sheet for the staff accommodation: the proposed use of these buildings.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [],
+     "label": "Allocation sheet"
+    },
+    {
+     "id": "gcc-after",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gccafter-staff-approach",
+     "label": "After · concept",
+     "caption": "From the road, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 53,
+      "y": 50,
+      "zoom": 1.6
+     },
+     "hotspots": [
+      {
+       "id": "to-entrance",
+       "type": "nav",
+       "to": "staff-entrance",
+       "x": 44,
+       "y": 55,
+       "label": "Walk to the buildings"
+      },
+      {
+       "id": "zone-s",
+       "type": "data",
+       "ref": "zones:S",
+       "x": 57,
+       "y": 47.5,
+       "label": "Project zone S · staff buildings"
+      }
+     ]
+    }
+   ],
+   "stops": [
+    {
+     "id": "complex",
+     "label": "The complex",
+     "x": 60,
+     "y": 52,
+     "zoom": 2.4
+    },
+    {
+     "id": "frame",
+     "label": "The frame",
+     "x": 43,
+     "y": 52,
+     "zoom": 2.6
+    }
+   ],
+   "facts": [
+    {
+     "label": "Location",
+     "value": "About 1.8 km north-west of the resort",
+     "src": "Workspace · Site location"
+    },
+    {
+     "label": "Buildings",
+     "value": "Five: one existing and operating, two partly built, two on foundations only",
+     "src": "GCC register of replies to the AICHT legal comments, 29 Nov 2026 (comment 8); GCC project file, 28 Nov 2026"
+    }
+   ],
+   "links": [
+    "zones:S",
+    "zones:SU",
+    "estimatePackages:gt-07-staff-buildings-b2-b3",
+    "estimatePackages:gt-08-staff-complex-utilities"
+   ],
+   "next": "staff-entrance",
+   "prev": null
+  },
+  {
+   "id": "staff-entrance",
+   "area": "staff",
+   "title": "The entrance",
+   "kicker": "Partly built · B2 or B3, not identified",
+   "summary": "Block walls and an arched opening at ground level, an open frame above.",
+   "audio": "staff",
+   "defaultView": "current",
+   "views": [
+    {
+     "id": "current",
+     "state": "current",
+     "time": "day",
+     "asset": "site-staff-block-entrance",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       12,
+       14,
+       76,
+       76
+      ],
+      "to": [
+       0,
+       4,
+       100,
+       92
+      ],
+      "ms": 15000
+     },
+     "hotspots": [
+      {
+       "id": "to-inside",
+       "type": "nav",
+       "to": "staff-inside",
+       "x": 66,
+       "y": 58,
+       "label": "Through the arch"
+      },
+      {
+       "id": "to-stairs",
+       "type": "nav",
+       "to": "staff-stairs",
+       "x": 21,
+       "y": 63,
+       "label": "Round the corner to the stair"
+      },
+      {
+       "id": "to-road",
+       "type": "nav",
+       "to": "staff-approach",
+       "x": 10,
+       "y": 80,
+       "label": "Back to the road"
+      },
+      {
+       "id": "arch",
+       "type": "info",
+       "x": 62,
+       "y": 43,
+       "title": "Arched opening",
+       "text": "A round-arched opening in the ground-floor wall leads into the building, with no door or frame fitted.",
+       "topic": "Ground floor"
+      },
+      {
+       "id": "block-walls",
+       "type": "info",
+       "x": 86,
+       "y": 52,
+       "title": "Unrendered block walls",
+       "text": "The ground floor is walled in grey blocks laid in courses, without plaster or render.",
+       "topic": "Walls"
+      },
+      {
+       "id": "panels",
+       "type": "info",
+       "x": 40,
+       "y": 54,
+       "title": "Panelled openings",
+       "text": "Two wide openings in the ground-floor wall are closed with white panels.",
+       "topic": "Ground floor"
+      },
+      {
+       "id": "upper-floors",
+       "type": "info",
+       "x": 50,
+       "y": 29,
+       "title": "Open upper floors",
+       "text": "Above the walled ground floor the two upper floors are a bare frame of columns, beams and slabs.",
+       "topic": "Frame"
+      },
+      {
+       "id": "slab-edges",
+       "type": "info",
+       "x": 36,
+       "y": 44,
+       "title": "Slab edge on the wall",
+       "text": "The first-floor slab edge runs along the top of the ground-floor wall as raw concrete.",
+       "topic": "Frame"
+      },
+      {
+       "id": "rubble",
+       "type": "info",
+       "x": 82,
+       "y": 80,
+       "title": "Rubble and steel offcuts",
+       "text": "Broken block, concrete lumps and bent steel bars lie along the foot of the wall.",
+       "topic": "Ground"
+      },
+      {
+       "id": "sf-34",
+       "type": "data",
+       "ref": "actions:SF-34",
+       "x": 90,
+       "y": 30,
+       "label": "Staff masterplan and zoning · 7-4-1"
+      }
+     ]
+    },
+    {
+     "id": "sf",
+     "state": "sf",
+     "asset": "sf-staff-allocation",
+     "caption": "Studio Five’s requirement and allocation sheet for the staff accommodation: the proposed use of these buildings.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [],
+     "label": "Allocation sheet"
+    }
+   ],
+   "unavailable": [
+    {
+     "state": "gcc",
+     "note": "No GCC concept for this place."
+    }
+   ],
+   "stops": [
+    {
+     "id": "arch",
+     "label": "The arch",
+     "x": 62,
+     "y": 52,
+     "zoom": 2
+    },
+    {
+     "id": "upper",
+     "label": "Upper floors",
+     "x": 50,
+     "y": 22,
+     "zoom": 1.8
+    }
+   ],
+   "facts": [
+    {
+     "label": "Scope",
+     "value": "Design and completion of the two partly built buildings",
+     "src": "GCC register of replies to the AICHT legal comments, 29 Nov 2026 (comment 8)"
+    },
+    {
+     "label": "Studio Five programme",
+     "value": "Completion works, 2 existing staff buildings (structure, MEP and finishes): 3 Apr to 23 Aug 2027",
+     "src": "Studio Five Baseline Programme Rev 02, CN-2010"
+    }
+   ],
+   "links": [
+    "zones:S",
+    "actions:SF-34",
+    "actions:SF-08",
+    "p6Sf:CN-2010"
+   ],
+   "next": "staff-stairs",
+   "prev": "staff-approach"
+  },
+  {
+   "id": "staff-stairs",
+   "area": "staff",
+   "title": "The stair",
+   "kicker": "Partly built · B2 or B3, not identified",
+   "summary": "A concrete stair climbs the open frame in straight flights to the roof.",
+   "audio": "staff",
+   "defaultView": "current",
+   "views": [
+    {
+     "id": "current",
+     "state": "current",
+     "time": "day",
+     "asset": "site-staff-block-stairs",
+     "initial": {
+      "x": 40,
+      "y": 45,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       22,
+       36,
+       36,
+       47
+      ],
+      "to": [
+       22,
+       21.5,
+       36,
+       47
+      ],
+      "ms": 15000
+     },
+     "hotspots": [
+      {
+       "id": "to-roof",
+       "type": "nav",
+       "to": "staff-roof",
+       "x": 44,
+       "y": 36,
+       "label": "Up the stair to the roof"
+      },
+      {
+       "id": "to-frame",
+       "type": "nav",
+       "to": "staff-frame",
+       "x": 88,
+       "y": 60,
+       "label": "Along the wall"
+      },
+      {
+       "id": "to-entrance",
+       "type": "nav",
+       "to": "staff-entrance",
+       "x": 8,
+       "y": 62,
+       "label": "Back to the entrance"
+      },
+      {
+       "id": "stair",
+       "type": "info",
+       "x": 33,
+       "y": 47,
+       "title": "Concrete stair",
+       "text": "The stair climbs in straight flights with half landings, open on all sides and without balustrades.",
+       "topic": "Stair"
+      },
+      {
+       "id": "stair-head",
+       "type": "info",
+       "x": 50,
+       "y": 11,
+       "title": "Stair head above the roof",
+       "text": "The stair frame continues above the roof slab with a small slab on top.",
+       "topic": "Stair"
+      },
+      {
+       "id": "first-flight",
+       "type": "info",
+       "x": 30,
+       "y": 73,
+       "title": "First flight behind the wall",
+       "text": "At ground level the first flight runs behind the block wall; its sloping concrete edge shows in the masonry.",
+       "topic": "Stair"
+      },
+      {
+       "id": "open-floors",
+       "type": "info",
+       "x": 75,
+       "y": 47,
+       "title": "Open floors",
+       "text": "Each floor slab is open on its outer edge, with no walls or railings.",
+       "topic": "Frame"
+      },
+      {
+       "id": "soffits",
+       "type": "info",
+       "x": 82,
+       "y": 36,
+       "title": "Board-marked soffits",
+       "text": "The slab undersides keep the marks of the timber boards they were cast against.",
+       "topic": "Frame"
+      },
+      {
+       "id": "opening",
+       "type": "info",
+       "x": 68,
+       "y": 71,
+       "title": "Unframed opening",
+       "text": "An opening in the block wall has a concrete lintel and no frame.",
+       "topic": "Walls"
+      },
+      {
+       "id": "stone",
+       "type": "info",
+       "x": 6,
+       "y": 79,
+       "title": "Loose stone",
+       "text": "Stone and broken masonry are heaped against the wall.",
+       "topic": "Ground"
+      },
+      {
+       "id": "r-05",
+       "type": "data",
+       "ref": "risks:R-05",
+       "x": 16,
+       "y": 55,
+       "label": "R-05 · structural condition"
+      }
+     ]
+    },
+    {
+     "id": "sf",
+     "state": "sf",
+     "asset": "sf-staff-allocation",
+     "caption": "Studio Five’s requirement and allocation sheet for the staff accommodation: the proposed use of these buildings.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [],
+     "label": "Allocation sheet"
+    },
+    {
+     "id": "gcc-after",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gccafter-staff-stairs",
+     "label": "After · concept",
+     "caption": "The stair, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 40,
+      "y": 45,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "to-roof",
+       "type": "nav",
+       "to": "staff-roof",
+       "x": 44,
+       "y": 36,
+       "label": "Up the stair to the roof"
+      },
+      {
+       "id": "to-frame",
+       "type": "nav",
+       "to": "staff-frame",
+       "x": 88,
+       "y": 60,
+       "label": "Along the wall"
+      },
+      {
+       "id": "to-entrance",
+       "type": "nav",
+       "to": "staff-entrance",
+       "x": 8,
+       "y": 62,
+       "label": "Back to the entrance"
+      },
+      {
+       "id": "r-05",
+       "type": "data",
+       "ref": "risks:R-05",
+       "x": 16,
+       "y": 55,
+       "label": "R-05 · structural condition"
+      }
+     ]
+    }
+   ],
+   "stops": [
+    {
+     "id": "head",
+     "label": "Stair head",
+     "x": 50,
+     "y": 20,
+     "zoom": 1.6
+    },
+    {
+     "id": "base",
+     "label": "Ground floor",
+     "x": 50,
+     "y": 74,
+     "zoom": 1.3
+    }
+   ],
+   "facts": [
+    {
+     "label": "Structural condition",
+     "value": "Not yet confirmed by tests (risk R-05)",
+     "src": "Risk register R-05"
+    },
+    {
+     "label": "Condition survey",
+     "value": "Studio Five visual condition assessment of the staff housing RC works and 3 foundation sets, 19 to 25 Oct 2026",
+     "src": "Studio Five Baseline Programme Rev 02, CD-1020"
+    }
+   ],
+   "links": [
+    "risks:R-05",
+    "p6Sf:CD-1020",
+    "documents:doc-2026-11-26-02",
+    "documents:doc-2026-08-06-02"
+   ],
+   "next": "staff-frame",
+   "prev": "staff-entrance"
+  },
+  {
+   "id": "staff-frame",
+   "area": "staff",
+   "title": "The frame",
+   "kicker": "Partly built · B2 or B3, not identified",
+   "summary": "Concrete column and slabs above; block walls with open window openings below.",
+   "audio": "staff",
+   "defaultView": "current",
+   "views": [
+    {
+     "id": "current",
+     "state": "current",
+     "time": "day",
+     "asset": "site-staff-block-structure",
+     "initial": {
+      "x": 55,
+      "y": 56,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       37,
+       42,
+       36,
+       47
+      ],
+      "to": [
+       37,
+       32.5,
+       36,
+       47
+      ],
+      "ms": 15000
+     },
+     "hotspots": [
+      {
+       "id": "to-inside",
+       "type": "nav",
+       "to": "staff-inside",
+       "x": 66,
+       "y": 64,
+       "label": "Look inside"
+      },
+      {
+       "id": "to-stairs",
+       "type": "nav",
+       "to": "staff-stairs",
+       "x": 6,
+       "y": 64,
+       "label": "Back to the stair"
+      },
+      {
+       "id": "column",
+       "type": "info",
+       "x": 62,
+       "y": 45,
+       "title": "Concrete column",
+       "text": "A slender concrete column rises through the floors, with a beam meeting it at each slab.",
+       "topic": "Frame"
+      },
+      {
+       "id": "soffit",
+       "type": "info",
+       "x": 80,
+       "y": 44,
+       "title": "Slab undersides",
+       "text": "Lines from the timber formwork run across every soffit; the concrete is left as cast.",
+       "topic": "Frame"
+      },
+      {
+       "id": "wires",
+       "type": "info",
+       "x": 55,
+       "y": 46,
+       "title": "Loose wire and bar ends",
+       "text": "Short lengths of wire and bar hang from the slab undersides.",
+       "topic": "Frame"
+      },
+      {
+       "id": "walls",
+       "type": "info",
+       "x": 30,
+       "y": 62,
+       "title": "Block walls with piers",
+       "text": "The ground-floor wall is built in grey blocks, with thicker piers and a concrete capping along the top.",
+       "topic": "Walls"
+      },
+      {
+       "id": "windows",
+       "type": "info",
+       "x": 80,
+       "y": 70,
+       "title": "Open window openings",
+       "text": "Two openings are left in the wall with block reveals and no frames.",
+       "topic": "Walls"
+      },
+      {
+       "id": "slab-edge",
+       "type": "info",
+       "x": 44,
+       "y": 26.5,
+       "title": "Raw slab edge",
+       "text": "The edge of the first-floor slab is raw concrete, with no finish.",
+       "topic": "Frame"
+      },
+      {
+       "id": "cd-1020",
+       "type": "data",
+       "ref": "p6Sf:CD-1020",
+       "x": 90,
+       "y": 52,
+       "label": "Condition assessment · CD-1020"
+      },
+      {
+       "id": "gt-07",
+       "type": "data",
+       "ref": "estimatePackages:gt-07-staff-buildings-b2-b3",
+       "x": 20,
+       "y": 50,
+       "label": "GCC estimate · B2 + B3"
+      }
+     ]
+    },
+    {
+     "id": "sf",
+     "state": "sf",
+     "asset": "sf-staff-allocation",
+     "caption": "Studio Five’s requirement and allocation sheet for the staff accommodation: the proposed use of these buildings.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [],
+     "label": "Allocation sheet"
+    },
+    {
+     "id": "gcc-after",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gccafter-staff-frame",
+     "label": "After · concept",
+     "caption": "The frame, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 55,
+      "y": 56,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "to-inside",
+       "type": "nav",
+       "to": "staff-inside",
+       "x": 66,
+       "y": 64,
+       "label": "Look inside"
+      },
+      {
+       "id": "to-stairs",
+       "type": "nav",
+       "to": "staff-stairs",
+       "x": 6,
+       "y": 64,
+       "label": "Back to the stair"
+      },
+      {
+       "id": "cd-1020",
+       "type": "data",
+       "ref": "p6Sf:CD-1020",
+       "x": 90,
+       "y": 52,
+       "label": "Condition assessment · CD-1020"
+      },
+      {
+       "id": "gt-07",
+       "type": "data",
+       "ref": "estimatePackages:gt-07-staff-buildings-b2-b3",
+       "x": 20,
+       "y": 50,
+       "label": "GCC estimate · B2 + B3"
+      }
+     ]
+    }
+   ],
+   "stops": [
+    {
+     "id": "up",
+     "label": "Look up",
+     "x": 50,
+     "y": 28,
+     "zoom": 1.4
+    },
+    {
+     "id": "openings",
+     "label": "Openings",
+     "x": 70,
+     "y": 74,
+     "zoom": 1.8
+    }
+   ],
+   "facts": [
+    {
+     "label": "GCC estimate, B2 + B3",
+     "value": "EGP 159,680,000 (finishes and MEP together)",
+     "src": "GCC OCE Rev.00, element 2.1 (P2-43)"
+    },
+    {
+     "label": "Studio Five BOQ, B2 + B3",
+     "value": "Not submitted (IFT due 10 Jan 2027 SF / 8 Feb 2027 GCC)",
+     "src": "BOQ tracker bq-p2-02"
+    }
+   ],
+   "links": [
+    "estimatePackages:gt-07-staff-buildings-b2-b3",
+    "boqTracker:bq-p2-02",
+    "p6Sf:CD-1020",
+    "risks:R-05"
+   ],
+   "next": "staff-inside",
+   "prev": "staff-stairs"
+  },
+  {
+   "id": "staff-inside",
+   "area": "staff",
+   "title": "Ground floor",
+   "kicker": "Partly built · B2 or B3, not identified",
+   "summary": "Pairs of columns line a corridor to the far wall; no finishes, no services.",
+   "audio": "staff",
+   "defaultView": "current",
+   "views": [
+    {
+     "id": "current",
+     "state": "current",
+     "time": "day",
+     "asset": "site-staff-ground-floor-inside",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       14,
+       10,
+       72,
+       80
+      ],
+      "ms": 18000
+     },
+     "hotspots": [
+      {
+       "id": "to-entrance",
+       "type": "nav",
+       "to": "staff-entrance",
+       "x": 12,
+       "y": 80,
+       "label": "Back out to the entrance"
+      },
+      {
+       "id": "to-stairs",
+       "type": "nav",
+       "to": "staff-stairs",
+       "x": 93,
+       "y": 64,
+       "label": "To the stair"
+      },
+      {
+       "id": "corridor",
+       "type": "info",
+       "x": 50,
+       "y": 53,
+       "title": "Column-lined corridor",
+       "text": "Pairs of columns line a corridor that runs the length of the floor to the far wall.",
+       "topic": "Plan"
+      },
+      {
+       "id": "columns",
+       "type": "info",
+       "x": 27,
+       "y": 50,
+       "title": "Columns as cast",
+       "text": "The columns are left as cast, with rough faces and chipped edges near the floor.",
+       "topic": "Frame"
+      },
+      {
+       "id": "partitions",
+       "type": "info",
+       "x": 41,
+       "y": 44,
+       "title": "Block walls behind the columns",
+       "text": "Block walls behind the column lines enclose spaces on both sides of the corridor.",
+       "topic": "Plan"
+      },
+      {
+       "id": "low-walls",
+       "type": "info",
+       "x": 32,
+       "y": 70.5,
+       "title": "Low block walls",
+       "text": "Low block walls stand between some of the column pairs.",
+       "topic": "Walls"
+      },
+      {
+       "id": "daylight",
+       "type": "info",
+       "x": 97,
+       "y": 52,
+       "title": "Daylight from the side",
+       "text": "Openings in the outer block walls bring daylight in from both sides.",
+       "topic": "Walls"
+      },
+      {
+       "id": "no-services",
+       "type": "info",
+       "x": 80,
+       "y": 28.5,
+       "title": "No services yet",
+       "text": "A loose pipe crosses under the slab; the site walk records no finishes and no services in these buildings.",
+       "topic": "Services",
+       "src": "Workspace · site walk, staff housing stop"
+      },
+      {
+       "id": "floor",
+       "type": "info",
+       "x": 82,
+       "y": 68,
+       "title": "Bare floor",
+       "text": "Dust and debris cover the floor; no floor finish has been laid.",
+       "topic": "Finishes"
+      },
+      {
+       "id": "sf-06",
+       "type": "data",
+       "ref": "actions:SF-06",
+       "x": 40,
+       "y": 30,
+       "label": "Furnished layout · SF-06"
+      },
+      {
+       "id": "sf-36",
+       "type": "data",
+       "ref": "actions:SF-36",
+       "x": 64,
+       "y": 33,
+       "label": "Metal furniture · 7-4-3"
+      }
+     ]
+    },
+    {
+     "id": "sf",
+     "state": "sf",
+     "asset": "sf-staff-allocation",
+     "caption": "Studio Five’s requirement and allocation sheet for the staff accommodation: the proposed use of these buildings.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [],
+     "label": "Allocation sheet"
+    },
+    {
+     "id": "gcc-after",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gccafter-staff-inside",
+     "label": "After · concept",
+     "caption": "Ground floor, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "to-entrance",
+       "type": "nav",
+       "to": "staff-entrance",
+       "x": 12,
+       "y": 80,
+       "label": "Back out to the entrance"
+      },
+      {
+       "id": "to-stairs",
+       "type": "nav",
+       "to": "staff-stairs",
+       "x": 93,
+       "y": 64,
+       "label": "To the stair"
+      },
+      {
+       "id": "sf-06",
+       "type": "data",
+       "ref": "actions:SF-06",
+       "x": 40,
+       "y": 30,
+       "label": "Furnished layout · SF-06"
+      },
+      {
+       "id": "sf-36",
+       "type": "data",
+       "ref": "actions:SF-36",
+       "x": 64,
+       "y": 33,
+       "label": "Metal furniture · 7-4-3"
+      }
+     ]
+    }
+   ],
+   "stops": [
+    {
+     "id": "far",
+     "label": "The far wall",
+     "x": 50,
+     "y": 48,
+     "zoom": 2.4
+    },
+    {
+     "id": "ceiling",
+     "label": "The ceiling",
+     "x": 70,
+     "y": 22,
+     "zoom": 1.6
+    }
+   ],
+   "facts": [
+    {
+     "label": "Finishes and services",
+     "value": "None installed",
+     "src": "Workspace · site walk, staff housing stop"
+    },
+    {
+     "label": "Furniture",
+     "value": "Layout approved by the Operator on condition of a TV and fridge or mini bar in every room",
+     "src": "GCC email 'JGM - Staff Accommodation Clarifications', 29 Nov 2026"
+    }
+   ],
+   "links": [
+    "actions:SF-06",
+    "actions:SF-36",
+    "costLines:ck-staff-electrical-light-current-hvac-plumbing-in-buildings",
+    "clientActions:ca-mom-002-01"
+   ],
+   "next": "staff-courtyard",
+   "prev": "staff-frame"
+  },
+  {
+   "id": "staff-courtyard",
+   "area": "staff",
+   "title": "The courtyard",
+   "kicker": "Partly built · B2 or B3, not identified",
+   "summary": "Over the roof parapet, a narrow courtyard drops the full height of the building.",
+   "audio": "staff",
+   "defaultView": "current",
+   "views": [
+    {
+     "id": "current",
+     "state": "current",
+     "time": "day",
+     "asset": "site-staff-block-courtyard",
+     "initial": {
+      "x": 50,
+      "y": 56,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       32,
+       40,
+       36,
+       47
+      ],
+      "to": [
+       32,
+       32.5,
+       36,
+       47
+      ],
+      "ms": 15000
+     },
+     "hotspots": [
+      {
+       "id": "to-roof",
+       "type": "nav",
+       "to": "staff-roof",
+       "x": 86,
+       "y": 70,
+       "label": "Back across the roof"
+      },
+      {
+       "id": "courtyard",
+       "type": "info",
+       "x": 40,
+       "y": 55,
+       "title": "Open courtyard",
+       "text": "The courtyard is open to the sky and drops the full height of the building to rubble at its base.",
+       "topic": "Courtyard"
+      },
+      {
+       "id": "ventilation",
+       "type": "info",
+       "x": 57,
+       "y": 47,
+       "title": "Windows onto the courtyard",
+       "text": "Window openings on every floor face onto the courtyard; the direction on record is to keep the courtyards as ventilation spaces.",
+       "topic": "Courtyard",
+       "src": "GCC project file, snapshot 28 Nov 2026 (staff accommodation directions)"
+      },
+      {
+       "id": "bands",
+       "type": "info",
+       "x": 80,
+       "y": 50,
+       "title": "Concrete bands",
+       "text": "A concrete band runs along the block wall at floor level, as on every floor of the building.",
+       "topic": "Walls"
+      },
+      {
+       "id": "parapet",
+       "type": "info",
+       "x": 88,
+       "y": 64,
+       "title": "Roof parapet",
+       "text": "The photograph is taken over a block parapet at roof level; its top course is left rough.",
+       "topic": "Roof"
+      },
+      {
+       "id": "roof-structure",
+       "type": "info",
+       "x": 51,
+       "y": 25.5,
+       "title": "Structure on the roof",
+       "text": "A small block structure with a door opening stands on the roof.",
+       "topic": "Roof"
+      },
+      {
+       "id": "mast",
+       "type": "info",
+       "x": 10,
+       "y": 20,
+       "title": "Lattice mast",
+       "text": "A lattice mast stands on the horizon beyond the complex.",
+       "topic": "Surroundings"
+      },
+      {
+       "id": "fw-keep-design",
+       "type": "data",
+       "ref": "forwardingCheck:fw-2026-11-11-03",
+       "x": 70,
+       "y": 44,
+       "label": "Operator: keep the building design"
+      }
+     ]
+    },
+    {
+     "id": "sf",
+     "state": "sf",
+     "asset": "sf-staff-allocation",
+     "caption": "Studio Five’s requirement and allocation sheet for the staff accommodation: the proposed use of these buildings.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [],
+     "label": "Allocation sheet"
+    },
+    {
+     "id": "gcc-after",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gccafter-staff-courtyard",
+     "label": "After · concept",
+     "caption": "The courtyard, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 50,
+      "y": 56,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "to-roof",
+       "type": "nav",
+       "to": "staff-roof",
+       "x": 86,
+       "y": 70,
+       "label": "Back across the roof"
+      },
+      {
+       "id": "fw-keep-design",
+       "type": "data",
+       "ref": "forwardingCheck:fw-2026-11-11-03",
+       "x": 70,
+       "y": 44,
+       "label": "Operator: keep the building design"
+      }
+     ]
+    }
+   ],
+   "stops": [
+    {
+     "id": "down",
+     "label": "Into the courtyard",
+     "x": 44,
+     "y": 50,
+     "zoom": 1.7
+    }
+   ],
+   "facts": [
+    {
+     "label": "Courtyards",
+     "value": "Kept as ventilation spaces",
+     "src": "GCC project file, snapshot 28 Nov 2026"
+    },
+    {
+     "label": "Operator, 11 Nov",
+     "value": "Keep the current staff building design except 2 ground-floor rooms with a connecting door",
+     "src": "Forwarding check, 11 Nov 2026 (not yet sent to Studio Five)"
+    }
+   ],
+   "links": [
+    "forwardingCheck:fw-2026-11-11-03",
+    "actions:SF-08",
+    "submittals:sub-2026-11-10-01"
+   ],
+   "next": "staff-roof",
+   "prev": "staff-inside"
+  },
+  {
+   "id": "staff-roof",
+   "area": "staff",
+   "title": "Roof level",
+   "kicker": "Partly built · B2 or B3, not identified",
+   "summary": "A bare roof slab with a stair head standing on it; the coast on the horizon.",
+   "audio": "staff",
+   "defaultView": "current",
+   "views": [
+    {
+     "id": "current",
+     "state": "current",
+     "time": "day",
+     "asset": "site-staff-roof-view",
+     "initial": {
+      "x": 50,
+      "y": 46,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       10,
+       14,
+       70,
+       60
+      ],
+      "to": [
+       0,
+       6,
+       100,
+       80
+      ],
+      "ms": 16000
+     },
+     "hotspots": [
+      {
+       "id": "to-stairs",
+       "type": "nav",
+       "to": "staff-stairs",
+       "x": 20,
+       "y": 80,
+       "label": "Down the stair"
+      },
+      {
+       "id": "to-seaview",
+       "type": "nav",
+       "to": "staff-seaview",
+       "x": 18,
+       "y": 41,
+       "label": "To the view of the sea"
+      },
+      {
+       "id": "to-courtyard",
+       "type": "nav",
+       "to": "staff-courtyard",
+       "x": 97,
+       "y": 45,
+       "label": "To the courtyard"
+      },
+      {
+       "id": "stair-head",
+       "type": "info",
+       "x": 58.5,
+       "y": 32,
+       "title": "Stair head",
+       "text": "Four columns rise from the roof slab around the stair and hold a slab over it.",
+       "topic": "Roof"
+      },
+      {
+       "id": "roof-slab",
+       "type": "info",
+       "x": 84,
+       "y": 50,
+       "title": "Bare roof slab",
+       "text": "The roof slab is bare concrete under sand and dust, with no covering laid.",
+       "topic": "Roof"
+      },
+      {
+       "id": "roof-tiles",
+       "type": "info",
+       "x": 67,
+       "y": 46,
+       "title": "Roof covering on record",
+       "text": "The direction on record for the staff buildings is roof tiles on a metal substructure.",
+       "topic": "Roof",
+       "src": "GCC project file, snapshot 28 Nov 2026 (staff accommodation directions)"
+      },
+      {
+       "id": "roof-plant",
+       "type": "info",
+       "x": 80,
+       "y": 58,
+       "title": "Plant on the roofs, proposed",
+       "text": "Studio Five's basis of design proposes solar water heaters on the roof of each building, and its HVAC study places the outdoor units on the roofs.",
+       "topic": "Services",
+       "src": "Studio Five BODR Rev 01 and HVAC feasibility study for the staff buildings, received 29 Nov 2026, not yet reviewed by GCC"
+      },
+      {
+       "id": "formwork-stair",
+       "type": "info",
+       "x": 10,
+       "y": 88,
+       "title": "Stair in its formwork",
+       "text": "At the level below, a stair is still held in its timber formwork.",
+       "topic": "Stair"
+      },
+      {
+       "id": "coast",
+       "type": "info",
+       "x": 27,
+       "y": 42.5,
+       "title": "Built-up coast",
+       "text": "Low white buildings with arcades and palm trees fill the horizon.",
+       "topic": "Surroundings"
+      },
+      {
+       "id": "beams",
+       "type": "info",
+       "x": 88,
+       "y": 74,
+       "title": "Board-marked beams",
+       "text": "The edge beams carry the imprint of the horizontal timber boards they were cast in.",
+       "topic": "Frame"
+      },
+      {
+       "id": "building-mep",
+       "type": "data",
+       "ref": "costLines:ck-staff-electrical-light-current-hvac-plumbing-in-buildings",
+       "x": 77,
+       "y": 30,
+       "label": "Building MEP · cost line"
+      }
+     ]
+    },
+    {
+     "id": "sf",
+     "state": "sf",
+     "asset": "sf-staff-allocation",
+     "caption": "Studio Five’s requirement and allocation sheet for the staff accommodation: the proposed use of these buildings.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [],
+     "label": "Allocation sheet"
+    },
+    {
+     "id": "gcc-after",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gccafter-staff-roof",
+     "label": "After · concept",
+     "caption": "Roof level, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 50,
+      "y": 46,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "to-stairs",
+       "type": "nav",
+       "to": "staff-stairs",
+       "x": 20,
+       "y": 80,
+       "label": "Down the stair"
+      },
+      {
+       "id": "to-seaview",
+       "type": "nav",
+       "to": "staff-seaview",
+       "x": 18,
+       "y": 41,
+       "label": "To the view of the sea"
+      },
+      {
+       "id": "to-courtyard",
+       "type": "nav",
+       "to": "staff-courtyard",
+       "x": 97,
+       "y": 45,
+       "label": "To the courtyard"
+      },
+      {
+       "id": "building-mep",
+       "type": "data",
+       "ref": "costLines:ck-staff-electrical-light-current-hvac-plumbing-in-buildings",
+       "x": 77,
+       "y": 30,
+       "label": "Building MEP · cost line"
+      }
+     ]
+    }
+   ],
+   "stops": [
+    {
+     "id": "head",
+     "label": "Stair head",
+     "x": 40,
+     "y": 30,
+     "zoom": 1.6
+    },
+    {
+     "id": "horizon",
+     "label": "The horizon",
+     "x": 40,
+     "y": 41,
+     "zoom": 2.4
+    }
+   ],
+   "facts": [
+    {
+     "label": "Roof covering",
+     "value": "Roof tiles on a metal substructure",
+     "src": "GCC project file, snapshot 28 Nov 2026"
+    },
+    {
+     "label": "Hot water",
+     "value": "Thermosiphon solar heaters on each roof, with electric backup (proposed)",
+     "src": "Studio Five BODR Rev 01, received 29 Nov 2026"
+    }
+   ],
+   "links": [
+    "costLines:ck-staff-electrical-light-current-hvac-plumbing-in-buildings",
+    "actions:SF-13",
+    "disciplines:M"
+   ],
+   "next": "staff-seaview",
+   "prev": "staff-courtyard"
+  },
+  {
+   "id": "staff-seaview",
+   "area": "staff",
+   "title": "The sea beyond",
+   "kicker": "Staff complex · upper level",
+   "summary": "A neighbouring open frame, then the road, the coastal buildings and the sea.",
+   "audio": "staff",
+   "defaultView": "current",
+   "views": [
+    {
+     "id": "current",
+     "state": "current",
+     "time": "day",
+     "asset": "site-staff-frame-sea-view",
+     "initial": {
+      "x": 50,
+      "y": 40,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       27.5,
+       30,
+       45,
+       47
+      ],
+      "to": [
+       27.5,
+       16.5,
+       45,
+       47
+      ],
+      "ms": 15000
+     },
+     "hotspots": [
+      {
+       "id": "to-roof",
+       "type": "nav",
+       "to": "staff-roof",
+       "x": 90,
+       "y": 50,
+       "label": "Back to the roof"
+      },
+      {
+       "id": "to-surroundings",
+       "type": "nav",
+       "to": "staff-surroundings",
+       "x": 19,
+       "y": 38,
+       "label": "Turn inland"
+      },
+      {
+       "id": "sea",
+       "type": "info",
+       "x": 55,
+       "y": 24.5,
+       "title": "The sea",
+       "text": "The sea lies on the horizon beyond the coastal buildings.",
+       "topic": "View"
+      },
+      {
+       "id": "coast",
+       "type": "info",
+       "x": 36,
+       "y": 29,
+       "title": "Buildings among palms",
+       "text": "Low white and ochre buildings among palm trees stand between the road and the sea.",
+       "topic": "View"
+      },
+      {
+       "id": "road",
+       "type": "info",
+       "x": 69,
+       "y": 32,
+       "title": "Road",
+       "text": "A road crosses the view between the site and the coastal buildings, with a vehicle on it.",
+       "topic": "View"
+      },
+      {
+       "id": "ground",
+       "type": "info",
+       "x": 25,
+       "y": 48,
+       "title": "Open ground",
+       "text": "Between the building and the road the ground is bare, dug and levelled in places.",
+       "topic": "Ground"
+      },
+      {
+       "id": "frame",
+       "type": "info",
+       "x": 41,
+       "y": 50,
+       "title": "Neighbouring frame",
+       "text": "The neighbouring building stands as an open frame of columns and slabs above a block-walled ground floor.",
+       "topic": "Frame"
+      },
+      {
+       "id": "slab-edges",
+       "type": "info",
+       "x": 85,
+       "y": 45,
+       "title": "Cantilevered slab edges",
+       "text": "The slabs run past the columns; their edges are raw and uneven.",
+       "topic": "Frame"
+      },
+      {
+       "id": "steel",
+       "type": "info",
+       "x": 13,
+       "y": 89,
+       "title": "Exposed steel bar",
+       "text": "A rusted steel bar projects from the block wall in the foreground.",
+       "topic": "Walls"
+      },
+      {
+       "id": "gph-gcc",
+       "type": "data",
+       "ref": "programmePhases:gph-gcc-construction-staff-accommodation",
+       "x": 88,
+       "y": 36,
+       "label": "Construction · GCC schedule"
+      }
+     ]
+    },
+    {
+     "id": "sf",
+     "state": "sf",
+     "asset": "sf-staff-allocation",
+     "caption": "Studio Five’s requirement and allocation sheet for the staff accommodation: the proposed use of these buildings.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [],
+     "label": "Allocation sheet"
+    },
+    {
+     "id": "gcc-after",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gccafter-staff-seaview",
+     "label": "After · concept",
+     "caption": "The sea beyond, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 50,
+      "y": 40,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "to-roof",
+       "type": "nav",
+       "to": "staff-roof",
+       "x": 90,
+       "y": 50,
+       "label": "Back to the roof"
+      },
+      {
+       "id": "to-surroundings",
+       "type": "nav",
+       "to": "staff-surroundings",
+       "x": 19,
+       "y": 38,
+       "label": "Turn inland"
+      },
+      {
+       "id": "gph-gcc",
+       "type": "data",
+       "ref": "programmePhases:gph-gcc-construction-staff-accommodation",
+       "x": 88,
+       "y": 36,
+       "label": "Construction · GCC schedule"
+      }
+     ]
+    }
+   ],
+   "stops": [
+    {
+     "id": "sea",
+     "label": "The sea",
+     "x": 50,
+     "y": 27,
+     "zoom": 2
+    },
+    {
+     "id": "frame",
+     "label": "The frame",
+     "x": 45,
+     "y": 62,
+     "zoom": 1.3
+    }
+   ],
+   "facts": [
+    {
+     "label": "Construction, GCC master schedule",
+     "value": "1 Apr to 30 Nov 2027",
+     "src": "GCC Project Master Schedule, A3240 PK#03"
+    },
+    {
+     "label": "Construction, Studio Five Rev 02",
+     "value": "17 Mar to 15 Sep 2027",
+     "src": "Studio Five Baseline Programme Rev 02, MS-1080"
+    }
+   ],
+   "links": [
+    "programmePhases:gph-gcc-construction-staff-accommodation",
+    "programmePhases:gph-sf-construction-staff-accommodation",
+    "programmeMilestones:tk-staff-accommodation-complete"
+   ],
+   "next": "staff-surroundings",
+   "prev": "staff-roof"
+  },
+  {
+   "id": "staff-surroundings",
+   "area": "staff",
+   "title": "Surroundings",
+   "kicker": "Staff complex · looking inland",
+   "summary": "Open desert, low brick and block structures, and mountains on the horizon.",
+   "audio": "staff",
+   "defaultView": "current",
+   "views": [
+    {
+     "id": "current",
+     "state": "current",
+     "time": "day",
+     "asset": "site-staff-site-surroundings",
+     "initial": {
+      "x": 50,
+      "y": 45,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       27.5,
+       30,
+       45,
+       47
+      ],
+      "to": [
+       27.5,
+       21.5,
+       45,
+       47
+      ],
+      "ms": 15000
+     },
+     "hotspots": [
+      {
+       "id": "to-road",
+       "type": "nav",
+       "to": "staff-approach",
+       "x": 93,
+       "y": 57,
+       "label": "Turn back to the road"
+      },
+      {
+       "id": "to-seaview",
+       "type": "nav",
+       "to": "staff-seaview",
+       "x": 7,
+       "y": 60,
+       "label": "Back to the view of the sea"
+      },
+      {
+       "id": "mountains",
+       "type": "info",
+       "x": 86,
+       "y": 36,
+       "title": "Mountains",
+       "text": "A mountain range lines the horizon beyond the desert.",
+       "topic": "Landscape"
+      },
+      {
+       "id": "brick-rows",
+       "type": "info",
+       "x": 22,
+       "y": 48,
+       "title": "Low brick structures",
+       "text": "Rows of low, roofless structures in red brick and block stand to the left; the record does not identify them.",
+       "topic": "Surroundings"
+      },
+      {
+       "id": "enclosure",
+       "type": "info",
+       "x": 48,
+       "y": 48.5,
+       "title": "Small enclosure",
+       "text": "A small roofless brick enclosure stands alone on the open ground.",
+       "topic": "Surroundings"
+      },
+      {
+       "id": "long-walls",
+       "type": "info",
+       "x": 71,
+       "y": 42,
+       "title": "Long low walls",
+       "text": "A long, low block-walled structure stretches across the middle distance.",
+       "topic": "Surroundings"
+      },
+      {
+       "id": "waste",
+       "type": "info",
+       "x": 84,
+       "y": 64,
+       "title": "Dumped waste",
+       "text": "Loose waste, sheeting and rubble are dumped at the edge of the open ground.",
+       "topic": "Ground"
+      },
+      {
+       "id": "ground",
+       "type": "info",
+       "x": 40,
+       "y": 56,
+       "title": "Disturbed ground",
+       "text": "The ground is bare and uneven, with scattered debris.",
+       "topic": "Ground"
+      },
+      {
+       "id": "zone-su",
+       "type": "data",
+       "ref": "zones:SU",
+       "x": 50,
+       "y": 30,
+       "label": "Project zone SU · complex utilities"
+      },
+      {
+       "id": "sf-35",
+       "type": "data",
+       "ref": "actions:SF-35",
+       "x": 60,
+       "y": 33,
+       "label": "Utilities masterplan · 7-4-2"
+      }
+     ]
+    },
+    {
+     "id": "sf",
+     "state": "sf",
+     "asset": "sf-staff-allocation",
+     "caption": "Studio Five’s requirement and allocation sheet for the staff accommodation: the proposed use of these buildings.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [],
+     "label": "Allocation sheet"
+    }
+   ],
+   "unavailable": [
+    {
+     "state": "gcc",
+     "note": "No GCC concept for this place."
+    }
+   ],
+   "stops": [
+    {
+     "id": "middle",
+     "label": "The middle distance",
+     "x": 45,
+     "y": 45,
+     "zoom": 2
+    }
+   ],
+   "facts": [
+    {
+     "label": "Utilities",
+     "value": "Independent of the resort: own generators, water, RO and sewage treatment; treated water tankered away for reuse or sale",
+     "src": "Workspace · Project now; GCC project file, snapshot 28 Nov 2026"
+    },
+    {
+     "label": "GCC estimate, utilities",
+     "value": "EGP 52,000,000",
+     "src": "GCC OCE Rev.00, element 2.2"
+    }
+   ],
+   "links": [
+    "zones:SU",
+    "estimatePackages:gt-08-staff-complex-utilities",
+    "actions:SF-35",
+    "costLines:ck-staff-stp-and-ro",
+    "boqTracker:bq-p2-03"
+   ],
+   "next": null,
+   "prev": "staff-seaview"
+  }
+ ]
+}

@@ -1,0 +1,395 @@
+/* Construction journey: the project film (views/journey.js).
+   Full screen and dark. The image carries the colour; the words are set like film titles over it:
+   a living project-day counter top left, what the image is top right, the chapter title and the
+   narration bottom left, the record of the chapter on the right, quiet controls along the foot.
+   Phones (and portrait tablets): vertical framing, the image above, the words below it.
+   Reduced motion: no camera moves, no autoplay; a still sequence stepped image by image. */
+
+.jy{position:absolute;inset:0;overflow:hidden;background:var(--night);color:#F2F2F2;
+  --fg:#F2F2F2;--fg2:#DEDEDA;--dim:rgba(242,242,242,.64);--rule:rgba(242,242,242,.16);--bg:var(--night);--surface:var(--night2);--surface2:var(--night3);
+  --led:clamp(300px,25vw,380px);--title:#F7F2E8;--brass-t:#D6BE92;--gcc-t:#A9C8AE;--terra-t:#E2B08F;--shade:14,13,10}
+
+/* ---------- the picture ---------- */
+.jy-stage{position:absolute;inset:0;overflow:hidden;background:var(--night)}
+.jy-layers,.jy-layer{position:absolute;inset:0;overflow:hidden}
+.jy-layer{opacity:0;transition:opacity 1.6s var(--ease)}
+.jy-layer.on{opacity:1}
+.jy-layer.off{opacity:0;transition:opacity 1s var(--ease) .45s}
+.jy-img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;transition:filter .9s var(--ease)}
+.jy-img.is-lo{filter:blur(10px) saturate(.9)}
+/* drawings are paper-white: printed down, like a drawing seen in a dim room, so the words stay legible */
+.jy-layer.is-plan .jy-img{filter:brightness(.56) saturate(.8) contrast(1.06)}
+.jy-layer.is-plan .jy-img.is-lo{filter:blur(10px) brightness(.56) saturate(.8)}
+.jy-layer .viewer{background:transparent}
+.jy-layer .viewer.is-locked{cursor:default}
+.jy-layer.is-missing{background:repeating-linear-gradient(135deg,var(--night2) 0 14px,var(--night) 14px 28px)}
+.jy-missing{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);max-width:80vw;text-align:center;font:italic 400 21px/1.35 var(--serif);color:var(--dim)}
+
+/* the shade that lets the words sit on the image: top for the bar, foot for the controls,
+   left for the title, right for the record; a soft vignette keeps the frame cinematic */
+.jy-veil{position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 58% 46%,rgba(var(--shade),0) 52%,rgba(var(--shade),.42) 100%),
+    linear-gradient(180deg,rgba(var(--shade),.64) 0,rgba(var(--shade),.14) 16%,rgba(var(--shade),0) 30%),
+    linear-gradient(0deg,rgba(var(--shade),.95) 0,rgba(var(--shade),.7) 20%,rgba(var(--shade),.2) 44%,rgba(var(--shade),0) 62%),
+    radial-gradient(64% 58% at 0% 74%,rgba(var(--shade),.5) 0,rgba(var(--shade),.22) 55%,rgba(var(--shade),0) 100%),
+    linear-gradient(90deg,rgba(var(--shade),.6) 0,rgba(var(--shade),.18) 36%,rgba(var(--shade),0) 58%)}
+.jy-veil:before,.jy-veil:after{content:'';position:absolute;inset:0;opacity:0;transition:opacity .9s var(--ease)}
+.jy-veil:after{background:linear-gradient(270deg,rgba(var(--shade),.88) 0,rgba(var(--shade),.74) calc(var(--led) + var(--gut)),rgba(var(--shade),0) calc(var(--led) + var(--gut) + 260px))}
+.jy-veil:before{background:rgba(var(--shade),.74)}
+.jy.is-end .jy-veil:before{opacity:1}
+.jy[data-shot=plan]:not(.is-end) .jy-veil:before{opacity:.28}
+
+/* what the image is: badge and caption, top right of the picture */
+.jy-shot{position:absolute;z-index:2;top:calc(var(--bar-h) + 42px);right:var(--gut);max-width:min(340px,34vw);display:grid;justify-items:end;gap:10px;text-align:right;pointer-events:none}
+.jy-shot-badge:empty,.jy-shot-cap:empty,.jy-shot-go:empty{display:none}
+.jy-shot-cap{font:400 12.5px/1.55 var(--sans);color:rgba(242,242,242,.82);text-shadow:0 1px 14px rgba(0,0,0,.7)}
+.jy-shot-go{pointer-events:auto;margin-top:2px}
+.jy-step-in{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 15px;border:1px solid rgba(242,242,242,.42);background:rgba(10,10,10,.38);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:500 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#F2F2F2;white-space:nowrap;transition:background .25s,color .25s,border-color .25s}
+.jy-step-in:hover{background:#F2F2F2;color:var(--ink);border-color:#F2F2F2}
+
+/* the living project-day counter, top left: a date stamp on the frame */
+.jy-count{position:absolute;z-index:2;left:var(--gut);top:calc(var(--bar-h) + 38px);display:grid;justify-items:start;gap:9px;max-width:min(380px,40vw);pointer-events:none;text-shadow:0 1px 20px rgba(0,0,0,.55)}
+.jy-count small{display:flex;align-items:center;gap:12px;font:500 10.5px/1.2 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:rgba(242,242,242,.74)}
+.jy-count small:before{content:'';width:28px;height:1px;background:currentColor;opacity:.7}
+.jy-count b{font:400 clamp(58px,6.2vw,96px)/.84 var(--serif);letter-spacing:.02em;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:'lnum' 1,'tnum' 1;color:var(--title)}
+.jy-count span{font:400 12.5px/1.5 var(--sans);color:rgba(242,242,242,.8)}
+.jy-count.is-planned b{font-style:normal;color:var(--brass-t)}
+.jy-count.is-planned small{color:var(--brass-t)}
+.jy-count.is-before b{font-size:clamp(40px,4.2vw,64px);font-style:normal}
+.jy-count.is-none b{font-size:clamp(28px,2.6vw,38px);line-height:1.05;font-style:normal;color:rgba(242,242,242,.62)}
+
+/* ---------- the words and the controls ---------- */
+.jy-ui{position:absolute;inset:0;z-index:3;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;column-gap:var(--gut);padding:calc(var(--bar-h) + 40px) var(--gut) 0;pointer-events:none}
+.jy-main{grid-column:1;grid-row:1;align-self:end;min-width:0;max-width:min(780px,100%);max-height:calc(100% - 150px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:6px 0 clamp(16px,2.6vh,30px);pointer-events:auto}
+.jy-main::-webkit-scrollbar{display:none}
+.jy-cap-phone{display:none}
+.jy-ledger{display:none}
+
+/* title block: chapter number and kicker, the title, its period, the recorded status, the narration */
+.jy-titles{display:grid;justify-items:start}
+.jy-kicker{display:block;font:500 11px/1.5 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:rgba(242,242,242,.76);text-shadow:0 1px 14px rgba(0,0,0,.5)}
+.jy-kicker span{font:400 17px/1 var(--serif);letter-spacing:.08em;color:var(--title);margin-right:2px}
+.jy-h{margin-top:14px;font:400 clamp(58px,7.6vw,124px)/.9 var(--serif);letter-spacing:-.012em;color:var(--title);text-shadow:0 2px 44px rgba(0,0,0,.38);overflow-wrap:break-word;max-width:100%}
+.jy-when{margin-top:20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 0;font:400 13px/1.55 var(--sans);color:rgba(242,242,242,.88);text-shadow:0 1px 14px rgba(0,0,0,.5)}
+.jy-when > * + *:before{content:'·';display:inline-block;margin:0 11px;color:rgba(242,242,242,.4)}
+/* the period's source label takes its own line under the dates */
+.jy-when > .jy-dim:not(:last-child){order:3;flex-basis:100%}
+.jy-when > .jy-dim:not(:last-child):before{content:none}
+/* a computed date says so, quietly, without a separator that could start a line */
+.jy-when > .jy-dim:last-child{margin-left:14px;font:500 9.5px/1.9 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.jy-when > .jy-dim:last-child:before{content:none}
+.jy-when .jy-dim{color:rgba(242,242,242,.62)}
+.jy-when .jy-rel{font:500 10.5px/1.6 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--brass-t)}
+.jy-status{margin-top:12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.jy-status .status{font-size:12px;letter-spacing:.05em;color:#F2F2F2}
+.jy.is-end .jy-status{display:none}
+.jy-src{font:400 11.5px/1.45 var(--sans);color:rgba(242,242,242,.56)}
+.jy-src:before{content:'Source · ';letter-spacing:.04em}
+/* the narration, one sentence at a time: set like a title card, not a subtitle strip */
+.jy-say{position:relative;margin-top:28px;max-width:44ch;min-height:calc(4 * 1.34em + 18px);padding-top:18px;font:400 clamp(21px,1.75vw,27px)/1.34 var(--serif);color:var(--title);text-shadow:0 1px 22px rgba(0,0,0,.6);opacity:0;transform:translateY(6px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.jy-say:before{content:'';position:absolute;left:0;top:0;width:38px;height:1px;background:rgba(242,242,242,.55)}
+.jy-say.on{opacity:1;transform:none}
+.jy-say.is-full{max-width:62ch;min-height:0;font-size:clamp(17px,1.3vw,19.5px);line-height:1.52}
+.jy.is-still .jy-h{font-size:clamp(48px,5.8vw,96px)}
+.jy.is-still .jy-say{margin-top:22px}
+.jy-titles.jy-in > .jy-kicker{animation:jyUp .9s var(--ease) .05s both}
+.jy-titles.jy-in > .jy-h{animation:jyTitle 1.7s var(--ease) .12s both}
+.jy-titles.jy-in > .jy-when{animation:jyUp 1s var(--ease) .6s both}
+.jy-titles.jy-in > .jy-status{animation:jyUp 1s var(--ease) .78s both}
+@keyframes jyUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes jyTitle{from{opacity:0;letter-spacing:.045em;filter:blur(5px)}to{opacity:1;letter-spacing:-.012em;filter:blur(0)}}
+
+/* the record of the chapter (wide screens): credits that come in as the chapter plays */
+.jy-led-k,.jy-ledger .k,.jy-end .k{font:500 10.5px/1.25 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:rgba(242,242,242,.66)}
+.jy-led-k{padding-bottom:12px;border-bottom:1px solid rgba(242,242,242,.66);color:rgba(242,242,242,.82)}
+.jy-fact{display:grid;gap:5px;padding:12px 0 13px;border-bottom:1px solid var(--rule);opacity:0;transform:translateY(6px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.jy-fact.on{opacity:1;transform:none}
+.jy-fact .k{font-size:9.5px;letter-spacing:.18em;color:rgba(242,242,242,.6)}
+.jy-fact .v{font:400 19px/1.25 var(--serif);color:var(--title);overflow-wrap:anywhere}
+.jy-fact .v .status{font-size:11.5px;line-height:1.4;letter-spacing:.04em}
+.jy-fact .v.na{font-size:18px}
+.jy-fact .s{font:400 11px/1.45 var(--sans);color:rgba(242,242,242,.5)}
+.jy-moms{padding:15px 0 6px;border-bottom:1px solid var(--rule)}
+.jy-moms ol{margin-top:8px}
+.jy-moms li button{display:grid;grid-template-columns:4.6em 4.2em minmax(0,1fr);gap:10px;align-items:baseline;width:100%;min-height:40px;padding:9px 0;border-top:1px solid rgba(242,242,242,.08);text-align:left;transition:background .2s}
+.jy-moms li button:hover{background:rgba(242,242,242,.05)}
+.jy-moms b{font:500 11px/1.3 var(--sans);letter-spacing:.08em}
+.jy-moms .d{font-size:12px;line-height:1.3;color:var(--dim)}
+.jy-moms .status{font-size:11px;line-height:1.35}
+.jy-led-req{padding:15px 0;border-bottom:1px solid var(--rule)}
+.jy-led-req .k{color:var(--terra-t)}
+.jy-led-req p{margin-top:7px;font:italic 400 16.5px/1.4 var(--serif);color:rgba(242,242,242,.88)}
+.jy-led-recs,.jy-led-places{padding-top:16px}
+.jy-led-recs .rel{margin-top:10px;border-top-color:rgba(242,242,242,.3)}
+.jy-led-recs .rel > button{grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:10px 0 11px;min-height:44px;font-size:13px;line-height:1.4}
+.jy-led-recs .rel .t{grid-column:1/-1;min-width:0}
+.jy-led-recs .rel .status{grid-column:1/-1;white-space:normal;font-size:11px}
+/* the ledger fills from the top like credits: what follows the facts waits for the last of them */
+.jy-ledger > .jy-moms,.jy-ledger > .jy-led-req,.jy-ledger > .jy-led-recs,.jy-ledger > .jy-led-places{transition:opacity .8s var(--ease)}
+.jy-fact:not(.on) ~ .jy-moms,.jy-fact:not(.on) ~ .jy-led-req,.jy-fact:not(.on) ~ .jy-led-recs,.jy-fact:not(.on) ~ .jy-led-places{opacity:0;visibility:hidden}
+.jy-more{display:inline-flex;align-items:center;min-height:40px;margin-top:4px;font:500 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(242,242,242,.86);border-bottom:1px solid transparent}
+.jy-more:after{content:'→';margin-left:9px;letter-spacing:0;transition:transform .25s var(--ease)}
+.jy-more:hover:after{transform:translateX(3px)}
+.jy-led-places .chips{margin-top:10px}
+.jy-led-places .chip{min-height:40px;padding:0 15px;color:#F2F2F2;border-color:rgba(242,242,242,.32)}
+.jy-led-places .chip:hover{background:#F2F2F2;color:var(--ink)}
+
+/* ---------- the rail: play, chapters, the record, the place; the film and the calendar ---------- */
+.jy-rail{grid-column:1/-1;grid-row:2;display:grid;gap:4px;padding:10px 0 calc(14px + env(safe-area-inset-bottom));pointer-events:auto}
+.jy-ctl-row{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);min-width:0}
+.jy-ctls{display:flex;align-items:center;gap:2px;flex:none}
+.jy-ctl{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid transparent;color:#F2F2F2;transition:border-color .25s,background .25s,color .25s}
+.jy-ctl:hover{border-color:rgba(242,242,242,.38)}
+.jy-ctl--play{width:52px;height:52px;margin:0 4px;border-color:rgba(242,242,242,.55)}
+.jy-ctl--play:hover{background:#F2F2F2;color:var(--ink);border-color:#F2F2F2}
+.jy.is-playing .jy-ctl--play{border-color:rgba(242,242,242,.3)}
+.jy-ctl[aria-pressed=true]{border-color:rgba(242,242,242,.38)}
+.jy-chap{display:flex;align-items:baseline;gap:14px;min-width:0;min-height:44px;padding:0 4px;text-align:left}
+.jy-chap .n{flex:none;font:500 10.5px/1 var(--sans);letter-spacing:.2em;color:rgba(242,242,242,.6);font-variant-numeric:tabular-nums}
+.jy-chap .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:italic 400 23px/1.2 var(--serif)}
+.jy-chap:hover .t{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.jy-acts{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
+.jy-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:44px;min-height:42px;padding:0 15px;border:1px solid rgba(242,242,242,.26);font:500 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#F2F2F2;white-space:nowrap;transition:background .25s,color .25s,border-color .25s}
+.jy-btn:hover{border-color:#F2F2F2}
+.jy-btn--go{background:#F2F2F2;color:var(--ink);border-color:#F2F2F2}
+.jy-btn--go:hover{background:transparent;color:#F2F2F2}
+.jy-btn--go small{font:italic 400 17px/1 var(--serif);letter-spacing:0;text-transform:none;padding-left:10px;border-left:1px solid currentColor;border-left-color:color-mix(in srgb,currentColor 35%,transparent)}
+.jy-btn--go small:empty{display:none}
+.jy-ctl--sound{flex:none}
+
+/* film position: one segment per chapter, as long as the chapter plays (3 px apart, as the view measures) */
+.jy-track{display:flex;align-items:center;gap:3px;height:30px;cursor:pointer;touch-action:none;outline-offset:2px}
+.jy-seg{position:relative;flex:var(--w) 1 0px;min-width:0;height:2px;background:rgba(242,242,242,.2);transition:height .25s var(--ease),background .25s}
+.jy-seg i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(242,242,242,.78)}
+.jy-seg.on{height:4px;background:rgba(242,242,242,.3)}
+.jy-seg.on i{background:#F2F2F2}
+.jy-track:hover .jy-seg,.jy-track:focus-visible .jy-seg,.jy.is-scrubbing .jy-seg{height:4px}
+.jy.is-scrubbing .jy-track{cursor:grabbing}
+
+/* calendar time under the film: months, recorded dates, the chapter's period, Day 001 and today */
+.jy-cal{position:relative;height:30px}
+.jy-axis{position:absolute;left:0;right:0;top:14px;height:1px;background:rgba(242,242,242,.18)}
+.jy-tick{position:absolute;top:12px;width:1px;height:4px;background:rgba(242,242,242,.22)}
+.jy-tick.q{top:10px;height:7px;background:rgba(242,242,242,.4)}
+.jy-tick em{position:absolute;left:6px;top:8px;font:500 9px/1 var(--sans);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,242,242,.48);white-space:nowrap}
+.jy-tick.y em{color:rgba(242,242,242,.7)}
+.jy-ev{position:absolute;top:12px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:rgba(242,242,242,.62)}
+.jy-ev.is-next{background:var(--night);box-shadow:inset 0 0 0 1px rgba(242,242,242,.5)}
+.jy-per{position:absolute;top:13px;height:3px;margin-top:0;background:var(--brass-t);border-radius:2px;transition:left .6s var(--ease),width .6s var(--ease)}
+.jy-at{position:absolute;top:7px;width:7px;height:7px;margin-left:-3.5px;background:var(--brass-t);transform:rotate(45deg) translate(2.5px,2.5px);transition:left .6s var(--ease)}
+.jy-zero,.jy-today{position:absolute;top:1px;width:1px;height:16px}
+.jy-zero{background:rgba(242,242,242,.62)}
+.jy-today{background:var(--gcc-t);height:20px}
+.jy-zero em,.jy-today em{position:absolute;top:0;font:500 9px/1 var(--sans);font-style:normal;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+.jy-zero em{right:6px;color:rgba(242,242,242,.74)}
+.jy-today em{left:6px;color:var(--gcc-t)}
+
+/* ---------- the end: where the project stands today ---------- */
+.jy-end{display:grid;gap:clamp(26px,3.6vh,40px);align-content:start;padding:2px 0 26px}
+.jy-end-head{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid rgba(242,242,242,.66)}
+.jy-end-head > div{display:grid;align-content:start;gap:8px;padding:16px 20px 17px 0;border-bottom:1px solid var(--rule);min-width:0}
+.jy-end-head > div:first-child{grid-column:1/-1}
+.jy-end-head b{font:400 clamp(22px,1.9vw,29px)/1.18 var(--serif);color:var(--title)}
+.jy-end-head b.na{font-size:22px}
+.jy-end-head .s{font:400 11px/1.45 var(--sans);color:rgba(242,242,242,.5)}
+.jy-prog{display:grid;gap:4px;--l:11rem;--d:7.8rem;--g:14px}
+.jy-prog figcaption{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px;padding:0 0 11px;border-bottom:1px solid rgba(242,242,242,.66);color:inherit;font-size:inherit}
+.jy-prog figcaption .s{font:400 11px/1.4 var(--sans);color:rgba(242,242,242,.5)}
+.jy-prog-rows{position:relative;display:grid;padding-top:24px}
+.jy-prog-row{display:grid;grid-template-columns:var(--l) minmax(0,1fr) var(--d);column-gap:var(--g);align-items:center;min-height:42px;padding:6px 0;border-bottom:1px solid rgba(242,242,242,.09);text-align:left;transition:background .2s}
+.jy-prog-row:hover{background:rgba(242,242,242,.04)}
+.jy-prog-row .l{font:400 13px/1.3 var(--sans);color:rgba(242,242,242,.9)}
+.jy-prog-row .bar{position:relative;height:10px}
+.jy-prog-row .bar:before{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(242,242,242,.1)}
+.jy-prog-row .bar i{position:absolute;top:0;bottom:0;background:rgba(242,242,242,.4)}
+.jy-prog-row.is-past .bar i{background:rgba(169,200,174,.55)}
+.jy-prog-row.is-now .bar i{background:#F2F2F2}
+.jy-prog-row.is-next .bar i{background:transparent;box-shadow:inset 0 0 0 1px rgba(242,242,242,.5)}
+.jy-prog-row.is-now .l{color:#F2F2F2}
+.jy-prog-row .d{font:400 11.5px/1.3 var(--sans);color:rgba(242,242,242,.6);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.jy-prog-row:hover .l{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.jy-prog-today,.jy-prog-mark{position:absolute;top:0;bottom:0;left:calc(var(--l) + var(--g));right:calc(var(--d) + var(--g));pointer-events:none}
+.jy-prog-today:before,.jy-prog-mark:before{content:'';position:absolute;left:var(--x);top:15px;bottom:0;width:1px}
+.jy-prog-today:before{background:var(--gcc-t)}
+.jy-prog-mark:before{width:0;border-left:1px dashed var(--brass-t)}
+.jy-prog-today em,.jy-prog-mark em{position:absolute;top:2px;font:500 9px/1 var(--sans);font-style:normal;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+.jy-prog-today em{left:var(--x);transform:translateX(calc(-100% - 6px));color:var(--gcc-t)}
+.jy-prog-mark em{left:var(--x);transform:translateX(6px);color:var(--brass-t)}
+.jy-end-cols{display:grid;gap:30px}
+.jy-end-cols h2.k{padding-bottom:11px;border-bottom:1px solid rgba(242,242,242,.66);color:rgba(242,242,242,.82)}
+.jy-end-next li button{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:4px 14px;align-items:baseline;width:100%;min-height:44px;padding:11px 0 12px;border-bottom:1px solid var(--rule);text-align:left;transition:background .2s}
+.jy-end-next b{font:400 19px/1.2 var(--serif);color:var(--title);font-variant-numeric:lining-nums}
+.jy-end-next span{font-size:13.5px;line-height:1.45;color:rgba(242,242,242,.92)}
+.jy-end-next small.status{grid-column:2;font-size:11px}
+.jy-end-list li button{display:grid;gap:5px;width:100%;min-height:44px;padding:11px 0 12px;border-bottom:1px solid var(--rule);text-align:left;transition:background .2s}
+.jy-end-list span{font-size:13.5px;line-height:1.5;color:rgba(242,242,242,.92)}
+.jy-end-list small{font:500 9.5px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--brass-t)}
+.jy-end-list small.na{text-transform:none;letter-spacing:0;font:italic 400 14px/1.3 var(--serif);color:var(--dim)}
+.jy-end-next li button:hover,.jy-end-list li button:not(:disabled):hover{background:rgba(242,242,242,.04)}
+.jy-end-list li button:disabled{cursor:default;opacity:1;color:inherit}
+.jy-end-note{font:400 12px/1.6 var(--sans);color:rgba(242,242,242,.54);max-width:82ch}
+.jy-end-act{display:flex;flex-wrap:wrap;gap:10px}
+.jy-end-act .btn{min-height:44px;padding:0 18px;color:#F2F2F2}
+.jy-end-act .btn:last-child{background:#F2F2F2;color:var(--ink);border-color:#F2F2F2}
+.jy-end-act .btn:last-child:hover{background:transparent;color:#F2F2F2}
+
+/* the end on a screen without the side column: one sheet that scrolls under the counter */
+.jy.is-end .jy-ui{padding-top:calc(var(--bar-h) + 156px)}
+.jy.is-end .jy-main{align-self:stretch;max-width:none;max-height:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24px,#000 calc(100% - 14px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 24px,#000 calc(100% - 14px),transparent 100%);padding-top:18px}
+.jy.is-end .jy-end{margin-top:34px}
+
+/* ---------- wide screens: the record of the chapter beside the picture ---------- */
+@media(min-width:1100px) and (min-aspect-ratio:1/1){
+  .jy-ui{grid-template-columns:minmax(0,1fr) var(--led)}
+  .jy.has-ledger .jy-ledger{display:block;grid-column:2;grid-row:1;align-self:stretch;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 26px 0;scrollbar-width:thin;scrollbar-color:rgba(242,242,242,.22) transparent;pointer-events:auto}
+  .jy.has-ledger .jy-veil:after{opacity:1}
+  .jy.has-ledger .jy-shot{right:calc(var(--led) + 2 * var(--gut))}
+  /* the end: the title on the left, where the project stands on the right */
+  .jy.is-end .jy-ui{padding-top:calc(var(--bar-h) + 92px)}
+  .jy.is-end .jy-main{grid-column:1/-1;align-self:stretch;max-width:none;max-height:none;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(36px,5vw,96px);overflow:hidden;padding:0;-webkit-mask-image:none;mask-image:none}
+  .jy.is-end .jy-end{margin-top:0}
+  .jy.is-end .jy-titles{align-self:end;padding-bottom:clamp(16px,2.6vh,30px)}
+  .jy.is-end .jy-h{font-size:clamp(56px,6vw,104px)}
+  .jy.is-end .jy-end{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(242,242,242,.22) transparent;padding:clamp(10px,3vh,40px) 6px 30px 0;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 26px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 26px,#000 calc(100% - 18px),transparent 100%)}
+  .jy.is-end .jy-shot-cap{display:none}
+  .jy-end-cols{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,2.6vw,40px)}
+  .jy-end-cols > section:first-child{grid-column:1/-1}
+}
+/* landscape screens below that: the record opens in the panel ("The record") */
+@media(max-width:1239px) and (min-width:700px){
+  .jy-acts .jy-btn:not(.jy-btn--go){padding:0;width:44px}
+  .jy-acts .jy-btn:not(.jy-btn--go) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+}
+
+/* ---------- phones and portrait screens: vertical framing, the words below the image ---------- */
+@media(max-width:699px),(max-width:1099px) and (orientation:portrait){
+  .jy{--img-h:min(41dvh,calc(100vw * 1.1))}
+  .jy-stage{bottom:auto;height:var(--img-h)}
+  .jy-veil{background:
+    linear-gradient(180deg,rgba(var(--shade),.72) 0,rgba(var(--shade),.14) 28%,rgba(var(--shade),0) 42%),
+    linear-gradient(0deg,rgba(var(--shade),.88) 0,rgba(var(--shade),.34) 28%,rgba(var(--shade),0) 48%)}
+  .jy-veil:after,.jy-veil:before{display:none}
+  .jy-layer.is-plan .jy-img{filter:brightness(.84) saturate(.9)}
+  /* on the picture: what it is (top right), the day (bottom left), the way into a 360° (bottom right) */
+  .jy-shot{display:contents}
+  .jy-shot-badge{position:absolute;z-index:2;top:calc(var(--bar-h) + 30px);right:var(--gut);max-width:calc(100% - 2 * var(--gut));pointer-events:none}
+  .jy-shot-badge .prov{padding:5px 9px 5px 8px;font-size:9.5px;letter-spacing:.14em}
+  .jy-shot-cap{display:none}
+  .jy-shot-go{position:absolute;z-index:2;right:var(--gut);bottom:12px;margin:0}
+  .jy-step-in{min-height:40px;padding:0 12px;font-size:9.5px;letter-spacing:.13em}
+  .jy-count{top:auto;bottom:12px;left:var(--gut);gap:5px;max-width:calc(100% - 2 * var(--gut))}
+  .jy-stage:has(.jy-step-in) .jy-count{max-width:calc(100% - 2 * var(--gut) - 170px)}
+  .jy-count small{font-size:9.5px;letter-spacing:.22em;gap:9px}
+  .jy-count small:before{width:18px}
+  .jy-count b{font-size:clamp(44px,12vw,64px)}
+  .jy-count.is-before b{font-size:clamp(32px,9vw,46px)}
+  .jy-count span{font-size:11.5px;line-height:1.4}
+
+  /* below the picture: the title and the narration, then the caption of the image */
+  .jy-ui{top:var(--img-h);display:flex;flex-direction:column;padding:0;background:var(--night)}
+  .jy-main{flex:1;display:flex;flex-direction:column;align-self:stretch;max-width:none;max-height:none;padding:16px var(--gut) 22px;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 34px,#000 calc(100% - 12px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 34px,#000 calc(100% - 12px),transparent 100%)}
+  .jy-titles{order:1}
+  .jy-cap-phone{order:2;display:block;margin-top:22px;padding-top:12px;border-top:1px solid var(--rule);font:400 12px/1.5 var(--sans);color:rgba(242,242,242,.6)}
+  .jy-cap-phone:empty{display:none}
+  .jy-cap-phone .prov{display:none}
+  .jy-end{order:3}
+  .jy-kicker{font-size:10px;letter-spacing:.22em}
+  .jy-kicker span{font-size:15px}
+  .jy-h{margin-top:9px;font-size:clamp(40px,11vw,72px);line-height:.95}
+  .jy-when{margin-top:13px;font-size:12.5px;gap:3px 0}
+  .jy-when > * + *:before{margin:0 8px}
+  .jy-when > .jy-rel{order:2;flex-basis:100%}
+  .jy-when > .jy-rel:before{content:none}
+  .jy-when > .jy-dim:not(:last-child){font-size:11.5px}
+  .jy-when > .jy-dim:last-child{flex-basis:100%;margin-left:0}
+  .jy-status{margin-top:10px}
+  .jy-status .status{font-size:11.5px}
+  .jy-say{margin-top:18px;padding-top:14px;max-width:none;min-height:0;font-size:clamp(19px,5.2vw,23px);line-height:1.38}
+  .jy-say.is-full{font-size:17.5px;line-height:1.5}
+  .jy.is-end .jy-count{display:none}
+  .jy.is-end .jy-ui{padding:0}
+  .jy.is-end .jy-main{padding-top:16px}
+  .jy.is-end .jy-end{margin-top:30px}
+
+  .jy-end-head{grid-template-columns:minmax(0,1fr)}
+  .jy-end-act .btn{flex:1 1 100%}
+  .jy-prog{--l:7.4rem;--d:5.6rem;--g:10px}
+  .jy-prog-row .l{font-size:12px}
+  .jy-prog-row .d{font-size:10.5px}
+}
+/* phones: one row of quiet controls, the film and the calendar, then the way into the place */
+@media(max-width:699px){
+  .jy-rail{flex:none;grid-template-columns:auto minmax(0,1fr) 44px 44px 44px;grid-template-areas:"ctls chap idx rec map" "track track track track track" "cal cal cal cal cal" "go go go go go";column-gap:4px;row-gap:0;padding:4px var(--gut) calc(10px + env(safe-area-inset-bottom));border-top:1px solid rgba(242,242,242,.12);background:var(--night)}
+  .jy-ctl-row,.jy-acts{display:contents}
+  .jy-ctls{grid-area:ctls}
+  .jy-ctl--play{width:46px;height:46px;margin:0 2px}
+  .jy-chap{grid-area:chap;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:0 0 0 4px}
+  .jy-chap .n{font-size:9px;letter-spacing:.16em}
+  .jy-chap .t{max-width:100%;font-size:16px}
+  .jy-btn--index{grid-area:idx}
+  .jy-acts > button.jy-btn:not(.jy-btn--index){grid-area:rec}
+  .jy-acts > a.jy-btn:not(.jy-btn--go){grid-area:map}
+  .jy-acts .jy-btn:not(.jy-btn--go){width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border-color:transparent}
+  .jy-acts .jy-btn:not(.jy-btn--go):hover{border-color:rgba(242,242,242,.38)}
+  .jy-acts .jy-btn:not(.jy-btn--go) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .jy-acts .jy-btn:not(.jy-btn--go) .ico{width:19px;height:19px}
+  .jy-track{grid-area:track;height:32px}
+  .jy-cal{grid-area:cal;height:27px}
+  .jy-btn--go{grid-area:go;margin-top:6px;min-height:46px;min-width:0;padding:0 14px}
+  .jy-go-l{flex:none}
+  .jy-btn--go small{flex:0 1 auto;font-size:16px;padding-left:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .jy-ctl--sound{display:none}
+}
+@media(max-width:380px){
+  .jy-prog{--d:0px;--g:8px}
+  .jy-prog-row .d{display:none}
+}
+/* portrait tablets: the controls in one row above the film */
+@media(min-width:700px) and (max-width:1099px) and (orientation:portrait){
+  .jy{--img-h:50dvh}
+  .jy-main{padding:26px var(--gut) 22px}
+  .jy-rail{padding:8px var(--gut) calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(242,242,242,.12);background:var(--night)}
+  .jy-chap{display:none}
+  .jy-acts .jy-btn:not(.jy-btn--go){padding:0;width:44px}
+  .jy-acts .jy-btn:not(.jy-btn--go) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .jy-end-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .jy-end-cols > section:first-child{grid-column:1/-1}
+}
+
+/* while a guided tour runs, its bar sits at the foot of the screen: the controls step up */
+.touring .jy-rail{padding-bottom:calc(146px + env(safe-area-inset-bottom))}
+@media(max-width:640px){.touring .jy-rail{padding-bottom:calc(178px + env(safe-area-inset-bottom))}}
+
+/* reduced motion: a still sequence, nothing moves on its own */
+.jy.is-still .jy-layer,.jy.is-still .jy-layer.off,.jy.is-still .jy-say,.jy.is-still .jy-fact,.jy.is-still .jy-img{transition:none}
+.jy.is-still .jy-titles.jy-in > *{animation:none}
+@media(prefers-reduced-motion:reduce){
+  .jy-layer,.jy-say,.jy-fact,.jy-per,.jy-at{transition:none}
+  .jy-titles.jy-in > *{animation:none}
+}
+
+/* ---------- inside the panel (light paper): the record of a chapter, the list of chapters ---------- */
+.jy-p-when{font-size:13px;line-height:1.7;color:var(--ink2)}
+.jy-p-when .jy-dim{color:var(--mut)}
+.jy-p-when .jy-rel{font:500 10.5px/1.6 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+.jy-p-src{display:block;margin-top:8px}
+.jy-p-media{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
+.jy-p-media figure{display:grid;gap:9px;align-content:start}
+.jy-p-fig{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--cream)}
+.jy-p-fig img{width:100%;height:100%;object-fit:cover}
+.jy-p-fig .prov{left:8px;bottom:8px}
+.jy-p-media figcaption{display:grid;gap:4px;padding:0;font-size:12.5px;line-height:1.45;color:var(--ink2)}
+.jy-p-media figcaption span + span{font-size:11.5px;color:var(--mut)}
+.jy-index{border-top:1px solid var(--ink)}
+.jy-index li button{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:6px 12px;align-items:baseline;width:100%;min-height:52px;padding:13px 0 14px;border-bottom:1px solid var(--line);text-align:left;transition:background .2s}
+.jy-index li button:hover{background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.jy-index .n{font:500 11px/1 var(--sans);letter-spacing:.14em;color:var(--mut);font-variant-numeric:tabular-nums}
+.jy-index .b{display:grid;gap:4px;min-width:0}
+.jy-index .b b{font:400 23px/1.12 var(--serif)}
+.jy-index .b small{font-size:12px;color:var(--mut)}
+.jy-index .status{grid-column:2;white-space:normal;font-size:11px;line-height:1.4}
+.jy-index button[aria-current=true] .b b{font-style:normal}
+.jy-index button[aria-current=true] .n{color:var(--gcc)}
+.jy-index button[aria-current=true]{box-shadow:inset 2px 0 0 var(--gcc);padding-left:12px}
+.jy-index li button:hover .b b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}

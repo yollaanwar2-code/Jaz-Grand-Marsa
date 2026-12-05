@@ -1,0 +1,127 @@
+{
+  "id": "restaurant",
+  "name": "Main Restaurant",
+  "short": "Restaurant",
+  "kicker": "Zone B · Package 1 · Resort",
+  "group": "resort",
+  "order": 60,
+  "summary": "A new all-day dining restaurant for the 208 rooms: an indoor hall, a shaded terrace towards the piazza, a bar and guest toilets, with the kitchen behind and a rooftop bar above. Concept design; the latest sheet, dated 29 Nov 2026, shows 354 indoor and 152 outdoor seats.",
+  "entry": "restaurant-hall",
+  "route": null,
+  "audio": "restaurant",
+  "cover": "sf-night-restaurant-pergola",
+  "map": {
+    "level": "zoneb",
+    "pin": { "x": 84.8, "y": 41.2 },
+    "polygon": [[77, 31.9], [88.4, 31.9], [88.4, 59.5], [77, 59.5]],
+    "legend": "08",
+    "zoom": 2.4
+  },
+  "facts": [
+    { "label": "Seats, latest sheet", "value": "354 indoor · 152 outdoor", "src": "Studio Five sheet 'Resort Masterplan + Restaurant', 29.11.2026 (formal issue not confirmed)" },
+    { "label": "Seats, Operator brief", "value": "500 inside · 100 on the terrace", "src": "Operator answers to SF-JGM-RFI-002, 12 Oct 2026; GCC reply RFI-01, 13 Oct 2026" },
+    { "label": "GCC estimate", "value": "EGP 102,110,000 · restaurant and kitchen incl. FF&E", "src": "GCC-JGM-COST-OCE-001 Rev.00, 22 Nov 2026" },
+    { "label": "Service", "value": "All-day dining: buffet breakfast, lunch and dinner, with live cooking", "src": "Operator brief, 12 Oct 2026 (GCC project file, 28 Nov 2026)" },
+    { "label": "Layout", "value": "Hall and terrace either side of folding glass; bar at the end of the terrace; guest restrooms at the other end", "src": "Studio Five master plan Rev 01, element 08" },
+    { "label": "Construction", "value": "17 Apr 2027 to 16 Oct 2027", "src": "Studio Five Baseline Programme Rev 02, activity CN-3020" }
+  ],
+  "status": {
+    "stage": "Concept design",
+    "text": "Concept design due 30 Nov 2026. A Studio Five sheet dated 29 Nov shows 354 indoor and 152 outdoor seats; its formal issue is not confirmed and the Operator has not commented on it. The date of the next restaurant and rooftop review is not confirmed, and AICHT's legal answer on licensing and the allowable footprint is still outstanding.",
+    "src": "Project zone R; record check of 30 Nov 2026; client action MOM-001 'Consult the Legal Department on restaurant licensing'",
+    "asOf": "2026-11-29"
+  },
+  "links": {
+    "zones": ["R"],
+    "masterPlanElements": ["08"],
+    "rfis": ["SF-JGM-RFI-002"],
+    "submittals": ["sub-2026-10-11-01", "sub-2026-10-18-01", "sub-2026-10-21-01"],
+    "documents": ["doc-2026-10-11-01", "doc-2026-10-18-01", "doc-2026-10-21-02", "doc-2026-10-24-01", "doc-2026-10-12-01", "doc-2026-10-13-01"],
+    "forwardingCheck": ["fw-2026-10-12-01", "fw-2026-10-24-01"],
+    "clientActions": ["ca-mom-001-05", "ca-mom-001-06"],
+    "actions": ["GCC-20", "AICHT-02", "SF-19"],
+    "estimatePackages": ["gt-03-restaurant-and-kitchen-incl-ff-and-e"],
+    "boqTracker": ["bq-p1-03"],
+    "sfDocuments": ["rs1", "rs2"],
+    "p6Sf": ["PM-0030", "PM-0035", "PM-0040", "PM-0045", "SD-1020", "CN-3020"]
+  },
+  "drawings": ["plan-restaurant", "plan-masterplan"],
+  "dataRequired": [
+    "Studio Five views of the dining hall interior (buffet islands, live cooking): requested, not issued.",
+    "Formal issue and revision of the Studio Five sheet of 29 Nov 2026, and which space each of its area labels (1,150 m² and 495 m²) belongs to.",
+    "Operator comments on the restaurant layout, and the date of the next restaurant and rooftop review.",
+    "AICHT legal answer on restaurant licensing and the allowable footprint (due 14 Oct 2026).",
+    "The Operator's comments of 24 Oct on Rev 02 forwarded to Studio Five (not yet sent, per the client input tracking)."
+  ],
+  "sheets": [
+    {
+      "id": "operator-brief",
+      "label": "Operator brief",
+      "kicker": "Operator · 12 Oct 2026",
+      "title": "The Operator's brief for the restaurant",
+      "blocks": [
+        { "type": "kpis", "items": [
+          { "label": "Seats inside", "value": "500" },
+          { "label": "Seats on the terrace", "value": "100" },
+          { "label": "Guests per meal, about", "value": "700" },
+          { "label": "Hotel occupancy", "value": "87%" }
+        ] },
+        { "type": "text", "text": "All-day dining: buffet breakfast, lunch and dinner, plus snacks. An international buffet with themed dishes and live cooking, with 500 covers seated at the same time." },
+        { "type": "heading", "level": 3, "text": "Buffet stations" },
+        { "type": "facts", "items": [
+          { "label": "Indoors", "value": "Soup · bakery · salads and appetisers · fruit · pastry, with a live pastry station · hot dishes · egg · pasta · a \"DF\" station · grill · carving" },
+          { "label": "Outdoors", "value": "A \"DF\" station · BBQ · grill · pizza · snacks and sandwiches" },
+          { "label": "Support", "value": "Every station needs its own chilled, heated and holding support" }
+        ] },
+        { "type": "heading", "level": 3, "text": "Beverages and bar" },
+        { "type": "facts", "items": [
+          { "label": "Beverage stations", "value": "Indoors and outdoors, self-service and served" },
+          { "label": "Bar counter", "value": "Indoors and outdoors" }
+        ] },
+        { "type": "heading", "level": 3, "text": "Kitchen" },
+        { "type": "text", "text": "A satellite kitchen with its own cold, freezer and dry stores; butchery and bakery come from the main kitchen. The kitchen sheet carries the rest." },
+        { "type": "source", "text": "Operator answers to the kitchen consultant queries SF-JGM-RFI-002, 12 Oct 2026, sent to Studio Five with GCC's reply RFI-01 on 13 Oct 2026; as summarised in the GCC project file of 28 Nov 2026. '500 covers to be seated simultaneously (Operator requirement)': Studio Five programme Rev 02, activity PM-0035." },
+        { "type": "heading", "level": 3, "text": "Since the brief" },
+        { "type": "table", "head": ["Date", "From", "What", "Record"], "rows": [
+          ["24 Oct 2026", "Operator", "Comments on Restaurant and Kitchen Rev 02: shape, kitchen behind, 450 and 150 seats, toilets", { "status": "Not yet sent", "text": "to Studio Five", "ref": "forwardingCheck:fw-2026-10-24-01" }],
+          ["27 Nov 2026", "Operator", "One toilet block for the restaurant, its terrace and the rooftop; Studio Five to show the restaurant toilets on the master plan", { "status": "Received", "ref": "documents:doc-2026-11-27-05" }],
+          ["29 Nov 2026", "Studio Five, by file name", "Sheet 'Resort Masterplan + Restaurant': 354 indoor and 152 outdoor seated; area labels 1,150 m² and 495 m²", "On file; formal issue not confirmed"]
+        ] },
+        { "type": "records", "title": "In the record", "refs": ["rfis:SF-JGM-RFI-002", "closedActions:DONE-01", "transmittals:tx-2026-10-13-02", "forwardingCheck:fw-2026-10-12-01", "documents:doc-2026-10-12-01", "documents:doc-2026-10-13-01"] }
+      ]
+    },
+    {
+      "id": "seats-areas",
+      "label": "Seats and areas by version",
+      "kicker": "Five versions · Oct to Nov 2026",
+      "title": "Seats and areas, version by version",
+      "blocks": [
+        { "type": "text", "text": "Each version in the record gives different figures. They are set side by side with their sources; none of them is approved." },
+        { "type": "table", "head": ["Version", "Date", "Seats in · out", "Dining · terrace", "Kitchen", "Source"], "rows": [
+          [{ "text": "Operator brief", "b": true, "ref": "rfis:SF-JGM-RFI-002" }, "12–13 Oct 2026", "500 · 100", "—", "—", "Operator answers to SF-JGM-RFI-002; GCC reply RFI-01"],
+          [{ "text": "Studio Five study", "b": true }, "Oct 2026", "—", "about 1,700 m² · 300 m²", "about 600 m²", "GCC project file, 28 Nov 2026"],
+          [{ "text": "Operator comments on Rev 02", "b": true, "ref": "forwardingCheck:fw-2026-10-24-01" }, "24 Oct 2026", "450 · 150", "—", "—", "Client input tracking"],
+          [{ "text": "GCC cost file", "b": true }, "Nov 2026", "—", "about 1,000 m² · 400 m²", "about 500 m² with back of house", "GCC project file, 28 Nov 2026"],
+          [{ "text": "Studio Five sheet 'Resort Masterplan + Restaurant'", "b": true }, "29 Nov 2026", "354 · 152", "Labels 1,150 m² and 495 m²; spaces not stated", "—", "File on record, formal issue not confirmed (record check, 30 Nov 2026)"]
+        ] },
+        { "type": "note", "text": "A dash means that source gives no figure. Studio Five's rooftop RFI measures the restaurant roof at 1,187.5 m² (JGM-SF-RFI-004 Rev 000, 24 Nov 2026)." },
+        { "type": "heading", "level": 3, "text": "Guest toilets" },
+        { "type": "text", "text": "The October study allowed about 100 m² of guest toilets: 12 WCs, 2 urinals and 10 basins (GCC project file, 28 Nov 2026). On 27 Nov the Operator asked for one block serving the restaurant, its terrace and the rooftop." },
+        { "type": "heading", "level": 3, "text": "Labelled on the sheet of 29 Nov 2026" },
+        { "type": "list", "items": [
+          "Guest main entrance and four guest side entrances",
+          "Indoor seating and an indoor bar",
+          "Central salad and dessert counter",
+          "Two tea and coffee counters; a water and juice counter",
+          "Hot food counter and live cooking stations",
+          "Bakery station and carving station",
+          "Six waiter stations",
+          "Outdoor shaded seating and an outdoor shaded bar zone",
+          "Staff zone and back entrance"
+        ] },
+        { "type": "source", "text": "Text layer of the one-page sheet 'JGM - Resort Masterplan + Restaurant - 29.11.2026', read on the record check of 30 Nov 2026. The drawing itself is not in this site, so positions are not verified." },
+        { "type": "records", "title": "Restaurant studies in the record", "refs": ["submittals:sub-2026-10-11-01", "submittals:sub-2026-10-18-01", "submittals:sub-2026-10-21-01", "documents:doc-2026-10-24-01", "sfDocuments:rs2"] }
+      ]
+    }
+  ]
+}

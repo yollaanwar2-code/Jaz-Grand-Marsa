@@ -1,0 +1,530 @@
+{
+ "id": "landscape",
+ "name": "Landscape & Piazza",
+ "short": "Landscape",
+ "kicker": "Zone B · Project A · Resort",
+ "group": "resort",
+ "order": 50,
+ "summary": "The gardens and paths of Zone B and the circular main piazza with its water feature, between the pool and the restaurant (master plan Rev 01, 16 Nov 2026). The concept masterplan is in progress.",
+ "entry": "landscape-piazza",
+ "route": null,
+ "audio": "piazza",
+ "cover": "sf-day-fountain",
+ "map": {
+  "level": "zoneb",
+  "pin": {
+   "x": 66.5,
+   "y": 45.5
+  },
+  "legend": "07",
+  "zoom": 2.2,
+  "polygon": [
+   [
+    72.1,
+    46.2
+   ],
+   [
+    71.8,
+    49.2
+   ],
+   [
+    71,
+    51.8
+   ],
+   [
+    69.8,
+    54
+   ],
+   [
+    68.2,
+    55.3
+   ],
+   [
+    66.5,
+    55.8
+   ],
+   [
+    64.8,
+    55.3
+   ],
+   [
+    63.2,
+    54
+   ],
+   [
+    62,
+    51.8
+   ],
+   [
+    61.2,
+    49.2
+   ],
+   [
+    60.9,
+    46.2
+   ],
+   [
+    61.2,
+    43.2
+   ],
+   [
+    62,
+    40.6
+   ],
+   [
+    63.2,
+    38.4
+   ],
+   [
+    64.8,
+    37.1
+   ],
+   [
+    66.5,
+    36.6
+   ],
+   [
+    68.2,
+    37.1
+   ],
+   [
+    69.8,
+    38.4
+   ],
+   [
+    71,
+    40.6
+   ],
+   [
+    71.8,
+    43.2
+   ]
+  ]
+ },
+ "facts": [
+  {
+   "label": "Main piazza",
+   "value": "Circular plaza between the pool and the restaurant, with the water feature at its centre.",
+   "src": "Master plan Rev 01, element 07 (16 Nov 2026)"
+  },
+  {
+   "label": "Water feature",
+   "value": "To become a void carved into the ground (MOM-05 item 5-06)",
+   "src": "Action SF-10 · MOM-05 item 5-06"
+  },
+  {
+   "label": "GCC estimate (OCE Rev.00)",
+   "value": "EGP 74,500,000",
+   "src": "Estimate package · Masterplan and landscape"
+  },
+  {
+   "label": "Studio Five BOQ",
+   "value": "Not submitted; due with the IFT: 10 Jan 2027 (SF) / 8 Feb 2027 (GCC)",
+   "src": "BOQ tracker · Masterplan and landscape"
+  },
+  {
+   "label": "Amphitheatre",
+   "value": "Named in the MOM-05 direction on the masterplan components",
+   "src": "Client action ca-mom-001-08"
+  },
+  {
+   "label": "Scope",
+   "value": "Resort masterplan, hardscape, softscape and external works.",
+   "src": "Zone L (Project now)"
+  }
+ ],
+ "status": {
+  "stage": "Concept design",
+  "text": "Concept masterplan in progress, due 30 Nov 2026. Open with Studio Five: the water feature as a void carved into the ground (SF-10, In Progress), a night terrace around it (SF-18, To Do), the area between it and the restaurant (SF-19, To Do) and a better view for units facing the service buildings (SF-31, To Do).",
+  "src": "Zone L · actions SF-10, SF-18, SF-19, SF-31",
+  "asOf": "2026-11-30"
+ },
+ "links": {
+  "zones": [
+   "L"
+  ],
+  "estimatePackages": [
+   "gt-05-masterplan-and-landscape"
+  ],
+  "boqTracker": [
+   "bq-p1-05"
+  ],
+  "actions": [
+   "SF-10",
+   "SF-18",
+   "SF-19",
+   "SF-31"
+  ],
+  "closedActions": [
+   "DONE-17"
+  ],
+  "clientActions": [
+   "ca-mom-001-07",
+   "ca-mom-001-08"
+  ],
+  "meetings": [
+   "MOM-05",
+   "MOM-06",
+   "MOM-07"
+  ],
+  "masterPlanElements": [
+   "07",
+   "10"
+  ],
+  "sfDocuments": [
+   "mp"
+  ],
+  "documents": [
+   "doc-2026-10-07-02",
+   "doc-2023-11-30-01"
+  ],
+  "disciplines": [
+   "A"
+  ]
+ },
+ "drawings": [
+  "plan-masterplan"
+ ],
+ "dataRequired": [
+  "Revised water feature as a void carved into the ground (SF-10): not issued yet.",
+  "Night terrace around the water feature: seat count and shaded share (SF-18).",
+  "Design of the area between the water feature and the restaurant (SF-19).",
+  "Where the amphitheatre named in MOM-05 would go, and whether it is confirmed: not in the record.",
+  "Planting palette, irrigation and external lighting: not in the record yet.",
+  "A daytime aerial of the whole zone: not available yet (only dusk aerials exist)."
+ ],
+ "sheets": [
+  {
+   "id": "landscape-open",
+   "label": "Piazza and landscape · open items",
+   "kicker": "Zone L · as recorded",
+   "title": "Piazza and landscape · open items",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "What Studio Five still owes on the piazza and the landscape, from the weekly meetings, with the record’s own status."
+    },
+    {
+     "type": "table",
+     "head": [
+      "When",
+      "Item",
+      "By",
+      "Source",
+      "Status"
+     ],
+     "rows": [
+      [
+       "MOM-05 · 9 Nov 2026",
+       "Turn water feature into carved void",
+       "Studio Five",
+       "SF-10 · item 5-06",
+       {
+        "status": "In Progress",
+        "text": "due 16 Nov",
+        "ref": "actions:SF-10"
+       }
+      ],
+      [
+       "MOM-06 · date not confirmed",
+       "Night terrace around the water feature",
+       "Studio Five",
+       "SF-18 · item 6-3.2-1",
+       {
+        "status": "To Do",
+        "text": "due 23 Nov",
+        "ref": "actions:SF-18"
+       }
+      ],
+      [
+       "MOM-06 · date not confirmed",
+       "Area between the water feature and the restaurant",
+       "Studio Five",
+       "SF-19 · item 6-3.2-2",
+       {
+        "status": "To Do",
+        "text": "due TBC",
+        "ref": "actions:SF-19"
+       }
+      ],
+      [
+       "MOM-07 · 23 Nov 2026",
+       "Fix the view from units facing the service buildings",
+       "Studio Five",
+       "SF-31 · item 7-3.2-1",
+       {
+        "status": "To Do",
+        "text": "due 30 Nov",
+        "ref": "actions:SF-31"
+       }
+      ],
+      [
+       "MOM-07 · 23 Nov 2026",
+       "Masterplan comments given",
+       "GCC",
+       "DONE-17 · items 7-3.2-1 / 7-3.3-1",
+       {
+        "status": "Done",
+        "text": "MOM-07",
+        "ref": "closedActions:DONE-17"
+       }
+      ],
+      [
+       "16 Nov 2026",
+       "Resort master plan Rev 01",
+       "Studio Five",
+       "Zone L",
+       {
+        "status": "Concept design",
+        "text": "Concept masterplan in progress, due 30 Nov 2026.",
+        "ref": "zones:L"
+       }
+      ]
+     ],
+     "src": "Action register (D), closed actions (DONE), zones (ZN), meetings (MOM): GCC workspace, updated 29 Nov 2026."
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "From the site walk"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Master plan Rev 01 (16 Nov): pool zone in the centre, piazza and water feature to the east, restaurant and back kitchen against the main building",
+      "Around the deck: two pool restroom pavilions, three open-air showers, towel kiosk and first-aid point, kids' water games",
+      "Main entrance road re-asphalted up to the lobby and on to Area 208 (site visit)",
+      "Shared restaurant toilet block to be shown on the master plan (Operator, 27 Nov)",
+      "VRF/DX comparison received from Studio Five 29 Nov, not yet reviewed; transformer and RO/STP studies still with Studio Five"
+     ]
+    },
+    {
+     "type": "source",
+     "text": "Site walk · Area B, \"Decisions to date · master plan\" (GCC workspace)"
+    },
+    {
+     "type": "details",
+     "summary": "Context from the GCC project file (snapshot, 28 Nov 2026), not in the registers",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "The water feature, if kept, is a void carved into the ground, not an exposed mass.",
+        "An amphitheatre behind the guest rooms was requested (MOM-05) and is still to be confirmed.",
+        "A night terrace around the water feature is wanted, with its seat count and shaded share shown.",
+        "Rooms facing service buildings need a better outlook."
+       ]
+      },
+      {
+       "type": "source",
+       "text": "GCC project file snapshot, 28 Nov 2026 (jaz-architect project file, section \"Masterplan and pool\"). Newer written record takes precedence."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mp-legend",
+   "label": "Master plan Rev 01 · legend",
+   "kicker": "Studio Five · 16 Nov 2026",
+   "title": "Master plan Rev 01 · legend",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The ten numbered elements of the Studio Five resort master plan, concept design Rev 01 (16 Nov 2026), with the description the record gives for each. Select a row to open the record."
+    },
+    {
+     "type": "figure",
+     "asset": "plan-masterplan",
+     "caption": "Resort master plan Rev 01, Zone B"
+    },
+    {
+     "type": "table",
+     "head": [
+      "No.",
+      "Element",
+      "Description",
+      "Explore"
+     ],
+     "rows": [
+      [
+       {
+        "text": "01",
+        "b": true,
+        "ref": "masterPlanElements:01"
+       },
+       "Main pool",
+       "Free-form basin in two lobes, with the timber deck and sun-lounger terraces around it.",
+       {
+        "links": [
+         {
+          "label": "Go there",
+          "href": "#/scene/pool-main"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "02",
+        "b": true,
+        "ref": "masterPlanElements:02"
+       },
+       "Kids' pool",
+       "Circular children’s basin at the east lobe, inside the same deck.",
+       {
+        "links": [
+         {
+          "label": "Go there",
+          "href": "#/scene/pool-splashpad"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "03",
+        "b": true,
+        "ref": "masterPlanElements:03"
+       },
+       "Kids' water games",
+       "Splash pad north of the deck on its own paved circle, with sun-lounger sets either side.",
+       {
+        "links": [
+         {
+          "label": "Go there",
+          "href": "#/scene/pool-splashpad"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "04",
+        "b": true,
+        "ref": "masterPlanElements:04"
+       },
+       "Pool restrooms",
+       "Two pavilions, north and south of the deck: female and male restrooms, an accessible toilet and a janitor’s closet in each.",
+       {
+        "links": [
+         {
+          "label": "Go there",
+          "href": "#/scene/pool-restrooms"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "05",
+        "b": true,
+        "ref": "masterPlanElements:05"
+       },
+       "Showers",
+       "Three open-air shower points on the deck: one at each restroom pavilion and one between them on the south side.",
+       {
+        "links": [
+         {
+          "label": "Go there",
+          "href": "#/scene/pool-side"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "06",
+        "b": true,
+        "ref": "masterPlanElements:06"
+       },
+       "Towel kiosk & medical aid",
+       "Small service pavilion on the north side of the deck.",
+       {
+        "links": [
+         {
+          "label": "Go there",
+          "href": "#/scene/pool-kiosk"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "07",
+        "b": true,
+        "ref": "masterPlanElements:07"
+       },
+       "Water feature & main piazza",
+       "Circular plaza between the pool and the restaurant, with the water feature at its centre.",
+       {
+        "links": [
+         {
+          "label": "Go there",
+          "href": "#/scene/landscape-piazza"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "08",
+        "b": true,
+        "ref": "masterPlanElements:08"
+       },
+       "Restaurant",
+       "Indoor and outdoor dining either side of folding glass, bar at the west end, guest restrooms at the south.",
+       {
+        "links": [
+         {
+          "label": "Go there",
+          "href": "#/scene/restaurant-terrace"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "09",
+        "b": true,
+        "ref": "masterPlanElements:09"
+       },
+       "Back kitchen & staff zone",
+       "Kitchen block behind the restaurant, with the staff zone, off-loading zone and food supplies lift.",
+       {
+        "links": [
+         {
+          "label": "Area",
+          "href": "#/area/kitchen"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "10",
+        "b": true,
+        "ref": "masterPlanElements:10"
+       },
+       "Main building",
+       "The existing resort building at the north-east corner, reached across the bridge.",
+       {
+        "links": [
+         {
+          "label": "Area",
+          "href": "#/area/site"
+         }
+        ]
+       }
+      ]
+     ],
+     "src": "Master plan elements (MPE), GCC workspace · Studio Five Resort Masterplan & Room Layouts Rev 01"
+    },
+    {
+     "type": "note",
+     "text": "Positions on the drawing are Studio Five’s. The record lists the elements and their descriptions; areas, quantities and finishes are not given at this stage."
+    }
+   ]
+  }
+ ]
+}

@@ -18,7 +18,7 @@
    "prio": "P1",
    "party": "GCC",
    "owner": "GCC",
-   "waiting": "GCC review"
+   "waiting": "AICHT approval of rev001, sent 29 Nov with GCC replies to the 10 comments; then the final version goes to SF"
   },
   {
    "type": "action",
@@ -151,7 +151,7 @@
    "prio": "P1",
    "party": "Studio Five",
    "owner": "Studio Five",
-   "waiting": "Follow up under 7-4-1"
+   "waiting": "Follow up under 7-4-1. Operator approved the furniture layout, on condition of a TV and fridge/mini bar in all rooms (GCC email 29 Nov)"
   },
   {
    "type": "stage",
@@ -244,11 +244,11 @@
    "id": "SF-15",
    "title": "Update and resubmit the BODR (SF promises before MOM-08)",
    "ref": "6-4-3",
-   "status": "To Do",
+   "status": "Waiting",
    "prio": "P1",
    "party": "Studio Five",
    "owner": "Studio Five",
-   "waiting": "Check it arrives before MOM-08"
+   "waiting": "Staff BODR Rev 01 received 29 Nov; GCC to review (GCC-12)"
   },
   {
    "type": "action",
@@ -272,7 +272,7 @@
    "prio": "P2",
    "party": "GCC",
    "owner": "GCC",
-   "waiting": "Studio Five"
+   "waiting": "Studio Five. VRF/DX studies and staff BODR Rev 01 received 29 Nov, to review"
   },
   {
    "type": "action",
@@ -296,7 +296,7 @@
    "prio": "P1",
    "party": "Studio Five",
    "owner": "Studio Five",
-   "waiting": "GCC to arrange access and specs (GCC-33*)"
+   "waiting": "Received 29 Nov: HVAC feasibility studies for the resort and the staff buildings, no recommendation stated; GCC to review (GCC-12)"
   },
   {
    "type": "action",
@@ -390,7 +390,7 @@
    "prio": "P1",
    "party": "GCC",
    "owner": "GCC",
-   "waiting": ""
+   "waiting": "GCC comments on Rev 02 sent to SF 29 Nov (GCC-10)"
   },
   {
    "type": "action",
@@ -462,7 +462,7 @@
    "prio": "P2",
    "party": "Studio Five",
    "owner": "Studio Five",
-   "waiting": "Review the 27 Nov estimates, follow up on the full one"
+   "waiting": "Review the 27 Nov estimates, follow up on the full one. GCC asked SF on 29 Nov to expedite it (MOM-07 7-2-2, 7-2-3)"
   },
   {
    "type": "action",
@@ -498,7 +498,7 @@
    "prio": "P2",
    "party": "Studio Five",
    "owner": "Studio Five",
-   "waiting": "Waiting on GCC and operator (GCC-13)"
+   "waiting": "Existing arrangement sent by GCC 29 Nov (24 rooms, ground floor only); required number still with the operator (GCC-13)"
   },
   {
    "type": "action",
@@ -541,13 +541,55 @@
    "prio": "P1",
    "party": "GCC",
    "owner": "GCC",
-   "waiting": ""
+   "waiting": "Formal reply GCC-JGM-SF-RFI-004-REPLY Rev 00 emailed to SF 29 Nov; numbered transmittal not issued"
   },
   {
    "type": "meeting",
    "date": "2026-11-29",
-   "title": "Operator meeting: rooftop bar and staff accommodation",
-   "ref": "Meeting notes",
+   "title": "Operator meeting: rooftop bar and staff accommodation (no minutes issued)",
+   "ref": "GCC emails of 29 Nov",
+   "source": "Project record"
+  },
+  {
+   "type": "milestone",
+   "date": "2026-11-29",
+   "title": "GCC formal reply to RFI-004 (rooftop bar), Rev 00 issued for review",
+   "ref": "GCC-JGM-SF-RFI-004-REPLY",
+   "source": "Project record"
+  },
+  {
+   "type": "milestone",
+   "date": "2026-11-29",
+   "title": "GCC staff accommodation clarifications to Studio Five",
+   "ref": "Email: Staff Accommodation Clarifications",
+   "source": "Project record"
+  },
+  {
+   "type": "milestone",
+   "date": "2026-11-29",
+   "title": "Existing connecting rooms sent to Studio Five (24, ground floor only)",
+   "ref": "MOM-07 7-3.1-2",
+   "source": "Project record"
+  },
+  {
+   "type": "milestone",
+   "date": "2026-11-29",
+   "title": "GCC comments on the revised baseline programme; resubmission requested",
+   "ref": "SF-JGM-PLN-001",
+   "source": "Project record"
+  },
+  {
+   "type": "milestone",
+   "date": "2026-11-29",
+   "title": "Contract draft rev001 sent to AICHT for approval",
+   "ref": "JAZ-AICHT-SF-Contract rev001",
+   "source": "Project record"
+  },
+  {
+   "type": "milestone",
+   "date": "2026-11-29",
+   "title": "HVAC feasibility studies and staff BODR Rev 01 received from Studio Five",
+   "ref": "MOM-06 6-3.1-1 / 6-4-3",
    "source": "Project record"
   },
   {
@@ -606,7 +648,7 @@
    "prio": "P1",
    "party": "GCC",
    "owner": "GCC",
-   "waiting": "Studio Five and operator"
+   "waiting": "Studio Five and operator. No minutes issued; the 29 Nov outcomes are written in the GCC RFI-004 reply and staff accommodation clarifications; presentation date not confirmed"
   },
   {
    "type": "action",
@@ -614,11 +656,11 @@
    "id": "GCC-10",
    "title": "Programme Rev02 received 27 Nov (SF-JGM-PLN-001): review with the planner, check end-Jan design finish, reply with comments",
    "ref": "7-1-1 / 7-1-2",
-   "status": "To Do",
+   "status": "Waiting",
    "prio": "P1",
    "party": "GCC",
    "owner": "GCC",
-   "waiting": "Planner"
+   "waiting": "Studio Five: resubmit with the XER file and the other points of the GCC comments sent 29 Nov"
   },
   {
    "type": "action",
@@ -630,7 +672,7 @@
    "prio": "P1",
    "party": "GCC",
    "owner": "GCC",
-   "waiting": "Operator"
+   "waiting": "Operator: required number per building. Existing arrangement (24 rooms, ground floor only) sent to SF 29 Nov for reference"
   },
   {
    "type": "action",
@@ -654,7 +696,7 @@
    "prio": "P1",
    "party": "Operator (Jaz)",
    "owner": "GM",
-   "waiting": "GCC gets it and sends to SF (GCC-13)"
+   "waiting": "Existing arrangement sent to SF by GCC 29 Nov; confirm the required number and distribution (GCC-13)"
   },
   {
    "type": "action",
@@ -714,7 +756,7 @@
    "prio": "P1",
    "party": "Studio Five",
    "owner": "Studio Five",
-   "waiting": "Check it arrives for MOM-08"
+   "waiting": "GCC formal RFI-004 reply sent Sun 29 Nov, 20:17 Cairo; SF had said 30 Nov needs the reply by early Sunday. Check it arrives for MOM-08"
   },
   {
    "type": "action",
@@ -726,7 +768,7 @@
    "prio": "P2",
    "party": "Studio Five",
    "owner": "Studio Five",
-   "waiting": ""
+   "waiting": "Revised distribution per the GCC staff accommodation clarifications of 29 Nov"
   },
   {
    "type": "action",

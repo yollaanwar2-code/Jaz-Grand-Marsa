@@ -1,0 +1,256 @@
+{
+ "checkedAt": "2026-11-30",
+ "note": "Record checked 30 Nov 2026. One item added on 4 Dec 2026 from the mock-up IFT package Rev 01; the mailbox was not checked again.",
+ "source": "Project mailbox and SharePoint, read-only check of 30 Nov 2026; folded into workspace.html and the generated world data. Drafts, unsent items and internal notes are not included.",
+ "items": [
+  {
+   "id": "upd-2026-12-04-mockup-ift-rev01",
+   "date": "2026-12-04",
+   "title": "Mock-up rooms: IFT package Rev 01 with the priced BOQs on file",
+   "text": "Studio Five's Package 3 for the Family and Standard mock-up rooms, issued for tender, Rev 01, documents dated 1 Dec 2026: architectural drawings, MEP drawings and specifications, FF&E schedules, priced and unpriced BOQs, OS&E requests for quotation, a lighting study and the design presentation (35 files). Priced totals including VAT: Family room EGP 2,052,433.65, Standard room EGP 1,764,193.24. First reading by GCC on 4 Dec: Divisions 01 and 02 and 29 / 28 lines carry no rate, so the totals are incomplete; the priced and unpriced bills do not list the same items; the totals of the MEP tender bill show formula errors; the architectural PDF holds no Standard room drawings; the Standard room MEP is one lump sum. GCC's review and reply to Studio Five are due 7 Dec 2026. The date the package was received is not on record.",
+   "areas": [
+    "rooms"
+   ],
+   "refs": [
+    "submittals:sub-2026-12-01-01",
+    "documents:doc-2026-12-01-01",
+    "actions:GCC-11",
+    "actions:SF-29",
+    "boqTracker:bq-p0-02",
+    "issues:I-03"
+   ],
+   "source": "Studio Five, JGM - SF - P3 - IFT Package - 01.12.2026 (archive of 35 files), read by GCC on 4 Dec 2026",
+   "kind": "written record"
+  },
+  {
+   "id": "upd-2026-11-29-rfi-004-reply",
+   "date": "2026-11-29",
+   "title": "Rooftop bar: formal reply to RFI-004 issued",
+   "text": "GCC issued its reply GCC-JGM-SF-RFI-004-REPLY, Rev 00 for review, after the meeting with the Operator. Guest area approximately 600 m², not a fixed maximum if the intended capacity cannot be comfortably achieved, on the side overlooking the pool, landscape and view; 400 seats recommended, mixed tables, chairs and lounge seating; staff stair on the north elevation, guest stair on the south beside the toilets; dumbwaiter 450 kg, car 150 × 150 cm. Option A or Option B is not selected, and no numbered transmittal was issued.",
+   "areas": [
+    "rooftop",
+    "restaurant"
+   ],
+   "refs": [
+    "rfis:JGM-SF-RFI-004",
+    "documents:doc-2026-11-29-01",
+    "transmittals:tx-2026-11-29-01",
+    "closedActions:DONE-27",
+    "actions:GCC-35",
+    "actions:SF-33",
+    "clientActions:ca-email-03"
+   ],
+   "source": "GCC (project manager) to Studio Five: GCC-JGM-SF-RFI-004-REPLY Rev 00, email of 29 Nov 2026",
+   "kind": "written record"
+  },
+  {
+   "id": "upd-2026-11-29-staff-clarifications",
+   "date": "2026-11-29",
+   "title": "Staff accommodation: clarifications after the Operator meeting",
+   "text": "The existing building keeps number 1 and Building 3 takes the management units; outsourced staff move to the ground floor of Building 2. Level 0 is 9 units of two bedrooms and a living room, where the proposed design has 6; staff rooms from the former service areas become Level 1 in the management building and Level 4/5 in the other two. The Operator approved the furniture layout on condition of a TV and a fridge or mini bar in every room; Studio Five's revised distribution is still to come.",
+   "areas": [
+    "staff"
+   ],
+   "refs": [
+    "documents:doc-2026-11-29-02",
+    "transmittals:tx-2026-11-29-02",
+    "closedActions:DONE-28",
+    "clientActions:ca-email-04",
+    "forwardingCheck:fw-2026-11-29-01",
+    "actions:SF-34",
+    "actions:SF-06"
+   ],
+   "source": "GCC (project manager) to Studio Five, the Operator and AICHT: email 'Staff Accommodation Clarifications', 29 Nov 2026",
+   "kind": "written record"
+  },
+  {
+   "id": "upd-2026-11-29-hvac-bodr",
+   "date": "2026-11-29",
+   "title": "Building services: HVAC studies and staff BODR Rev 01 received",
+   "text": "Studio Five sent two HVAC feasibility studies, VRF against DX, and the staff accommodation Basis of Design Report Rev 01. Initial cost for a typical resort building (65 TR): VRF LE 12,000,000.00, DX LE 6,000,000.00; for the staff accommodation (850 TR, 5 buildings): VRF LE 153,500,000.00, DX LE 76,500,000.00; the sheets recommend no system. The BODR proposes DX split units for staff Buildings 1 to 5, with a total demand load of 2,022 kVA; GCC has not reviewed the submission yet.",
+   "areas": [
+    "utilities",
+    "staff",
+    "rooms"
+   ],
+   "refs": [
+    "submittals:sub-2026-11-29-01",
+    "submittals:sub-2026-11-29-02",
+    "submittals:sub-2026-11-29-03",
+    "documents:doc-2026-11-29-06",
+    "documents:doc-2026-11-29-07",
+    "documents:doc-2026-11-29-08",
+    "actions:SF-14",
+    "actions:SF-15",
+    "actions:GCC-12",
+    "meetings:MOM-06"
+   ],
+   "source": "Studio Five to GCC and AICHT: email in reply to the MOM-07 thread, received 29 Nov 2026",
+   "kind": "written record"
+  },
+  {
+   "id": "upd-2026-11-29-contract-rev001",
+   "date": "2026-11-29",
+   "title": "Contract draft rev001 sent to AICHT for approval",
+   "text": "GCC sent AICHT the Studio Five contract draft rev001, annexes A, B and C in English and Arabic, and a register answering the 10 legal comments of 22 Nov: 3 corrected, 4 clarified, 1 no contractual conflict, 1 amended and 1 added as a new Article 7 on delay notification and extension of time. After AICHT approval the final version goes to Studio Five. The contract is still not signed.",
+   "areas": [],
+   "refs": [
+    "documents:doc-2026-11-29-05",
+    "transmittals:tx-2026-11-29-05",
+    "closedActions:DONE-31",
+    "actions:GCC-07",
+    "actions:AICHT-01",
+    "risks:R-01"
+   ],
+   "source": "GCC (project manager) to AICHT: email with JAZ-AICHT-SF-Contract rev001, 29 Nov 2026",
+   "kind": "written record"
+  },
+  {
+   "id": "upd-2026-11-29-programme-cost-reply",
+   "date": "2026-11-29",
+   "title": "Programme and cost: GCC reply to Studio Five",
+   "text": "GCC accepted the design-stage durations and logic of the revised baseline programme in principle and asked Studio Five to resubmit it with the XER file, 18 October 2026 as the commencement date, 3 weeks per design stage, about 1.5 months for tendering and IFC, and the mock-up IFT package finishing on 29 November 2026. Studio Five is to expedite the combined cost estimate as set in MOM-07 items 7-2-2 and 7-2-3. The email gives no new programme dates or cost figures.",
+   "areas": [],
+   "refs": [
+    "documents:doc-2026-11-29-04",
+    "transmittals:tx-2026-11-29-04",
+    "submittals:sub-2026-11-27-01",
+    "submittals:sub-2026-11-27-02",
+    "closedActions:DONE-30",
+    "actions:GCC-10",
+    "actions:SF-25",
+    "meetings:MOM-07"
+   ],
+   "source": "GCC (project manager) to Studio Five: email 'Baseline & Cost Estimate Status & Reply', 29 Nov 2026",
+   "kind": "written record"
+  },
+  {
+   "id": "upd-2026-11-29-connecting-rooms",
+   "date": "2026-11-29",
+   "title": "Guest rooms: existing connecting rooms sent to Studio Five",
+   "text": "GCC sent Studio Five the existing arrangement for reference: two connecting rooms in each of Buildings 80 to 84, 86, 90 and 92 to 94, four in Building 85 and none in Building 91, 24 in all, all on the ground floor. The required number and distribution of connecting rooms is not confirmed yet.",
+   "areas": [
+    "rooms"
+   ],
+   "refs": [
+    "clientActions:ca-mom-007-03",
+    "documents:doc-2026-11-29-03",
+    "transmittals:tx-2026-11-29-03",
+    "closedActions:DONE-29",
+    "actions:GCC-13",
+    "actions:OP-06",
+    "actions:SF-30",
+    "rfis:JGM-RFI-002"
+   ],
+   "source": "GCC (project manager) to Studio Five: email on the outstanding bed configuration items, 29 Nov 2026",
+   "kind": "written record"
+  },
+  {
+   "id": "upd-2026-11-29-operator-meeting",
+   "date": "2026-11-29",
+   "title": "Operator meeting held; no minutes issued",
+   "text": "GCC, Studio Five, the Operator and AICHT met on Sunday 29 Nov on the rooftop bar (RFI-004) and the staff accommodation configuration. No minutes were issued; the written record of the meeting is the GCC RFI-004 reply and the staff accommodation clarifications of the same day. The date of the next restaurant and rooftop presentation is not confirmed.",
+   "areas": [
+    "rooftop",
+    "staff",
+    "restaurant"
+   ],
+   "refs": [
+    "closedActions:DONE-26",
+    "timelineMilestones:ms-2026-11-29-01",
+    "actions:GCC-36",
+    "forwardingCheck:fw-2026-11-29-01"
+   ],
+   "source": "GCC (project manager) emails of 29 Nov 2026; no minutes on record",
+   "kind": "written record"
+  },
+  {
+   "id": "upd-2026-11-29-masterplan-restaurant-sheet",
+   "date": "2026-11-29",
+   "title": "Resort masterplan and restaurant sheet on file",
+   "text": "A one-page sheet named 'JGM - Resort Masterplan + Restaurant - 29.11.2026' carries the labels 354 SEATED PAX and 152 SEATED PAX, and the area labels 1,150 SQM and 495 SQM; which space each area belongs to is not stated in its text. It was found as a file only, with no transmittal and no Operator comments on record. It has no rooftop layout and is not the rooftop bar proposal.",
+   "areas": [
+    "restaurant",
+    "pool",
+    "landscape"
+   ],
+   "refs": [
+    "documents:doc-2026-11-29-09"
+   ],
+   "source": "Attributed to Studio Five by its file name; found on file, no transmittal email",
+   "kind": "on file, no transmittal"
+  },
+  {
+   "id": "upd-2026-11-29-staff-prototypes",
+   "date": "2026-11-29",
+   "title": "Staff housing unit prototypes Rev 00 on file",
+   "text": "A six-page Studio Five presentation shows 5 room prototypes and 285 rooms allocated in 3 buildings (132 small and 153 big), with 1,030 beds for 1,002 employees. It still shows Building 1 as the management building and Level 0 as six three-room apartments, so it predates the GCC clarifications of 29 Nov. It was found as a file only, with no transmittal on record.",
+   "areas": [
+    "staff"
+   ],
+   "refs": [
+    "documents:doc-2026-11-29-10"
+   ],
+   "source": "Studio Five presentation 'Staff Housing - Unit Prototypes - Rev 00 - Nov 2026'; found on file, no transmittal email",
+   "kind": "on file, no transmittal"
+  }
+ ],
+ "nothingNewOn": [
+  {
+   "topic": "MOM-08 outcomes",
+   "text": "No MOM-08 minutes, draft, agenda or invitation on record, and no calendar entry for 30 Nov 2026. Whether the 30 Nov 12:00 meeting took place is not in the record."
+  },
+  {
+   "topic": "Studio Five rooftop bar proposal (due 30 Nov)",
+   "text": "Not received. On 27 Nov Studio Five wrote that it could be submitted on 30 November only if the RFI response arrived by early Sunday morning; GCC's formal reply was emailed on Sunday 29 Nov at 20:17 Cairo time."
+  },
+  {
+   "topic": "Rooftop Option A / Option B",
+   "text": "No selection recorded."
+  },
+  {
+   "topic": "Rooftop bar equipment and Operator references",
+   "text": "The bar equipment schedule and the Operator's bar photographs and operating requirements have not been received."
+  },
+  {
+   "topic": "Guest room mix",
+   "text": "Unchanged: Family room 36 large bed, Standard room 62 large bed, Standard room 110 twin bed. The king / twin allocation per building has not been received."
+  },
+  {
+   "topic": "Accessible rooms",
+   "text": "Unchanged: 4 keys on the ground floor, 1 Family and 3 Standard (MOM-07 item 7-3.1-3)."
+  },
+  {
+   "topic": "Programme dates",
+   "text": "The GCC master schedule is unchanged; no new GCC schedule was issued. Studio Five's resubmitted baseline programme and XER file have not been received."
+  },
+  {
+   "topic": "Cost estimate",
+   "text": "GCC estimate OCE Rev.00 unchanged. No combined Studio Five cost estimate, no guest-room cost review and no priced mock-up BOQ received."
+  },
+  {
+   "topic": "Tender TP01 (mock-up rooms)",
+   "text": "As of 30 Nov 2026: no AICHT approval of the tender documents or contractor list and no invitation to bid issued. The updated IFT package with the priced BOQ has since come in (see 4 Dec)."
+  },
+  {
+   "topic": "Contract signature",
+   "text": "None. Letter of Award status unchanged; AICHT has not yet replied to the 29 Nov contract draft."
+  },
+  {
+   "topic": "Operator correspondence",
+   "text": "No email from the Operator after its RFI-004 answer of 27 Nov 2026."
+  },
+  {
+   "topic": "AICHT correspondence",
+   "text": "No email from AICHT dated after 26 Nov 2026: no reply yet to the contract draft and no TP01 approval."
+  },
+  {
+   "topic": "Staff accommodation distribution",
+   "text": "Studio Five's revised distribution after the 29 Nov clarifications has not been received."
+  },
+  {
+   "topic": "Spa, pool, piazza, landscape and mock-up room design",
+   "text": "No new document after 26 Nov 2026."
+  }
+ ]
+}

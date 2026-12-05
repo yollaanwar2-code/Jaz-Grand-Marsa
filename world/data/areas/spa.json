@@ -1,0 +1,23 @@
+{
+  "id": "spa", "name": "Spa", "short": "Spa", "kicker": "Zone A · on the beach · optional package", "group": "site", "order": 90,
+  "summary": "An optional new spa on the beach plot at the south-east corner, with beach works, a sunbathing area and its own bar, if AICHT instructs it. Today the plot holds foundations and starter bars from a previous design.",
+  "entry": "spa-plot", "audio": "sea", "cover": "site-now-found",
+  "map": { "level": "site", "pin": { "x": 86.5, "y": 13 }, "zoom": 2.2 },
+  "facts": [
+    { "label": "Package", "value": "Project C · design and build · optional, needs AICHT instruction", "src": "Project zone SP" },
+    { "label": "Plot", "value": "Beach plot at the south-east corner (Area A)", "src": "GCC site visit report, 25 Aug 2026" },
+    { "label": "Existing foundations", "value": "About 20 years old; to be assessed; demolish and rebuild where needed", "src": "GCC site visit report, 25 Aug 2026" },
+    { "label": "Soil boring", "value": "Starts only after AICHT decides on the spa", "src": "Client action ca-mom-003-04 (MOM-03)" },
+    { "label": "GCC estimate", "value": "Not in the estimate (optional item)", "src": "Project zone SP (no budget line)" }
+  ],
+  "status": { "stage": "Brief", "text": "Brief and procurement route still to be agreed with AICHT.", "src": "Project zone SP; risk R-15", "asOf": "2026-11-29" },
+  "links": { "zones": ["SP"], "risks": ["R-15"], "clientActions": ["ca-site-visit-01", "ca-mom-003-04"] },
+  "drawings": ["sat-layout"],
+  "dataRequired": ["AICHT instruction on the spa", "Spa brief and area schedule", "Soil borings (after the instruction)", "Any design: none exists yet"],
+  "sheets": [
+    { "id": "spa-brief", "label": "Spa · where it stands", "title": "Spa · where it stands", "kicker": "Zone A", "blocks": [
+      { "type": "text", "text": "The spa is an optional item. Nothing is designed: the brief and the procurement route must first be agreed with AICHT, and soil borings wait for that decision." },
+      { "type": "table", "head": ["Step", "Status"], "rows": [["Brief", { "status": "Active · agree with AICHT" }], ["Procurement route", { "status": "Not started" }], ["Design and build", { "status": "Not started" }]], "src": "Project zone SP" },
+      { "type": "records", "title": "Records", "refs": ["risks:R-15", "clientActions:ca-site-visit-01", "clientActions:ca-mom-003-04"] } ] }
+  ]
+}

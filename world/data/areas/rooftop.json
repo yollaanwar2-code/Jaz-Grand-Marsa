@@ -1,0 +1,119 @@
+{
+  "id": "rooftop",
+  "name": "Rooftop Bar",
+  "short": "Rooftop bar",
+  "kicker": "Zone B · Package 1 · RFI-004",
+  "group": "resort",
+  "order": 70,
+  "summary": "A full-service bar on part of the new restaurant roof, overlooking the pool. The brief is set by RFI-004 and GCC's reply of 29 Nov 2026; Studio Five's proposal is awaited, so the views here are GCC concept images for discussion.",
+  "entry": "rooftop-bar",
+  "route": null,
+  "audio": "rooftop",
+  "cover": "gcc-roof-island",
+  "map": {
+    "level": "zoneb",
+    "pin": { "x": 84.8, "y": 52.5 },
+    "legend": "R",
+    "zoom": 2.6
+  },
+  "facts": [
+    { "label": "Guest area", "value": "About 600 m², not a fixed maximum", "src": "GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026, item 1" },
+    { "label": "Seats", "value": "400 recommended; the Operator also asked for 8 at the counter", "src": "GCC reply of 29 Nov 2026, item 4; Operator answer, 27 Nov 2026" },
+    { "label": "Layout option", "value": "Option A or B not selected", "src": "GCC reply of 29 Nov 2026, item 2" },
+    { "label": "Restaurant roof", "value": "1,187.5 m²; half, 593.75 m², proposed for the bar", "src": "JGM-SF-RFI-004 Rev 000, Studio Five, 24 Nov 2026" },
+    { "label": "Stairs", "value": "Staff stair on the north elevation; guest stair on the south elevation beside the toilets zone", "src": "GCC reply of 29 Nov 2026, item 1" },
+    { "label": "Dumbwaiter", "value": "450 kg, car 150 × 150 cm; a service lift to be studied", "src": "GCC reply of 29 Nov 2026, item 7" },
+    { "label": "Studio Five proposal", "value": "Due 30 Nov 2026; not on record when checked on 30 Nov", "src": "MOM-07 item 7-3.3-1; action SF-33; record check of 30 Nov 2026" }
+  ],
+  "status": {
+    "stage": "Brief answered · proposal due 30 Nov",
+    "text": "GCC answered RFI-004 formally on 29 Nov: guest area about 600 m², not a fixed maximum; 400 seats; an island bar may be developed; Option A or B not selected. Studio Five's rooftop proposal, due 30 Nov, was not on record when the record was checked on 30 Nov, and the minutes of the 29 Nov meeting are still to be issued.",
+    "src": "GCC-JGM-SF-RFI-004-REPLY Rev 00 (29 Nov 2026); MOM-07 item 7-3.3-1; actions SF-33 and GCC-36; record check of 30 Nov 2026",
+    "asOf": "2026-11-30"
+  },
+  "links": {
+    "rfis": ["JGM-SF-RFI-004"],
+    "actions": ["SF-33", "GCC-35", "GCC-36"],
+    "closedActions": ["DONE-24", "DONE-25", "DONE-26"],
+    "clientActions": ["ca-mom-007-02"],
+    "documents": ["doc-2026-11-25-02", "doc-2026-11-27-05", "doc-2026-11-27-06", "doc-2026-11-27-07"],
+    "transmittals": ["tx-2026-11-25-02", "tx-2026-11-27-01", "tx-2026-11-27-03"],
+    "forwardingCheck": ["fw-2026-11-27-01"],
+    "timelineMilestones": ["ms-2026-11-29-01"],
+    "lookAhead": ["la-sun-29-nov-03", "la-sun-29-nov-04"],
+    "trackRecord": ["tr-2026-11-25-01", "tr-2026-11-27-02"]
+  },
+  "drawings": ["plan-restaurant"],
+  "dataRequired": [
+    "Studio Five rooftop bar proposal (layout with the pool shown, area study, capacity test, stair and lift positions), due 30 Nov 2026.",
+    "Decision between Option A and Option B.",
+    "Operator bar photographs and operating requirements; the bar equipment schedule.",
+    "Minutes of the 29 Nov 2026 meeting, and the date of the next restaurant and rooftop presentation.",
+    "Studio Five renders of the rooftop bar (day, sunset, night): none issued.",
+    "A cost for the rooftop bar: GCC OCE Rev.00 has no separate rooftop line."
+  ],
+  "sheets": [
+    {
+      "id": "rfi-004",
+      "label": "RFI-004 · rooftop bar brief",
+      "kicker": "RFI-004 · 24 to 29 Nov 2026",
+      "title": "RFI-004 · the rooftop bar brief",
+      "blocks": [
+        { "type": "kpis", "items": [
+          { "label": "m² restaurant roof", "value": "1,187.5", "note": "Studio Five, 24 Nov" },
+          { "label": "m² guest area, about", "value": "600", "note": "Not a fixed maximum" },
+          { "label": "Seats recommended", "value": "400", "note": "GCC reply, 29 Nov" },
+          { "label": "kg dumbwaiter", "value": "450", "note": "Car 150 × 150 cm" }
+        ] },
+        { "type": "text", "text": "Studio Five raised RFI-004 (JGM-SF-RFI-004 Rev 000, dated 24 Nov 2026, received 25 Nov) with eleven questions on the rooftop bar. The Operator answered on 27 Nov. GCC issued its formal reply, GCC-JGM-SF-RFI-004-REPLY Rev 00 (Issued for Review), on 29 Nov, after the meeting with the Operator, Studio Five and AICHT." },
+        { "type": "table", "title": "Question by question", "head": ["Item", "Operator · 27 Nov 2026", "GCC reply · 29 Nov 2026"], "rows": [
+          [{ "text": "1 · Bar area. Studio Five asked to confirm 593.75 m², half of the 1,187.5 m² roof", "b": true }, "About 600 m² net, not counting service and back of house. A panoramic view of the pool. Guests up a stair on the restaurant terrace side; a separate staff stair and a service lift.", "Guest area about 600 m², 'not to be treated as a fixed maximum' if the capacity cannot be comfortably achieved. Staff and service access hidden from guests: staff staircase on the north elevation, a goods lift to be considered; guests' staircase on the south elevation beside the toilets zone."],
+          [{ "text": "2 · Division of the roof. Option A, a strip along one long edge; Option B, the half nearest the service connection across the full width. Studio Five recommends B", "b": true }, "Show the pool on both layouts; the Operator then chooses.", "Neither option selected. Prioritise the side overlooking the pool, landscape and view; keep permanent enclosed masses on the roof to a minimum where feasible."],
+          [{ "text": "3 · Bar concept", "b": true }, "A full-service bar.", "May be developed as an island-type bar, subject to the operational equipment and service requirements."],
+          [{ "text": "4 · Capacity and seating", "b": true }, "400 seats plus 8 at the bar counter.", "Keep the intended capacity rather than reduce it to stay within 600 m². Mixed seating: tables and chairs with lounge seating. Recommended 400 seats."],
+          [{ "text": "5 · Beverages", "b": true }, "Soft drinks, alcohol, cocktails, fresh juices and hot drinks; two service stations.", "The full offer: soft drinks, alcoholic drinks, cocktails, fresh juices and hot drinks. Two dedicated service stations in the bar counter."],
+          [{ "text": "6 · Toilets", "b": true }, "One toilet block for the restaurant, its terrace and the rooftop; Studio Five to show the restaurant toilets on the master plan.", "Place the guest stair near the existing restaurant toilets, potentially avoiding extra guest toilets on the roof."],
+          [{ "text": "7 · Dumbwaiter", "b": true }, "450 kg, car about 150 × 150 cm.", "450 kg; preferred internal car 150 × 150 cm. A service-lift solution to be studied: heavy supplies cannot depend on the stairs."],
+          [{ "text": "8 · Back of house", "b": true }, "Drinks preparation, dry and cold stores, glass-washing, separate staff routes. No cooking area.", "Beverage preparation, dry storage, refrigerated storage, glass-washing and dedicated staff routes meeting hygiene requirements. The Operator to provide or confirm refrigerators, freezers, ice makers, beverage equipment, storage and preparation needs."],
+          [{ "text": "9 · Bar equipment schedule", "b": true }, "Partly open in the Operator's answer.", "To be set from the approved design and layout. The Operator will send bar photographs and references."],
+          [{ "text": "10 · Operator service requirements", "b": true }, "Draught beer, post-mix, ice machine, coffee, cocktail unit, back-bar display. No cooking.", "Essential equipment: beer dispensing machine, post-mix machine, ice machine, coffee equipment, cocktail preparation unit, bar presentation background. No cooking or food production area."],
+          [{ "text": "11 · Standards", "b": true }, "The Civil Defence code issued in 2026 and Ministry of Tourism specifications.", "Civil Defence requirements to the code issued in 2026, plus the Ministry of Tourism specification. Final stairs and exits subject to Civil Defence, fire and life safety, and Tourism requirements."]
+        ] },
+        { "type": "note", "text": "GCC's cover email of 29 Nov adds that a direct connection between the rooftop and the kitchen is not required." },
+        { "type": "note", "text": "'Up to about 700 m²' and 'a target of 400 to 600 seats' appear only in GCC's internal notes of the meeting and in an unsent draft transmittal. They are not in the issued reply and are not the record." },
+        { "type": "source", "text": "JGM-SF-RFI-004 Rev 000 (Studio Five, 24 Nov 2026); Operator answer by email, 27 Nov 2026; GCC-JGM-SF-RFI-004-REPLY Rev 00 and its cover email, 29 Nov 2026 (SharePoint 09 RFI, RFI#004). Operator items 2, 5, 6, 9 and 11 were partly open in its answer (GCC project file, 28 Nov 2026)." },
+        { "type": "records", "title": "In the record", "refs": ["rfis:JGM-SF-RFI-004", "documents:doc-2026-11-25-02", "documents:doc-2026-11-27-05", "transmittals:tx-2026-11-27-01", "closedActions:DONE-24", "clientActions:ca-mom-007-02"] }
+      ]
+    },
+    {
+      "id": "where-it-stands",
+      "label": "Where it stands",
+      "kicker": "Record checked 30 Nov 2026",
+      "title": "The rooftop bar: where it stands",
+      "blocks": [
+        { "type": "table", "head": ["Date", "Who", "What", "Record"], "rows": [
+          ["24 Nov 2026", "Studio Five", "RFI-004 Rev 000: roof 1,187.5 m², half as the bar, Option A or B; Studio Five recommends B so a dumbwaiter can rise straight from ground level", { "status": "Received 25 Nov", "ref": "documents:doc-2026-11-25-02" }],
+          ["25 Nov 2026", "GCC", "RFI passed to the Operator", { "status": "Sent", "ref": "transmittals:tx-2026-11-25-02" }],
+          ["27 Nov 2026", "Operator", "Answers to items 1 to 11: about 600 m² net, 400 + 8 seats, dumbwaiter 450 kg, one shared toilet block", { "status": "Received", "ref": "documents:doc-2026-11-27-05" }],
+          ["27 Nov 2026", "GCC", "Operator answers forwarded to Studio Five; meeting set for Sun 29 Nov, 11:00. The numbered transmittal stayed a draft", { "status": "Sent", "ref": "transmittals:tx-2026-11-27-01" }],
+          ["29 Nov 2026", "GCC, Operator, Studio Five, AICHT", "Meeting on the rooftop bar and the staff accommodation. No minutes issued yet", { "status": "Held", "ref": "closedActions:DONE-26" }],
+          ["29 Nov 2026", "GCC", "Formal reply GCC-JGM-SF-RFI-004-REPLY Rev 00, Issued for Review, emailed to Studio Five", { "status": "Issued", "ref": "rfis:JGM-SF-RFI-004" }],
+          ["30 Nov 2026", "Studio Five", "Rooftop proposal due (MOM-07 item 7-3.3-1)", { "status": "Not on record when checked on 30 Nov", "ref": "actions:SF-33" }]
+        ] },
+        { "type": "heading", "level": 3, "text": "Still open" },
+        { "type": "list", "items": [
+          "Option A or Option B: not selected.",
+          "Studio Five's rooftop proposal: layout with the pool shown, area study, capacity test, stair and lift positions.",
+          "The Operator's bar photographs and operating requirements; the bar equipment schedule.",
+          "Minutes of the 29 Nov meeting, and the date of the next restaurant and rooftop presentation (GCC-36).",
+          "Final stairs and exits, subject to Civil Defence and Tourism requirements.",
+          "A cost for the rooftop bar: GCC OCE Rev.00 has no separate rooftop line."
+        ] },
+        { "type": "heading", "level": 3, "text": "Under study, not in the issued reply" },
+        { "type": "text", "text": "GCC's internal notes of the meeting and an unsent draft transmittal mention up to about 700 m² and a target of 400 to 600 seats. The issued reply says only 'approximately 600 m², not to be treated as a fixed maximum' and recommends 400 seats." },
+        { "type": "source", "text": "Record check of the GCC project mailbox and SharePoint, 30 Nov 2026; MOM-07 status table; action register." },
+        { "type": "records", "title": "Actions on the rooftop", "refs": ["actions:SF-33", "actions:GCC-36", "actions:GCC-35", "closedActions:DONE-25", "closedActions:DONE-26", "timelineMilestones:ms-2026-11-29-01"] }
+      ]
+    }
+  ]
+}

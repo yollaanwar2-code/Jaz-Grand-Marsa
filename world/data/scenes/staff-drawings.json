@@ -1,0 +1,120 @@
+{
+ "scenes": [
+  {
+   "id": "staff-allocation",
+   "area": "staff",
+   "title": "Rooms by building and level",
+   "kicker": "Staff accommodation · Studio Five · Rev 01",
+   "summary": "1,002 employees in three buildings of 98 rooms each: 294 rooms, 285 allocated by staff level and 9 former service areas as staff rooms, 1,030 beds.",
+   "audio": "staff",
+   "defaultView": "summary",
+   "views": [
+    {
+     "id": "summary",
+     "state": "sf",
+     "asset": "sf-staff-allocation",
+     "label": "Requirement and allocation",
+     "sheet": true
+    },
+    {
+     "id": "floors",
+     "state": "sf",
+     "asset": "sf-staff-allocation-floors",
+     "label": "Three buildings · three floors",
+     "sheet": true
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-staff-block-structure",
+     "caption": "A staff building as it stands today: concrete frame over block walls.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
+    }
+   ],
+   "unavailable": [
+    {
+     "state": "gcc",
+     "note": "No GCC concept for this drawing."
+    }
+   ],
+   "next": "staff-prototypes"
+  },
+  {
+   "id": "staff-prototypes",
+   "area": "staff",
+   "title": "Five room prototypes",
+   "kicker": "Staff accommodation · Studio Five · Rev 00",
+   "summary": "One room prototype per staff level, built on the two room modules of the buildings: the big room (4.26 × 6.73 m) and the small room (3.35 × 3.15 m).",
+   "audio": "staff",
+   "defaultView": "overview",
+   "views": [
+    {
+     "id": "overview",
+     "state": "sf",
+     "asset": "sf-staff-prototypes",
+     "label": "All five",
+     "sheet": true
+    },
+    {
+     "id": "executive",
+     "state": "sf",
+     "asset": "sf-staff-proto-executive",
+     "label": "Executive · Level 0",
+     "sheet": true
+    },
+    {
+     "id": "level1",
+     "state": "sf",
+     "asset": "sf-staff-proto-level1",
+     "label": "Level 01",
+     "sheet": true
+    },
+    {
+     "id": "level2",
+     "state": "sf",
+     "asset": "sf-staff-proto-level2",
+     "label": "Level 02 / Outsource",
+     "sheet": true
+    },
+    {
+     "id": "level3",
+     "state": "sf",
+     "asset": "sf-staff-proto-level3",
+     "label": "Level 03",
+     "sheet": true
+    },
+    {
+     "id": "level45",
+     "state": "sf",
+     "asset": "sf-staff-proto-level45",
+     "label": "Level 04/05",
+     "sheet": true
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-staff-block-structure",
+     "caption": "A staff building as it stands today: concrete frame over block walls.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
+    }
+   ],
+   "unavailable": [
+    {
+     "state": "gcc",
+     "note": "No GCC concept for this drawing."
+    }
+   ],
+   "prev": "staff-allocation"
+  }
+ ]
+}

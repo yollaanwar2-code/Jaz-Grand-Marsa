@@ -1,0 +1,2558 @@
+{
+ "scenes": [
+  {
+   "id": "site-arrival",
+   "area": "site",
+   "title": "The main entrance",
+   "kicker": "Operating resort · arrival",
+   "summary": "The forecourt of the operating resort: the arcade of the main building, the hotel name above it and a tiled fountain in the roundabout. Guests of the 208 new rooms will check in here, through the existing reception.",
+   "audio": "piazza",
+   "map": {
+    "level": "site",
+    "x": 39.6,
+    "y": 48.8
+   },
+   "defaultView": "current",
+   "views": [
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-dv-arrival",
+     "initial": {
+      "x": 50,
+      "y": 48,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       6,
+       100,
+       90
+      ],
+      "to": [
+       16,
+       16,
+       66,
+       60
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "name",
+       "type": "info",
+       "x": 52,
+       "y": 29,
+       "title": "The hotel name",
+       "text": "JAZ GRAND MARSA is spelled out in metal letters across the parapet of the portico and is clearly legible.",
+       "topic": "Facade"
+      },
+      {
+       "id": "portico",
+       "type": "info",
+       "x": 75,
+       "y": 37,
+       "title": "Three-arch portico",
+       "text": "Three round arches on paired stone columns frame the glazed front of the lobby.",
+       "topic": "Facade"
+      },
+      {
+       "id": "relief",
+       "type": "info",
+       "x": 88,
+       "y": 43,
+       "title": "Palm and camel relief",
+       "text": "The walls either side of the portico carry raised reliefs of palm trees and camels.",
+       "topic": "Facade"
+      },
+      {
+       "id": "fountain",
+       "type": "info",
+       "x": 45,
+       "y": 65,
+       "title": "Tiled fountain",
+       "text": "A round basin clad in patterned tiles sits inside a wider, shallow pool, with white urns along its rim.",
+       "topic": "Forecourt"
+      },
+      {
+       "id": "entrance-road",
+       "type": "info",
+       "x": 8,
+       "y": 57,
+       "title": "Entrance road",
+       "text": "The asphalt drive loops between the fountain and the portico; the main entrance road is to be re-asphalted up to the lobby and on to the new Area 208, as agreed at the site visit.",
+       "topic": "Site works",
+       "src": "Site walk register · Arrival (workspace)"
+      },
+      {
+       "id": "roundabout",
+       "type": "info",
+       "x": 66,
+       "y": 74,
+       "title": "Planted roundabout",
+       "text": "Lawn, bougainvillea and bedding flowers fill the roundabout in front of the fountain.",
+       "topic": "Forecourt"
+      },
+      {
+       "id": "to-areab",
+       "type": "nav",
+       "to": "site-areab",
+       "x": 24,
+       "y": 56,
+       "label": "Turn left · Area B"
+      },
+      {
+       "id": "to-spa",
+       "type": "nav",
+       "to": "spa-plot",
+       "x": 51,
+       "y": 50,
+       "label": "Through the lobby · spa plot"
+      },
+      {
+       "id": "main-building",
+       "type": "data",
+       "ref": "masterPlanElements:10",
+       "x": 15,
+       "y": 33,
+       "label": "Main building · plan element 10"
+      },
+      {
+       "id": "on-satellite",
+       "type": "plan",
+       "asset": "sat-layout",
+       "at": {
+        "x": 40.3,
+        "y": 47.3
+       },
+       "x": 30,
+       "y": 14,
+       "label": "On the satellite image"
+      }
+     ]
+    },
+    {
+     "id": "sf",
+     "state": "sf",
+     "asset": "plan-masterplan-hq",
+     "caption": "Studio Five’s master plan for the resort, Rev 01: the proposed design for this part of the site. The whole plan is shown; this spot is not marked on it.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [],
+     "label": "Master plan"
+    },
+    {
+     "id": "gcc-after",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gccafter-site-arrival",
+     "label": "After · concept",
+     "caption": "The main entrance, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 50,
+      "y": 48,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "to-areab",
+       "type": "nav",
+       "to": "site-areab",
+       "x": 24,
+       "y": 56,
+       "label": "Turn left · Area B"
+      },
+      {
+       "id": "to-spa",
+       "type": "nav",
+       "to": "spa-plot",
+       "x": 51,
+       "y": 50,
+       "label": "Through the lobby · spa plot"
+      },
+      {
+       "id": "main-building",
+       "type": "data",
+       "ref": "masterPlanElements:10",
+       "x": 15,
+       "y": 33,
+       "label": "Main building · plan element 10"
+      },
+      {
+       "id": "on-satellite",
+       "type": "plan",
+       "asset": "sat-layout",
+       "at": {
+        "x": 40.3,
+        "y": 47.3
+       },
+       "x": 30,
+       "y": 14,
+       "label": "On the satellite image"
+      }
+     ]
+    }
+   ],
+   "stops": [
+    {
+     "id": "name",
+     "label": "Hotel name",
+     "x": 52,
+     "y": 32,
+     "zoom": 2.2
+    },
+    {
+     "id": "fountain",
+     "label": "Fountain",
+     "x": 50,
+     "y": 62,
+     "zoom": 1.8
+    }
+   ],
+   "facts": [
+    {
+     "label": "Today",
+     "value": "Existing, operating",
+     "src": "Site walk register · Arrival"
+    },
+    {
+     "label": "Entrance road",
+     "value": "Re-asphalted up to the lobby and on to Area 208 (agreed at the site visit)",
+     "src": "Site walk register · Arrival"
+    },
+    {
+     "label": "Package",
+     "value": "Entrance works are part of the site works package",
+     "src": "Site walk register · Arrival"
+    }
+   ],
+   "links": [
+    "masterPlanElements:10",
+    "siteZones:main",
+    "siteZones:drv",
+    "siteWalk:arrival"
+   ],
+   "drawings": [
+    {
+     "asset": "sat-layout",
+     "at": {
+      "x": 40.3,
+      "y": 47.3
+     }
+    }
+   ],
+   "next": "site-areab",
+   "prev": null
+  },
+  {
+   "id": "site-areab",
+   "area": "site",
+   "title": "Area B today",
+   "kicker": "Zone B · the 208-key area",
+   "summary": "The open land of Area B from an upper level of a guest block: the empty pool shell in the middle, the room blocks all around and the sea on the horizon.",
+   "audio": "site",
+   "map": {
+    "level": "site",
+    "x": 32.5,
+    "y": 88.5
+   },
+   "defaultView": "current",
+   "views": [
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-now-areab",
+     "initial": {
+      "x": 55,
+      "y": 55,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       12,
+       100,
+       88
+      ],
+      "to": [
+       20,
+       30,
+       62,
+       50
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "pool-shell",
+       "type": "info",
+       "x": 62,
+       "y": 57,
+       "title": "Pool shell",
+       "text": "The existing reinforced-concrete pool stands empty: walls cast, finishes missing, a bare floor with pipe stubs.",
+       "topic": "Pool",
+       "src": "Site walk register · Pool (workspace)"
+      },
+      {
+       "id": "footbridges",
+       "type": "info",
+       "x": 51,
+       "y": 51.5,
+       "title": "Timber footbridges",
+       "text": "Timber footbridges with lattice rails cross the middle of the basin.",
+       "topic": "Pool"
+      },
+      {
+       "id": "pergola",
+       "type": "info",
+       "x": 56.5,
+       "y": 48,
+       "title": "Pergola pavilion",
+       "text": "A timber pergola pavilion stands at the far edge of the pool deck.",
+       "topic": "Pool"
+      },
+      {
+       "id": "deck-ring",
+       "type": "info",
+       "x": 84,
+       "y": 61.5,
+       "title": "Paved deck ring",
+       "text": "A ring of pale paving outlines the deck around the basin.",
+       "topic": "Pool"
+      },
+      {
+       "id": "block-right",
+       "type": "info",
+       "x": 90,
+       "y": 47,
+       "title": "Three-storey block",
+       "text": "The nearest block on the right rises three storeys, with a stair tower at its corner.",
+       "topic": "Guest blocks"
+      },
+      {
+       "id": "sea",
+       "type": "info",
+       "x": 66,
+       "y": 44.3,
+       "title": "The sea",
+       "text": "The Red Sea shows as a thin band on the horizon, beyond the palms and the far blocks.",
+       "topic": "Setting"
+      },
+      {
+       "id": "to-pool",
+       "type": "nav",
+       "to": "site-pool-bridge",
+       "x": 46,
+       "y": 58,
+       "label": "Down to the pool shell"
+      },
+      {
+       "id": "to-path",
+       "type": "nav",
+       "to": "site-land-path",
+       "x": 37,
+       "y": 70,
+       "label": "Along the path"
+      },
+      {
+       "id": "to-blocks",
+       "type": "nav",
+       "to": "site-room-blocks",
+       "x": 87,
+       "y": 54,
+       "label": "To the guest blocks"
+      },
+      {
+       "id": "to-entrance",
+       "type": "nav",
+       "to": "site-arrival",
+       "x": 10,
+       "y": 44,
+       "label": "Back to the main entrance"
+      },
+      {
+       "id": "rise",
+       "type": "nav",
+       "to": "site-from-above",
+       "x": 50,
+       "y": 20,
+       "label": "Rise above the site"
+      },
+      {
+       "id": "zone-l",
+       "type": "data",
+       "ref": "zones:L",
+       "x": 72,
+       "y": 74,
+       "label": "Masterplan and landscape · zone record"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "asset": "plan-masterplan",
+       "at": {
+        "x": 40,
+        "y": 47
+       },
+       "x": 24,
+       "y": 26,
+       "label": "Zone B on the master plan"
+      }
+     ]
+    },
+    {
+     "id": "sf",
+     "state": "sf",
+     "asset": "plan-masterplan-hq",
+     "caption": "Studio Five’s master plan for the resort, Rev 01: the proposed design for this part of the site. The whole plan is shown; this spot is not marked on it.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [],
+     "label": "Master plan"
+    },
+    {
+     "id": "gcc-after",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gccafter-site-areab",
+     "label": "After · concept",
+     "caption": "Area B today, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 55,
+      "y": 55,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "to-pool",
+       "type": "nav",
+       "to": "site-pool-bridge",
+       "x": 46,
+       "y": 58,
+       "label": "Down to the pool shell"
+      },
+      {
+       "id": "to-path",
+       "type": "nav",
+       "to": "site-land-path",
+       "x": 37,
+       "y": 70,
+       "label": "Along the path"
+      },
+      {
+       "id": "to-blocks",
+       "type": "nav",
+       "to": "site-room-blocks",
+       "x": 87,
+       "y": 54,
+       "label": "To the guest blocks"
+      },
+      {
+       "id": "to-entrance",
+       "type": "nav",
+       "to": "site-arrival",
+       "x": 10,
+       "y": 44,
+       "label": "Back to the main entrance"
+      },
+      {
+       "id": "rise",
+       "type": "nav",
+       "to": "site-from-above",
+       "x": 50,
+       "y": 20,
+       "label": "Rise above the site"
+      },
+      {
+       "id": "zone-l",
+       "type": "data",
+       "ref": "zones:L",
+       "x": 72,
+       "y": 74,
+       "label": "Masterplan and landscape · zone record"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "asset": "plan-masterplan",
+       "at": {
+        "x": 40,
+        "y": 47
+       },
+       "x": 24,
+       "y": 26,
+       "label": "Zone B on the master plan"
+      }
+     ]
+    }
+   ],
+   "stops": [
+    {
+     "id": "pool",
+     "label": "Pool shell",
+     "x": 56,
+     "y": 56,
+     "zoom": 2.2
+    },
+    {
+     "id": "sea",
+     "label": "The sea on the horizon",
+     "x": 62,
+     "y": 45,
+     "zoom": 2.6
+    }
+   ],
+   "facts": [
+    {
+     "label": "Zone",
+     "value": "Area B: guest rooms (208 units) and swimming pool",
+     "src": "GCC site visit report, 25 Aug 2026 (Submitted documents)"
+    },
+    {
+     "label": "After",
+     "value": "New landscape, walkways, lighting and services across the whole zone, following the Studio Five master plan",
+     "src": "Site walk register · Area B"
+    }
+   ],
+   "links": [
+    "zones:L",
+    "zones:G",
+    "zones:PL",
+    "siteWalk:area-b",
+    "siteZones:gw",
+    "siteZones:ge"
+   ],
+   "drawings": [
+    {
+     "asset": "plan-masterplan",
+     "at": {
+      "x": 40,
+      "y": 47
+     }
+    },
+    {
+     "asset": "sat-layout",
+     "at": {
+      "x": 40,
+      "y": 76
+     }
+    }
+   ],
+   "next": "site-land-path",
+   "prev": "site-arrival"
+  },
+  {
+   "id": "site-land-path",
+   "area": "site",
+   "title": "Path through the open land",
+   "kicker": "Zone B · open land",
+   "summary": "A paved path curves through bare sand towards the long three-storey blocks, past a timber pavilion and a clump of palms.",
+   "audio": "site",
+   "map": {
+    "level": "site",
+    "x": 49,
+    "y": 63.5
+   },
+   "defaultView": "current",
+   "views": [
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-room-blocks-and-path",
+     "initial": {
+      "x": 52,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       10,
+       100,
+       85
+      ],
+      "to": [
+       24,
+       24,
+       60,
+       50
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "long-block",
+       "type": "info",
+       "x": 45,
+       "y": 40,
+       "title": "Long three-storey block",
+       "text": "The block has an arcade on the ground floor and two floors of balconies under a tiled roof.",
+       "topic": "Guest blocks"
+      },
+      {
+       "id": "pavilion",
+       "type": "info",
+       "x": 19,
+       "y": 37,
+       "title": "Timber pavilion",
+       "text": "A timber pavilion with a pitched roof stands in front of a two-storey block.",
+       "topic": "Open land"
+      },
+      {
+       "id": "palms",
+       "type": "info",
+       "x": 64,
+       "y": 50,
+       "title": "Palms and a shrub",
+       "text": "A clump of date palms and a single shrub stand beside the path.",
+       "topic": "Open land"
+      },
+      {
+       "id": "path",
+       "type": "info",
+       "x": 88,
+       "y": 66,
+       "title": "Stamped concrete path",
+       "text": "The path is cast concrete stamped with a stone pattern, with a channel of bricks along its edge.",
+       "topic": "Hardscape"
+      },
+      {
+       "id": "pipe-stub",
+       "type": "info",
+       "x": 73.3,
+       "y": 73.5,
+       "title": "Pipe stub",
+       "text": "A capped plastic pipe sticks out of the sand at the edge of the path.",
+       "topic": "Services"
+      },
+      {
+       "id": "sand",
+       "type": "info",
+       "x": 25,
+       "y": 58,
+       "title": "Bare ground",
+       "text": "The ground between the blocks is bare, uneven sand with low mounds.",
+       "topic": "Open land"
+      },
+      {
+       "id": "further",
+       "type": "nav",
+       "to": "site-room-blocks",
+       "x": 82,
+       "y": 61,
+       "label": "Further along the path"
+      },
+      {
+       "id": "to-pavilion",
+       "type": "nav",
+       "to": "site-land-pergola",
+       "x": 25,
+       "y": 45,
+       "label": "To the pavilion"
+      },
+      {
+       "id": "back",
+       "type": "nav",
+       "to": "site-areab",
+       "x": 6,
+       "y": 62,
+       "label": "Back to the overview"
+      }
+     ]
+    },
+    {
+     "id": "sf",
+     "state": "sf",
+     "asset": "plan-masterplan-hq",
+     "caption": "Studio Five’s master plan for the resort, Rev 01: the proposed design for this part of the site. The whole plan is shown; this spot is not marked on it.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [],
+     "label": "Master plan"
+    }
+   ],
+   "unavailable": [
+    {
+     "state": "gcc",
+     "note": "No GCC concept for this place."
+    }
+   ],
+   "links": [
+    "zones:L",
+    "siteWalk:area-b"
+   ],
+   "drawings": [
+    {
+     "asset": "sat-layout",
+     "at": {
+      "x": 49,
+      "y": 63.5
+     }
+    }
+   ],
+   "next": "site-room-blocks",
+   "prev": "site-areab"
+  },
+  {
+   "id": "site-room-blocks",
+   "area": "site",
+   "title": "Guest blocks across the open land",
+   "kicker": "Zone B · guest room blocks",
+   "summary": "Long three-storey guest blocks seen across the bare land, with a timber pavilion on the left and the paved path on the right.",
+   "audio": "site",
+   "map": {
+    "level": "site",
+    "x": 47.5,
+    "y": 65.5
+   },
+   "defaultView": "current",
+   "views": [
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-dv-rooms",
+     "initial": {
+      "x": 52,
+      "y": 48,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       4,
+       100,
+       92
+      ],
+      "to": [
+       18,
+       20,
+       62,
+       56
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "block",
+       "type": "info",
+       "x": 37,
+       "y": 37,
+       "title": "Three-storey guest block",
+       "text": "The room blocks are built and closed, but unfinished inside.",
+       "topic": "Guest blocks",
+       "src": "Site walk register · Rooms (workspace)"
+      },
+      {
+       "id": "arcade",
+       "type": "info",
+       "x": 53,
+       "y": 44,
+       "title": "Arcades",
+       "text": "Each block opens through a ground-floor arcade of round arches, with balconies on the floors above.",
+       "topic": "Guest blocks"
+      },
+      {
+       "id": "pavilion",
+       "type": "info",
+       "x": 15,
+       "y": 40,
+       "title": "Timber pavilion",
+       "text": "A timber pavilion with a pitched roof stands on the sand in front of the blocks.",
+       "topic": "Open land"
+      },
+      {
+       "id": "shrub",
+       "type": "info",
+       "x": 66,
+       "y": 47,
+       "title": "Palms and a shrub",
+       "text": "A clump of palms and a shrub stands at the bend of the path.",
+       "topic": "Open land"
+      },
+      {
+       "id": "path",
+       "type": "info",
+       "x": 89,
+       "y": 66,
+       "title": "Stamped concrete path",
+       "text": "The path is cast concrete with a stone pattern and a brick edging channel.",
+       "topic": "Hardscape"
+      },
+      {
+       "id": "pipe-stub",
+       "type": "info",
+       "x": 80.8,
+       "y": 74,
+       "title": "Pipe stub",
+       "text": "A capped pipe stands at the edge of the path.",
+       "topic": "Services"
+      },
+      {
+       "id": "to-facade",
+       "type": "nav",
+       "to": "site-block-facade",
+       "x": 86,
+       "y": 54,
+       "label": "To a block facade"
+      },
+      {
+       "id": "to-pavilion",
+       "type": "nav",
+       "to": "site-land-pergola",
+       "x": 19,
+       "y": 48,
+       "label": "To the pavilion"
+      },
+      {
+       "id": "back",
+       "type": "nav",
+       "to": "site-land-path",
+       "x": 93,
+       "y": 72,
+       "label": "Back along the path"
+      },
+      {
+       "id": "r05",
+       "type": "data",
+       "ref": "risks:R-05",
+       "x": 27,
+       "y": 34,
+       "label": "R-05 · structural tests"
+      }
+     ]
+    },
+    {
+     "id": "sf",
+     "state": "sf",
+     "asset": "plan-masterplan-hq",
+     "caption": "Studio Five’s master plan for the resort, Rev 01: the proposed design for this part of the site. The whole plan is shown; this spot is not marked on it.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [],
+     "label": "Master plan"
+    },
+    {
+     "id": "gcc-after",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gccafter-site-room-blocks",
+     "label": "After · concept",
+     "caption": "Guest blocks across the open land, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 52,
+      "y": 48,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "to-facade",
+       "type": "nav",
+       "to": "site-block-facade",
+       "x": 86,
+       "y": 54,
+       "label": "To a block facade"
+      },
+      {
+       "id": "to-pavilion",
+       "type": "nav",
+       "to": "site-land-pergola",
+       "x": 19,
+       "y": 48,
+       "label": "To the pavilion"
+      },
+      {
+       "id": "back",
+       "type": "nav",
+       "to": "site-land-path",
+       "x": 93,
+       "y": 72,
+       "label": "Back along the path"
+      },
+      {
+       "id": "r05",
+       "type": "data",
+       "ref": "risks:R-05",
+       "x": 27,
+       "y": 34,
+       "label": "R-05 · structural tests"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "label": "Today",
+     "value": "Room blocks built and closed, unfinished inside",
+     "src": "Site walk register · Rooms"
+    }
+   ],
+   "links": [
+    "risks:R-05",
+    "zones:G",
+    "siteWalk:rooms",
+    "siteZones:gw",
+    "siteZones:ge"
+   ],
+   "drawings": [
+    {
+     "asset": "sat-layout",
+     "at": {
+      "x": 47.5,
+      "y": 65.5
+     }
+    }
+   ],
+   "next": "site-land-pergola",
+   "prev": "site-land-path"
+  },
+  {
+   "id": "site-land-pergola",
+   "area": "site",
+   "title": "Open land and pavilion",
+   "kicker": "Zone B · open land",
+   "summary": "Bare, disturbed ground in front of two-storey blocks and a long three-storey block, with a timber pavilion among the palms.",
+   "audio": "site",
+   "map": {
+    "level": "site",
+    "x": 44,
+    "y": 64
+   },
+   "defaultView": "current",
+   "views": [
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-room-blocks-and-pergola",
+     "initial": {
+      "x": 52,
+      "y": 58,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       22,
+       100,
+       78
+      ],
+      "to": [
+       26,
+       34,
+       60,
+       42
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "pavilion",
+       "type": "info",
+       "x": 63,
+       "y": 53,
+       "title": "Timber pavilion",
+       "text": "An open timber pavilion with a pitched roof stands among the palms.",
+       "topic": "Open land"
+      },
+      {
+       "id": "left-block",
+       "type": "info",
+       "x": 12,
+       "y": 38,
+       "title": "Two-storey block",
+       "text": "A two-storey block with an arcade and a raised roof terrace closes the view on the left.",
+       "topic": "Guest blocks"
+      },
+      {
+       "id": "long-block",
+       "type": "info",
+       "x": 85,
+       "y": 55,
+       "title": "Long three-storey block",
+       "text": "A long three-storey block with a continuous ground-floor arcade runs across the right of the view.",
+       "topic": "Guest blocks"
+      },
+      {
+       "id": "palms",
+       "type": "info",
+       "x": 48,
+       "y": 35,
+       "title": "Date palms",
+       "text": "Mature date palms grow in clusters across the open land.",
+       "topic": "Open land"
+      },
+      {
+       "id": "dug-ground",
+       "type": "info",
+       "x": 37,
+       "y": 61,
+       "title": "Disturbed ground",
+       "text": "Dark patches and hollows show where the ground has been dug and left.",
+       "topic": "Open land"
+      },
+      {
+       "id": "kerbs",
+       "type": "info",
+       "x": 88,
+       "y": 64,
+       "title": "Kerb lines",
+       "text": "Lines of kerbs run along the ground in front of the long block.",
+       "topic": "Hardscape"
+      },
+      {
+       "id": "to-blocks",
+       "type": "nav",
+       "to": "site-room-blocks",
+       "x": 75,
+       "y": 60,
+       "label": "Towards the long blocks"
+      },
+      {
+       "id": "back",
+       "type": "nav",
+       "to": "site-areab",
+       "x": 8,
+       "y": 62,
+       "label": "Back to the overview"
+      }
+     ]
+    },
+    {
+     "id": "sf",
+     "state": "sf",
+     "asset": "plan-masterplan-hq",
+     "caption": "Studio Five’s master plan for the resort, Rev 01: the proposed design for this part of the site. The whole plan is shown; this spot is not marked on it.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [],
+     "label": "Master plan"
+    }
+   ],
+   "unavailable": [
+    {
+     "state": "gcc",
+     "note": "No GCC concept for this place."
+    }
+   ],
+   "links": [
+    "zones:L",
+    "siteWalk:area-b"
+   ],
+   "drawings": [
+    {
+     "asset": "sat-layout",
+     "at": {
+      "x": 44,
+      "y": 64
+     }
+    }
+   ],
+   "next": "site-block-facade",
+   "prev": "site-room-blocks"
+  },
+  {
+   "id": "site-block-facade",
+   "area": "site",
+   "title": "A guest block",
+   "kicker": "Zone B · guest room block",
+   "summary": "One of the existing guest blocks: a ground-floor arcade, two floors of balconies and a tiled roof, in terracotta render.",
+   "audio": "site",
+   "map": {
+    "level": "site",
+    "x": 39.5,
+    "y": 80.5
+   },
+   "defaultView": "current",
+   "views": [
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-room-block-facade",
+     "initial": {
+      "x": 50,
+      "y": 54,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       28,
+       100,
+       52
+      ],
+      "to": [
+       14,
+       34,
+       72,
+       38
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "number",
+       "type": "info",
+       "x": 64,
+       "y": 38.5,
+       "title": "Block number",
+       "text": "The block number, 96, is set high on the corner of the facade.",
+       "topic": "Guest blocks"
+      },
+      {
+       "id": "roof",
+       "type": "info",
+       "x": 36,
+       "y": 40.5,
+       "title": "Tiled roof",
+       "text": "Clay tiles cover the pitched roof above the top balconies.",
+       "topic": "Facade"
+      },
+      {
+       "id": "balconies",
+       "type": "info",
+       "x": 52,
+       "y": 44,
+       "title": "Balconies",
+       "text": "Each room has a balcony behind a solid parapet, some with metal railings.",
+       "topic": "Facade"
+      },
+      {
+       "id": "arcade",
+       "type": "info",
+       "x": 30,
+       "y": 57,
+       "title": "Arcade on paired columns",
+       "text": "The ground floor opens through round arches carried on paired columns.",
+       "topic": "Facade"
+      },
+      {
+       "id": "rooms-behind",
+       "type": "info",
+       "x": 73,
+       "y": 61,
+       "title": "Rooms behind",
+       "text": "Glazed doors are in place, but the room blocks are unfinished inside.",
+       "topic": "Guest blocks",
+       "src": "Site walk register · Rooms (workspace)"
+      },
+      {
+       "id": "path",
+       "type": "info",
+       "x": 45,
+       "y": 69,
+       "title": "Path in the sand",
+       "text": "A brick-edged path runs along the front of the block through loose sand.",
+       "topic": "Hardscape"
+      },
+      {
+       "id": "inside",
+       "type": "nav",
+       "to": "room-family-entrance",
+       "x": 52,
+       "y": 61,
+       "label": "Inside · proposed guest room"
+      },
+      {
+       "id": "back",
+       "type": "nav",
+       "to": "site-room-blocks",
+       "x": 10,
+       "y": 66,
+       "label": "Back to the open land"
+      },
+      {
+       "id": "r05",
+       "type": "data",
+       "ref": "risks:R-05",
+       "x": 86,
+       "y": 49,
+       "label": "R-05 · structural tests"
+      }
+     ]
+    },
+    {
+     "id": "sf",
+     "state": "sf",
+     "asset": "plan-masterplan-hq",
+     "caption": "Studio Five’s master plan for the resort, Rev 01: the proposed design for this part of the site. The whole plan is shown; this spot is not marked on it.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [],
+     "label": "Master plan"
+    },
+    {
+     "id": "gcc-after",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gccafter-site-block-facade",
+     "label": "After · concept",
+     "caption": "A guest block, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 50,
+      "y": 54,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "inside",
+       "type": "nav",
+       "to": "room-family-entrance",
+       "x": 52,
+       "y": 61,
+       "label": "Inside · proposed guest room"
+      },
+      {
+       "id": "back",
+       "type": "nav",
+       "to": "site-room-blocks",
+       "x": 10,
+       "y": 66,
+       "label": "Back to the open land"
+      },
+      {
+       "id": "r05",
+       "type": "data",
+       "ref": "risks:R-05",
+       "x": 86,
+       "y": 49,
+       "label": "R-05 · structural tests"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "label": "Today",
+     "value": "Room blocks built and closed, unfinished inside",
+     "src": "Site walk register · Rooms"
+    },
+    {
+     "label": "Structure",
+     "value": "Condition not yet confirmed by tests (R-05)",
+     "src": "Risk register"
+    }
+   ],
+   "links": [
+    "risks:R-05",
+    "zones:G",
+    "siteWalk:rooms",
+    "clientActions:ca-mom-006-01",
+    "submittals:sub-2026-11-03-02"
+   ],
+   "drawings": [
+    {
+     "asset": "sat-layout",
+     "at": {
+      "x": 39.5,
+      "y": 80.5
+     }
+    }
+   ],
+   "next": "site-pool-bridge",
+   "prev": "site-land-pergola"
+  },
+  {
+   "id": "site-pool-bridge",
+   "area": "site",
+   "title": "The pool edge from the sand",
+   "kicker": "Zone B · existing pool",
+   "summary": "Bare sand runs up to the paved edge of the empty pool, with its timber footbridges and the three-storey blocks beyond.",
+   "audio": "site",
+   "map": {
+    "level": "site",
+    "x": 37,
+    "y": 70.5
+   },
+   "defaultView": "current",
+   "views": [
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-pool-and-bridge",
+     "initial": {
+      "x": 50,
+      "y": 40,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       80
+      ],
+      "to": [
+       22,
+       6,
+       62,
+       40
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "basin-wall",
+       "type": "info",
+       "x": 12,
+       "y": 22.5,
+       "title": "Basin wall",
+       "text": "The wall of the basin is bare grey concrete, with no finish.",
+       "topic": "Pool"
+      },
+      {
+       "id": "platform",
+       "type": "info",
+       "x": 37,
+       "y": 23,
+       "title": "Raised round platform",
+       "text": "A round platform with a concrete wall rises from the floor of the basin.",
+       "topic": "Pool"
+      },
+      {
+       "id": "footbridges",
+       "type": "info",
+       "x": 53,
+       "y": 19,
+       "title": "Timber footbridges",
+       "text": "Timber footbridges with lattice rails cross the basin.",
+       "topic": "Pool"
+      },
+      {
+       "id": "deck-ring",
+       "type": "info",
+       "x": 24,
+       "y": 27,
+       "title": "Paved deck ring",
+       "text": "A ring of pale paving slabs surrounds the basin.",
+       "topic": "Pool"
+      },
+      {
+       "id": "railings",
+       "type": "info",
+       "x": 86,
+       "y": 23.5,
+       "title": "Steel railings",
+       "text": "Steel handrails and stacked timber stand at the far edge of the deck.",
+       "topic": "Pool"
+      },
+      {
+       "id": "pipe-ends",
+       "type": "info",
+       "x": 91.5,
+       "y": 55,
+       "title": "Loose pipe ends",
+       "text": "Black pipe ends stick out of the sand.",
+       "topic": "Services"
+      },
+      {
+       "id": "to-shell",
+       "type": "nav",
+       "to": "site-pool-shell",
+       "x": 43,
+       "y": 27,
+       "label": "To the pool shell"
+      },
+      {
+       "id": "proposed",
+       "type": "nav",
+       "to": "pool-main",
+       "x": 66,
+       "y": 18,
+       "label": "The proposed pool"
+      },
+      {
+       "id": "back",
+       "type": "nav",
+       "to": "site-areab",
+       "x": 6,
+       "y": 60,
+       "label": "Back to the overview"
+      }
+     ]
+    },
+    {
+     "id": "sf",
+     "state": "sf",
+     "asset": "plan-masterplan-hq",
+     "caption": "Studio Five’s master plan for the resort, Rev 01: the proposed design for this part of the site. The whole plan is shown; this spot is not marked on it.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [],
+     "label": "Master plan"
+    },
+    {
+     "id": "gcc-after",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gccafter-site-pool-bridge",
+     "label": "After · concept",
+     "caption": "The pool edge from the sand, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 50,
+      "y": 40,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "to-shell",
+       "type": "nav",
+       "to": "site-pool-shell",
+       "x": 43,
+       "y": 27,
+       "label": "To the pool shell"
+      },
+      {
+       "id": "proposed",
+       "type": "nav",
+       "to": "pool-main",
+       "x": 66,
+       "y": 18,
+       "label": "The proposed pool"
+      },
+      {
+       "id": "back",
+       "type": "nav",
+       "to": "site-areab",
+       "x": 6,
+       "y": 60,
+       "label": "Back to the overview"
+      }
+     ]
+    }
+   ],
+   "links": [
+    "zones:PL",
+    "siteWalk:pool",
+    "estimatePackages:gt-04-pool-and-amenities"
+   ],
+   "drawings": [
+    {
+     "asset": "sat-layout",
+     "at": {
+      "x": 37,
+      "y": 70.5
+     }
+    },
+    {
+     "asset": "plan-masterplan",
+     "at": {
+      "x": 38,
+      "y": 47
+     }
+    }
+   ],
+   "next": "site-pool-shell",
+   "prev": "site-block-facade"
+  },
+  {
+   "id": "site-pool-shell",
+   "area": "site",
+   "title": "The pool shell",
+   "kicker": "Zone B · existing pool",
+   "summary": "The existing reinforced-concrete pool, cast but empty: a bare floor with pipe stubs, steps, a raised round platform and a rough curved wall.",
+   "audio": "site",
+   "map": {
+    "level": "site",
+    "x": 39,
+    "y": 73
+   },
+   "defaultView": "current",
+   "views": [
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-pool-shell-close",
+     "initial": {
+      "x": 50,
+      "y": 46,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       18,
+       100,
+       56
+      ],
+      "to": [
+       16,
+       26,
+       66,
+       38
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "floor",
+       "type": "info",
+       "x": 22,
+       "y": 52,
+       "title": "Basin floor",
+       "text": "The floor is bare concrete under a layer of sand; the existing pool is to be kept and rehabilitated, not rebuilt.",
+       "topic": "Pool",
+       "src": "Site walk register · Pool, decisions to date (workspace)"
+      },
+      {
+       "id": "pipe-stubs",
+       "type": "info",
+       "x": 41.5,
+       "y": 58,
+       "title": "Pipe stubs",
+       "text": "Grey plastic pipe stubs stand out of the floor at intervals.",
+       "topic": "Services"
+      },
+      {
+       "id": "steps",
+       "type": "info",
+       "x": 37,
+       "y": 36.5,
+       "title": "Steps",
+       "text": "A flight of concrete steps leads down into the basin.",
+       "topic": "Pool"
+      },
+      {
+       "id": "curved-wall",
+       "type": "info",
+       "x": 78,
+       "y": 46,
+       "title": "Curved wall",
+       "text": "The basin wall curves round in rough concrete, with sand and dry reeds along its top; structural assessment and tests come before the pool design is fixed.",
+       "topic": "Pool",
+       "src": "Site walk register · Pool, decisions to date (workspace)"
+      },
+      {
+       "id": "loose-paving",
+       "type": "info",
+       "x": 88,
+       "y": 56,
+       "title": "Loose paving",
+       "text": "Square deck slabs lie loose or lifted along the edge.",
+       "topic": "Pool"
+      },
+      {
+       "id": "block",
+       "type": "info",
+       "x": 50,
+       "y": 28,
+       "title": "Guest block beyond",
+       "text": "A three-storey guest block faces the pool across the deck.",
+       "topic": "Guest blocks"
+      },
+      {
+       "id": "to-platform",
+       "type": "nav",
+       "to": "site-pool-wall",
+       "x": 61,
+       "y": 37,
+       "label": "To the round platform"
+      },
+      {
+       "id": "proposed",
+       "type": "nav",
+       "to": "pool-main",
+       "x": 27,
+       "y": 45,
+       "label": "The proposed pool"
+      },
+      {
+       "id": "back",
+       "type": "nav",
+       "to": "site-pool-bridge",
+       "x": 8,
+       "y": 50,
+       "label": "Back to the sand edge"
+      },
+      {
+       "id": "zone-pl",
+       "type": "data",
+       "ref": "zones:PL",
+       "x": 24,
+       "y": 40,
+       "label": "Pool and amenities · zone record"
+      }
+     ]
+    },
+    {
+     "id": "sf",
+     "state": "sf",
+     "asset": "plan-masterplan-hq",
+     "caption": "Studio Five’s master plan for the resort, Rev 01: the proposed design for this part of the site. The whole plan is shown; this spot is not marked on it.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [],
+     "label": "Master plan"
+    },
+    {
+     "id": "gcc-after",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gccafter-site-pool-shell",
+     "label": "After · concept",
+     "caption": "The pool shell, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 50,
+      "y": 46,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "to-platform",
+       "type": "nav",
+       "to": "site-pool-wall",
+       "x": 61,
+       "y": 37,
+       "label": "To the round platform"
+      },
+      {
+       "id": "proposed",
+       "type": "nav",
+       "to": "pool-main",
+       "x": 27,
+       "y": 45,
+       "label": "The proposed pool"
+      },
+      {
+       "id": "back",
+       "type": "nav",
+       "to": "site-pool-bridge",
+       "x": 8,
+       "y": 50,
+       "label": "Back to the sand edge"
+      },
+      {
+       "id": "zone-pl",
+       "type": "data",
+       "ref": "zones:PL",
+       "x": 24,
+       "y": 40,
+       "label": "Pool and amenities · zone record"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "label": "Pool",
+     "value": "The existing concrete pool is kept and rehabilitated, not rebuilt",
+     "src": "Site walk register · Pool"
+    },
+    {
+     "label": "Before design",
+     "value": "Structural assessment and tests come before the pool design is fixed",
+     "src": "Site walk register · Pool"
+    }
+   ],
+   "links": [
+    "zones:PL",
+    "siteWalk:pool",
+    "estimatePackages:gt-04-pool-and-amenities",
+    "boqTracker:bq-p1-04"
+   ],
+   "drawings": [
+    {
+     "asset": "sat-layout",
+     "at": {
+      "x": 39.5,
+      "y": 76
+     }
+    },
+    {
+     "asset": "plan-masterplan",
+     "at": {
+      "x": 38,
+      "y": 47
+     }
+    }
+   ],
+   "next": "site-pool-wall",
+   "prev": "site-pool-bridge"
+  },
+  {
+   "id": "site-pool-wall",
+   "area": "site",
+   "title": "The round wall",
+   "kicker": "Zone B · existing pool",
+   "summary": "The curved concrete wall of the raised round platform, its starter bars exposed, with a galvanised cowl over an opening in front.",
+   "audio": "site",
+   "map": {
+    "level": "site",
+    "x": 42.8,
+    "y": 72.8
+   },
+   "defaultView": "current",
+   "views": [
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-pool-wall",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       6,
+       100,
+       88
+      ],
+      "to": [
+       14,
+       30,
+       66,
+       50
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "bars",
+       "type": "info",
+       "x": 30,
+       "y": 58,
+       "title": "Exposed starter bars",
+       "text": "Vertical steel bars run up the face of the wall, uncovered.",
+       "topic": "Pool",
+       "src": "Site walk register · Pool: rebar exposed (workspace)"
+      },
+      {
+       "id": "recess",
+       "type": "info",
+       "x": 62.5,
+       "y": 63.5,
+       "title": "Recess and cable",
+       "text": "A small recess in the wall holds a loose cable end.",
+       "topic": "Services"
+      },
+      {
+       "id": "patches",
+       "type": "info",
+       "x": 70,
+       "y": 56,
+       "title": "Patched concrete",
+       "text": "Smoother patches show on the rough face of the wall.",
+       "topic": "Pool"
+      },
+      {
+       "id": "paved-top",
+       "type": "info",
+       "x": 48,
+       "y": 40,
+       "title": "Paved top",
+       "text": "The top of the platform is paved with pale tiles, with loose timber left on it.",
+       "topic": "Pool"
+      },
+      {
+       "id": "cowl",
+       "type": "info",
+       "x": 77,
+       "y": 72,
+       "title": "Galvanised cowl",
+       "text": "A galvanised duct cowl stands over an opening in the ground beside the platform.",
+       "topic": "Services"
+      },
+      {
+       "id": "lawn",
+       "type": "info",
+       "x": 57,
+       "y": 21,
+       "title": "Lawn beyond",
+       "text": "A strip of lawn and a clipped hedge show between the blocks, beyond the open land.",
+       "topic": "Setting"
+      },
+      {
+       "id": "back",
+       "type": "nav",
+       "to": "site-pool-shell",
+       "x": 12,
+       "y": 70,
+       "label": "Back to the basin"
+      },
+      {
+       "id": "to-edge",
+       "type": "nav",
+       "to": "site-garden-edge",
+       "x": 50.5,
+       "y": 30,
+       "label": "To the edge of the gardens"
+      }
+     ]
+    },
+    {
+     "id": "sf",
+     "state": "sf",
+     "asset": "plan-masterplan-hq",
+     "caption": "Studio Five’s master plan for the resort, Rev 01: the proposed design for this part of the site. The whole plan is shown; this spot is not marked on it.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [],
+     "label": "Master plan"
+    },
+    {
+     "id": "gcc-after",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gccafter-site-pool-wall",
+     "label": "After · concept",
+     "caption": "The round wall, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "back",
+       "type": "nav",
+       "to": "site-pool-shell",
+       "x": 12,
+       "y": 70,
+       "label": "Back to the basin"
+      },
+      {
+       "id": "to-edge",
+       "type": "nav",
+       "to": "site-garden-edge",
+       "x": 50.5,
+       "y": 30,
+       "label": "To the edge of the gardens"
+      }
+     ]
+    }
+   ],
+   "links": [
+    "zones:PL",
+    "siteWalk:pool"
+   ],
+   "drawings": [
+    {
+     "asset": "sat-layout",
+     "at": {
+      "x": 42.9,
+      "y": 70.7
+     }
+    },
+    {
+     "asset": "plan-masterplan",
+     "at": {
+      "x": 50,
+      "y": 44
+     }
+    }
+   ],
+   "next": "site-garden-edge",
+   "prev": "site-pool-shell"
+  },
+  {
+   "id": "site-garden-edge",
+   "area": "site",
+   "title": "Edge of the gardens",
+   "kicker": "Zone B · edge of the open land",
+   "summary": "Where the dry land of Area B meets the irrigated lawns beyond: valve chambers, pipe ends and cleared planting beds.",
+   "audio": "garden",
+   "map": {
+    "level": "site",
+    "x": 49.5,
+    "y": 59.5
+   },
+   "defaultView": "paths",
+   "views": [
+    {
+     "id": "paths",
+     "state": "current",
+     "asset": "site-path-and-dry-land",
+     "label": "Valve chambers and paths",
+     "initial": {
+      "x": 50,
+      "y": 45,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       4,
+       100,
+       82
+      ],
+      "to": [
+       24,
+       14,
+       60,
+       50
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "chambers",
+       "type": "info",
+       "x": 72,
+       "y": 52,
+       "title": "Valve chamber covers",
+       "text": "Two green chamber covers with gratings sit in the sand, one of them pushed aside.",
+       "topic": "Services"
+      },
+      {
+       "id": "riser",
+       "type": "info",
+       "x": 17.5,
+       "y": 43,
+       "title": "Pipe riser",
+       "text": "A short pipe with a valve head rises from a tuft of grass.",
+       "topic": "Services"
+      },
+      {
+       "id": "paving",
+       "type": "info",
+       "x": 70,
+       "y": 66,
+       "title": "Stamped concrete",
+       "text": "A wide area of stamped-concrete paving meets the path here.",
+       "topic": "Hardscape"
+      },
+      {
+       "id": "lawn",
+       "type": "info",
+       "x": 40,
+       "y": 24,
+       "title": "Irrigated lawn",
+       "text": "Beyond the path the lawn is green, planted with flowers and young trees.",
+       "topic": "Setting"
+      },
+      {
+       "id": "buildings",
+       "type": "info",
+       "x": 56,
+       "y": 18,
+       "title": "Blocks beyond the lawn",
+       "text": "Two-storey blocks in terracotta render stand among the trees on the far side.",
+       "topic": "Setting"
+      },
+      {
+       "id": "dug-soil",
+       "type": "info",
+       "x": 58,
+       "y": 58,
+       "title": "Disturbed ground",
+       "text": "Dug soil, dry weeds and litter cover the strip between the paths.",
+       "topic": "Open land"
+      },
+      {
+       "id": "back",
+       "type": "nav",
+       "to": "site-areab",
+       "x": 6,
+       "y": 62,
+       "label": "Back into Area B"
+      },
+      {
+       "id": "to-entrance",
+       "type": "nav",
+       "to": "site-arrival",
+       "x": 88,
+       "y": 34,
+       "label": "Across the gardens · entrance"
+      }
+     ]
+    },
+    {
+     "id": "beds",
+     "state": "current",
+     "asset": "site-dry-garden-edge",
+     "label": "Cleared beds and hedge",
+     "initial": {
+      "x": 50,
+      "y": 45,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       4,
+       100,
+       82
+      ],
+      "to": [
+       20,
+       20,
+       62,
+       50
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "block",
+       "type": "info",
+       "x": 39,
+       "y": 66,
+       "title": "Concrete block with conduits",
+       "text": "A small concrete block with white conduits coming out of it sits in the loose soil.",
+       "topic": "Services"
+      },
+      {
+       "id": "hedge",
+       "type": "info",
+       "x": 25,
+       "y": 25,
+       "title": "Tall hedge",
+       "text": "A tall clipped hedge closes the far side of the cleared bed.",
+       "topic": "Setting"
+      },
+      {
+       "id": "boards",
+       "type": "info",
+       "x": 40,
+       "y": 51,
+       "title": "Boards and fronds",
+       "text": "Timber boards and cut palm fronds lie across the bed.",
+       "topic": "Open land"
+      },
+      {
+       "id": "rubble",
+       "type": "info",
+       "x": 76,
+       "y": 54,
+       "title": "Broken concrete",
+       "text": "Broken concrete and stones are heaped on the right.",
+       "topic": "Open land"
+      },
+      {
+       "id": "old-bed",
+       "type": "info",
+       "x": 25,
+       "y": 38,
+       "title": "Overgrown bed",
+       "text": "Dry grass and a few shrubs survive in the old planting bed.",
+       "topic": "Open land"
+      },
+      {
+       "id": "garden",
+       "type": "info",
+       "x": 67,
+       "y": 31,
+       "title": "Garden beyond",
+       "text": "A green lawn, flower beds and lamp posts show where the irrigated garden begins.",
+       "topic": "Setting"
+      },
+      {
+       "id": "back",
+       "type": "nav",
+       "to": "site-areab",
+       "x": 5,
+       "y": 62,
+       "label": "Back into Area B"
+      },
+      {
+       "id": "to-entrance",
+       "type": "nav",
+       "to": "site-arrival",
+       "x": 59,
+       "y": 38,
+       "label": "Across the gardens · entrance"
+      }
+     ]
+    },
+    {
+     "id": "sf",
+     "state": "sf",
+     "asset": "plan-masterplan-hq",
+     "caption": "Studio Five’s master plan for the resort, Rev 01: the proposed design for this part of the site. The whole plan is shown; this spot is not marked on it.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [],
+     "label": "Master plan"
+    },
+    {
+     "id": "gcc-after",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gccafter-site-garden-edge",
+     "label": "After · concept",
+     "caption": "Edge of the gardens, from the same viewpoint as the site photograph, shown finished. A GCC concept generated over the photograph: AI-generated, for discussion. It is not Studio Five’s design and not the approved design.",
+     "initial": {
+      "x": 50,
+      "y": 45,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "back",
+       "type": "nav",
+       "to": "site-areab",
+       "x": 6,
+       "y": 62,
+       "label": "Back into Area B"
+      },
+      {
+       "id": "to-entrance",
+       "type": "nav",
+       "to": "site-arrival",
+       "x": 88,
+       "y": 34,
+       "label": "Across the gardens · entrance"
+      }
+     ]
+    }
+   ],
+   "links": [
+    "zones:L",
+    "zones:U"
+   ],
+   "drawings": [
+    {
+     "asset": "sat-layout",
+     "at": {
+      "x": 49.5,
+      "y": 59.5
+     }
+    }
+   ],
+   "next": "site-from-above",
+   "prev": "site-pool-wall"
+  },
+  {
+   "id": "site-from-above",
+   "area": "site",
+   "title": "The site from above",
+   "kicker": "Satellite image · north up",
+   "summary": "The whole resort on the satellite image: the main building, the operating resort, Area B with the pool shell, and the spa plot by the sea.",
+   "audio": "site",
+   "defaultView": "current",
+   "views": [
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "sat-layout",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "to-arrival",
+       "type": "nav",
+       "to": "site-arrival",
+       "x": 40.3,
+       "y": 47.3,
+       "label": "Main entrance"
+      },
+      {
+       "id": "to-areab",
+       "type": "nav",
+       "to": "site-areab",
+       "x": 44,
+       "y": 62,
+       "label": "Into Area B"
+      },
+      {
+       "id": "to-pool",
+       "type": "nav",
+       "to": "site-pool-shell",
+       "x": 39.5,
+       "y": 76.5,
+       "label": "Pool shell"
+      },
+      {
+       "id": "to-spa",
+       "type": "nav",
+       "to": "spa-plot",
+       "x": 87,
+       "y": 10.5,
+       "label": "Spa plot"
+      },
+      {
+       "id": "main-building",
+       "type": "info",
+       "x": 47,
+       "y": 38,
+       "title": "Main building (existing)",
+       "text": "The existing main building with the lobby and public areas, kept and refurbished under Project A; its structural condition is to be confirmed by the testing in Contract Amendment No.01.",
+       "topic": "Zones",
+       "src": "Site zones register · Main building (workspace)"
+      },
+      {
+       "id": "drive",
+       "type": "info",
+       "x": 31,
+       "y": 63,
+       "title": "Entrance drive",
+       "text": "The main approach from the gate to the main building, with a landscaped median; the entrance road is to be re-asphalted up to the lobby and on to Area 208.",
+       "topic": "Zones",
+       "src": "Site zones register · drive; site walk register · Arrival (workspace)"
+      },
+      {
+       "id": "area-b",
+       "type": "info",
+       "x": 51,
+       "y": 68,
+       "title": "Area B",
+       "text": "Guest rooms (208 units) and the swimming pool: partly built blocks around the existing concrete pool shell.",
+       "topic": "Zones",
+       "src": "GCC site visit report, 25 Aug 2026 (Submitted documents)"
+      },
+      {
+       "id": "blocks-west",
+       "type": "info",
+       "x": 31.5,
+       "y": 73,
+       "title": "Guest room blocks, west side",
+       "text": "Part of the 208 guest rooms around the pool; the mock-up rooms (TP01) are built first to fix the room design.",
+       "topic": "Zones",
+       "src": "Site zones register · gw (workspace)"
+      },
+      {
+       "id": "blocks-east",
+       "type": "info",
+       "x": 49.5,
+       "y": 75.5,
+       "title": "Guest room blocks, east side",
+       "text": "The other part of the 208 guest rooms, between the pool and the beach-side road.",
+       "topic": "Zones",
+       "src": "Site zones register · ge (workspace)"
+      },
+      {
+       "id": "service-road",
+       "type": "info",
+       "x": 55,
+       "y": 74.5,
+       "title": "Beach-side service road",
+       "text": "The road along the edge of the resort is the access and logistics route for the works, to be set in the contractor logistics plan.",
+       "topic": "Logistics",
+       "src": "Site zones register · road (workspace)"
+      },
+      {
+       "id": "operating",
+       "type": "info",
+       "x": 62,
+       "y": 20,
+       "title": "The operating resort",
+       "text": "The rest of the resort, with its own pools and room clusters, keeps operating and is not in the project scope.",
+       "topic": "Zones",
+       "src": "Project now · site plan (workspace)"
+      },
+      {
+       "id": "zone-a",
+       "type": "info",
+       "x": 89.5,
+       "y": 15,
+       "title": "Zone A · spa plot",
+       "text": "A beach plot with foundations from a previous design, about 20 years old; the spa is optional and waits for an AICHT instruction.",
+       "topic": "Zones",
+       "src": "Zones register · SP (GCC site visit report, 25 Aug 2026)"
+      },
+      {
+       "id": "sea",
+       "type": "info",
+       "x": 97,
+       "y": 15,
+       "title": "The Red Sea",
+       "text": "The beach and the sea lie at the seaward end of the resort.",
+       "topic": "Setting"
+      },
+      {
+       "id": "zone-c",
+       "type": "info",
+       "x": 9,
+       "y": 27,
+       "title": "Zone C · staff accommodation",
+       "text": "On its own plot north-west of the resort, about 1.8 km away, outside this image.",
+       "topic": "Zones",
+       "src": "Site walk register · Staff housing; Project now (workspace)"
+      },
+      {
+       "id": "r12",
+       "type": "data",
+       "ref": "risks:R-12",
+       "x": 64,
+       "y": 62,
+       "label": "R-12 · remote site logistics"
+      },
+      {
+       "id": "on-plan",
+       "type": "plan",
+       "asset": "plan-masterplan",
+       "at": {
+        "x": 40,
+        "y": 50
+       },
+       "x": 72,
+       "y": 75,
+       "label": "Master plan of Zone B"
+      }
+     ]
+    },
+    {
+     "id": "sf",
+     "state": "sf",
+     "asset": "plan-masterplan-hq",
+     "caption": "Studio Five’s master plan for the resort, Rev 01: the proposed design for this part of the site. The whole plan is shown; this spot is not marked on it.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [],
+     "label": "Master plan"
+    }
+   ],
+   "unavailable": [
+    {
+     "state": "gcc",
+     "note": "No GCC concept for this place."
+    }
+   ],
+   "links": [
+    "siteZones:main",
+    "siteZones:gw",
+    "siteZones:ge",
+    "siteZones:pool",
+    "siteZones:drv",
+    "siteZones:road",
+    "zones:SP",
+    "risks:R-12"
+   ],
+   "drawings": [
+    {
+     "asset": "plan-masterplan",
+     "at": {
+      "x": 40,
+      "y": 50
+     }
+    }
+   ],
+   "next": "spa-plot",
+   "prev": "site-garden-edge"
+  },
+  {
+   "id": "spa-plot",
+   "area": "spa",
+   "title": "The spa plot",
+   "kicker": "Zone A · on the beach · optional",
+   "summary": "Foundations and rusted starter bars from a previous design stand on the sand of the beach plot, with the sea directly beyond.",
+   "audio": "sea",
+   "map": {
+    "level": "site",
+    "x": 86.5,
+    "y": 15.5
+   },
+   "defaultView": "current",
+   "views": [
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-now-found",
+     "initial": {
+      "x": 52,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       10,
+       100,
+       85
+      ],
+      "to": [
+       26,
+       30,
+       60,
+       40
+      ]
+     },
+     "hotspots": [
+      {
+       "id": "starter-bars",
+       "type": "info",
+       "x": 60,
+       "y": 46,
+       "title": "Starter bars",
+       "text": "Rusted starter bars rise in rows from foundations of a previous design, about 20 years old.",
+       "topic": "Existing structure",
+       "src": "Zones register · SP (GCC site visit report, 25 Aug 2026)"
+      },
+      {
+       "id": "walls",
+       "type": "info",
+       "x": 47,
+       "y": 55,
+       "title": "Foundation walls",
+       "text": "Low walls of concrete and block outline the old footprint.",
+       "topic": "Existing structure"
+      },
+      {
+       "id": "bent-bars",
+       "type": "info",
+       "x": 89,
+       "y": 54,
+       "title": "Bent bars",
+       "text": "On the seaward side many of the bars lean or are bent over.",
+       "topic": "Existing structure"
+      },
+      {
+       "id": "sea",
+       "type": "info",
+       "x": 80,
+       "y": 48.5,
+       "title": "The beach and the sea",
+       "text": "The shoreline and the Red Sea lie directly beyond the plot, with surf breaking on the beach.",
+       "topic": "Setting"
+      },
+      {
+       "id": "hedge",
+       "type": "info",
+       "x": 15,
+       "y": 46,
+       "title": "Hedge and buildings",
+       "text": "A tall hedge separates the plot from the resort gardens, with buildings beyond.",
+       "topic": "Setting"
+      },
+      {
+       "id": "palms",
+       "type": "info",
+       "x": 53,
+       "y": 35,
+       "title": "Row of palms",
+       "text": "A line of tall date palms runs along the hedge towards the beach.",
+       "topic": "Setting"
+      },
+      {
+       "id": "stones",
+       "type": "info",
+       "x": 55,
+       "y": 71,
+       "title": "Loose stones",
+       "text": "Stones and broken concrete are scattered over the plot.",
+       "topic": "Ground"
+      },
+      {
+       "id": "back",
+       "type": "nav",
+       "to": "site-arrival",
+       "x": 5,
+       "y": 44,
+       "label": "Back towards the entrance"
+      },
+      {
+       "id": "zone-sp",
+       "type": "data",
+       "ref": "zones:SP",
+       "x": 24,
+       "y": 60,
+       "label": "Spa · zone record"
+      },
+      {
+       "id": "instruction",
+       "type": "data",
+       "ref": "clientActions:ca-site-visit-01",
+       "x": 40,
+       "y": 64,
+       "label": "Instruction on the spa"
+      },
+      {
+       "id": "r15",
+       "type": "data",
+       "ref": "risks:R-15",
+       "x": 70,
+       "y": 62,
+       "label": "R-15 · spa scope"
+      },
+      {
+       "id": "on-satellite",
+       "type": "plan",
+       "asset": "sat-layout",
+       "at": {
+        "x": 87,
+        "y": 10.5
+       },
+       "x": 30,
+       "y": 16,
+       "label": "On the satellite image"
+      }
+     ]
+    }
+   ],
+   "unavailable": [
+    {
+     "state": "sf",
+     "note": "No spa design yet: the spa is optional and needs an AICHT instruction before any design starts."
+    },
+    {
+     "state": "gcc",
+     "note": "No GCC concept for this place."
+    }
+   ],
+   "stops": [
+    {
+     "id": "bars",
+     "label": "Starter bars",
+     "x": 58,
+     "y": 48,
+     "zoom": 2.2
+    },
+    {
+     "id": "sea",
+     "label": "The sea",
+     "x": 82,
+     "y": 48,
+     "zoom": 2.4
+    }
+   ],
+   "facts": [
+    {
+     "label": "Status",
+     "value": "Optional · AICHT instruction needed",
+     "src": "Site walk register · Spa"
+    },
+    {
+     "label": "Existing foundations",
+     "value": "About 20 years old; to be assessed, demolished and rebuilt where needed",
+     "src": "Zones register · SP (GCC site visit report, 25 Aug 2026)"
+    }
+   ],
+   "links": [
+    "zones:SP",
+    "risks:R-15",
+    "clientActions:ca-site-visit-01",
+    "clientActions:ca-mom-003-04",
+    "boqTracker:bq-p3-01",
+    "documents:doc-2026-08-31-02",
+    "siteWalk:spa"
+   ],
+   "drawings": [
+    {
+     "asset": "sat-layout",
+     "at": {
+      "x": 87,
+      "y": 10.5
+     }
+    }
+   ],
+   "next": null,
+   "prev": "site-from-above"
+  }
+ ]
+}

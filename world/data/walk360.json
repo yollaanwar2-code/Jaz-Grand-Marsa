@@ -1,0 +1,112 @@
+{
+ "items": [
+  {
+   "id": "showers",
+   "kind": "concept",
+   "title": "Pool showers",
+   "src": "world/media/pano/gcc360-showers.webp",
+   "lo": "world/media/lo/gcc360-showers.webp",
+   "initial": {
+    "yaw": 0,
+    "pitch": 0,
+    "fov": 92
+   },
+   "limits": {
+    "yawExtent": 177,
+    "pitchMax": 32,
+    "pitchMin": -32,
+    "fovMax": 100
+   }
+  },
+  {
+   "id": "terrace",
+   "kind": "concept",
+   "title": "Restaurant terrace and bar",
+   "src": "world/media/pano/gcc360-restaurant-terrace.webp",
+   "lo": "world/media/lo/gcc360-restaurant-terrace.webp",
+   "initial": {
+    "yaw": 0,
+    "pitch": 0,
+    "fov": 92
+   },
+   "limits": {
+    "yawExtent": 177,
+    "pitchMax": 32,
+    "pitchMin": -32,
+    "fovMax": 100
+   }
+  },
+  {
+   "id": "hall",
+   "kind": "concept",
+   "title": "Restaurant hall",
+   "src": "world/media/pano/gcc360-restaurant-hall.webp",
+   "lo": "world/media/lo/gcc360-restaurant-hall.webp",
+   "initial": {
+    "yaw": 0,
+    "pitch": 0,
+    "fov": 92
+   },
+   "limits": {
+    "yawExtent": 177,
+    "pitchMax": 32,
+    "pitchMin": -32,
+    "fovMax": 100
+   }
+  },
+  {
+   "id": "bedroom",
+   "kind": "concept",
+   "title": "Family room: bedroom",
+   "src": "world/media/pano/gcc360-bedroom.webp",
+   "lo": "world/media/lo/gcc360-bedroom.webp",
+   "initial": {
+    "yaw": 70,
+    "pitch": 0,
+    "fov": 92
+   },
+   "limits": {
+    "yawExtent": 177,
+    "pitchMax": 32,
+    "pitchMin": -32,
+    "fovMax": 100
+   }
+  },
+  {
+   "id": "gcc360-mainpool",
+   "kind": "concept",
+   "title": "Main pool",
+   "src": "world/media/pano/gcc360-mainpool.webp",
+   "lo": "world/media/lo/gcc360-mainpool.webp",
+   "initial": {
+    "yaw": 0,
+    "pitch": -4,
+    "fov": 92
+   }
+  },
+  {
+   "id": "gcc360-poolside",
+   "kind": "concept",
+   "title": "Poolside",
+   "src": "world/media/pano/gcc360-poolside.webp",
+   "lo": "world/media/lo/gcc360-poolside.webp",
+   "initial": {
+    "yaw": 0,
+    "pitch": -4,
+    "fov": 92
+   }
+  },
+  {
+   "id": "gcc360-fountain",
+   "kind": "concept",
+   "title": "Fountain piazza",
+   "src": "world/media/pano/gcc360-fountain.webp",
+   "lo": "world/media/lo/gcc360-fountain.webp",
+   "initial": {
+    "yaw": 0,
+    "pitch": -4,
+    "fov": 92
+   }
+  }
+ ]
+}

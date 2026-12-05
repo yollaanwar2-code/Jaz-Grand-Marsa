@@ -1,0 +1,233 @@
+{
+ "assets": {
+  "sf360-mainpool": {
+   "title": "Main pool, 360°",
+   "caption": "Studio Five 360° render from a deck point between two footbridges.",
+   "area": "pool",
+   "related": [
+    "zones:PL",
+    "masterPlanElements:01"
+   ]
+  },
+  "sf360-poolside": {
+   "title": "Poolside, 360°",
+   "caption": "Studio Five 360° render where the pool terrace meets the gardens.",
+   "area": "pool",
+   "related": [
+    "zones:PL",
+    "masterPlanElements:01"
+   ]
+  },
+  "sf360-kiosk": {
+   "title": "Towel kiosk, 360°",
+   "caption": "Studio Five 360° render beside the thatched kiosk on the north side of the deck.",
+   "area": "pool",
+   "related": [
+    "masterPlanElements:06",
+    "actions:SF-12"
+   ]
+  },
+  "sf360-splashpad": {
+   "title": "Kids' splash pad, 360°",
+   "caption": "Studio Five 360° render at the edge of the children's water games.",
+   "area": "pool",
+   "related": [
+    "masterPlanElements:03",
+    "actions:SF-11"
+   ]
+  },
+  "sf360-restrooms": {
+   "title": "Pool restroom pavilion, inside, 360°",
+   "caption": "The wash area inside a restroom pavilion; WCs and showers are not visible from this viewpoint.",
+   "area": "pool",
+   "related": [
+    "masterPlanElements:04"
+   ]
+  },
+  "sf360-fountain": {
+   "title": "Main piazza and fountain, 360°",
+   "caption": "Studio Five 360° render on the piazza paving, facing the fountain.",
+   "area": "landscape",
+   "related": [
+    "masterPlanElements:07",
+    "actions:SF-10"
+   ]
+  },
+  "sf360-lawnpaths": {
+   "title": "Gardens and paths, 360°",
+   "caption": "Studio Five 360° render at a path junction in the lawns west of the pool.",
+   "area": "landscape",
+   "related": [
+    "zones:L"
+   ]
+  },
+  "sf360-pergola": {
+   "title": "Restaurant terrace, 360°",
+   "caption": "Studio Five 360° render on the piazza, facing the terrace pergola.",
+   "area": "restaurant",
+   "related": [
+    "masterPlanElements:08"
+   ]
+  },
+  "sf-day-mainpool": {
+   "title": "Main pool",
+   "caption": "Studio Five still render of the main pool and its planted islands.",
+   "area": "pool"
+  },
+  "sf-day-poolside": {
+   "title": "Loungers in the shallow water",
+   "caption": "Studio Five still render of the poolside.",
+   "area": "pool"
+  },
+  "sf-day-kiosk": {
+   "title": "Towel kiosk",
+   "caption": "Studio Five still render of the thatched kiosk.",
+   "area": "pool"
+  },
+  "sf-day-splashpad": {
+   "title": "Kids' splash pad",
+   "caption": "Studio Five still render of the water games.",
+   "area": "pool"
+  },
+  "sf-day-fountain": {
+   "title": "Main piazza fountain",
+   "caption": "Studio Five still render of the fountain in its lawn ring.",
+   "area": "landscape"
+  },
+  "sf-day-lawnpaths": {
+   "title": "Garden path to the pool",
+   "caption": "Studio Five still render of the lawns and paths.",
+   "area": "landscape"
+  },
+  "sf-day-pergola": {
+   "title": "Restaurant terrace pergola",
+   "caption": "Studio Five still render of the terrace.",
+   "area": "restaurant"
+  },
+  "sf-night-lagoon-pool": {
+   "title": "Main pool at dusk",
+   "caption": "Studio Five dusk render of the main pool with loungers in the water.",
+   "area": "pool"
+  },
+  "sf-night-pool-courtyard": {
+   "title": "Poolside at dusk",
+   "caption": "Studio Five dusk render across the pool to the guest wings.",
+   "area": "pool"
+  },
+  "sf-night-kids-splash-pad": {
+   "title": "Splash pad and pool at dusk",
+   "caption": "Studio Five dusk render of the splash pad, the kiosk and the pool.",
+   "area": "pool",
+   "time": "sunset"
+  },
+  "sf-night-splash-pad-close": {
+   "title": "Splash pad at dusk, close",
+   "caption": "Studio Five dusk render of the water games.",
+   "area": "pool",
+   "time": "sunset"
+  },
+  "sf-night-plaza-aerial": {
+   "title": "Main piazza from above, at dusk",
+   "caption": "Studio Five dusk render from above the restaurant roof.",
+   "area": "landscape"
+  },
+  "sf-night-pool-gardens": {
+   "title": "Gardens around the pool, at dusk",
+   "caption": "Studio Five dusk render of the lawns and paths beside the pool.",
+   "area": "landscape"
+  },
+  "sf-night-restaurant-pergola": {
+   "title": "Restaurant terrace at dusk",
+   "caption": "Studio Five dusk render of the terrace pergola.",
+   "area": "restaurant"
+  },
+  "sf-night-pools-overhead": {
+   "title": "The pool court from above, at dusk",
+   "caption": "Studio Five dusk render along the court, from the pool to the restaurant.",
+   "area": "landscape"
+  },
+  "sf-night-aerial-pools": {
+   "title": "Pool deck from above, at dusk",
+   "caption": "Studio Five dusk render over the deck, the kiosk and the splash pad.",
+   "area": "pool"
+  },
+  "site-dv-pool": {
+   "title": "Empty pool shell",
+   "caption": "The existing pool shell, GCC site visit, Aug 2026.",
+   "area": "pool",
+   "related": [
+    "clientActions:ca-mom-002-03"
+   ]
+  },
+  "site-now-pool": {
+   "title": "Empty pool shell",
+   "caption": "The existing pool shell, GCC site visit, Aug 2026.",
+   "area": "pool"
+  },
+  "site-pool-shell-close": {
+   "title": "Pool shell wall, close",
+   "caption": "The curved wall of the existing pool shell, GCC site visit, Aug 2026.",
+   "area": "pool"
+  },
+  "site-sv208-pool": {
+   "title": "Pool shell wall, close",
+   "caption": "The curved wall of the existing pool shell, GCC site visit, Aug 2026.",
+   "area": "pool"
+  },
+  "site-pool-wall": {
+   "title": "Pool wall and plant opening",
+   "caption": "The raised wall of the existing pool, GCC site visit, Aug 2026.",
+   "area": "pool"
+  },
+  "site-sv208-poolwall": {
+   "title": "Pool wall and plant opening",
+   "caption": "The raised wall of the existing pool, GCC site visit, Aug 2026.",
+   "area": "pool"
+  },
+  "site-dv-pool2": {
+   "title": "Pool wall and plant opening",
+   "caption": "The raised wall of the existing pool, GCC site visit, Aug 2026.",
+   "area": "pool"
+  },
+  "site-pool-and-bridge": {
+   "title": "Open land by the pool shell",
+   "caption": "Dry land by the pool shell and an old footbridge, GCC site visit, Aug 2026."
+  },
+  "site-dv-land": {
+   "title": "Open land by the pool shell",
+   "caption": "Dry land by the pool shell and an old footbridge, GCC site visit, Aug 2026."
+  },
+  "site-now-areab": {
+   "title": "Area B from above",
+   "caption": "The pool shell, paths and open land among the guest blocks, GCC site visit, Aug 2026."
+  },
+  "site-area-b-overview": {
+   "title": "Area B from above",
+   "caption": "The pool shell, paths and open land among the guest blocks, GCC site visit, Aug 2026."
+  },
+  "site-path-and-dry-land": {
+   "title": "Dry land beside a path",
+   "caption": "Dry land beside an existing paved path, GCC site visit, Aug 2026."
+  },
+  "site-dry-garden-edge": {
+   "title": "Dry garden edge",
+   "caption": "The edge of the dry gardens, GCC site visit, Aug 2026."
+  },
+  "site-dv-land2": {
+   "title": "Dry garden edge",
+   "caption": "The edge of the dry gardens, GCC site visit, Aug 2026."
+  },
+  "site-room-blocks-and-path": {
+   "title": "Open land and path by the guest blocks",
+   "caption": "Open land, palms and an existing path, GCC site visit, Aug 2026."
+  },
+  "site-sv208-gardens": {
+   "title": "Open land and path by the guest blocks",
+   "caption": "Open land, palms and an existing path, GCC site visit, Aug 2026."
+  },
+  "site-room-blocks-and-pergola": {
+   "title": "Open land and an old shade structure",
+   "caption": "Open land among the guest blocks, GCC site visit, Aug 2026."
+  }
+ }
+}
