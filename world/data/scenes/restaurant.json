@@ -647,6 +647,14 @@
             "zoom": 1
           },
           "hotspots": []
+        },
+        {
+          "id": "gcc-offload",
+          "state": "gcc",
+          "time": "day",
+          "asset": "gcc-render-offload",
+          "label": "Off-loading render",
+          "caption": "The off-loading bay as a GCC concept render, for discussion. The Studio Five plan governs the layout."
         }
       ],
       "unavailable": [

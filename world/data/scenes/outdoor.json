@@ -2592,6 +2592,14 @@
             "zoom": 1
           },
           "hotspots": []
+        },
+        {
+          "id": "gcc-render",
+          "state": "gcc",
+          "time": "day",
+          "asset": "gcc-render-shower",
+          "label": "Concept render",
+          "caption": "The pool showers as a GCC concept render, for discussion. Not the approved design."
         }
       ],
       "stops": [
@@ -5084,6 +5092,14 @@
               "topic": "planting"
             }
           ]
+        },
+        {
+          "id": "gcc-render",
+          "state": "gcc",
+          "time": "day",
+          "asset": "gcc-render-terrace",
+          "label": "Terrace render",
+          "caption": "The outdoor dining terrace as a GCC concept render, for discussion."
         }
       ],
       "stops": [],
