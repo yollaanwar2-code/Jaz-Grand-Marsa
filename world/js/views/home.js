@@ -188,6 +188,7 @@ export default {
           way('overview', 'Project overview', 'What, where, done, designed, procured, pending, next, decisions.'),
           way('journey', 'Construction journey', 'The project film: from project start to today, phase by phase.'),
           way('rooms', 'Guest rooms', 'Every room type: 360°, plan, bathroom, terrace, details.'),
+          way('ift', 'Mock-up tender drawings', 'Studio Five IFT Rev 02, 8 Dec 2026: 25 plans and elevations of the family room.'),
           way('technical', 'Building services', 'MEP and electrical systems, layer by layer, place by place.'),
           way('intel', 'Project intelligence', 'Programme, cost, procurement, MOM, RFI, risks, decisions.'),
           way('design', 'Design · Studio Five', 'The proposed design as submitted: schemes, materials, drawings.'))));

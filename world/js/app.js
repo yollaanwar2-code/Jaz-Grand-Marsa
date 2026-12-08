@@ -27,6 +27,7 @@ router
   .register('technical/:system/:item', V('technical'))
   .register('drawings', V('drawings'))
   .register('drawings/:id', V('drawings'))
+  .register('ift', V('ift'))
   .register('design', V('design'))
   .register('design/:section', V('design'))
   .register('film', V('film'))
@@ -67,6 +68,7 @@ const MENU = [
     ['Project Timeline', 'timeline', 'Past, current, next'],
     ['Technical · MEP & Electrical', 'technical', 'Systems, layers, locations'],
     ['Drawings', 'drawings', 'Plans in context'],
+    ['Family room · IFT drawings', 'ift', 'Studio Five tender sheets, Rev 02, 8 Dec 2026'],
     ['Design · Studio Five', 'design', 'Proposed design, schemes, materials'],
   ]],
   ['Control', [
