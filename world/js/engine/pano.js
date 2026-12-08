@@ -45,12 +45,16 @@ void main(){
   if (nw > 2.5) k = max(k, inBox(w2, q));
   vec4 c = texture2D(t, q);
   if (k > 0.0) {
-    // only pixels that read as water (blue dominant) are disturbed: a slow, small refraction
+    // only pixels that read as water (blue dominant) move: travelling ripples (a few broad waves, no fine grain, so no white dots),
+    // a gentle refraction and a soft, slow sheen on the crests
     float blue = smoothstep(0.02, 0.16, c.b - max(c.r, c.g) * 0.92);
-    vec2 d = vec2(sin(q.y * 620.0 + time * 1.3) + sin(q.x * 410.0 - time * 0.9), cos(q.x * 540.0 + time * 1.1)) * 0.00055 * blue;
+    float w1 = sin(q.x * 150.0 + q.y * 90.0 + time * 1.15);
+    float w2 = sin(q.x * 95.0 - q.y * 210.0 - time * 0.85);
+    float w3 = sin(q.x * 260.0 + q.y * 140.0 + time * 1.6);
+    vec2 d = vec2(w1 + 0.6 * w3, w2 + 0.5 * w3) * 0.0016 * blue;
     vec4 c2 = texture2D(t, q + d);
-    float glint = pow(max(0.0, sin(q.x * 900.0 + time * 1.7) * sin(q.y * 1300.0 - time * 1.2)), 6.0) * 0.07 * blue;
-    c = mix(c, c2, blue) + vec4(glint);
+    float sheen = smoothstep(0.55, 1.0, (w1 + w2 + 0.5 * w3) * 0.4) * 0.055 * blue;
+    c = mix(c, c2, blue) + vec4(sheen * vec3(0.8, 0.92, 1.0), 0.0);
   }
   if (rain > 0.004) {
     // falling water inside one region (a running shower): thin bright streaks moving down, soft at the region's edge
@@ -73,14 +77,32 @@ void main(){
     c.rgb = mix(c.rgb, vec3(0.95, 0.98, 1.0), smoothstep(0.05, 0.9, a) * 0.86 * jets);
   }
   if (night > 0.004) {
-    // night mood, simulated from the day image: a moonlit grade, with the open sky taken down to deep blue
-    vec3 n = pow(c.rgb, vec3(1.22)) * vec3(0.27, 0.35, 0.58);
-    float sky = smoothstep(0.04, 0.2, c.b - max(c.r, c.g) * 0.9) * smoothstep(0.52, 0.42, q.y) * smoothstep(0.35, 0.6, c.b);
-    n *= mix(1.0, 0.42, sky);
+    // night mood, simulated from the day image: a moonlit grade, but the place is LIT: pool lights under the water, warm
+    // light on the walls and paving, lamps and windows glowing, a starry sky above
+    float lum = dot(c.rgb, vec3(0.299, 0.587, 0.114));
+    vec3 n = pow(c.rgb, vec3(1.25)) * vec3(0.20, 0.27, 0.46);
+    float blu = smoothstep(0.02, 0.2, c.b - max(c.r, c.g) * 0.9);
+    float sky = blu * smoothstep(0.52, 0.42, q.y) * smoothstep(0.35, 0.6, c.b);
+    float h = fract(sin(dot(floor(q * vec2(1900.0, 950.0)), vec2(12.9898, 78.233))) * 43758.5453);
+    float star = step(0.9972, h) * (0.55 + 0.45 * sin(time * 2.0 + h * 90.0));
+    n *= mix(1.0, 0.30, sky);
+    n += vec3(0.75, 0.82, 1.0) * star * sky * 0.8;
+    n += vec3(0.05, 0.08, 0.16) * sky * smoothstep(0.3, 0.5, q.y);          // a faint glow at the horizon
+    // pool and water lit from below: a turquoise glow that follows the surface
+    float wat = blu * smoothstep(0.48, 0.56, q.y) * (1.0 - sky);
+    vec3 pool = vec3(0.05, 0.62, 0.78) * (0.62 + 0.9 * lum);
+    n = mix(n, pool, wat * 0.82);
+    // walls, paving and planting catch warm light from low fittings
+    float sat = (c.r - c.b) / (c.r + c.g + c.b + 0.05);
+    float warm = smoothstep(0.05, 0.16, sat) * smoothstep(0.16, 0.42, lum) * (1.0 - wat) * (1.0 - sky);
+    n = mix(n, c.rgb * vec3(1.0, 0.72, 0.46) * 0.95, warm * 0.85);
+    // bright points (lamps, windows, lit glass) keep their light and bloom a little
+    float lamp = smoothstep(0.78, 0.96, lum) * (1.0 - wat) * (1.0 - sky);
+    n = mix(n, c.rgb * vec3(1.0, 0.9, 0.7) * 1.08, lamp);
     if (lamps > 0.5) {
       // indoors the lamps stay lit: bright warm pixels keep their light
-      float lamp = smoothstep(0.74, 0.95, dot(c.rgb, vec3(0.299, 0.587, 0.114))) * step(c.b, c.r);
-      n = mix(n, c.rgb * vec3(1.0, 0.93, 0.8), lamp);
+      float lp = smoothstep(0.74, 0.95, lum) * step(c.b, c.r);
+      n = mix(n, c.rgb * vec3(1.0, 0.93, 0.8), lp);
     }
     c.rgb = mix(c.rgb, n, night);
   }

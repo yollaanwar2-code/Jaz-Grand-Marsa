@@ -76,8 +76,8 @@
         },
         {
           "scene": "room-family-bedroom",
-          "view": "gcc-360",
-          "caption": "The bedroom as a GCC concept image, for discussion: the bed ahead, a table and chairs by the terrace glazing to the right.",
+          "view": "sf-360",
+          "caption": "The bedroom as Studio Five designs it: the bed ahead, a table and chairs by the terrace glazing to the right.",
           "seconds": 16
         },
         {
@@ -190,13 +190,13 @@
         },
         {
           "scene": "room-family-bedroom",
-          "view": "gcc-360",
+          "view": "sf-360",
           "look": {
             "yaw": 74,
             "pitch": -5,
             "fov": 80
           },
-          "caption": "The bedroom as a GCC concept image, for discussion: the bed against a timber headboard wall.",
+          "caption": "The bedroom as Studio Five designs it: the bed against a timber headboard wall.",
           "seconds": 14
         },
         {

@@ -44,6 +44,47 @@ const cricket = (ctx, out, t) => {
   }
 };
 
+
+// a bird: two or three quick rising and falling whistles
+const bird = (ctx, out, t) => {
+  const p = ctx.createStereoPanner ? ctx.createStereoPanner() : null; if (p) { p.pan.value = Math.random() * 1.8 - 0.9; p.connect(out); }
+  const base = 2200 + Math.random() * 1800, n = 2 + Math.floor(Math.random() * 3);
+  for (let i = 0; i < n; i++) {
+    const o = ctx.createOscillator(), g = ctx.createGain(), s = t + i * (0.11 + Math.random() * 0.05);
+    o.type = 'sine'; o.frequency.setValueAtTime(base, s); o.frequency.exponentialRampToValueAtTime(base * (i % 2 ? 0.8 : 1.35), s + 0.09);
+    g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(0.011, s + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, s + 0.11);
+    o.connect(g); g.connect(p || out); o.start(s); o.stop(s + 0.14);
+  }
+};
+// a car arriving on the drive: a low engine and tyre roll swelling and fading, panned across
+const carPass = (ctx, out, t) => {
+  const dur = 7 + Math.random() * 3;
+  const src = ctx.createBufferSource(); src.buffer = noiseBuffer('brown'); src.loop = true;
+  const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 520; f.Q.value = 0.6;
+  const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.14, t + dur * 0.45); g.gain.linearRampToValueAtTime(0, t + dur);
+  const p = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+  src.connect(f); f.connect(g);
+  if (p) { p.pan.setValueAtTime(-0.8, t); p.pan.linearRampToValueAtTime(0.8, t + dur); g.connect(p); p.connect(out); } else g.connect(out);
+  src.start(t, Math.random() * 4); src.stop(t + dur + 0.2);
+};
+// a footstep on gravel or tile: a short crunch of filtered noise
+const step = (hi = 3200, level = 0.02) => (ctx, out, t) => {
+  for (let i = 0; i < 2; i++) {
+    const s = t + i * 0.52;
+    const src = ctx.createBufferSource(); src.buffer = noiseBuffer('white');
+    const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = hi * (0.7 + Math.random() * 0.4); f.Q.value = 0.8;
+    const g = ctx.createGain(); g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(level, s + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, s + 0.16);
+    src.connect(f); f.connect(g); g.connect(out); src.start(s, Math.random() * 4); src.stop(s + 0.2);
+  }
+};
+// a burst of laughter-like voices cannot be faked well: children are suggested by sudden splashes instead
+const splashBurst = (ctx, out, t) => {
+  const src = ctx.createBufferSource(); src.buffer = noiseBuffer('white');
+  const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.setValueAtTime(2500, t); f.frequency.exponentialRampToValueAtTime(900, t + 0.5); f.Q.value = 0.7;
+  const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.05, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.7);
+  src.connect(f); f.connect(g); g.connect(out); src.start(t, Math.random() * 4); src.stop(t + 0.8);
+};
+
 const ZONES = {
   sea: { level: 0.8, layers: [
     { noise: 'brown', filters: [['lowpass', 400, 0.4]], gain: 0.36, lfo: [[0.06, 0.36], [0.023, 0.2]] },          // first wave: the swell
@@ -53,7 +94,8 @@ const ZONES = {
     { noise: 'pink', filters: [['bandpass', 950, 0.9]], gain: 0.085, lfo: [[0.31, 0.55], [0.173, 0.35]] },        // water lapping
     { noise: 'white', filters: [['highpass', 4200, 0.5]], gain: 0.0054, lfo: [[0.23, 0.7]] },                        // small splashes of light
     { noise: 'brown', filters: [['lowpass', 260, 0.5]], gain: 0.2, lfo: [[0.04, 0.3]] },                            // open air
-    { noise: 'pink', filters: [['bandpass', 2400, 0.7]], gain: 0.035, lfo: [[0.06, 0.85]], pan: 0.4 } ] },        // palms
+    { noise: 'pink', filters: [['bandpass', 2400, 0.7]], gain: 0.035, lfo: [[0.06, 0.85]], pan: 0.4 } ],        // palms
+    events: [{ every: [6, 14], make: bird }, { every: [9, 22], make: splashBurst }, { every: [5, 11], make: clink(2000, 3200, 0.012) }] },
   piazza: { level: 0.9, layers: [
     { noise: 'white', filters: [['highpass', 1700, 0.5], ['lowpass', 7200, 0.5]], gain: 0.0225, lfo: [[0.37, 0.12]] }, // fountain
     { noise: 'pink', filters: [['bandpass', 620, 1.1]], gain: 0.07, lfo: [[0.53, 0.4], [0.21, 0.3]] },             // burble
@@ -106,11 +148,40 @@ const ZONES = {
     { noise: 'white', filters: [['highpass', 1500, 0.5], ['lowpass', 6500, 0.5]], gain: 0.028, lfo: [[0.9, 0.35], [0.23, 0.3]] },
     { noise: 'pink', filters: [['bandpass', 780, 1.0]], gain: 0.075, lfo: [[1.7, 0.3], [0.41, 0.35]], pan: 0.25 },
     { noise: 'brown', filters: [['lowpass', 260, 0.5]], gain: 0.18, lfo: [[0.04, 0.3]] } ] },
+  // the hotel entrance: the drive, a fountain at the door, a car arriving, steps on gravel, birds in the palms
+  entrance: { level: 0.95, layers: [
+    { noise: 'pink', filters: [['bandpass', 330, 0.5]], gain: 0.1, lfo: [[0.05, 0.7]] },
+    { noise: 'white', filters: [['highpass', 1800, 0.5], ['lowpass', 7000, 0.5]], gain: 0.016, lfo: [[0.4, 0.15]], pan: -0.4 },   // water at the door
+    { noise: 'brown', filters: [['lowpass', 220, 0.5]], gain: 0.15 } ],
+    events: [{ every: [14, 30], make: carPass }, { every: [9, 20], make: step(3400, 0.022) }, { every: [5, 12], make: bird }] },
+  // the pool restroom pavilion: a shower hiss and tiled echo, drips, a fan
+  showers: { level: 0.85, layers: [
+    { noise: 'white', filters: [['highpass', 1500, 0.5], ['lowpass', 6200, 0.6]], gain: 0.012, lfo: [[0.5, 0.2]] },
+    { noise: 'pink', filters: [['bandpass', 520, 1.1]], gain: 0.04, lfo: [[0.8, 0.2]] },
+    { noise: 'brown', filters: [['lowpass', 260, 0.7]], gain: 0.13 } ],
+    events: [{ every: [2.5, 6], make: drip }, { every: [14, 30], make: step(1800, 0.018) }] },
+  // the towel kiosk and pool bar: glasses, ice, a low murmur, water beside it
+  kiosk: { level: 0.9, layers: [
+    { noise: 'pink', filters: [['bandpass', 520, 0.9]], gain: 0.06, lfo: [[2.7, 0.12], [0.31, 0.4]] },
+    { noise: 'pink', filters: [['bandpass', 950, 0.9]], gain: 0.05, lfo: [[0.33, 0.55]] },
+    { noise: 'brown', filters: [['lowpass', 250, 0.5]], gain: 0.16, lfo: [[0.04, 0.3]] } ],
+    events: [{ every: [2, 6], make: clink(2200, 4200, 0.02) }, { every: [8, 18], make: bird }, { every: [12, 24], make: splashBurst }] },
+  // the restaurant terrace: cutlery, plates, a low crowd, wind and the sea behind it
+  terrace: { level: 0.9, layers: [
+    { noise: 'pink', filters: [['bandpass', 450, 0.9]], gain: 0.07, lfo: [[3.0, 0.1], [0.27, 0.35]] },
+    { noise: 'pink', filters: [['bandpass', 1300, 1.1]], gain: 0.026, lfo: [[4.1, 0.12], [0.19, 0.5]], pan: 0.35 },
+    { noise: 'brown', filters: [['lowpass', 400, 0.4]], gain: 0.16, lfo: [[0.06, 0.4]] } ],
+    events: [{ every: [1.6, 4.5], make: clink(2400, 4400, 0.02) }, { every: [10, 22], make: bird }] },
   // after dark, outdoors: water features are off; a low wind and crickets
   night: { level: 0.7, layers: [
     { noise: 'brown', filters: [['lowpass', 210, 0.5]], gain: 0.2, lfo: [[0.03, 0.4]] },
     { noise: 'pink', filters: [['bandpass', 1900, 0.7]], gain: 0.012, lfo: [[0.05, 0.9]], pan: -0.4 } ],
     events: [{ every: [0.5, 1.6], make: cricket }, { every: [1.1, 3.4], make: cricket }] },
+  // the pool after dark: soft lapping of a lit pool, crickets in the planting
+  'pool-night': { level: 0.75, layers: [
+    { noise: 'pink', filters: [['bandpass', 900, 0.9]], gain: 0.055, lfo: [[0.27, 0.55]] },
+    { noise: 'brown', filters: [['lowpass', 230, 0.5]], gain: 0.16, lfo: [[0.03, 0.4]] } ],
+    events: [{ every: [0.6, 1.8], make: cricket }, { every: [8, 18], make: drip }] },
   'sea-night': { level: 0.75, layers: [
     { noise: 'brown', filters: [['lowpass', 360, 0.4]], gain: 0.34, lfo: [[0.05, 0.4], [0.021, 0.2]] },
     { noise: 'pink', filters: [['bandpass', 900, 0.6]], gain: 0.06, lfo: [[0.05, 0.6]] } ],
@@ -122,11 +193,12 @@ const ZONES = {
   none: { level: 0, layers: [] },
 };
 // what each outdoor place becomes after dark (indoor places keep their own ambience)
-const NIGHT = { sea: 'sea-night', pool: 'night', splash: 'night', piazza: 'night', garden: 'night', site: 'night', staff: 'night', rooftop: 'rooftop-night' };
+const NIGHT = { sea: 'sea-night', pool: 'pool-night', splash: 'pool-night', piazza: 'night', garden: 'night', site: 'night', staff: 'night', rooftop: 'rooftop-night', entrance: 'night', kiosk: 'pool-night', terrace: 'rooftop-night' };
 const FX = {
   shower: { level: 0.9, layers: [
-    { noise: 'white', filters: [['highpass', 1200, 0.5], ['lowpass', 5200, 0.6]], gain: 0.05, lfo: [[0.7, 0.12]] },
-    { noise: 'pink', filters: [['bandpass', 640, 0.9]], gain: 0.06, lfo: [[1.3, 0.2]] } ] },
+    { noise: 'white', filters: [['highpass', 1100, 0.5], ['lowpass', 6800, 0.6]], gain: 0.085, lfo: [[0.7, 0.12]] },
+    { noise: 'pink', filters: [['bandpass', 700, 0.9]], gain: 0.09, lfo: [[1.3, 0.2]] },
+    { noise: 'white', filters: [['highpass', 3800, 0.5]], gain: 0.012, lfo: [[2.1, 0.4]] } ] },
 };
 
 let ctx = null, master = null, buffers = {}, active = null, enabled = false, zone = 'none', timers = new Set();
@@ -206,7 +278,7 @@ export const audio = {
         if (!AC) throw new Error('Web Audio is not available');
         ctx = new AC(); master = ctx.createGain(); master.gain.value = 0;
         // a gentle top cut and a little warmth: no hiss, nothing harsh
-        const soft = ctx.createBiquadFilter(); soft.type = 'lowpass'; soft.frequency.value = 3600; soft.Q.value = 0.5;
+        const soft = ctx.createBiquadFilter(); soft.type = 'lowpass'; soft.frequency.value = 7800; soft.Q.value = 0.5;
         const warm = ctx.createBiquadFilter(); warm.type = 'lowshelf'; warm.frequency.value = 220; warm.gain.value = 3;
         master.connect(soft); soft.connect(warm); warm.connect(ctx.destination);
       }

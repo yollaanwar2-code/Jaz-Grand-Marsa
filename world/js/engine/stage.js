@@ -70,7 +70,7 @@ export function createStage(container, app, opts = {}) {
   const recall = () => { try { return sessionStorage.getItem('jgm.mood'); } catch (e) { return null; } };
   const remember = v => { try { v ? sessionStorage.setItem('jgm.mood', v) : sessionStorage.removeItem('jgm.mood'); } catch (e) { /* private mode */ } };
   let mood = opts.time === 'night' || opts.time === 'day' ? opts.time : recall();
-  let sim = false, rainOn = false;
+  let sim = false, rainOn = false, rainKey = '';
   let scene = null, view = null, asset = null, viewer = null, layer = null, offChange = null, token = 0, destroyed = false;
   let hotEls = [], openInfo = null, railScenes = [];
 
@@ -231,17 +231,19 @@ export function createStage(container, app, opts = {}) {
       else if (!b.hidden) b.hidden = true;
     }
     if (view.rain && viewer.setRain) {
-      // falling water. A shower runs only when the visitor has zoomed in on it; water play (always) runs all day.
-      // Both are switched off at night, like every water feature.
+      // falling water. A shower works like a sensor head: it runs while the visitor is facing it (or walks up to it) and
+      // stops when they turn away; water play (always) runs all day. Showers also run after dark (they are indoors-style fittings).
       const g = viewer.getView(), boxes = view.rain.boxes || [];
+      const dist = bx => { let d = Math.abs(g.yaw - (bx.yawFrom + bx.yawTo) / 2) % 360; return d > 180 ? 360 - d : d; };
       let on, use;
       if (view.rain.always) { on = !isNight() && boxes.length > 0; use = boxes.slice(0, 2); }
       else {
-        const near = boxes.map(b => ({ b, d: Math.abs(g.yaw - (b.yawFrom + b.yawTo) / 2) })).sort((x, y) => x.d - y.d)[0];
-        on = !!near && !isNight() && g.fov <= (view.rain.fov || 62) && near.d < g.fov / 2 + 6; use = near ? near.b : null;
+        const near = boxes.map(bx => ({ bx, d: dist(bx) })).filter(o => o.d < g.fov / 2 + 8).sort((x, y) => x.d - y.d).slice(0, 2);
+        on = near.length > 0 && g.fov <= Math.max(view.rain.fov || 0, 98); use = near.map(o => o.bx);
       }
-      if (on !== rainOn) { rainOn = on; viewer.setRain(on ? use : null, on ? 1 : 0); if (!view.rain.always) app.setAudioFx?.('shower', on); }
-      else if (on && !view.rain.always) viewer.setRain(use, 1);
+      const key = on ? use.map(bx => bx.yawFrom).join() : '';
+      if (on !== rainOn) { rainOn = on; rainKey = key; viewer.setRain(on ? (use.length > 1 ? use : use[0]) : null, on ? 1 : 0); if (!view.rain.always) app.setAudioFx?.('shower', on); }
+      else if (on && !view.rain.always && key !== rainKey) { rainKey = key; viewer.setRain(use.length > 1 ? use : use[0], 1); }
     }
     if (miniCone && isPano(asset) && scene.map && typeof scene.map.bearing0 === 'number') miniCone.style.transform = `rotate(${(scene.map.bearing0 + viewer.getView().yaw).toFixed(1)}deg)`;
   }
@@ -306,7 +308,7 @@ export function createStage(container, app, opts = {}) {
     if (layer) layer.dataset.mood = sim ? 'night' : '';
     viewer?.setLamps?.(!!view.lamps);
     viewer?.setNight?.(sim);
-    viewer?.setWater?.(!isNight());
+    viewer?.setWater?.(true);        // water keeps moving after dark (pool lights on); only jets and falling water rest
     viewer?.setJets?.(view.jets || null, view.jets && !isNight() ? 1 : 0);
     app.setAudioNight?.(isNight());
     el.dataset.time = isNight() ? 'night' : 'day';

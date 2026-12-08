@@ -203,10 +203,70 @@ export default {
         h('nav.hm-foot-nav', h('a', { href: 'resort/calendar.html' }, 'Project calendar'), h('a', { href: 'workspace.html' }, 'Document workspace'), h('a', { href: 'lite/index.html' }, 'Light version'), h('a', { href: app.href('map') }, 'Master Plan'))));
     function party(role, name, full) { return h('div', h('span.kicker', role), h('b', name), h('span.small', full)); }
 
-    for (const el of [hero, id, news, doors, about, parties]) if (el) root.append(el);
+
+    /* ---------- the scroll film ----------
+       A full-screen film that holds still while the page scrolls over it: a few huge lines come up out of the picture, hold,
+       and dissolve into the next, the film drifting underneath. No library: one sticky stage, one smoothed scroll value.
+       The film is the Studio Five based project film already on the site; every line is a plain statement of the project. */
+    const CH = [
+      { k: 'Marsa Alam · Red Sea · Egypt', t: ['JAZ GRAND', 'MARSA'], s: 'The Project World' },
+      { k: 'The brief', t: ['A RESORT THAT', 'STAYS OPEN'], s: 'while the rest of it is completed around the guests' },
+      { k: 'The water', t: ['A NEW', 'POOL LANDSCAPE'], s: 'footbridges, islands, a kiosk and a splash pad for children' },
+      { k: 'The table', t: ['A RESTAURANT', 'AND A ROOFTOP BAR'], s: 'indoors, on the terrace and above it' },
+      { k: 'The rooms', t: ['GUEST ROOMS,', 'REDRAWN'], s: 'a family room, a standard room and their bathrooms' },
+      { k: 'The people', t: ['HOME FOR', 'THE TEAM'], s: 'staff accommodation, built beside the resort' },
+      { k: 'Now', t: ['WALK', 'IN'], s: 'choose a place and look around', last: true },
+    ];
+    let story = null, storyRaf = 0, storyOff = null;
+    if (!reducedMotion() && home?.scrollFilm !== false) {
+      const sFilm = h('video.hm-story-film', { src: 'world/media/film/jgm-concept-film.mp4', poster: 'world/media/film/jgm-concept-film-poster.webp', playsinline: '', loop: '', preload: 'auto', 'aria-hidden': 'true', tabindex: '-1' });
+      sFilm.muted = true; sFilm.autoplay = true;
+      const chEls = CH.map((c, i) => h('div.hm-ch', { 'data-i': i },
+        h('span.hm-ch-k', c.k),
+        h('h2.hm-ch-t', c.t.map((ln, j) => h('span.hm-ch-l', { style: { '--j': j } }, h('span', ln)))),
+        h('p.hm-ch-s', c.s),
+        c.last ? h('div.hm-ch-go', h('button.btn.btn--solid', { type: 'button', onclick: () => document.getElementById('hm-hero')?.scrollIntoView({ behavior: 'smooth' }) }, 'Enter the resort', icon('arrow', 15)), h('a.btn', { href: app.href('map') }, 'Master Plan')) : null));
+      const bar = h('div.hm-story-bar', h('i'));
+      const cue = h('div.hm-story-cue', h('span', 'Scroll'), h('i'));
+      const pin = h('div.hm-story-pin', sFilm, h('div.hm-story-veil'), ...chEls, bar, cue);
+      story = h('section.hm-story', { 'aria-label': 'The project in a few lines' }, pin);
+      story.style.height = (CH.length * 82 + 40) + 'vh';
+      sFilm.play?.().catch(() => {});
+      let target = 0, cur = 0;
+      const measure = () => { const r = story.getBoundingClientRect(); const span = Math.max(1, r.height - innerHeight); target = Math.min(1, Math.max(0, -r.top / span)); };
+      const frame = () => {
+        storyRaf = 0; measure();
+        cur += (target - cur) * 0.14; if (Math.abs(target - cur) < 0.0004) cur = target;
+        const n = CH.length;
+        chEls.forEach((el, i) => {
+          const local = (cur * n) - (i + 0.5);                 // -0.5 .. 0.5 across this line's share of the scroll
+          const a = Math.abs(local) * 2;                       // 0 at the centre, 1 at its edges
+          let o = a < 0.5 ? 1 : Math.max(0, 1 - (a - 0.5) / 0.4);
+          if (i === 0 && local < 0) o = 1;                     // the first line is there from the start
+          if (CH[i].last && local > 0) o = 1;                  // the last line stays
+          el.style.opacity = o.toFixed(3);
+          el.style.visibility = o > 0.01 ? 'visible' : 'hidden';
+          el.style.pointerEvents = o > 0.6 ? 'auto' : 'none';
+          el.style.setProperty('--d', (local * 90).toFixed(1));  // drifts up as you scroll
+          el.style.setProperty('--o', o.toFixed(3));
+        });
+        sFilm.style.transform = `scale(${(1.04 + cur * 0.1).toFixed(4)})`;
+        bar.firstChild.style.transform = `scaleY(${cur.toFixed(4)})`;
+        cue.style.opacity = String(Math.max(0, 1 - cur * 12));
+        if (Math.abs(target - cur) > 0.0004) storyRaf = requestAnimationFrame(frame);
+      };
+      const kick = () => { if (!storyRaf) storyRaf = requestAnimationFrame(frame); };
+      addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick);
+      storyOff = () => { removeEventListener('scroll', kick); removeEventListener('resize', kick); cancelAnimationFrame(storyRaf); };
+      sFilm.addEventListener('error', () => { sFilm.style.display = 'none'; pin.style.background = 'linear-gradient(180deg,#14130f,#0a0a0a)'; });
+      requestAnimationFrame(frame);
+    }
+
+    hero.id = 'hm-hero';
+    for (const el of [story, hero, id, news, doors, about, parties]) if (el) root.append(el);
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
     root.querySelectorAll('.hm-door,.tile,.facts > div,.hm-cell').forEach((el, i) => { el.classList.add('rv'); el.style.transitionDelay = (i % 6) * 60 + 'ms'; io.observe(el); });
     document.body.classList.add('is-film');   // the opening film runs without notices
-    return { unmount() { clearTimeout(timer); clearTimeout(arriveTimer); removeEventListener('resize', onResize); io.disconnect(); document.body.classList.remove('is-film'); } };
+    return { unmount() { storyOff?.(); clearTimeout(timer); clearTimeout(arriveTimer); removeEventListener('resize', onResize); io.disconnect(); document.body.classList.remove('is-film'); } };
   },
 };
