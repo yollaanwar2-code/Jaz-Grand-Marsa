@@ -210,13 +210,13 @@ export default {
        and dissolve into the next, the film drifting underneath. No library: one sticky stage, one smoothed scroll value.
        The film is the Studio Five based project film already on the site; every line is a plain statement of the project. */
     const CH = [
-      { k: 'Marsa Alam · Red Sea · Egypt', t: ['JAZ GRAND', 'MARSA'], s: 'The Project World' },
-      { k: 'The brief', t: ['A RESORT THAT', 'STAYS OPEN'], s: 'while the rest of it is completed around the guests' },
-      { k: 'The water', t: ['A NEW', 'POOL LANDSCAPE'], s: 'footbridges, islands, a kiosk and a splash pad for children' },
-      { k: 'The table', t: ['A RESTAURANT', 'AND A ROOFTOP BAR'], s: 'indoors, on the terrace and above it' },
-      { k: 'The rooms', t: ['GUEST ROOMS,', 'REDRAWN'], s: 'a family room, a standard room and their bathrooms' },
-      { k: 'The people', t: ['HOME FOR', 'THE TEAM'], s: 'staff accommodation, built beside the resort' },
-      { k: 'Now', t: ['WALK', 'IN'], s: 'choose a place and look around', last: true },
+      { k: 'Marsa Alam · Red Sea · Egypt', t: ['JAZ Grand Marsa'], s: 'The Project World', first: true },
+      { k: 'The brief', t: ['A resort that', '<i>stays open</i>'], s: 'while the rest of it is completed around the guests' },
+      { k: 'The water', t: ['A new', '<i>pool landscape</i>'], s: 'footbridges, islands, a kiosk and a splash pad for children' },
+      { k: 'The table', t: ['A restaurant,', '<i>a rooftop bar</i>'], s: 'indoors, on the terrace and above it' },
+      { k: 'The rooms', t: ['Guest rooms,', '<i>redrawn</i>'], s: 'a family room, a standard room and their bathrooms' },
+      { k: 'The people', t: ['A home for', '<i>the team</i>'], s: 'staff accommodation, built beside the resort' },
+      { k: 'Now', t: ['Walk <i>in</i>'], s: 'choose a place and look around', last: true },
     ];
     let story = null, storyRaf = 0, storyOff = null;
     if (!reducedMotion() && home?.scrollFilm !== false) {
@@ -224,7 +224,8 @@ export default {
       sFilm.muted = true; sFilm.autoplay = true;
       const chEls = CH.map((c, i) => h('div.hm-ch', { 'data-i': i },
         h('span.hm-ch-k', c.k),
-        h('h2.hm-ch-t', c.t.map((ln, j) => h('span.hm-ch-l', { style: { '--j': j } }, h('span', ln)))),
+        h('span.hm-ch-n', String(i + 1).padStart(2, '0') + ' / ' + String(CH.length).padStart(2, '0')),
+        h('h2.hm-ch-t', c.t.map((ln, j) => h('span.hm-ch-l', { style: { '--j': j } }, h('span', { html: ln })))),
         h('p.hm-ch-s', c.s),
         c.last ? h('div.hm-ch-go', h('button.btn.btn--solid', { type: 'button', onclick: () => document.getElementById('hm-hero')?.scrollIntoView({ behavior: 'smooth' }) }, 'Enter the resort', icon('arrow', 15)), h('a.btn', { href: app.href('map') }, 'Master Plan')) : null));
       const bar = h('div.hm-story-bar', h('i'));
@@ -252,7 +253,7 @@ export default {
           el.style.setProperty('--o', o.toFixed(3));
         });
         sFilm.style.transform = `scale(${(1.04 + cur * 0.1).toFixed(4)})`;
-        bar.firstChild.style.transform = `scaleY(${cur.toFixed(4)})`;
+        bar.firstChild.style.transform = `scaleX(${cur.toFixed(4)})`;
         cue.style.opacity = String(Math.max(0, 1 - cur * 12));
         if (Math.abs(target - cur) > 0.0004) storyRaf = requestAnimationFrame(frame);
       };
