@@ -4606,6 +4606,41 @@
           "lamps": true
         },
         {
+          "id": "gcc-360",
+          "state": "gcc",
+          "time": "day",
+          "asset": "gcc360-family-bedroom",
+          "label": "360° view · GCC concept",
+          "lamps": true,
+          "initial": {
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 100
+          },
+          "caption": "GCC concept panorama of the family-room bedroom, re-rendered from Studio Five's 360. Close to Studio Five's layout but not identical: Studio Five governs. AI-generated, for discussion.",
+          "hotspots": [
+            {
+              "id": "fx-terrace-door",
+              "type": "fx",
+              "effect": "go",
+              "sound": "slide",
+              "to": "room-family-terrace",
+              "toView": "gcc-360",
+              "label": "Terrace sliding door",
+              "yaw": 67,
+              "pitch": 0,
+              "boxes": [
+                {
+                  "yawFrom": 54,
+                  "yawTo": 80,
+                  "pitchFrom": -25,
+                  "pitchTo": 24
+                }
+              ]
+            }
+          ]
+        },
+        {
           "id": "current",
           "state": "current",
           "asset": "site-now-room-twin",
@@ -6902,8 +6937,41 @@
         "x": 92,
         "y": 50
       },
-      "defaultView": "light",
+      "defaultView": "gcc-360",
       "views": [
+        {
+          "id": "gcc-360",
+          "state": "gcc",
+          "time": "day",
+          "asset": "gcc360-balcony-roofbar",
+          "label": "360° view · with rooftop bar",
+          "initial": {
+            "yaw": 60,
+            "pitch": 2,
+            "fov": 100
+          },
+          "caption": "GCC concept panorama: the Studio Five balcony and court as drawn, with the rooftop bar on the restaurant roof. AI-generated, for discussion.",
+          "hotspots": [
+            {
+              "id": "fx-roof",
+              "type": "fx",
+              "effect": "go",
+              "to": "rooftop-bar",
+              "toView": "gcc-360",
+              "label": "Rooftop bar",
+              "yaw": 76,
+              "pitch": 5,
+              "boxes": [
+                {
+                  "yawFrom": 40,
+                  "yawTo": 112,
+                  "pitchFrom": -4,
+                  "pitchTo": 14
+                }
+              ]
+            }
+          ]
+        },
         {
           "id": "light",
           "state": "sf",
@@ -7260,6 +7328,24 @@
               "pitch": -40,
               "ref": "clientActions:ca-mom-005-01",
               "label": "Metal terrace furniture · MOM-05"
+            },
+            {
+              "id": "fx-roof",
+              "type": "fx",
+              "effect": "go",
+              "to": "rooftop-bar",
+              "toView": "gcc-360",
+              "label": "Rooftop bar",
+              "yaw": 76,
+              "pitch": 5,
+              "boxes": [
+                {
+                  "yawFrom": 40,
+                  "yawTo": 112,
+                  "pitchFrom": -4,
+                  "pitchTo": 14
+                }
+              ]
             }
           ],
           "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint."
@@ -7330,8 +7416,41 @@
         "y": 66.5,
         "bearing0": 307
       },
-      "defaultView": "sf-360",
+      "defaultView": "gcc-360",
       "views": [
+        {
+          "id": "gcc-360",
+          "state": "gcc",
+          "time": "day",
+          "asset": "gcc360-balcony-roofbar",
+          "label": "360° view · with rooftop bar",
+          "initial": {
+            "yaw": 60,
+            "pitch": 2,
+            "fov": 100
+          },
+          "caption": "GCC concept panorama: the Studio Five balcony and court as drawn, with the rooftop bar on the restaurant roof. AI-generated, for discussion.",
+          "hotspots": [
+            {
+              "id": "fx-roof",
+              "type": "fx",
+              "effect": "go",
+              "to": "rooftop-bar",
+              "toView": "gcc-360",
+              "label": "Rooftop bar",
+              "yaw": 76,
+              "pitch": 5,
+              "boxes": [
+                {
+                  "yawFrom": 40,
+                  "yawTo": 112,
+                  "pitchFrom": -4,
+                  "pitchTo": 14
+                }
+              ]
+            }
+          ]
+        },
         {
           "id": "sf-360",
           "state": "sf",
@@ -7464,16 +7583,16 @@
               "type": "fx",
               "effect": "go",
               "to": "rooftop-bar",
-              "toView": "gcc",
+              "toView": "gcc-360",
               "label": "Rooftop bar",
-              "yaw": 84,
-              "pitch": 11,
+              "yaw": 76,
+              "pitch": 5,
               "boxes": [
                 {
-                  "yawFrom": 50,
-                  "yawTo": 118,
-                  "pitchFrom": 5,
-                  "pitchTo": 17
+                  "yawFrom": 40,
+                  "yawTo": 112,
+                  "pitchFrom": -4,
+                  "pitchTo": 14
                 }
               ]
             }
