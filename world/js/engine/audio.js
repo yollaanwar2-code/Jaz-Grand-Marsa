@@ -202,6 +202,27 @@ const FX = {
     { noise: 'white', filters: [['highpass', 1100, 0.5], ['lowpass', 6800, 0.6]], gain: 0.085, lfo: [[0.7, 0.12]] },
     { noise: 'pink', filters: [['bandpass', 700, 0.9]], gain: 0.09, lfo: [[1.3, 0.2]] },
     { noise: 'white', filters: [['highpass', 3800, 0.5]], gain: 0.012, lfo: [[2.1, 0.4]] } ] },
+  tv: { level: 0.7, layers: [
+    { noise: 'pink', filters: [['bandpass', 900, 0.6], ['lowpass', 3200, 0.5]], gain: 0.03, lfo: [[3.1, 0.5]] },
+    { tone: 60, gain: 0.012 } ] },
+};
+// one-shot sounds for touched objects: a door, a sliding door, a call button, a switch
+const SHOTS = {
+  door: (c, o, t) => {   // latch click, then a soft swing
+    const src = c.createBufferSource(); src.buffer = noiseBuffer('brown'); const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 380;
+    const g = c.createGain(); g.gain.setValueAtTime(0, t + 0.12); g.gain.linearRampToValueAtTime(0.12, t + 0.4); g.gain.linearRampToValueAtTime(0, t + 0.9);
+    src.connect(f); f.connect(g); g.connect(o); src.start(t); src.stop(t + 1);
+    for (const [dt, fr] of [[0, 260], [0.07, 180]]) { const x = c.createOscillator(), y = c.createGain(); x.type = 'square'; x.frequency.value = fr; y.gain.setValueAtTime(0.05, t + dt); y.gain.exponentialRampToValueAtTime(0.0001, t + dt + 0.06); x.connect(y); y.connect(o); x.start(t + dt); x.stop(t + dt + 0.08); }
+  },
+  slide: (c, o, t) => {  // a glass door rolling in its track
+    const src = c.createBufferSource(); src.buffer = noiseBuffer('white'); const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.setValueAtTime(500, t); f.frequency.linearRampToValueAtTime(1400, t + 0.9); f.Q.value = 1.2;
+    const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.1, t + 0.15); g.gain.linearRampToValueAtTime(0, t + 1.0);
+    src.connect(f); f.connect(g); g.connect(o); src.start(t); src.stop(t + 1.1);
+  },
+  chime: (c, o, t) => {  // intercom / call button: two soft notes
+    for (const [dt, fr] of [[0, 880], [0.22, 660]]) { const x = c.createOscillator(), y = c.createGain(); x.type = 'sine'; x.frequency.value = fr; y.gain.setValueAtTime(0, t + dt); y.gain.linearRampToValueAtTime(0.14, t + dt + 0.02); y.gain.exponentialRampToValueAtTime(0.0001, t + dt + 0.7); x.connect(y); y.connect(o); x.start(t + dt); x.stop(t + dt + 0.8); }
+  },
+  click: (c, o, t) => { const x = c.createOscillator(), y = c.createGain(); x.type = 'square'; x.frequency.value = 1400; y.gain.setValueAtTime(0.05, t); y.gain.exponentialRampToValueAtTime(0.0001, t + 0.04); x.connect(y); y.connect(o); x.start(t); x.stop(t + 0.05); },
 };
 
 let ctx = null, master = null, buffers = {}, active = null, enabled = false, zone = 'none', timers = new Set();
@@ -306,6 +327,8 @@ export const audio = {
   /** Day or night. Outdoors the ambience changes after dark; indoors it stays. */
   setNight(v) { v = !!v; if (v === night) return; night = v; retune(); },
   get night() { return night; },
+  /** A short sound for a touched object, e.g. audio.shot('door'). Silent until sound is on. */
+  shot(name) { if (!enabled || !ctx || !SHOTS[name]) return; try { SHOTS[name](ctx, master, ctx.currentTime + 0.01); } catch (e) { /* ignore */ } },
   /** A layer on top of the place, e.g. audio.setFx('shower', true). Silent until sound is on. */
   setFx(name, on) {
     if (!FX[name]) return; on = !!on;

@@ -144,6 +144,7 @@ async function toggleSound() {
 function setAudioZone(zone) { app._zone = zone; audioMod?.setZone(zone); }
 /** Day or night for the ambience, and short-lived layers such as a running shower. No-ops until sound is on. */
 function setAudioNight(v) { app._night = !!v; audioMod?.setNight(!!v); }
+function audioShot(name) { audioMod?.shot?.(name); }
 function setAudioFx(name, on) { (app._fx ||= {})[name] = !!on; audioMod?.setFx(name, !!on); }
 
 /* ---------- project day ---------- */
@@ -210,7 +211,7 @@ export const app = {
   },
   setTheme(theme) { document.body.classList.toggle('theme-dark', theme === 'dark'); document.body.classList.toggle('theme-light', theme !== 'dark'); },
   setHomePin(show) { homePin.hidden = !show; },
-  setAudioZone, setAudioNight, setAudioFx,
+  setAudioZone, setAudioNight, setAudioFx, audioShot,
   toast(text, { ms = 2600 } = {}) {
     if (document.body.classList.contains('is-film')) return;   // no notices over the opening film
     const t = h('div.toast', text); $('#toasts').append(t);

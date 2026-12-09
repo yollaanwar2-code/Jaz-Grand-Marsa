@@ -70,7 +70,7 @@ export function createStage(container, app, opts = {}) {
   const recall = () => { try { return sessionStorage.getItem('jgm.mood'); } catch (e) { return null; } };
   const remember = v => { try { v ? sessionStorage.setItem('jgm.mood', v) : sessionStorage.removeItem('jgm.mood'); } catch (e) { /* private mode */ } };
   let mood = opts.time === 'night' || opts.time === 'day' ? opts.time : recall();
-  let sim = false, rainOn = false, rainKey = '', fxOn = {};
+  let tvEl = null, tvHs = null, sim = false, rainOn = false, rainKey = '', fxOn = {};
   let scene = null, view = null, asset = null, viewer = null, layer = null, offChange = null, token = 0, destroyed = false;
   let hotEls = [], openInfo = null, railScenes = [];
 
@@ -117,7 +117,7 @@ export function createStage(container, app, opts = {}) {
     pref.state = v.state; if (v.time) pref.time = v.time;
     sim = mood === 'night' && v.time !== 'night' && !isPlan(a);
     if (rainOn) { rainOn = false; app.setAudioFx?.('shower', false); }
-    fxOn = {}; app.setAudioFx?.('shower', false); app.setAudioFx?.('faucet', false);
+    fxOn = {}; app.setAudioFx?.('shower', false); app.setAudioFx?.('faucet', false); app.setAudioFx?.('tv', false); tvHs = null; if (tvEl) tvEl.hidden = true;
     const newLayer = h('div.stage-layer');
     layers.append(newLayer);
     const limited = !!a.limits?.yawExtent;   // a panorama that is not a full wrap-around capture
@@ -233,6 +233,11 @@ export function createStage(container, app, opts = {}) {
       if (vis) { b.style.transform = `translate3d(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px,0)`; if (b.hidden) b.hidden = false; if (hs.type === 'nav') b.style.setProperty('--dir', `${clamp((p.x - W / 2) / (W / 2) * 38, -38, 38).toFixed(0)}deg`); }
       else if (!b.hidden) b.hidden = true;
     }
+    if (tvHs && tvEl && viewer.project) {
+      const P = (tvHs.screen || []).map(([yaw, pitch]) => viewer.project({ yaw, pitch }));
+      if (P.length === 4 && P.every(q => !q.behind)) { tvEl.style.display = ''; tvEl.style.clipPath = 'polygon(' + P.map(q => `${(q.x + ox).toFixed(1)}px ${(q.y + oy).toFixed(1)}px`).join(',') + ')'; }
+      else tvEl.style.display = 'none';
+    }
     if (view.rain && viewer.setRain) {
       // falling water. A shower works like a sensor head: it runs while the visitor is facing it (or walks up to it) and
       // stops when they turn away; water play (always) runs all day. Showers also run after dark (they are indoors-style fittings).
@@ -282,11 +287,20 @@ export function createStage(container, app, opts = {}) {
   }
   /* touch effects: a faucet or shower runs when touched and stops when touched again; the room lights go off and on */
   function toggleFx(hs, b) {
+    if (hs.effect === 'go' && hs.sound) { app.audioShot?.(hs.sound); app.toast?.(hs.sound === 'slide' ? 'Sliding the door open' : 'Opening the door'); setTimeout(() => toggleFx({ ...hs, sound: null }, b), 650); return; }
+    if (hs.effect === 'panel') { app.audioShot?.('chime'); app.toast?.(hs.message || 'Calling reception'); emit('fx', { hotspot: hs, on: true }); return; }
+    if (hs.effect === 'tv') {
+      const on = !fxOn[hs.id]; fxOn[hs.id] = on; b.setAttribute('aria-pressed', String(on)); app.audioShot?.('click'); app.setAudioFx?.('tv', on);
+      if (on) { tvHs = hs; if (!tvEl) { tvEl = h('div.tv-screen', h('span.tv-logo', 'JAZ'), h('span.tv-line', 'Welcome to Jaz Grand Marsa')); el.append(tvEl); } tvEl.hidden = false; place(); }
+      else { tvHs = null; if (tvEl) tvEl.hidden = true; }
+      emit('fx', { hotspot: hs, on }); return;
+    }
     if (hs.effect === 'go') { closeInfo(); if (opts.onNavigate) opts.onNavigate(hs.to, hs.toView || null, hs); else open(hs.to, { view: hs.toView, transition: 'fade' }); return; }
     const on = !(fxOn[hs.id] ?? (hs.effect === 'light')); fxOn[hs.id] = on; b.setAttribute('aria-pressed', String(on));
     if (hs.effect === 'water') {
       const boxes = (view.hotspots || []).filter(x => x.type === 'fx' && x.effect === 'water' && fxOn[x.id]).flatMap(x => x.boxes || []).slice(0, 2);
-      viewer.setRain?.(boxes.length ? (boxes.length > 1 ? boxes : boxes[0]) : null, boxes.length ? 1 : 0);
+      if (hs.visual) viewer.setRain?.(boxes.length ? (boxes.length > 1 ? boxes : boxes[0]) : null, boxes.length ? 1 : 0);   // bathrooms: sound only, no drawn water
+      app.toast?.(on ? (hs.sound === 'faucet' ? 'Tap running' : 'Shower running') : (hs.sound === 'faucet' ? 'Tap off' : 'Shower off'));
       app.setAudioFx?.(hs.sound || 'shower', on);
     } else if (hs.effect === 'light') {
       viewer.setDim?.(on ? false : true);       // pressed = lights on
@@ -366,7 +380,7 @@ export function createStage(container, app, opts = {}) {
     if (hud.states) {
       const have = new Set(vs.map(v => v.state));
       const note = st => (scene.unavailable || []).find(u => u.state === st && !u.time)?.note || NOT_AVAILABLE;
-      kids.push(h('div.seg', { role: 'group', 'aria-label': 'Project state' }, STATES.filter(s => !(scene.mergeProposed && s.id === 'gcc')).map(s => h('button', { type: 'button', 'aria-pressed': String(view.state === s.id), disabled: !have.has(s.id), title: have.has(s.id) ? s.hint : `${s.label}: ${note(s.id)}`, onclick: () => setState(s.id) }, s.label))));
+      kids.push(h('div.seg', { role: 'group', 'aria-label': 'Project state' }, STATES.filter(s => s.id !== 'gcc').map(s => h('button', { type: 'button', 'aria-pressed': String(view.state === s.id), disabled: !have.has(s.id), title: have.has(s.id) ? s.hint : `${s.label}: ${note(s.id)}`, onclick: () => setState(s.id) }, s.label))));
     }
     if (hud.times && !isPlan(asset)) {
       // Day and Night are always offered. A real image of that time is used where the place has one; night is otherwise

@@ -22,7 +22,7 @@ export const PROVENANCE = {
 /** The three project states a place can be seen in. Order is the order of the switcher. */
 export const STATES = [
   { id: 'current', label: 'Current site',     hint: 'The site as it stands' },
-  { id: 'sf',      label: 'Proposed design',  hint: 'Design · Studio Five, concept stage' },
+  { id: 'sf',      label: 'Design',  hint: 'Studio Five design, with GCC concept images where none exists' },
   { id: 'gcc',     label: 'GCC concept',      hint: 'GCC concept · for discussion' },
 ];
 export const TIMES = [

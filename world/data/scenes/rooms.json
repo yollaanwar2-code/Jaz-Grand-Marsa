@@ -199,8 +199,28 @@
               "pitch": 73,
               "hit": 13,
               "label": "Lights"
+            },
+            {
+              "id": "fx-bath-door",
+              "type": "fx",
+              "effect": "go",
+              "sound": "door",
+              "to": "room-family-bathroom",
+              "toView": "sf-360",
+              "label": "Bathroom door",
+              "yaw": 56,
+              "pitch": 0,
+              "boxes": [
+                {
+                  "yawFrom": 36,
+                  "yawTo": 76,
+                  "pitchFrom": -26,
+                  "pitchTo": 24
+                }
+              ]
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "current",
@@ -425,7 +445,8 @@
               "to": "room-family-entrance",
               "label": "Back to the corridor 360°"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "door-wall",
@@ -532,7 +553,8 @@
               "to": "room-family-sofabeds",
               "label": "Into the sofa-bed zone"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "lock",
@@ -622,7 +644,8 @@
               "to": "room-family-entrance",
               "label": "Back to the corridor 360°"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "sf-360",
@@ -772,7 +795,8 @@
               "label": "On the plan"
             }
           ],
-          "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint."
+          "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint.",
+          "lamps": true
         },
         {
           "id": "current",
@@ -931,7 +955,8 @@
               "to": "room-family-sofabeds",
               "label": "To the sofa-bed zone"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "open",
@@ -1047,7 +1072,8 @@
               "to": "room-family-sofabeds",
               "label": "To the sofa-bed zone"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "sf-360",
@@ -1197,7 +1223,8 @@
               "label": "On the plan"
             }
           ],
-          "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint."
+          "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint.",
+          "lamps": true
         },
         {
           "id": "current",
@@ -1489,7 +1516,8 @@
               "pitch": 58,
               "label": "Lights"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "current",
@@ -1747,7 +1775,8 @@
               "ref": "clientActions:ca-mom-005-01",
               "label": "Marble vanity · MOM-05"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "warm",
@@ -1909,7 +1938,8 @@
               "ref": "clientActions:ca-mom-005-01",
               "label": "Marble vanity · MOM-05"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "sf-360",
@@ -2083,9 +2113,52 @@
                 "y": 35.5
               },
               "label": "On the plan"
+            },
+            {
+              "id": "fx-tap",
+              "type": "fx",
+              "effect": "water",
+              "sound": "faucet",
+              "yaw": 82.8,
+              "pitch": -8,
+              "label": "Tap",
+              "boxes": [
+                {
+                  "yawFrom": 81.2,
+                  "yawTo": 84.6,
+                  "pitchFrom": -23,
+                  "pitchTo": -12.5
+                }
+              ]
+            },
+            {
+              "id": "fx-shower",
+              "type": "fx",
+              "effect": "water",
+              "sound": "shower",
+              "yaw": 144,
+              "pitch": 24,
+              "label": "Shower",
+              "boxes": [
+                {
+                  "yawFrom": 137,
+                  "yawTo": 152,
+                  "pitchFrom": -33,
+                  "pitchTo": 39
+                }
+              ]
+            },
+            {
+              "id": "fx-lights",
+              "type": "fx",
+              "effect": "light",
+              "yaw": 66,
+              "pitch": 58,
+              "label": "Lights"
             }
           ],
-          "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint."
+          "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint.",
+          "lamps": true
         },
         {
           "id": "current",
@@ -2297,7 +2370,8 @@
               "to": "room-family-entrance",
               "label": "Door: back to the room"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "warm",
@@ -2451,7 +2525,8 @@
               "to": "room-family-entrance",
               "label": "Door: back to the room"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "sf-360",
@@ -2625,9 +2700,52 @@
                 "y": 35.5
               },
               "label": "On the plan"
+            },
+            {
+              "id": "fx-tap",
+              "type": "fx",
+              "effect": "water",
+              "sound": "faucet",
+              "yaw": 82.8,
+              "pitch": -8,
+              "label": "Tap",
+              "boxes": [
+                {
+                  "yawFrom": 81.2,
+                  "yawTo": 84.6,
+                  "pitchFrom": -23,
+                  "pitchTo": -12.5
+                }
+              ]
+            },
+            {
+              "id": "fx-shower",
+              "type": "fx",
+              "effect": "water",
+              "sound": "shower",
+              "yaw": 144,
+              "pitch": 24,
+              "label": "Shower",
+              "boxes": [
+                {
+                  "yawFrom": 137,
+                  "yawTo": 152,
+                  "pitchFrom": -33,
+                  "pitchTo": 39
+                }
+              ]
+            },
+            {
+              "id": "fx-lights",
+              "type": "fx",
+              "effect": "light",
+              "yaw": 66,
+              "pitch": 58,
+              "label": "Lights"
             }
           ],
-          "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint."
+          "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint.",
+          "lamps": true
         },
         {
           "id": "current",
@@ -2691,7 +2809,7 @@
         "x": 21,
         "y": 26
       },
-      "defaultView": "cool",
+      "defaultView": "sf-360",
       "views": [
         {
           "id": "cool",
@@ -2827,7 +2945,8 @@
               "ref": "decisions:D-03",
               "label": "Anti-slip floors · D-03"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "warm",
@@ -2963,7 +3082,8 @@
               "ref": "decisions:D-03",
               "label": "Anti-slip floors · D-03"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "sf-360",
@@ -2972,9 +3092,9 @@
           "asset": "sf360-room-bathroom",
           "label": "360° of this zone",
           "initial": {
-            "yaw": 82,
-            "pitch": -5,
-            "fov": 95
+            "yaw": 144,
+            "pitch": 0,
+            "fov": 90
           },
           "hotspots": [
             {
@@ -3137,9 +3257,52 @@
                 "y": 35.5
               },
               "label": "On the plan"
+            },
+            {
+              "id": "fx-tap",
+              "type": "fx",
+              "effect": "water",
+              "sound": "faucet",
+              "yaw": 82.8,
+              "pitch": -8,
+              "label": "Tap",
+              "boxes": [
+                {
+                  "yawFrom": 81.2,
+                  "yawTo": 84.6,
+                  "pitchFrom": -23,
+                  "pitchTo": -12.5
+                }
+              ]
+            },
+            {
+              "id": "fx-shower",
+              "type": "fx",
+              "effect": "water",
+              "sound": "shower",
+              "yaw": 144,
+              "pitch": 24,
+              "label": "Shower",
+              "boxes": [
+                {
+                  "yawFrom": 137,
+                  "yawTo": 152,
+                  "pitchFrom": -33,
+                  "pitchTo": 39
+                }
+              ]
+            },
+            {
+              "id": "fx-lights",
+              "type": "fx",
+              "effect": "light",
+              "yaw": 66,
+              "pitch": 58,
+              "label": "Lights"
             }
           ],
-          "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint."
+          "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint.",
+          "lamps": true
         },
         {
           "id": "current",
@@ -3362,7 +3525,8 @@
               "to": "room-family-bathroom",
               "label": "Step back · bathroom 360°"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "warm",
@@ -3515,7 +3679,8 @@
               "to": "room-family-bathroom",
               "label": "Step back · bathroom 360°"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "sf-360",
@@ -3689,9 +3854,52 @@
                 "y": 35.5
               },
               "label": "On the plan"
+            },
+            {
+              "id": "fx-tap",
+              "type": "fx",
+              "effect": "water",
+              "sound": "faucet",
+              "yaw": 82.8,
+              "pitch": -8,
+              "label": "Tap",
+              "boxes": [
+                {
+                  "yawFrom": 81.2,
+                  "yawTo": 84.6,
+                  "pitchFrom": -23,
+                  "pitchTo": -12.5
+                }
+              ]
+            },
+            {
+              "id": "fx-shower",
+              "type": "fx",
+              "effect": "water",
+              "sound": "shower",
+              "yaw": 144,
+              "pitch": 24,
+              "label": "Shower",
+              "boxes": [
+                {
+                  "yawFrom": 137,
+                  "yawTo": 152,
+                  "pitchFrom": -33,
+                  "pitchTo": 39
+                }
+              ]
+            },
+            {
+              "id": "fx-lights",
+              "type": "fx",
+              "effect": "light",
+              "yaw": 66,
+              "pitch": 58,
+              "label": "Lights"
             }
           ],
-          "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint."
+          "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint.",
+          "lamps": true
         },
         {
           "id": "current",
@@ -3908,8 +4116,19 @@
                 "y": 68.5
               },
               "label": "On the plan"
+            },
+            {
+              "id": "fx-intercom",
+              "type": "fx",
+              "effect": "panel",
+              "label": "Intercom",
+              "message": "Intercom: Reception, how can we help?",
+              "yaw": -55,
+              "pitch": 3,
+              "hit": 7
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "still",
@@ -4025,7 +4244,8 @@
               "to": "room-family-entrance",
               "label": "Back to the corridor"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "bench",
@@ -4123,7 +4343,8 @@
               "to": "room-family-entrance",
               "label": "To the corridor"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "current",
@@ -4361,8 +4582,28 @@
                 "y": 75.6
               },
               "label": "On the plan"
+            },
+            {
+              "id": "fx-terrace-door",
+              "type": "fx",
+              "effect": "go",
+              "sound": "slide",
+              "to": "room-family-terrace",
+              "toView": "sf-360",
+              "label": "Terrace sliding door",
+              "yaw": 67,
+              "pitch": -6,
+              "boxes": [
+                {
+                  "yawFrom": 54,
+                  "yawTo": 80,
+                  "pitchFrom": -21,
+                  "pitchTo": 8
+                }
+              ]
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "current",
@@ -4594,7 +4835,8 @@
               "to": "room-family-bedroom",
               "label": "Step back · bedroom 360°"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "carrara",
@@ -4739,7 +4981,8 @@
               "to": "room-family-bedroom",
               "label": "Step back · bedroom 360°"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "glass",
@@ -4884,7 +5127,8 @@
               "to": "room-family-bedroom",
               "label": "Step back · bedroom 360°"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "sf-360",
@@ -5034,7 +5278,8 @@
               "label": "On the plan"
             }
           ],
-          "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint."
+          "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint.",
+          "lamps": true
         },
         {
           "id": "current",
@@ -5238,7 +5483,8 @@
               "to": "room-family-bedroom",
               "label": "Bedroom 360°"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "carrara",
@@ -5383,7 +5629,8 @@
               "to": "room-family-bedroom",
               "label": "Bedroom 360°"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "glass",
@@ -5528,7 +5775,8 @@
               "to": "room-family-bedroom",
               "label": "Bedroom 360°"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "sf-360",
@@ -5686,7 +5934,8 @@
               "label": "On the plan"
             }
           ],
-          "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint."
+          "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint.",
+          "lamps": true
         },
         {
           "id": "current",
@@ -5786,15 +6035,6 @@
               "title": "Framed mirror",
               "text": "A rectangular mirror in a wide timber surround sits above the desk beside the TV (plan tag AW-MR-04).",
               "topic": "accessory"
-            },
-            {
-              "id": "tv",
-              "type": "info",
-              "yaw": -53,
-              "pitch": 5,
-              "title": "Television",
-              "text": "A dark flat screen is mounted on a timber-look back panel above the desk.",
-              "topic": "media"
             },
             {
               "id": "lamp",
@@ -5902,8 +6142,43 @@
                 "y": 63.3
               },
               "label": "On the plan"
+            },
+            {
+              "id": "fx-tv",
+              "type": "fx",
+              "effect": "tv",
+              "label": "Television",
+              "yaw": -53,
+              "pitch": 6,
+              "screen": [
+                [
+                  -68.6,
+                  19.1
+                ],
+                [
+                  -37.6,
+                  13.0
+                ],
+                [
+                  -37.6,
+                  -5.2
+                ],
+                [
+                  -63.3,
+                  -7.4
+                ]
+              ],
+              "boxes": [
+                {
+                  "yawFrom": -68,
+                  "yawTo": -38,
+                  "pitchFrom": -7,
+                  "pitchTo": 19
+                }
+              ]
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "current",
@@ -6119,7 +6394,8 @@
               "to": "room-family-desk",
               "label": "Step back · desk-side 360°"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "carrara",
@@ -6254,7 +6530,8 @@
               "to": "room-family-desk",
               "label": "Step back · desk-side 360°"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "glass",
@@ -6389,7 +6666,8 @@
               "to": "room-family-desk",
               "label": "Step back · desk-side 360°"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "sf-360",
@@ -6429,15 +6707,6 @@
               "title": "Framed mirror",
               "text": "A rectangular mirror in a wide timber surround sits above the desk beside the TV (plan tag AW-MR-04).",
               "topic": "accessory"
-            },
-            {
-              "id": "tv",
-              "type": "info",
-              "yaw": -53,
-              "pitch": 5,
-              "title": "Television",
-              "text": "A dark flat screen is mounted on a timber-look back panel above the desk.",
-              "topic": "media"
             },
             {
               "id": "lamp",
@@ -6537,9 +6806,44 @@
                 "y": 63.3
               },
               "label": "On the plan"
+            },
+            {
+              "id": "fx-tv",
+              "type": "fx",
+              "effect": "tv",
+              "label": "Television",
+              "yaw": -53,
+              "pitch": 6,
+              "screen": [
+                [
+                  -68.6,
+                  19.1
+                ],
+                [
+                  -37.6,
+                  13.0
+                ],
+                [
+                  -37.6,
+                  -5.2
+                ],
+                [
+                  -63.3,
+                  -7.4
+                ]
+              ],
+              "boxes": [
+                {
+                  "yawFrom": -68,
+                  "yawTo": -38,
+                  "pitchFrom": -7,
+                  "pitchTo": 19
+                }
+              ]
             }
           ],
-          "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint."
+          "caption": "Studio Five’s 360° view of this zone of the family room, from its nearest viewpoint.",
+          "lamps": true
         },
         {
           "id": "current",
@@ -7154,6 +7458,24 @@
               "pitch": -40,
               "ref": "clientActions:ca-mom-005-01",
               "label": "Metal terrace furniture · MOM-05"
+            },
+            {
+              "id": "fx-roof",
+              "type": "fx",
+              "effect": "go",
+              "to": "rooftop-bar",
+              "toView": "gcc",
+              "label": "Rooftop bar",
+              "yaw": 84,
+              "pitch": 11,
+              "boxes": [
+                {
+                  "yawFrom": 50,
+                  "yawTo": 118,
+                  "pitchFrom": 5,
+                  "pitchTo": 17
+                }
+              ]
             }
           ]
         },
@@ -7722,7 +8044,8 @@
               "to": "room-standard-desk",
               "label": "Turn to the desk wall"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "toward-terrace",
@@ -7840,7 +8163,8 @@
               "to": "room-standard-desk",
               "label": "To the desk"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "entrance",
@@ -7958,7 +8282,8 @@
               "toView": "bed-wall",
               "label": "Back to the bed"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "current",
@@ -8167,7 +8492,8 @@
               "toView": "bed-wall",
               "label": "Back to the bed wall"
             }
-          ]
+          ],
+          "lamps": true
         },
         {
           "id": "current",

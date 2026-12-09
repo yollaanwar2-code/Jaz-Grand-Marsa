@@ -383,9 +383,11 @@ body:not(.immersive) .crumbs{position:absolute}
 /* ---------- places: day and night, and how to move (engine-level, so it lives with the shell) ---------- */
 /* a still or a photograph in night mood: the panorama viewer grades itself in its shader, flat images are graded here */
 .stage-layer .viewer-overlay{z-index:2}
-.stage-layer .viewer-world:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#1d2848 0%,#3a4c84 46%,#455994 100%);mix-blend-mode:multiply;opacity:0;transition:opacity .9s var(--ease);pointer-events:none}
+.stage-layer .viewer-world:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#34406e 0%,#5a69a2 46%,#6f7db4 100%);mix-blend-mode:multiply;opacity:0;transition:opacity .9s var(--ease);pointer-events:none}
 .stage-layer .viewer-img{transition:filter .9s var(--ease)}
-.stage-layer[data-mood="night"] .viewer:not(.viewer--pano) .viewer-img{filter:contrast(1.16) brightness(1.02) saturate(.9)}
+.stage-layer .viewer-world:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .9s var(--ease);mix-blend-mode:screen;background:radial-gradient(ellipse 22% 16% at 18% 28%,rgba(255,196,120,.62),transparent 70%),radial-gradient(ellipse 22% 16% at 80% 24%,rgba(255,204,135,.55),transparent 70%),radial-gradient(ellipse 30% 20% at 50% 20%,rgba(255,190,110,.4),transparent 70%),radial-gradient(ellipse 60% 26% at 50% 78%,rgba(255,170,90,.3),transparent 72%)}
+.stage-layer[data-mood="night"] .viewer:not(.viewer--pano) .viewer-world:after{opacity:1}
+.stage-layer[data-mood="night"] .viewer:not(.viewer--pano) .viewer-img{filter:contrast(1.12) brightness(1.3) saturate(1.05)}
 .stage-layer[data-mood="night"] .viewer:not(.viewer--pano) .viewer-world:before{opacity:1}
 .stage-sim{font:500 9.5px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#F2F2F2;background:rgba(10,10,10,.5);padding:5px 8px}
 .stage-switch .seg--time button[aria-pressed="true"]{background:#F2F2F2;color:var(--ink)}

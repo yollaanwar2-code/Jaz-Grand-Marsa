@@ -252,3 +252,17 @@
 .hs--fx:not(:focus-visible),.hs--fx:not(:focus-visible) *{opacity:0;pointer-events:none !important}
 .tap-ring{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border:1.5px solid rgba(255,255,255,.9);border-radius:50%;pointer-events:none;animation:tapRing .7s cubic-bezier(.2,.7,.2,1) forwards;z-index:5}
 @keyframes tapRing{from{transform:scale(.3);opacity:1}to{transform:scale(1.5);opacity:0}}
+
+/* a television switched on: a lit screen clipped to the picture of the TV */
+.tv-screen{position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(120% 120% at 30% 20%,#5aa6d8 0%,#1d3d63 45%,#0a1424 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;animation:tvGlow 3s ease-in-out infinite}
+.tv-screen[hidden]{display:none}
+.tv-logo{font-size:15px;letter-spacing:.5em;font-weight:600}
+.tv-line{font-size:9px;letter-spacing:.2em;margin-top:6px;opacity:.85;text-transform:uppercase}
+@keyframes tvGlow{50%{filter:brightness(1.25) saturate(1.1)}}
+
+/* walking inside: no arrows, dots or labels over the picture; the object itself is the control */
+.hs--nav .hs-dot,.hs--info .hs-dot,.hs--data .hs-dot,.hs--plan .hs-dot,.hs--link .hs-dot,.hs--look .hs-dot,.hs--fx .hs-dot{opacity:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.hs--nav .hs-dot:before{display:none}
+.hs .hs-label{display:none!important}
+.hs--nav{width:84px;height:84px;margin:-42px 0 0 -42px}
+.hs--info{width:56px;height:56px;margin:-28px 0 0 -28px}
