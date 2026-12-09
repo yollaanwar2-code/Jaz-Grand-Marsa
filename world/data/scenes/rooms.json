@@ -172,6 +172,33 @@
                 "y": 64.4
               },
               "label": "On the plan"
+            },
+            {
+              "id": "fx-wardrobe",
+              "type": "fx",
+              "effect": "go",
+              "to": "room-family-wardrobe",
+              "toView": "open",
+              "yaw": -80,
+              "pitch": 14,
+              "label": "Open the wardrobe",
+              "boxes": [
+                {
+                  "yawFrom": -142,
+                  "yawTo": -24,
+                  "pitchFrom": -30,
+                  "pitchTo": 56
+                }
+              ]
+            },
+            {
+              "id": "fx-lights",
+              "type": "fx",
+              "effect": "light",
+              "yaw": 0,
+              "pitch": 73,
+              "hit": 13,
+              "label": "Lights"
             }
           ]
         },

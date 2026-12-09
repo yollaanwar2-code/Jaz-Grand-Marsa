@@ -20,7 +20,7 @@ const FS = `
 precision highp float;
 varying vec2 v; uniform sampler2D t; uniform float time; uniform float fade;
 uniform vec4 w0; uniform vec4 w1; uniform vec4 w2; uniform float nw;
-uniform float night; uniform float dim; uniform vec4 r0; uniform vec4 r1; uniform float nr; uniform float rain;
+uniform float night; uniform float dim; uniform float dimOn; uniform vec4 r0; uniform vec4 r1; uniform float nr; uniform float rain;
 uniform vec4 j0; uniform vec4 j1; uniform vec4 j2; uniform vec4 j3; uniform float nj; uniform float jets; uniform float lamps;
 float inBox(vec4 b, vec2 q){ return step(b.x, q.x) * step(q.x, b.z) * step(b.y, q.y) * step(q.y, b.w); }
 float edge(vec4 b, vec2 q){ return smoothstep(b.x, b.x + 0.006, q.x) * smoothstep(b.z, b.z - 0.006, q.x) * smoothstep(b.y, b.y + 0.02, q.y) * smoothstep(b.w, b.w - 0.01, q.y); }
@@ -57,14 +57,36 @@ void main(){
     c = mix(c, c2, blue) + vec4(sheen * vec3(0.8, 0.92, 1.0), 0.0);
   }
   if (rain > 0.004) {
-    // falling water inside one region (a running shower): thin bright streaks moving down, soft at the region's edge
-    float e = edge(r0, q); if (nr > 1.5) e = max(e, edge(r1, q));
-    if (e > 0.0) {
-      float col = floor(q.x * 2400.0);
-      float h1 = fract(sin(col * 91.7) * 43758.5453);
-      float y = fract(q.y * (16.0 + h1 * 12.0) - time * (1.5 + h1 * 1.3) + h1 * 7.0);
-      float streak = smoothstep(0.0, 0.1, y) * smoothstep(0.6, 0.1, y) * step(0.58, h1);
-      c.rgb += vec3(0.86, 0.93, 1.0) * streak * 0.32 * rain * e;
+    // running water inside one or two regions. A narrow region is a tap: a glossy stream with moving highlights that breaks
+    // into rings and spray in the basin. A wide region is a shower: dense falling drops, a soft mist and splashes at the floor.
+    for (int i = 0; i < 2; i++) {
+      if (i == 1 && nr < 1.5) break;
+      vec4 b = i == 0 ? r0 : r1;
+      float e = edge(b, q); if (e <= 0.0) continue;
+      float bw = b.z - b.x, bh = b.w - b.y;
+      if (bw < 0.02) {
+        float cx = (b.x + b.z) * 0.5, dx = abs(q.x - cx), hw = bw * 0.2;
+        float along = (q.y - b.y) / bh;                      // 0 at the spout, 1 at the basin
+        float core = smoothstep(hw * (1.0 + along * -0.35), hw * 0.25, dx) * smoothstep(0.0, 0.06, along) * smoothstep(1.04, 0.86, along);
+        float band = 0.62 + 0.38 * sin(along * 38.0 - time * 17.0 + sin(time * 5.0) * 1.5);
+        c.rgb = mix(c.rgb, vec3(0.93, 0.97, 1.0) * (0.72 + 0.28 * band), clamp(core * 0.9, 0.0, 1.0) * rain);
+        vec2 sp = vec2((q.x - cx) * 2.4, (q.y - (b.y + bh * 0.94)) * 7.0);
+        float rr = length(sp);
+        float rings = smoothstep(0.012, 0.0, abs(sin(rr * 520.0 - time * 7.0)) * 0.04 + rr - 0.026 - 0.01 * sin(time * 3.0)) * smoothstep(0.034, 0.012, rr);
+        c.rgb += vec3(0.85, 0.94, 1.0) * (rings * 0.55 + smoothstep(0.02, 0.0, rr) * 0.35) * rain;
+        float hsh = fract(sin(floor(q.x * 3000.0) * 12.9 + floor(time * 14.0) * 7.7) * 43758.5);
+        c.rgb += vec3(0.95, 0.98, 1.0) * step(0.985, hsh) * smoothstep(0.045, 0.0, rr) * smoothstep(b.w - bh * 0.5, b.w, q.y) * 0.6 * rain;
+      } else {
+        float col = floor(q.x * 3200.0);
+        float h1 = fract(sin(col * 91.7) * 43758.5453), h2 = fract(sin(col * 17.3 + 3.1) * 24634.6345);
+        float y1 = fract(q.y * (14.0 + h1 * 12.0) - time * (1.9 + h1 * 1.5) + h1 * 7.0);
+        float y2 = fract(q.y * (22.0 + h2 * 16.0) - time * (2.6 + h2 * 1.8) + h2 * 5.0);
+        float drops = smoothstep(0.0, 0.08, y1) * smoothstep(0.5, 0.08, y1) * step(0.45, h1) + 0.8 * smoothstep(0.0, 0.06, y2) * smoothstep(0.4, 0.06, y2) * step(0.55, h2);
+        float along = (q.y - b.y) / bh;
+        float mist = smoothstep(0.35, 1.0, along) * 0.16 * (0.7 + 0.3 * sin(q.x * 90.0 + time * 1.3));
+        float floorSplash = smoothstep(b.w - bh * 0.1, b.w, q.y) * (0.5 + 0.5 * sin(q.x * 1400.0 + time * 18.0)) * 0.28;
+        c.rgb += vec3(0.9, 0.96, 1.0) * (drops * 0.5 + mist + floorSplash) * rain * e;
+      }
     }
   }
   if (jets > 0.004) {
@@ -76,11 +98,11 @@ void main(){
     if (nj > 3.5) a = max(a, jet(j3, q, time));
     c.rgb = mix(c.rgb, vec3(0.95, 0.98, 1.0), smoothstep(0.05, 0.9, a) * 0.86 * jets);
   }
+  if (dimOn > 0.5) c.rgb *= mix(vec3(0.965, 0.99, 1.04), vec3(1.0), dim);   // lights on: natural warm white, a touch less orange
   if (dim > 0.004) {
     // lights switched off in an interior: the lamps' warmth goes, daylight stays, a cooler and darker room
     float lm = dot(c.rgb, vec3(0.299, 0.587, 0.114));
-    vec3 off = c.rgb * vec3(0.46, 0.5, 0.58);
-    off = mix(off, c.rgb * 0.8, smoothstep(0.82, 0.98, lm) * step(c.r, c.b + 0.12) * 0.0);
+    vec3 off = vec3(lm) * 0.36 + c.rgb * 0.14;                 // neutral, no colour cast
     c.rgb = mix(c.rgb, off, dim);
   }
   if (night > 0.004) {
@@ -156,7 +178,7 @@ export function createPano(container, opts = {}) {
   let tex = null, hasTex = false, isFull = false;
   let vel = { yaw: 0, pitch: 0 }, dragging = false, lastMove = performance.now(), idle = false, idleOn = !!opts.idleMotion;
   let anim = null, lastDraw = 0, idleDir = 1;
-  let waterOn = true, night = 0, nightTarget = opts.night ? 1 : 0, rain = 0, rainTarget = 0, dim = 0, dimTarget = 0, rainBox = [0, 0, 0, 0], rainBox2 = [0, 0, 0, 0], nRain = 1;
+  let waterOn = true, night = 0, nightTarget = opts.night ? 1 : 0, rain = 0, rainTarget = 0, dim = 0, dimTarget = 0, dimUsed = false, rainBox = [0, 0, 0, 0], rainBox2 = [0, 0, 0, 0], nRain = 1;
   let jets = 0, jetsTarget = 0, jetList = [], lampsOn = !!opts.lamps;
   night = nightTarget;
   let resolveReady, resolveFull;
@@ -180,7 +202,7 @@ export function createPano(container, opts = {}) {
     prog = gl.createProgram();
     gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
     gl.linkProgram(prog); gl.useProgram(prog);
-    for (const n of ['m', 't', 'time', 'fade', 'w0', 'w1', 'w2', 'nw', 'night', 'dim', 'r0', 'r1', 'nr', 'rain', 'j0', 'j1', 'j2', 'j3', 'nj', 'jets', 'lamps']) loc[n] = gl.getUniformLocation(prog, n);
+    for (const n of ['m', 't', 'time', 'fade', 'w0', 'w1', 'w2', 'nw', 'night', 'dim', 'dimOn', 'r0', 'r1', 'nr', 'rain', 'j0', 'j1', 'j2', 'j3', 'nj', 'jets', 'lamps']) loc[n] = gl.getUniformLocation(prog, n);
     const bp = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bp); gl.bufferData(gl.ARRAY_BUFFER, mesh.pos, gl.STATIC_DRAW);
     const ap = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 3, gl.FLOAT, false, 0, 0);
     const bu = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bu); gl.bufferData(gl.ARRAY_BUFFER, mesh.uv, gl.STATIC_DRAW);
@@ -292,7 +314,7 @@ export function createPano(container, opts = {}) {
       gl.useProgram(prog);
       gl.uniformMatrix4fv(loc.m, false, matrix());
       gl.uniform1f(loc.time, now / 1000); gl.uniform1f(loc.fade, fade);
-      gl.uniform1f(loc.night, night); gl.uniform1f(loc.dim, dim); gl.uniform1f(loc.rain, reducedMotion() ? 0 : rain); gl.uniform4fv(loc.r0, rainBox); gl.uniform4fv(loc.r1, rainBox2); gl.uniform1f(loc.nr, nRain);
+      gl.uniform1f(loc.night, night); gl.uniform1f(loc.dim, dim); gl.uniform1f(loc.dimOn, dimUsed ? 1 : 0); gl.uniform1f(loc.rain, reducedMotion() ? 0 : rain); gl.uniform4fv(loc.r0, rainBox); gl.uniform4fv(loc.r1, rainBox2); gl.uniform1f(loc.nr, nRain);
       gl.uniform1f(loc.lamps, lampsOn ? 1 : 0); gl.uniform1f(loc.jets, reducedMotion() ? 0 : jets); gl.uniform1f(loc.nj, jetList.length); jetList.forEach((j, i) => gl.uniform4fv(loc['j' + i], j));
       gl.uniform1f(loc.nw, reducedMotion() || !waterOn ? 0 : nBoxes);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(loc.t, 0);
@@ -410,7 +432,7 @@ export function createPano(container, opts = {}) {
     poke() { lastMove = performance.now(); },
     /** Night mood (a simulated grade of the day image). setNight(true|false, immediate) */
     /** Interior lights switched off (true) or on (false): the room goes cooler and darker. */
-    setDim(v) { dimTarget = v ? 1 : 0; touch(); },
+    setDim(v) { dimUsed = true; dimTarget = v ? 1 : 0; touch(); },
     setNight(v, immediate = false) { nightTarget = v ? 1 : 0; if (immediate) night = nightTarget; touch(); },
     /** Water shimmer on or off (water features are switched off at night). */
     setWater(v) { waterOn = !!v; touch(); },

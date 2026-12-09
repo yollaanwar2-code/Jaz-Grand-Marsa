@@ -136,6 +136,7 @@ export function createStage(container, app, opts = {}) {
       }
     } catch (e) { console.error('[stage] viewer', e); newLayer.remove(); fail('This view could not be shown on this device.'); return false; }
     viewer = nv; layer = newLayer;
+    if (nv.kind === 'pano') attachTouch(nv);
     el.dataset.kind = nv.kind; el.dataset.state = v.state; el.classList.toggle('is-light', isPlan(a));
     el.classList.toggle('is-sheet', !!v.sheet);   // a full drawing sheet carries its own title block
     newLayer.dataset.mood = sim ? 'night' : '';
@@ -249,8 +250,39 @@ export function createStage(container, app, opts = {}) {
     }
     if (miniCone && isPano(asset) && scene.map && typeof scene.map.bearing0 === 'number') miniCone.style.transform = `rotate(${(scene.map.bearing0 + viewer.getView().yaw).toFixed(1)}deg)`;
   }
+  /* Touch objects in the picture itself: no icons. A tap on a tap, a shower, a lamp (anything listed as an "fx" hotspot of the
+     view) makes it react; the pointer turns into a hand over such objects. A drag is still a look-around. */
+  function fxAt(pt) {
+    const ang = (a, b) => { let d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
+    let best = null, bd = 1e9;
+    for (const hs of (view?.hotspots || [])) {
+      if (hs.type !== 'fx') continue;
+      const inBox = (hs.boxes || []).some(b => ang(pt.yaw, (b.yawFrom + b.yawTo) / 2) <= Math.abs(b.yawTo - b.yawFrom) / 2 + 2.5 && pt.pitch >= b.pitchFrom - 3 && pt.pitch <= b.pitchTo + 3);
+      const d = Math.hypot(ang(pt.yaw, hs.yaw) * Math.cos(pt.pitch * Math.PI / 180), pt.pitch - hs.pitch);
+      const hit = inBox || d <= (hs.hit ?? 9);
+      if (hit && d < bd) { bd = d; best = hs; }
+    }
+    return best;
+  }
+  function attachTouch(v) {
+    let down = null;
+    const rel = e => { const r = v.el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    v.el.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY, performance.now()]; });
+    v.el.addEventListener('pointerup', e => {
+      if (!down || v !== viewer) return;
+      const moved = Math.hypot(e.clientX - down[0], e.clientY - down[1]), dt = performance.now() - down[2]; down = null;
+      if (moved > 7 || dt > 450 || e.target.closest?.('.hs, button')) return;
+      const [x, y] = rel(e), hs = fxAt(v.unproject(x, y));
+      if (!hs) return;
+      const b = hotEls.find(q => q.hs === hs)?.b || document.createElement('button');
+      toggleFx(hs, b);
+      const ring = h('span.tap-ring', { style: { left: x + 'px', top: y + 'px' } }); v.el.append(ring); setTimeout(() => ring.remove(), 700);
+    });
+    v.el.addEventListener('pointermove', e => { if (e.buttons) return; const [x, y] = rel(e); v.el.style.cursor = fxAt(v.unproject(x, y)) ? 'pointer' : ''; });
+  }
   /* touch effects: a faucet or shower runs when touched and stops when touched again; the room lights go off and on */
   function toggleFx(hs, b) {
+    if (hs.effect === 'go') { closeInfo(); if (opts.onNavigate) opts.onNavigate(hs.to, hs.toView || null, hs); else open(hs.to, { view: hs.toView, transition: 'fade' }); return; }
     const on = !(fxOn[hs.id] ?? (hs.effect === 'light')); fxOn[hs.id] = on; b.setAttribute('aria-pressed', String(on));
     if (hs.effect === 'water') {
       const boxes = (view.hotspots || []).filter(x => x.type === 'fx' && x.effect === 'water' && fxOn[x.id]).flatMap(x => x.boxes || []).slice(0, 2);
