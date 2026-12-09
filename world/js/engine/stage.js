@@ -19,7 +19,7 @@ import { createPano } from './pano.js';
 import { createStill, createPlanView } from './flat.js';
 
 const MAP_ASSET = { zoneb: 'plan-masterplan', site: 'sat-layout' };
-const HOT_ICON = { nav: 'forward', info: 'plus', look: 'eye', data: 'doc', plan: 'plan', link: 'arrow' };
+const HOT_ICON = { fx: 'sun', nav: 'forward', info: 'plus', look: 'eye', data: 'doc', plan: 'plan', link: 'arrow' };
 const isPano = a => a?.kind === 'pano360';
 const isPlan = a => ['plan', 'satellite', 'diagram'].includes(a?.kind);
 
@@ -70,7 +70,7 @@ export function createStage(container, app, opts = {}) {
   const recall = () => { try { return sessionStorage.getItem('jgm.mood'); } catch (e) { return null; } };
   const remember = v => { try { v ? sessionStorage.setItem('jgm.mood', v) : sessionStorage.removeItem('jgm.mood'); } catch (e) { /* private mode */ } };
   let mood = opts.time === 'night' || opts.time === 'day' ? opts.time : recall();
-  let sim = false, rainOn = false, rainKey = '';
+  let sim = false, rainOn = false, rainKey = '', fxOn = {};
   let scene = null, view = null, asset = null, viewer = null, layer = null, offChange = null, token = 0, destroyed = false;
   let hotEls = [], openInfo = null, railScenes = [];
 
@@ -117,6 +117,7 @@ export function createStage(container, app, opts = {}) {
     pref.state = v.state; if (v.time) pref.time = v.time;
     sim = mood === 'night' && v.time !== 'night' && !isPlan(a);
     if (rainOn) { rainOn = false; app.setAudioFx?.('shower', false); }
+    fxOn = {}; app.setAudioFx?.('shower', false); app.setAudioFx?.('faucet', false);
     const newLayer = h('div.stage-layer');
     layers.append(newLayer);
     const limited = !!a.limits?.yawExtent;   // a panorama that is not a full wrap-around capture
@@ -194,7 +195,8 @@ export function createStage(container, app, opts = {}) {
       const seenKey = `${scene.id}/${view.id}/${hs.id}`;
       const label = hs.label || hs.title || '';
       const b = h('button.hs', { type: 'button', class: `hs--${hs.type}` + (hs.type === 'info' && progress.seenSpot(seenKey) ? ' is-seen' : ''), 'aria-label': (hs.type === 'nav' ? 'Go: ' : hs.type === 'info' ? 'Detail: ' : '') + label, dataset: { id: hs.id, type: hs.type } },
-        h('span.hs-dot', icon(HOT_ICON[hs.type] || 'plus', hs.type === 'nav' ? 22 : hs.type === 'info' ? 10 : 13)), label ? h('span.hs-label', label) : null);
+        h('span.hs-dot', hs.type === 'fx' && hs.effect === 'water' ? h('svg', { viewBox: '0 0 24 24', width: 15, height: 15, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.7 }, h('path', { d: 'M12 3 C12 3 5.5 10.2 5.5 14.5 a6.5 6.5 0 0 0 13 0 C18.5 10.2 12 3 12 3 Z' })) : icon(HOT_ICON[hs.type] || 'plus', hs.type === 'nav' ? 22 : hs.type === 'info' ? 10 : 13)), label ? h('span.hs-label', label) : null);
+      if (hs.type === 'fx') { if (hs.effect === 'light' && fxOn[hs.id] === undefined) fxOn[hs.id] = true; b.setAttribute('aria-pressed', String(!!fxOn[hs.id])); }
       b.addEventListener('click', e => { e.stopPropagation(); activate(hs, b, seenKey); });
       b.addEventListener('focus', () => { const p = viewer.project(hs); if (!p.visible) viewer.lookAt(isPano(asset) ? { yaw: hs.yaw, pitch: hs.pitch } : { x: hs.x, y: hs.y }, 500); });
       return { hs, b };
@@ -247,6 +249,18 @@ export function createStage(container, app, opts = {}) {
     }
     if (miniCone && isPano(asset) && scene.map && typeof scene.map.bearing0 === 'number') miniCone.style.transform = `rotate(${(scene.map.bearing0 + viewer.getView().yaw).toFixed(1)}deg)`;
   }
+  /* touch effects: a faucet or shower runs when touched and stops when touched again; the room lights go off and on */
+  function toggleFx(hs, b) {
+    const on = !(fxOn[hs.id] ?? (hs.effect === 'light')); fxOn[hs.id] = on; b.setAttribute('aria-pressed', String(on));
+    if (hs.effect === 'water') {
+      const boxes = (view.hotspots || []).filter(x => x.type === 'fx' && x.effect === 'water' && fxOn[x.id]).flatMap(x => x.boxes || []).slice(0, 2);
+      viewer.setRain?.(boxes.length ? (boxes.length > 1 ? boxes : boxes[0]) : null, boxes.length ? 1 : 0);
+      app.setAudioFx?.(hs.sound || 'shower', on);
+    } else if (hs.effect === 'light') {
+      viewer.setDim?.(on ? false : true);       // pressed = lights on
+    }
+    emit('fx', { hotspot: hs, on });
+  }
   function activate(hs, b, seenKey) {
     emit('hotspot', { hotspot: hs, scene, view });
     if (hs.type === 'nav') {
@@ -257,6 +271,7 @@ export function createStage(container, app, opts = {}) {
       viewer.lookAt(isPano(asset) ? { yaw: hs.yaw, pitch: clamp(hs.pitch + 4, -80, 80) } : { x: hs.x, y: hs.y }, 700);
       showInfo(hs);
     } else if (hs.type === 'look') { closeInfo(); viewer.lookAt({ yaw: hs.yaw, pitch: hs.pitch, fov: hs.fov, x: hs.x, y: hs.y, zoom: hs.zoom }, 1100); }
+    else if (hs.type === 'fx') toggleFx(hs, b);
     else if (hs.type === 'data') app.openEntity(hs.ref);
     else if (hs.type === 'plan') openPlan(hs.asset, hs.at, hs.label);
     else if (hs.type === 'link' && hs.route) app.go(hs.route);
@@ -319,7 +334,7 @@ export function createStage(container, app, opts = {}) {
     if (hud.states) {
       const have = new Set(vs.map(v => v.state));
       const note = st => (scene.unavailable || []).find(u => u.state === st && !u.time)?.note || NOT_AVAILABLE;
-      kids.push(h('div.seg', { role: 'group', 'aria-label': 'Project state' }, STATES.map(s => h('button', { type: 'button', 'aria-pressed': String(view.state === s.id), disabled: !have.has(s.id), title: have.has(s.id) ? s.hint : `${s.label}: ${note(s.id)}`, onclick: () => setState(s.id) }, s.label))));
+      kids.push(h('div.seg', { role: 'group', 'aria-label': 'Project state' }, STATES.filter(s => !(scene.mergeProposed && s.id === 'gcc')).map(s => h('button', { type: 'button', 'aria-pressed': String(view.state === s.id), disabled: !have.has(s.id), title: have.has(s.id) ? s.hint : `${s.label}: ${note(s.id)}`, onclick: () => setState(s.id) }, s.label))));
     }
     if (hud.times && !isPlan(asset)) {
       // Day and Night are always offered. A real image of that time is used where the place has one; night is otherwise

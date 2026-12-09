@@ -244,3 +244,8 @@
 @keyframes stageBuild{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
 .stage-buildline{position:absolute;left:0;right:0;height:2px;background:#fff;box-shadow:0 0 22px 5px rgba(255,255,255,.75);z-index:1;pointer-events:none;animation:stageBuildLine 2.5s cubic-bezier(.65,.02,.3,1) both}
 @keyframes stageBuildLine{from{top:100%;opacity:1}92%{opacity:1}to{top:0;opacity:0}}
+/* touch effects (faucet, shower, lights) */
+.hs--fx .hs-dot{background:rgba(10,10,10,.55);color:#fff;border:1px solid rgba(255,255,255,.7);width:36px;height:36px;display:grid;place-items:center;border-radius:50%;backdrop-filter:blur(6px)}
+.hs--fx[aria-pressed=true] .hs-dot{background:#F4F1EA;color:#111;border-color:#F4F1EA}
+.hs--fx .hs-label{opacity:1}
+.hs--fx .hs-label{left:calc(100% + 8px);top:50%;transform:translateY(-50%)}

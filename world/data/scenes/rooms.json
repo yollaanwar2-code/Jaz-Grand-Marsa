@@ -1419,6 +1419,48 @@
                 "y": 35.5
               },
               "label": "On the plan"
+            },
+            {
+              "id": "fx-tap",
+              "type": "fx",
+              "effect": "water",
+              "sound": "faucet",
+              "yaw": 82.8,
+              "pitch": -8,
+              "label": "Tap",
+              "boxes": [
+                {
+                  "yawFrom": 81.2,
+                  "yawTo": 84.6,
+                  "pitchFrom": -23,
+                  "pitchTo": -12.5
+                }
+              ]
+            },
+            {
+              "id": "fx-shower",
+              "type": "fx",
+              "effect": "water",
+              "sound": "shower",
+              "yaw": 144,
+              "pitch": 24,
+              "label": "Shower",
+              "boxes": [
+                {
+                  "yawFrom": 137,
+                  "yawTo": 152,
+                  "pitchFrom": -33,
+                  "pitchTo": 39
+                }
+              ]
+            },
+            {
+              "id": "fx-lights",
+              "type": "fx",
+              "effect": "light",
+              "yaw": 66,
+              "pitch": 58,
+              "label": "Lights"
             }
           ]
         },
@@ -1498,7 +1540,8 @@
         }
       ],
       "next": "room-family-vanity",
-      "prev": "room-family-wardrobe"
+      "prev": "room-family-wardrobe",
+      "mergeProposed": true
     },
     {
       "area": "rooms",

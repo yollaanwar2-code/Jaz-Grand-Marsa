@@ -22,7 +22,7 @@ const list = (dir, skip = []) => (fs.existsSync(dir) ? fs.readdirSync(dir).filte
 const STATE_OF = { 'site-photo': 'current', 'site-360': 'current', satellite: 'current', 'sf-360': 'sf', 'sf-render': 'sf', 'sf-plan': 'sf', 'sf-reference': 'sf', 'gcc-concept': 'gcc', 'gcc-360': 'gcc', 'gcc-3d': 'gcc', 'gcc-model': 'gcc', 'gcc-schematic': 'gcc', 'gcc-diagram': 'gcc' };
 const KINDS = ['pano360', 'still', 'photo', 'plan', 'satellite', 'wide', 'reference', 'diagram'];
 const TIMES = ['day', 'sunset', 'night'];
-const HOT = ['nav', 'info', 'look', 'data', 'plan', 'link'];
+const HOT = ['nav', 'info', 'look', 'data', 'plan', 'link', 'fx'];
 
 /* ---------- assets ---------- */
 const assets = {};

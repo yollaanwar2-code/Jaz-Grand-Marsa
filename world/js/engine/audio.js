@@ -195,6 +195,9 @@ const ZONES = {
 // what each outdoor place becomes after dark (indoor places keep their own ambience)
 const NIGHT = { sea: 'sea-night', pool: 'pool-night', splash: 'pool-night', piazza: 'night', garden: 'night', site: 'night', staff: 'night', rooftop: 'rooftop-night', entrance: 'night', kiosk: 'pool-night', terrace: 'rooftop-night' };
 const FX = {
+  faucet: { level: 0.8, layers: [
+    { noise: 'white', filters: [['highpass', 2200, 0.5], ['lowpass', 7200, 0.6]], gain: 0.05, lfo: [[0.6, 0.1]] },
+    { noise: 'pink', filters: [['bandpass', 1100, 1.0]], gain: 0.045, lfo: [[2.4, 0.25]] } ] },
   shower: { level: 0.9, layers: [
     { noise: 'white', filters: [['highpass', 1100, 0.5], ['lowpass', 6800, 0.6]], gain: 0.085, lfo: [[0.7, 0.12]] },
     { noise: 'pink', filters: [['bandpass', 700, 0.9]], gain: 0.09, lfo: [[1.3, 0.2]] },

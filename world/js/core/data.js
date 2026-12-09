@@ -53,7 +53,10 @@ export const data = {
     const meta = sceneIndex[id];
     if (!meta) return null;
     const file = await this.loadOptional('scenes/' + meta.file, { scenes: [] });
-    return (file.scenes || []).find(s => s.id === id) || null;
+    const sc = (file.scenes || []).find(s => s.id === id) || null;
+    // bathrooms and showers: one combined experience. Studio Five and GCC views sit together under "Proposed design"; each image keeps its own honest label.
+    if (sc && sc.mergeProposed && !sc._merged) { sc._merged = true; for (const v of sc.views || []) if (v.state === 'gcc') v.state = 'sf'; }
+    return sc;
   },
   /** All scenes of an area, in order. */
   async scenesOf(areaId) {

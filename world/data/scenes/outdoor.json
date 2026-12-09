@@ -2652,7 +2652,8 @@
         }
       ],
       "next": "pool-kiosk",
-      "prev": "pool-side"
+      "prev": "pool-side",
+      "mergeProposed": true
     },
     {
       "id": "pool-kiosk",

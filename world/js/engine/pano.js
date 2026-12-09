@@ -20,7 +20,7 @@ const FS = `
 precision highp float;
 varying vec2 v; uniform sampler2D t; uniform float time; uniform float fade;
 uniform vec4 w0; uniform vec4 w1; uniform vec4 w2; uniform float nw;
-uniform float night; uniform vec4 r0; uniform vec4 r1; uniform float nr; uniform float rain;
+uniform float night; uniform float dim; uniform vec4 r0; uniform vec4 r1; uniform float nr; uniform float rain;
 uniform vec4 j0; uniform vec4 j1; uniform vec4 j2; uniform vec4 j3; uniform float nj; uniform float jets; uniform float lamps;
 float inBox(vec4 b, vec2 q){ return step(b.x, q.x) * step(q.x, b.z) * step(b.y, q.y) * step(q.y, b.w); }
 float edge(vec4 b, vec2 q){ return smoothstep(b.x, b.x + 0.006, q.x) * smoothstep(b.z, b.z - 0.006, q.x) * smoothstep(b.y, b.y + 0.02, q.y) * smoothstep(b.w, b.w - 0.01, q.y); }
@@ -64,7 +64,7 @@ void main(){
       float h1 = fract(sin(col * 91.7) * 43758.5453);
       float y = fract(q.y * (16.0 + h1 * 12.0) - time * (1.5 + h1 * 1.3) + h1 * 7.0);
       float streak = smoothstep(0.0, 0.1, y) * smoothstep(0.6, 0.1, y) * step(0.58, h1);
-      c.rgb += vec3(0.86, 0.93, 1.0) * streak * 0.2 * rain * e;
+      c.rgb += vec3(0.86, 0.93, 1.0) * streak * 0.32 * rain * e;
     }
   }
   if (jets > 0.004) {
@@ -75,6 +75,13 @@ void main(){
     if (nj > 2.5) a = max(a, jet(j2, q, time));
     if (nj > 3.5) a = max(a, jet(j3, q, time));
     c.rgb = mix(c.rgb, vec3(0.95, 0.98, 1.0), smoothstep(0.05, 0.9, a) * 0.86 * jets);
+  }
+  if (dim > 0.004) {
+    // lights switched off in an interior: the lamps' warmth goes, daylight stays, a cooler and darker room
+    float lm = dot(c.rgb, vec3(0.299, 0.587, 0.114));
+    vec3 off = c.rgb * vec3(0.46, 0.5, 0.58);
+    off = mix(off, c.rgb * 0.8, smoothstep(0.82, 0.98, lm) * step(c.r, c.b + 0.12) * 0.0);
+    c.rgb = mix(c.rgb, off, dim);
   }
   if (night > 0.004) {
     // night mood, simulated from the day image: a moonlit grade, but the place is LIT: pool lights under the water, warm
@@ -149,7 +156,7 @@ export function createPano(container, opts = {}) {
   let tex = null, hasTex = false, isFull = false;
   let vel = { yaw: 0, pitch: 0 }, dragging = false, lastMove = performance.now(), idle = false, idleOn = !!opts.idleMotion;
   let anim = null, lastDraw = 0, idleDir = 1;
-  let waterOn = true, night = 0, nightTarget = opts.night ? 1 : 0, rain = 0, rainTarget = 0, rainBox = [0, 0, 0, 0], rainBox2 = [0, 0, 0, 0], nRain = 1;
+  let waterOn = true, night = 0, nightTarget = opts.night ? 1 : 0, rain = 0, rainTarget = 0, dim = 0, dimTarget = 0, rainBox = [0, 0, 0, 0], rainBox2 = [0, 0, 0, 0], nRain = 1;
   let jets = 0, jetsTarget = 0, jetList = [], lampsOn = !!opts.lamps;
   night = nightTarget;
   let resolveReady, resolveFull;
@@ -173,7 +180,7 @@ export function createPano(container, opts = {}) {
     prog = gl.createProgram();
     gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
     gl.linkProgram(prog); gl.useProgram(prog);
-    for (const n of ['m', 't', 'time', 'fade', 'w0', 'w1', 'w2', 'nw', 'night', 'r0', 'r1', 'nr', 'rain', 'j0', 'j1', 'j2', 'j3', 'nj', 'jets', 'lamps']) loc[n] = gl.getUniformLocation(prog, n);
+    for (const n of ['m', 't', 'time', 'fade', 'w0', 'w1', 'w2', 'nw', 'night', 'dim', 'r0', 'r1', 'nr', 'rain', 'j0', 'j1', 'j2', 'j3', 'nj', 'jets', 'lamps']) loc[n] = gl.getUniformLocation(prog, n);
     const bp = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bp); gl.bufferData(gl.ARRAY_BUFFER, mesh.pos, gl.STATIC_DRAW);
     const ap = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 3, gl.FLOAT, false, 0, 0);
     const bu = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bu); gl.bufferData(gl.ARRAY_BUFFER, mesh.uv, gl.STATIC_DRAW);
@@ -273,6 +280,7 @@ export function createPano(container, opts = {}) {
     if (constrain()) { vel.yaw = 0; if (idle) idleDir = -idleDir; }   // at the edge of a limited panorama: stop, and let the idle drift turn back
     if (fade !== fadeTarget) { fade = Math.abs(fadeTarget - fade) < 0.02 ? fadeTarget : lerp(fade, fadeTarget, 0.09); moving = true; }
     if (night !== nightTarget) { night = Math.abs(nightTarget - night) < 0.01 ? nightTarget : lerp(night, nightTarget, 0.06); moving = true; }
+    if (dim !== dimTarget) { dim = Math.abs(dimTarget - dim) < 0.01 ? dimTarget : lerp(dim, dimTarget, 0.1); moving = true; }
     if (rain !== rainTarget) { rain = Math.abs(rainTarget - rain) < 0.01 ? rainTarget : lerp(rain, rainTarget, 0.08); moving = true; }
     if (jets !== jetsTarget) { jets = Math.abs(jetsTarget - jets) < 0.01 ? jetsTarget : lerp(jets, jetsTarget, 0.05); moving = true; }
     const animated = ((water && water.length && waterOn) || rain > 0.004 || jets > 0.004) && !reducedMotion();
@@ -284,7 +292,7 @@ export function createPano(container, opts = {}) {
       gl.useProgram(prog);
       gl.uniformMatrix4fv(loc.m, false, matrix());
       gl.uniform1f(loc.time, now / 1000); gl.uniform1f(loc.fade, fade);
-      gl.uniform1f(loc.night, night); gl.uniform1f(loc.rain, reducedMotion() ? 0 : rain); gl.uniform4fv(loc.r0, rainBox); gl.uniform4fv(loc.r1, rainBox2); gl.uniform1f(loc.nr, nRain);
+      gl.uniform1f(loc.night, night); gl.uniform1f(loc.dim, dim); gl.uniform1f(loc.rain, reducedMotion() ? 0 : rain); gl.uniform4fv(loc.r0, rainBox); gl.uniform4fv(loc.r1, rainBox2); gl.uniform1f(loc.nr, nRain);
       gl.uniform1f(loc.lamps, lampsOn ? 1 : 0); gl.uniform1f(loc.jets, reducedMotion() ? 0 : jets); gl.uniform1f(loc.nj, jetList.length); jetList.forEach((j, i) => gl.uniform4fv(loc['j' + i], j));
       gl.uniform1f(loc.nw, reducedMotion() || !waterOn ? 0 : nBoxes);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(loc.t, 0);
@@ -401,6 +409,8 @@ export function createPano(container, opts = {}) {
     /** The visitor is active (e.g. the pointer moves over a hotspot): hold the idle drift. */
     poke() { lastMove = performance.now(); },
     /** Night mood (a simulated grade of the day image). setNight(true|false, immediate) */
+    /** Interior lights switched off (true) or on (false): the room goes cooler and darker. */
+    setDim(v) { dimTarget = v ? 1 : 0; touch(); },
     setNight(v, immediate = false) { nightTarget = v ? 1 : 0; if (immediate) night = nightTarget; touch(); },
     /** Water shimmer on or off (water features are switched off at night). */
     setWater(v) { waterOn = !!v; touch(); },
