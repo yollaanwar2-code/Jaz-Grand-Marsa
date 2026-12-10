@@ -112,12 +112,12 @@ void main(){
     if (lamps > 0.5) {
       // an interior at night: the room is lit and warm, only a little darker and a touch cooler in the shadows, no sky or water logic
       vec3 ni = c.rgb * vec3(0.80, 0.76, 0.74);
-      ni = mix(ni, ni * vec3(0.86, 0.9, 1.08), smoothstep(0.5, 0.0, lum) * 0.5);
+      ni = mix(ni, ni * vec3(1.0, 0.94, 0.88), smoothstep(0.5, 0.0, lum) * 0.5);
       c.rgb = mix(c.rgb, ni, night);
       gl_FragColor = vec4(c.rgb * fade, 1.0);
       return;
     }
-    vec3 n = pow(c.rgb, vec3(1.12)) * vec3(0.30, 0.38, 0.60) + vec3(0.012, 0.02, 0.04);
+    vec3 n = pow(c.rgb, vec3(1.08)) * vec3(0.42, 0.40, 0.42) + vec3(0.02, 0.016, 0.014);   // neutral dark, no blue wash: the light comes from the fittings
     float blu = smoothstep(0.02, 0.2, c.b - max(c.r, c.g) * 0.9);
     float sky = blu * smoothstep(0.52, 0.42, q.y) * smoothstep(0.35, 0.6, c.b);
     float h = fract(sin(dot(floor(q * vec2(1900.0, 950.0)), vec2(12.9898, 78.233))) * 43758.5453);
@@ -134,7 +134,7 @@ void main(){
     float warm = smoothstep(0.05, 0.16, sat) * smoothstep(0.16, 0.42, lum) * (1.0 - wat) * (1.0 - sky);
     n = mix(n, c.rgb * vec3(1.0, 0.72, 0.46) * 0.95, warm * 0.85);
     // the place is lit after dark: warm fittings wash the surfaces that are not sky or water
-    n += c.rgb * vec3(1.0, 0.78, 0.52) * 0.24 * (1.0 - sky) * (1.0 - wat);
+    n += c.rgb * vec3(1.0, 0.8, 0.55) * 0.38 * (1.0 - sky) * (1.0 - wat);
     // bright points (lamps, windows, lit glass) keep their light and bloom a little
     float lamp = smoothstep(0.78, 0.96, lum) * (1.0 - wat) * (1.0 - sky);
     n = mix(n, c.rgb * vec3(1.0, 0.9, 0.7) * 1.08, lamp);

@@ -383,7 +383,7 @@ body:not(.immersive) .crumbs{position:absolute}
 /* ---------- places: day and night, and how to move (engine-level, so it lives with the shell) ---------- */
 /* a still or a photograph in night mood: the panorama viewer grades itself in its shader, flat images are graded here */
 .stage-layer .viewer-overlay{z-index:2}
-.stage-layer .viewer-world:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#34406e 0%,#5a69a2 46%,#6f7db4 100%);mix-blend-mode:multiply;opacity:0;transition:opacity .9s var(--ease);pointer-events:none}
+.stage-layer .viewer-world:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#4b4540 0%,#6d645c 46%,#7d736a 100%);mix-blend-mode:multiply;opacity:0;transition:opacity .9s var(--ease);pointer-events:none}
 .stage-layer .viewer-img{transition:filter .9s var(--ease)}
 .stage-layer .viewer-world:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .9s var(--ease);mix-blend-mode:screen;background:radial-gradient(ellipse 22% 16% at 18% 28%,rgba(255,196,120,.62),transparent 70%),radial-gradient(ellipse 22% 16% at 80% 24%,rgba(255,204,135,.55),transparent 70%),radial-gradient(ellipse 30% 20% at 50% 20%,rgba(255,190,110,.4),transparent 70%),radial-gradient(ellipse 60% 26% at 50% 78%,rgba(255,170,90,.3),transparent 72%)}
 .stage-layer[data-mood="night"] .viewer:not(.viewer--pano) .viewer-world:after{opacity:1}
@@ -416,3 +416,5 @@ body:not(.immersive) .crumbs{position:absolute}
 .stage-layer[data-mood="night"][data-lamps="1"] .viewer:not(.viewer--pano) .viewer-world:before{opacity:.22}
 .stage-layer[data-mood="night"][data-lamps="1"] .viewer:not(.viewer--pano) .viewer-world:after{opacity:.55}
 .stage-layer[data-mood="night"][data-lamps="1"] .viewer:not(.viewer--pano) .viewer-img{filter:contrast(1.05) brightness(1.04) saturate(1.08) sepia(.12)}
+
+.stage-layer[data-mood="night"] .viewer:not(.viewer--pano) .viewer-img{filter:contrast(1.1) brightness(1.35) saturate(1.05) sepia(.1)}
