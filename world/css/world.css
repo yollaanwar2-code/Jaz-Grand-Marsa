@@ -411,3 +411,8 @@ body:not(.immersive) .crumbs{position:absolute}
 @media(prefers-reduced-motion:reduce){.stage-coach-ic.is-walk,.stage-coach-ic.is-drag svg{animation:none}}
 
 @media(pointer:coarse){.seg button,.seg a{min-height:40px}}
+
+/* an interior at night keeps its lights on: a flat image is only a little dimmer and warmer, never blue-grey */
+.stage-layer[data-mood="night"][data-lamps="1"] .viewer:not(.viewer--pano) .viewer-world:before{opacity:.22}
+.stage-layer[data-mood="night"][data-lamps="1"] .viewer:not(.viewer--pano) .viewer-world:after{opacity:.55}
+.stage-layer[data-mood="night"][data-lamps="1"] .viewer:not(.viewer--pano) .viewer-img{filter:contrast(1.05) brightness(1.04) saturate(1.08) sepia(.12)}

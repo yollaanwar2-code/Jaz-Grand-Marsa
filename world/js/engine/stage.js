@@ -367,6 +367,7 @@ export function createStage(container, app, opts = {}) {
     if (!view) return;
     sim = mood === 'night' && view.time !== 'night' && !isPlan(asset);
     if (layer) layer.dataset.mood = sim ? 'night' : '';
+    if (layer) layer.dataset.lamps = view.lamps ? '1' : '';
     viewer?.setLamps?.(!!view.lamps);
     viewer?.setNight?.(sim);
     viewer?.setWater?.(true);        // water keeps moving after dark (pool lights on); only jets and falling water rest

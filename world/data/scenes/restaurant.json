@@ -754,7 +754,8 @@
             "fov": 100
           },
           "caption": "The rooftop bar as a GCC concept panorama: island bar under a timber pergola with sail shade, overlooking the pool, at sunset. AI-generated, for discussion. Layout option A or B is not selected and Studio Five's proposal is awaited.",
-          "hotspots": []
+          "hotspots": [],
+          "lamps": true
         },
         {
           "id": "gcc",
