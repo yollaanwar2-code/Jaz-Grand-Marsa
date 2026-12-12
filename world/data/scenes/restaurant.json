@@ -1,963 +1,1243 @@
 {
-  "scenes": [
+ "scenes": [
+  {
+   "id": "restaurant-hall",
+   "area": "restaurant",
+   "title": "The dining hall",
+   "kicker": "Main restaurant · indoor dining",
+   "summary": "The all-day dining hall, its terrace, bar and guest toilets on Studio Five's layout Rev 01, with the seats and areas each version of the record gives.",
+   "audio": "restaurant",
+   "map": {
+    "level": "zoneb",
+    "x": 84.8,
+    "y": 44
+   },
+   "defaultView": "gcc-360",
+   "views": [
     {
-      "id": "restaurant-hall",
-      "area": "restaurant",
-      "title": "The dining hall",
-      "kicker": "Main restaurant · indoor dining",
-      "summary": "The all-day dining hall, its terrace, bar and guest toilets on Studio Five's layout Rev 01, with the seats and areas each version of the record gives.",
-      "audio": "restaurant",
-      "map": {
-        "level": "zoneb",
+     "id": "gcc-360",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gcc360-restaurant-hall",
+     "label": "Concept panorama",
+     "initial": {
+      "yaw": 0,
+      "pitch": -3,
+      "fov": 90
+     },
+     "hotspots": [
+      {
+       "id": "to-terrace",
+       "type": "nav",
+       "yaw": 131,
+       "pitch": -14,
+       "to": "restaurant-terrace",
+       "label": "To the terrace"
+      },
+      {
+       "id": "to-kitchen",
+       "type": "nav",
+       "yaw": -108,
+       "pitch": -25,
+       "to": "kitchen-boh",
+       "toView": "plan",
+       "label": "To the kitchen, across the bridge"
+      },
+      {
+       "id": "to-rooftop",
+       "type": "nav",
+       "yaw": -65,
+       "pitch": -15,
+       "to": "rooftop-bar",
+       "toView": "gcc",
+       "label": "To the rooftop bar"
+      },
+      {
+       "id": "to-piazza",
+       "type": "nav",
+       "yaw": 59,
+       "pitch": -14,
+       "to": "landscape-piazza",
+       "label": "Back to the piazza"
+      },
+      {
+       "id": "d-study",
+       "type": "data",
+       "yaw": 28,
+       "pitch": -8,
+       "label": "Restaurant study · Rev 02",
+       "ref": "submittals:sub-2026-10-21-01"
+      },
+      {
+       "id": "d-rfi",
+       "type": "data",
+       "yaw": -90,
+       "pitch": 6,
+       "label": "RFI · kitchen and restaurant queries",
+       "ref": "rfis:SF-JGM-RFI-002"
+      },
+      {
+       "id": "olive-tree",
+       "type": "info",
+       "yaw": 0,
+       "pitch": 8,
+       "title": "Olive tree planter",
+       "text": "The concept shows an olive tree growing from a raised planter in the middle of the room, with low green planting around its trunk."
+      },
+      {
+       "id": "banquette",
+       "type": "info",
+       "yaw": -8,
+       "pitch": -24,
+       "title": "Banquette seating",
+       "text": "A cushioned banquette in pale fabric wraps the planter, with sand and olive green cushions and timber tables drawn up to it.",
+       "topic": "Seats"
+      },
+      {
+       "id": "pendants",
+       "type": "info",
+       "yaw": -47,
+       "pitch": 18,
+       "title": "Woven pendant lamps",
+       "text": "Large dome pendants in a woven natural fibre hang over the tables and give a warm glow."
+      },
+      {
+       "id": "screens",
+       "type": "info",
+       "yaw": 88,
+       "pitch": -18,
+       "title": "Slatted timber screens",
+       "text": "The concept shows curved screens of dark vertical timber slats that part the seating into smaller pockets."
+      },
+      {
+       "id": "show-kitchen",
+       "type": "info",
+       "yaw": -134,
+       "pitch": -4,
+       "title": "Open show kitchen",
+       "text": "The concept shows an open counter faced in terracotta tile with a pale stone top, where a chef works in front of guests under a hanging rack of white crockery."
+      }
+     ],
+     "caption": "The dining hall as a GCC concept image: an olive tree with a banquette at the centre, under a cane and timber ceiling. AI-generated concept, for discussion. It is not a site photograph and not the approved design.",
+     "lamps": true
+    },
+    {
+     "id": "plan",
+     "state": "sf",
+     "asset": "plan-restaurant",
+     "label": "Layout plan",
+     "caption": "Studio Five layout Rev 01, 16 Nov 2026. No render of the hall interior exists yet.",
+     "initial": {
+      "x": 43,
+      "y": 56,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "hall",
+       "type": "info",
+       "x": 39.5,
+       "y": 47,
+       "topic": "Seats",
+       "title": "Indoor dining · 01",
+       "text": "The dining hall. The latest sheet, dated 29 Nov 2026, seats 354 here; the Operator's brief asked for 500 seated at once.",
+       "src": "Studio Five sheet 'Resort Masterplan + Restaurant', 29.11.2026 (formal issue not confirmed); Operator answers to SF-JGM-RFI-002, 12 Oct 2026"
+      },
+      {
+       "id": "terrace",
+       "type": "info",
+       "x": 16.2,
+       "y": 64,
+       "topic": "Seats",
+       "title": "Outdoor dining · 02",
+       "text": "A shaded terrace along the hall, open to it through folding glass. 152 seats on the 29 Nov sheet; the brief asked for 100, the Operator's comments of 24 Oct for 150.",
+       "src": "Studio Five sheet 29.11.2026; Operator answers, 12 Oct 2026; Operator comments on Rev 02, 24 Oct 2026; master plan element 08"
+      },
+      {
+       "id": "bar",
+       "type": "info",
+       "x": 20,
+       "y": 26.5,
+       "topic": "Bar",
+       "title": "Bar area · 03",
+       "text": "The bar closes the end of the terrace on this layout. The Operator asked for a bar counter and beverage stations indoors and outdoors; the 29 Nov sheet labels an indoor bar and an outdoor shaded bar zone.",
+       "src": "Master plan element 08; Operator brief (GCC project file, 28 Nov 2026); Studio Five sheet 29.11.2026"
+      },
+      {
+       "id": "restrooms",
+       "type": "info",
+       "x": 13.5,
+       "y": 82.5,
+       "topic": "Toilets",
+       "title": "Restrooms · 04",
+       "text": "Guest toilets at the end of the terrace. The Operator wants one toilet block for the restaurant, its terrace and the rooftop, and GCC's reply of 29 Nov puts the rooftop guest stair beside this toilets zone.",
+       "src": "Operator answer to RFI-004, 27 Nov 2026; GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026, items 1 and 6"
+      },
+      {
+       "id": "buffet",
+       "type": "info",
+       "x": 44,
+       "y": 66,
+       "topic": "Operator brief",
+       "title": "Buffet and live cooking",
+       "text": "Not drawn on this plan. The Operator asked for an international buffet with themed dishes and live cooking at breakfast, lunch and dinner; the 29 Nov sheet labels a central salad and dessert counter, a hot food counter with live cooking, bakery and carving stations.",
+       "src": "Operator answers to SF-JGM-RFI-002, 12 Oct 2026 (GCC project file, 28 Nov 2026); Studio Five sheet 29.11.2026"
+      },
+      {
+       "id": "areas",
+       "type": "info",
+       "x": 44,
+       "y": 78,
+       "topic": "Areas",
+       "title": "Floor areas by version",
+       "text": "The October study used about 1,700 m² of dining and a 300 m² terrace; GCC's November cost file carries about 1,000 m² indoors and a 400 m² terrace. The 29 Nov sheet labels 1,150 m² and 495 m² without saying which space each is.",
+       "src": "GCC project file, 28 Nov 2026; Studio Five sheet 29.11.2026 (text read on the record check of 30 Nov 2026)"
+      },
+      {
+       "id": "north",
+       "type": "info",
+       "x": 40,
+       "y": 23.5,
+       "topic": "Rooftop access",
+       "title": "North elevation",
+       "text": "GCC's reply of 29 Nov puts the rooftop staff staircase on the north elevation, with a goods lift to be considered, out of sight of guests. Neither is drawn yet.",
+       "src": "GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026, item 1"
+      },
+      {
+       "id": "to-terrace",
+       "type": "nav",
+       "to": "restaurant-terrace",
+       "x": 16,
+       "y": 44,
+       "label": "To the terrace"
+      },
+      {
+       "id": "to-kitchen",
+       "type": "nav",
+       "to": "kitchen-boh",
+       "toView": "plan",
+       "x": 61.6,
+       "y": 27,
+       "label": "To the kitchen, across the bridge"
+      },
+      {
+       "id": "to-rooftop",
+       "type": "nav",
+       "to": "rooftop-bar",
+       "toView": "gcc",
+       "x": 29,
+       "y": 75.5,
+       "label": "To the rooftop bar"
+      },
+      {
+       "id": "to-piazza",
+       "type": "nav",
+       "to": "landscape-piazza",
+       "x": 3.5,
+       "y": 55,
+       "label": "Back to the piazza"
+      },
+      {
+       "id": "rec-op24",
+       "type": "data",
+       "ref": "documents:doc-2026-10-24-01",
+       "x": 50,
+       "y": 40,
+       "label": "Operator comments · Rev 02"
+      },
+      {
+       "id": "rec-rev02",
+       "type": "data",
+       "ref": "submittals:sub-2026-10-21-01",
+       "x": 50,
+       "y": 54,
+       "label": "Restaurant study · Rev 02"
+      },
+      {
+       "id": "rec-rfi2",
+       "type": "data",
+       "ref": "rfis:SF-JGM-RFI-002",
+       "x": 50,
+       "y": 68,
+       "label": "RFI · kitchen and restaurant queries"
+      },
+      {
+       "id": "rec-licence",
+       "type": "data",
+       "ref": "clientActions:ca-mom-001-06",
+       "x": 8,
+       "y": 21.5,
+       "label": "Licensing and footprint"
+      },
+      {
+       "id": "on-master",
+       "type": "plan",
+       "asset": "plan-masterplan",
+       "at": {
         "x": 84.8,
         "y": 44
-      },
-      "defaultView": "gcc-360",
-      "views": [
-        {
-          "id": "gcc-360",
-          "state": "gcc",
-          "time": "day",
-          "asset": "gcc360-restaurant-hall",
-          "label": "Concept panorama",
-          "initial": {
-            "yaw": 0,
-            "pitch": -3,
-            "fov": 90
-          },
-          "hotspots": [
-            {
-              "id": "to-terrace",
-              "type": "nav",
-              "yaw": 131,
-              "pitch": -14,
-              "to": "restaurant-terrace",
-              "label": "To the terrace"
-            },
-            {
-              "id": "to-kitchen",
-              "type": "nav",
-              "yaw": -108,
-              "pitch": -25,
-              "to": "kitchen-boh",
-              "toView": "plan",
-              "label": "To the kitchen, across the bridge"
-            },
-            {
-              "id": "to-rooftop",
-              "type": "nav",
-              "yaw": -65,
-              "pitch": -15,
-              "to": "rooftop-bar",
-              "toView": "gcc",
-              "label": "To the rooftop bar"
-            },
-            {
-              "id": "to-piazza",
-              "type": "nav",
-              "yaw": 59,
-              "pitch": -14,
-              "to": "landscape-piazza",
-              "label": "Back to the piazza"
-            },
-            {
-              "id": "d-study",
-              "type": "data",
-              "yaw": 28,
-              "pitch": -8,
-              "label": "Restaurant study · Rev 02",
-              "ref": "submittals:sub-2026-10-21-01"
-            },
-            {
-              "id": "d-rfi",
-              "type": "data",
-              "yaw": -90,
-              "pitch": 6,
-              "label": "RFI · kitchen and restaurant queries",
-              "ref": "rfis:SF-JGM-RFI-002"
-            },
-            {
-              "id": "olive-tree",
-              "type": "info",
-              "yaw": 0,
-              "pitch": 8,
-              "title": "Olive tree planter",
-              "text": "The concept shows an olive tree growing from a raised planter in the middle of the room, with low green planting around its trunk."
-            },
-            {
-              "id": "banquette",
-              "type": "info",
-              "yaw": -8,
-              "pitch": -24,
-              "title": "Banquette seating",
-              "text": "A cushioned banquette in pale fabric wraps the planter, with sand and olive green cushions and timber tables drawn up to it.",
-              "topic": "Seats"
-            },
-            {
-              "id": "pendants",
-              "type": "info",
-              "yaw": -47,
-              "pitch": 18,
-              "title": "Woven pendant lamps",
-              "text": "Large dome pendants in a woven natural fibre hang over the tables and give a warm glow."
-            },
-            {
-              "id": "screens",
-              "type": "info",
-              "yaw": 88,
-              "pitch": -18,
-              "title": "Slatted timber screens",
-              "text": "The concept shows curved screens of dark vertical timber slats that part the seating into smaller pockets."
-            },
-            {
-              "id": "show-kitchen",
-              "type": "info",
-              "yaw": -134,
-              "pitch": -4,
-              "title": "Open show kitchen",
-              "text": "The concept shows an open counter faced in terracotta tile with a pale stone top, where a chef works in front of guests under a hanging rack of white crockery."
-            }
-          ],
-          "caption": "The dining hall as a GCC concept image: an olive tree with a banquette at the centre, under a cane and timber ceiling. AI-generated concept, for discussion. It is not a site photograph and not the approved design.",
-          "lamps": true
-        },
-        {
-          "id": "plan",
-          "state": "sf",
-          "asset": "plan-restaurant",
-          "label": "Layout plan",
-          "caption": "Studio Five layout Rev 01, 16 Nov 2026. No render of the hall interior exists yet.",
-          "initial": {
-            "x": 43,
-            "y": 56,
-            "zoom": 1
-          },
-          "hotspots": [
-            {
-              "id": "hall",
-              "type": "info",
-              "x": 39.5,
-              "y": 47,
-              "topic": "Seats",
-              "title": "Indoor dining · 01",
-              "text": "The dining hall. The latest sheet, dated 29 Nov 2026, seats 354 here; the Operator's brief asked for 500 seated at once.",
-              "src": "Studio Five sheet 'Resort Masterplan + Restaurant', 29.11.2026 (formal issue not confirmed); Operator answers to SF-JGM-RFI-002, 12 Oct 2026"
-            },
-            {
-              "id": "terrace",
-              "type": "info",
-              "x": 16.2,
-              "y": 64,
-              "topic": "Seats",
-              "title": "Outdoor dining · 02",
-              "text": "A shaded terrace along the hall, open to it through folding glass. 152 seats on the 29 Nov sheet; the brief asked for 100, the Operator's comments of 24 Oct for 150.",
-              "src": "Studio Five sheet 29.11.2026; Operator answers, 12 Oct 2026; Operator comments on Rev 02, 24 Oct 2026; master plan element 08"
-            },
-            {
-              "id": "bar",
-              "type": "info",
-              "x": 20,
-              "y": 26.5,
-              "topic": "Bar",
-              "title": "Bar area · 03",
-              "text": "The bar closes the end of the terrace on this layout. The Operator asked for a bar counter and beverage stations indoors and outdoors; the 29 Nov sheet labels an indoor bar and an outdoor shaded bar zone.",
-              "src": "Master plan element 08; Operator brief (GCC project file, 28 Nov 2026); Studio Five sheet 29.11.2026"
-            },
-            {
-              "id": "restrooms",
-              "type": "info",
-              "x": 13.5,
-              "y": 82.5,
-              "topic": "Toilets",
-              "title": "Restrooms · 04",
-              "text": "Guest toilets at the end of the terrace. The Operator wants one toilet block for the restaurant, its terrace and the rooftop, and GCC's reply of 29 Nov puts the rooftop guest stair beside this toilets zone.",
-              "src": "Operator answer to RFI-004, 27 Nov 2026; GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026, items 1 and 6"
-            },
-            {
-              "id": "buffet",
-              "type": "info",
-              "x": 44,
-              "y": 66,
-              "topic": "Operator brief",
-              "title": "Buffet and live cooking",
-              "text": "Not drawn on this plan. The Operator asked for an international buffet with themed dishes and live cooking at breakfast, lunch and dinner; the 29 Nov sheet labels a central salad and dessert counter, a hot food counter with live cooking, bakery and carving stations.",
-              "src": "Operator answers to SF-JGM-RFI-002, 12 Oct 2026 (GCC project file, 28 Nov 2026); Studio Five sheet 29.11.2026"
-            },
-            {
-              "id": "areas",
-              "type": "info",
-              "x": 44,
-              "y": 78,
-              "topic": "Areas",
-              "title": "Floor areas by version",
-              "text": "The October study used about 1,700 m² of dining and a 300 m² terrace; GCC's November cost file carries about 1,000 m² indoors and a 400 m² terrace. The 29 Nov sheet labels 1,150 m² and 495 m² without saying which space each is.",
-              "src": "GCC project file, 28 Nov 2026; Studio Five sheet 29.11.2026 (text read on the record check of 30 Nov 2026)"
-            },
-            {
-              "id": "north",
-              "type": "info",
-              "x": 40,
-              "y": 23.5,
-              "topic": "Rooftop access",
-              "title": "North elevation",
-              "text": "GCC's reply of 29 Nov puts the rooftop staff staircase on the north elevation, with a goods lift to be considered, out of sight of guests. Neither is drawn yet.",
-              "src": "GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026, item 1"
-            },
-            {
-              "id": "to-terrace",
-              "type": "nav",
-              "to": "restaurant-terrace",
-              "x": 16,
-              "y": 44,
-              "label": "To the terrace"
-            },
-            {
-              "id": "to-kitchen",
-              "type": "nav",
-              "to": "kitchen-boh",
-              "toView": "plan",
-              "x": 61.6,
-              "y": 27,
-              "label": "To the kitchen, across the bridge"
-            },
-            {
-              "id": "to-rooftop",
-              "type": "nav",
-              "to": "rooftop-bar",
-              "toView": "gcc",
-              "x": 29,
-              "y": 75.5,
-              "label": "To the rooftop bar"
-            },
-            {
-              "id": "to-piazza",
-              "type": "nav",
-              "to": "landscape-piazza",
-              "x": 3.5,
-              "y": 55,
-              "label": "Back to the piazza"
-            },
-            {
-              "id": "rec-op24",
-              "type": "data",
-              "ref": "documents:doc-2026-10-24-01",
-              "x": 50,
-              "y": 40,
-              "label": "Operator comments · Rev 02"
-            },
-            {
-              "id": "rec-rev02",
-              "type": "data",
-              "ref": "submittals:sub-2026-10-21-01",
-              "x": 50,
-              "y": 54,
-              "label": "Restaurant study · Rev 02"
-            },
-            {
-              "id": "rec-rfi2",
-              "type": "data",
-              "ref": "rfis:SF-JGM-RFI-002",
-              "x": 50,
-              "y": 68,
-              "label": "RFI · kitchen and restaurant queries"
-            },
-            {
-              "id": "rec-licence",
-              "type": "data",
-              "ref": "clientActions:ca-mom-001-06",
-              "x": 8,
-              "y": 21.5,
-              "label": "Licensing and footprint"
-            },
-            {
-              "id": "on-master",
-              "type": "plan",
-              "asset": "plan-masterplan",
-              "at": {
-                "x": 84.8,
-                "y": 44
-              },
-              "x": 88,
-              "y": 90,
-              "label": "On the master plan"
-            }
-          ]
-        },
-        {
-          "id": "gcc",
-          "state": "gcc",
-          "time": "sunset",
-          "asset": "gcc-cv-restaurant",
-          "caption": "GCC concept image for discussion, not the design.",
-          "initial": {
-            "x": 55,
-            "y": 50,
-            "zoom": 1
-          },
-          "hotspots": [
-            {
-              "id": "glazing",
-              "type": "info",
-              "x": 68,
-              "y": 44,
-              "title": "Glazed dining hall",
-              "text": "In this concept the hall opens onto the terrace with full-height glazing under pendant lights."
-            },
-            {
-              "id": "pergola",
-              "type": "info",
-              "x": 62,
-              "y": 33,
-              "title": "Terrace pergola",
-              "text": "A timber pergola shades the terrace tables."
-            },
-            {
-              "id": "terrace",
-              "type": "info",
-              "x": 45,
-              "y": 51,
-              "title": "Terrace tables",
-              "text": "Dining tables under the pergola, in front of the glazing."
-            },
-            {
-              "id": "fountain",
-              "type": "info",
-              "x": 50,
-              "y": 59,
-              "title": "Fountain basin",
-              "text": "A low fountain basin on the paving in front of the terrace. Studio Five's master plan places the piazza water feature between the pool and the restaurant.",
-              "src": "Master plan element 07"
-            },
-            {
-              "id": "roof",
-              "type": "info",
-              "x": 57,
-              "y": 25.5,
-              "title": "Flat roof",
-              "text": "The roof is shown plain: no rooftop bar appears in this image."
-            },
-            {
-              "id": "climber",
-              "type": "info",
-              "x": 91,
-              "y": 32,
-              "title": "Flowering climber",
-              "text": "Bougainvillea trained up the corner of the building."
-            },
-            {
-              "id": "blocks",
-              "type": "info",
-              "x": 10,
-              "y": 41,
-              "title": "Guest room blocks",
-              "text": "Room blocks in the distance, beyond the gardens."
-            },
-            {
-              "id": "beds",
-              "type": "info",
-              "x": 12,
-              "y": 70,
-              "title": "Planted beds",
-              "text": "Low flowering beds line the approach to the restaurant."
-            },
-            {
-              "id": "to-rooftop",
-              "type": "nav",
-              "to": "rooftop-bar",
-              "toView": "gcc",
-              "x": 75,
-              "y": 22,
-              "label": "To the rooftop bar"
-            },
-            {
-              "id": "to-terrace",
-              "type": "nav",
-              "to": "restaurant-terrace",
-              "x": 30,
-              "y": 52,
-              "label": "To the terrace"
-            },
-            {
-              "id": "to-piazza",
-              "type": "nav",
-              "to": "landscape-piazza",
-              "x": 80,
-              "y": 66,
-              "label": "Back to the piazza"
-            }
-          ]
-        },
-        {
-          "id": "current",
-          "state": "current",
-          "asset": "site-room-blocks-and-pergola",
-          "caption": "Open land in Area B today (GCC site visit, Aug 2026). Viewpoint approximate: the workspace tour register pairs this photograph with the restaurant terrace.",
-          "initial": {
-            "x": 50,
-            "y": 50,
-            "zoom": 1
-          },
-          "hotspots": []
-        }
+       },
+       "x": 88,
+       "y": 90,
+       "label": "On the master plan"
+      }
+     ]
+    },
+    {
+     "id": "sf-r04-hall",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf-r04-hall-olive-tree",
+     "label": "Dining hall",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
       ],
-      "facts": [
-        {
-          "label": "Seats, latest sheet",
-          "value": "354 indoor · 152 outdoor",
-          "src": "Studio Five sheet 'Resort Masterplan + Restaurant', 29.11.2026 (formal issue not confirmed)"
-        },
-        {
-          "label": "Seats, Operator brief",
-          "value": "500 inside · 100 on the terrace",
-          "src": "Operator answers to SF-JGM-RFI-002, 12 Oct 2026"
-        },
-        {
-          "label": "Seats, Operator comments on Rev 02",
-          "value": "450 · 150",
-          "src": "Operator comments, 24 Oct 2026 (client input tracking)"
-        }
-      ],
-      "links": [
-        "zones:R",
-        "rfis:SF-JGM-RFI-002",
-        "documents:doc-2026-10-24-01",
-        "submittals:sub-2026-10-21-01",
-        "clientActions:ca-mom-001-06",
-        "forwardingCheck:fw-2026-10-24-01",
-        "masterPlanElements:08"
-      ],
-      "drawings": [
-        {
-          "asset": "plan-masterplan",
-          "at": {
-            "x": 84.8,
-            "y": 44
-          }
-        }
-      ],
-      "next": "kitchen-boh",
-      "prev": "restaurant-terrace",
-      "stops": [
-        {
-          "id": "olive-tree",
-          "label": "Olive tree",
-          "yaw": 0,
-          "pitch": 2,
-          "fov": 82
-        },
-        {
-          "id": "show-kitchen",
-          "label": "Show kitchen",
-          "yaw": -122,
-          "pitch": -4,
-          "fov": 84
-        },
-        {
-          "id": "glazing",
-          "label": "Glazing",
-          "yaw": 110,
-          "pitch": -4,
-          "fov": 84
-        }
+      "to": [
+       6,
+       5,
+       88,
+       88
       ]
+     },
+     "lamps": true,
+     "caption": "Studio Five render, Resort Masterplan & Restaurant Rev 04, 7 Dec 2026. Schematic design, not approved."
     },
     {
-      "id": "kitchen-boh",
-      "area": "kitchen",
-      "title": "The back kitchen",
-      "kicker": "Kitchen and back of house",
-      "summary": "The kitchen block behind the restaurant: back kitchen, staff zone, off-loading yard and food lift, joined to the hall by the service bridge.",
-      "audio": "kitchen",
-      "map": {
-        "level": "zoneb",
-        "x": 95,
-        "y": 44
-      },
-      "defaultView": "plan",
-      "views": [
-        {
-          "id": "plan",
-          "state": "sf",
-          "asset": "plan-restaurant",
-          "label": "Layout plan",
-          "caption": "Studio Five layout Rev 01. The kitchen is drawn without its layout; no render exists.",
-          "initial": {
-            "x": 57,
-            "y": 50,
-            "zoom": 1
-          },
-          "hotspots": [
-            {
-              "id": "kitchen",
-              "type": "info",
-              "x": 80.7,
-              "y": 36,
-              "topic": "Layout",
-              "title": "Back kitchen · 05",
-              "text": "The kitchen block behind the restaurant, joined to the hall by the service bridge. No kitchen layout is drawn on this Rev 01 plan.",
-              "src": "Master plan element 09; Studio Five layout Rev 01, 16 Nov 2026"
-            },
-            {
-              "id": "brief",
-              "type": "info",
-              "x": 85,
-              "y": 53,
-              "topic": "Operator brief",
-              "title": "The Operator's kitchen brief",
-              "text": "A satellite kitchen with its own cold, freezer and dry stores; butchery and bakery come from the main kitchen, and every buffet station needs chilled, heated and holding support.",
-              "src": "Operator answers to SF-JGM-RFI-002, 12 Oct 2026; GCC reply RFI-01, 13 Oct 2026 (GCC project file, 28 Nov 2026)",
-              "ref": "rfis:SF-JGM-RFI-002"
-            },
-            {
-              "id": "equipment",
-              "type": "info",
-              "x": 74,
-              "y": 47,
-              "topic": "Equipment",
-              "title": "Kitchen equipment list",
-              "text": "Asked of the Operator at MOM-03 (item 3-6), due 28 Oct 2026, and not on file. GCC is to get it, review it and send it to Studio Five.",
-              "src": "MOM-03 item 3-6; actions GCC-08 and OP-03; client action 'Restaurant kitchen equipment list'",
-              "ref": "actions:GCC-08"
-            },
-            {
-              "id": "estimate",
-              "type": "info",
-              "x": 75,
-              "y": 58,
-              "topic": "Cost",
-              "title": "In the GCC estimate",
-              "text": "GCC's OCE Rev.00 carries EGP 102,110,000 for the restaurant and kitchen including FF&E, and the zone scope names the kitchen equipment. The GCC project file of 28 Nov treats kitchen, buffet and bar equipment as budgeted separately: the two do not agree yet.",
-              "src": "GCC-JGM-COST-OCE-001 Rev.00, 22 Nov 2026; project zone R; GCC project file, 28 Nov 2026",
-              "ref": "estimatePackages:gt-03-restaurant-and-kitchen-incl-ff-and-e"
-            },
-            {
-              "id": "staff",
-              "type": "info",
-              "x": 73,
-              "y": 69,
-              "topic": "Layout",
-              "title": "Staff zone · 06",
-              "text": "The staff zone sits south of the kitchen, with its own door to the outside.",
-              "src": "Master plan element 09"
-            },
-            {
-              "id": "offload",
-              "type": "info",
-              "x": 64,
-              "y": 8,
-              "topic": "Service",
-              "title": "Off-loading zone · 07",
-              "text": "The delivery yard at the north end, beside the main building. Supplier trucks are at most 3 m high.",
-              "src": "Master plan element 09; GCC project file, 28 Nov 2026"
-            },
-            {
-              "id": "lift",
-              "type": "info",
-              "x": 78,
-              "y": 18.1,
-              "topic": "Service",
-              "title": "Food and supplies elevator · 07",
-              "text": "The food and supplies elevator stands at the kitchen's north door, on the off-loading side.",
-              "src": "Studio Five layout Rev 01"
-            },
-            {
-              "id": "bridge",
-              "type": "info",
-              "x": 65,
-              "y": 33,
-              "topic": "Service",
-              "title": "Bridge · 08",
-              "text": "An enclosed link between kitchen and dining hall, with double doors at both ends; the GCC cost file notes 6 m clear height.",
-              "src": "Studio Five layout Rev 01; GCC project file, 28 Nov 2026"
-            },
-            {
-              "id": "ramp",
-              "type": "info",
-              "x": 61.3,
-              "y": 55,
-              "topic": "Service",
-              "title": "Service ramp · 08",
-              "text": "A service ramp runs south from the bridge, in the gap between the hall and the kitchen.",
-              "src": "Studio Five layout Rev 01"
-            },
-            {
-              "id": "to-hall",
-              "type": "nav",
-              "to": "restaurant-hall",
-              "toView": "plan",
-              "x": 55.5,
-              "y": 27,
-              "label": "Back to the dining hall"
-            },
-            {
-              "id": "to-rooftop",
-              "type": "nav",
-              "to": "rooftop-bar",
-              "toView": "gcc",
-              "x": 44,
-              "y": 21,
-              "label": "To the rooftop bar"
-            },
-            {
-              "id": "rec-rfi2",
-              "type": "data",
-              "ref": "rfis:SF-JGM-RFI-002",
-              "x": 91,
-              "y": 28,
-              "label": "RFI · kitchen queries"
-            },
-            {
-              "id": "rec-budget",
-              "type": "data",
-              "ref": "actions:GCC-23",
-              "x": 91,
-              "y": 38,
-              "label": "Kitchen and bar budget"
-            },
-            {
-              "id": "rec-hvac",
-              "type": "data",
-              "ref": "costLines:ck-resort-hvac-kitchen-and-restaurant",
-              "x": 91,
-              "y": 46,
-              "label": "Cost line · kitchen HVAC"
-            },
-            {
-              "id": "on-master",
-              "type": "plan",
-              "asset": "plan-masterplan",
-              "at": {
-                "x": 95,
-                "y": 40
-              },
-              "x": 90,
-              "y": 75,
-              "label": "On the master plan"
-            }
-          ]
-        },
-        {
-          "id": "current",
-          "state": "current",
-          "asset": "site-room-blocks-and-pergola",
-          "caption": "Open land in Area B today (GCC site visit, Aug 2026). Viewpoint approximate: the workspace tour register pairs this photograph with the restaurant terrace.",
-          "initial": {
-            "x": 50,
-            "y": 50,
-            "zoom": 1
-          },
-          "hotspots": []
-        },
-        {
-          "id": "gcc-offload",
-          "state": "gcc",
-          "time": "day",
-          "asset": "gcc-render-offload",
-          "label": "Off-loading render",
-          "caption": "The off-loading bay as a GCC concept render, for discussion. The Studio Five plan governs the layout."
-        }
+     "id": "sf-r04-buffet",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf-r04-buffet-1",
+     "label": "Buffet",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
       ],
-      "unavailable": [
-        {
-          "state": "gcc",
-          "note": "No GCC concept for this place."
-        }
-      ],
-      "stops": [
-        {
-          "id": "kitchen",
-          "label": "Back kitchen",
-          "x": 80,
-          "y": 44,
-          "zoom": 2.6
-        },
-        {
-          "id": "bridge",
-          "label": "Bridge and ramp",
-          "x": 61,
-          "y": 40,
-          "zoom": 2.8
-        },
-        {
-          "id": "service",
-          "label": "Off-loading",
-          "x": 72,
-          "y": 13,
-          "zoom": 2.8
-        }
-      ],
-      "facts": [
-        {
-          "label": "Equipment list",
-          "value": "Not on file (due 28 Oct 2026)",
-          "src": "MOM-03 item 3-6; GCC-08, OP-03"
-        },
-        {
-          "label": "Kitchen and bar budget",
-          "value": "Not given by the Operator",
-          "src": "MOM-01 item 1-22; GCC-23, OP-09"
-        },
-        {
-          "label": "HVAC kitchen and restaurant",
-          "value": "Studio Five EGP 14,500,000; GCC inside the building rates",
-          "src": "MEP cost comparison, line 'HVAC kitchen and restaurant'"
-        }
-      ],
-      "links": [
-        "rfis:SF-JGM-RFI-002",
-        "actions:GCC-08",
-        "actions:OP-03",
-        "actions:GCC-23",
-        "actions:OP-09",
-        "clientActions:ca-mom-003-01",
-        "clientActions:ca-mom-001-09",
-        "costLines:ck-resort-hvac-kitchen-and-restaurant",
-        "estimatePackages:gt-03-restaurant-and-kitchen-incl-ff-and-e",
-        "masterPlanElements:09",
-        "closedActions:DONE-01"
-      ],
-      "drawings": [
-        {
-          "asset": "plan-masterplan",
-          "at": {
-            "x": 95,
-            "y": 40
-          }
-        }
-      ],
-      "next": "rooftop-bar",
-      "prev": "restaurant-hall"
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "lamps": true,
+     "caption": "Studio Five render, Resort Masterplan & Restaurant Rev 04, 7 Dec 2026. Schematic design, not approved."
     },
     {
-      "id": "rooftop-bar",
-      "area": "rooftop",
-      "title": "Rooftop bar",
-      "kicker": "On the restaurant roof · RFI-004",
-      "summary": "The rooftop bar on the roof of the new restaurant: an island bar under a timber pergola, seen in a GCC concept image for discussion, with the brief as GCC answered it on 29 Nov 2026.",
-      "audio": "rooftop",
-      "map": {
-        "level": "zoneb",
-        "x": 83,
-        "y": 55
+     "id": "sf-r04-buffet2",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf-r04-buffet-2",
+     "label": "Buffet and tables",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "lamps": true,
+     "caption": "Studio Five render, Resort Masterplan & Restaurant Rev 04, 7 Dec 2026. Schematic design, not approved."
+    },
+    {
+     "id": "sf-r04-live",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf-r04-buffet-live-cooking",
+     "label": "Live cooking",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "lamps": true,
+     "caption": "Studio Five render, Resort Masterplan & Restaurant Rev 04, 7 Dec 2026. Schematic design, not approved."
+    },
+    {
+     "id": "sf-r04-bakery",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf-r04-bakery-counter",
+     "label": "Bakery counter",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "lamps": true,
+     "caption": "Studio Five render, Resort Masterplan & Restaurant Rev 04, 7 Dec 2026. Schematic design, not approved."
+    },
+    {
+     "id": "gcc",
+     "state": "gcc",
+     "time": "sunset",
+     "asset": "gcc-cv-restaurant",
+     "caption": "GCC concept image for discussion, not the design.",
+     "initial": {
+      "x": 55,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "glazing",
+       "type": "info",
+       "x": 68,
+       "y": 44,
+       "title": "Glazed dining hall",
+       "text": "In this concept the hall opens onto the terrace with full-height glazing under pendant lights."
       },
-      "defaultView": "gcc-360",
-      "views": [
-        {
-          "id": "gcc-360",
-          "state": "gcc",
-          "time": "day",
-          "asset": "gcc360-rooftop-bar",
-          "label": "360° view",
-          "initial": {
-            "yaw": 0,
-            "pitch": 0,
-            "fov": 100
-          },
-          "caption": "The rooftop bar as a GCC concept panorama: island bar under a timber pergola with sail shade, overlooking the pool, at sunset. AI-generated, for discussion. Layout option A or B is not selected and Studio Five's proposal is awaited.",
-          "hotspots": [],
-          "lamps": true
-        },
-        {
-          "id": "gcc",
-          "state": "gcc",
-          "time": "sunset",
-          "asset": "gcc-roof-island",
-          "caption": "The rooftop bar on the restaurant roof, as a GCC concept image for discussion, not the design. Option A or B is not selected and Studio Five's proposal is awaited.",
-          "initial": {
-            "x": 55,
-            "y": 50,
-            "zoom": 1
-          },
-          "hotspots": [
-            {
-              "id": "island",
-              "type": "info",
-              "x": 56,
-              "y": 67,
-              "topic": "Bar",
-              "title": "Island bar",
-              "text": "GCC's reply of 29 Nov allows the bar to be developed as an island-type bar, subject to the operational equipment and service requirements.",
-              "src": "GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026, item 3",
-              "ref": "rfis:JGM-SF-RFI-004"
-            },
-            {
-              "id": "stations",
-              "type": "info",
-              "x": 64,
-              "y": 51.5,
-              "topic": "Bar",
-              "title": "Two service stations",
-              "text": "Two dedicated service stations are to be built into the bar counter.",
-              "src": "GCC reply of 29 Nov 2026, item 5; Operator answer, 27 Nov 2026"
-            },
-            {
-              "id": "equipment",
-              "type": "info",
-              "x": 60,
-              "y": 45,
-              "topic": "Equipment",
-              "title": "Bar equipment",
-              "text": "Essential equipment named so far: beer dispensing, post-mix, ice machine, coffee, a cocktail preparation unit and a bar presentation background. No cooking or food production area.",
-              "src": "GCC reply of 29 Nov 2026, item 10"
-            },
-            {
-              "id": "seats",
-              "type": "info",
-              "x": 86,
-              "y": 64,
-              "topic": "Seats",
-              "title": "Counter seats",
-              "text": "The Operator asked for 8 seats at the counter on top of 400; GCC's reply recommends 400 seats and does not restate the counter seats.",
-              "src": "Operator answer, 27 Nov 2026; GCC reply of 29 Nov 2026, item 4"
-            },
-            {
-              "id": "lounge",
-              "type": "info",
-              "x": 22,
-              "y": 71,
-              "topic": "Seats",
-              "title": "Lounge group",
-              "text": "Lounge-style seating mixed with tables and chairs is the reply's seating concept for the roof.",
-              "src": "GCC reply of 29 Nov 2026, item 4"
-            },
-            {
-              "id": "tables",
-              "type": "info",
-              "x": 92,
-              "y": 76,
-              "title": "Café tables",
-              "text": "Tables for drinks round the bar. The reply rules out cooking on the roof, and a direct connection to the kitchen is not required.",
-              "src": "GCC reply of 29 Nov 2026, item 10, and its cover email"
-            },
-            {
-              "id": "enclosure",
-              "type": "info",
-              "x": 89,
-              "y": 40,
-              "topic": "Back of house",
-              "title": "Slatted enclosure",
-              "text": "A timber-screened volume at the far end. In the record, back of house holds beverage preparation, dry and refrigerated storage, glass-washing and staff routes, hidden from guests.",
-              "src": "GCC reply of 29 Nov 2026, items 1 and 8"
-            },
-            {
-              "id": "pool",
-              "type": "info",
-              "x": 12,
-              "y": 50,
-              "topic": "View",
-              "title": "Pool and gardens",
-              "text": "Below the edge, the pool court: the side the reply asks the bar to overlook.",
-              "src": "GCC reply of 29 Nov 2026, item 2"
-            },
-            {
-              "id": "pergola",
-              "type": "info",
-              "x": 72,
-              "y": 17,
-              "title": "Slatted pergola",
-              "text": "Open shade over the bar rather than an enclosed room; the reply asks for enclosed masses on the roof to be kept to a minimum.",
-              "src": "GCC reply of 29 Nov 2026, item 2"
-            },
-            {
-              "id": "rec-op27",
-              "type": "data",
-              "ref": "documents:doc-2026-11-27-05",
-              "x": 47,
-              "y": 67,
-              "label": "Operator answers · 27 Nov"
-            },
-            {
-              "id": "to-restaurant",
-              "type": "nav",
-              "to": "restaurant-terrace",
-              "x": 35,
-              "y": 64,
-              "label": "Down to the restaurant"
-            },
-            {
-              "id": "to-hall",
-              "type": "nav",
-              "to": "restaurant-hall",
-              "x": 25,
-              "y": 46,
-              "label": "Into the dining hall"
-            },
-            {
-              "id": "rec-rfi4",
-              "type": "data",
-              "ref": "rfis:JGM-SF-RFI-004",
-              "x": 40,
-              "y": 84,
-              "label": "Rooftop bar · RFI-004"
-            }
-          ]
-        },
-        {
-          "id": "current",
-          "state": "current",
-          "asset": "site-room-blocks-and-pergola",
-          "caption": "Open land in Area B today (GCC site visit, Aug 2026). Viewpoint approximate: the workspace tour register pairs this photograph with the restaurant terrace.",
-          "initial": {
-            "x": 50,
-            "y": 50,
-            "zoom": 1
-          },
-          "hotspots": []
-        },
-        {
-          "id": "sf",
-          "state": "sf",
-          "asset": "plan-restaurant",
-          "caption": "Studio Five’s restaurant and kitchen layout, the Studio Five drawing on record for this building. It draws the ground floor, not the rooftop.",
-          "initial": {
-            "x": 50,
-            "y": 50,
-            "zoom": 1
-          },
-          "hotspots": [],
-          "label": "Restaurant layout"
-        }
-      ],
-      "facts": [
-        {
-          "label": "Guest area",
-          "value": "About 600 m², not a fixed maximum",
-          "src": "GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026, item 1"
-        },
-        {
-          "label": "Seats",
-          "value": "400 recommended",
-          "src": "GCC reply of 29 Nov 2026, item 4"
-        },
-        {
-          "label": "Restaurant roof",
-          "value": "1,187.5 m²",
-          "src": "JGM-SF-RFI-004 Rev 000, 24 Nov 2026"
-        }
-      ],
-      "links": [
-        "rfis:JGM-SF-RFI-004",
-        "actions:SF-33",
-        "actions:GCC-36",
-        "actions:GCC-35",
-        "closedActions:DONE-24",
-        "closedActions:DONE-25",
-        "closedActions:DONE-26",
-        "documents:doc-2026-11-27-05",
-        "clientActions:ca-mom-007-02",
-        "forwardingCheck:fw-2026-11-27-01"
-      ],
-      "drawings": [
-        {
-          "asset": "plan-restaurant",
-          "at": {
-            "x": 39.5,
-            "y": 55
-          }
-        }
-      ],
-      "next": null,
-      "prev": "kitchen-boh"
+      {
+       "id": "pergola",
+       "type": "info",
+       "x": 62,
+       "y": 33,
+       "title": "Terrace pergola",
+       "text": "A timber pergola shades the terrace tables."
+      },
+      {
+       "id": "terrace",
+       "type": "info",
+       "x": 45,
+       "y": 51,
+       "title": "Terrace tables",
+       "text": "Dining tables under the pergola, in front of the glazing."
+      },
+      {
+       "id": "fountain",
+       "type": "info",
+       "x": 50,
+       "y": 59,
+       "title": "Fountain basin",
+       "text": "A low fountain basin on the paving in front of the terrace. Studio Five's master plan places the piazza water feature between the pool and the restaurant.",
+       "src": "Master plan element 07"
+      },
+      {
+       "id": "roof",
+       "type": "info",
+       "x": 57,
+       "y": 25.5,
+       "title": "Flat roof",
+       "text": "The roof is shown plain: no rooftop bar appears in this image."
+      },
+      {
+       "id": "climber",
+       "type": "info",
+       "x": 91,
+       "y": 32,
+       "title": "Flowering climber",
+       "text": "Bougainvillea trained up the corner of the building."
+      },
+      {
+       "id": "blocks",
+       "type": "info",
+       "x": 10,
+       "y": 41,
+       "title": "Guest room blocks",
+       "text": "Room blocks in the distance, beyond the gardens."
+      },
+      {
+       "id": "beds",
+       "type": "info",
+       "x": 12,
+       "y": 70,
+       "title": "Planted beds",
+       "text": "Low flowering beds line the approach to the restaurant."
+      },
+      {
+       "id": "to-rooftop",
+       "type": "nav",
+       "to": "rooftop-bar",
+       "toView": "gcc",
+       "x": 75,
+       "y": 22,
+       "label": "To the rooftop bar"
+      },
+      {
+       "id": "to-terrace",
+       "type": "nav",
+       "to": "restaurant-terrace",
+       "x": 30,
+       "y": 52,
+       "label": "To the terrace"
+      },
+      {
+       "id": "to-piazza",
+       "type": "nav",
+       "to": "landscape-piazza",
+       "x": 80,
+       "y": 66,
+       "label": "Back to the piazza"
+      }
+     ]
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-room-blocks-and-pergola",
+     "caption": "Open land in Area B today (GCC site visit, Aug 2026). Viewpoint approximate: the workspace tour register pairs this photograph with the restaurant terrace.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
     }
-  ]
+   ],
+   "facts": [
+    {
+     "label": "Seats, latest sheet",
+     "value": "354 indoor · 152 outdoor",
+     "src": "Studio Five sheet 'Resort Masterplan + Restaurant', 29.11.2026 (formal issue not confirmed)"
+    },
+    {
+     "label": "Seats, Operator brief",
+     "value": "500 inside · 100 on the terrace",
+     "src": "Operator answers to SF-JGM-RFI-002, 12 Oct 2026"
+    },
+    {
+     "label": "Seats, Operator comments on Rev 02",
+     "value": "450 · 150",
+     "src": "Operator comments, 24 Oct 2026 (client input tracking)"
+    }
+   ],
+   "links": [
+    "zones:R",
+    "rfis:SF-JGM-RFI-002",
+    "documents:doc-2026-10-24-01",
+    "submittals:sub-2026-10-21-01",
+    "clientActions:ca-mom-001-06",
+    "forwardingCheck:fw-2026-10-24-01",
+    "masterPlanElements:08"
+   ],
+   "drawings": [
+    {
+     "asset": "plan-masterplan",
+     "at": {
+      "x": 84.8,
+      "y": 44
+     }
+    }
+   ],
+   "next": "restaurant-restrooms",
+   "prev": "restaurant-terrace",
+   "stops": [
+    {
+     "id": "olive-tree",
+     "label": "Olive tree",
+     "yaw": 0,
+     "pitch": 2,
+     "fov": 82
+    },
+    {
+     "id": "show-kitchen",
+     "label": "Show kitchen",
+     "yaw": -122,
+     "pitch": -4,
+     "fov": 84
+    },
+    {
+     "id": "glazing",
+     "label": "Glazing",
+     "yaw": 110,
+     "pitch": -4,
+     "fov": 84
+    }
+   ]
+  },
+  {
+   "id": "restaurant-restrooms",
+   "area": "restaurant",
+   "title": "Guest restrooms",
+   "kicker": "Restaurant · guest restrooms",
+   "summary": "The men's and women's restrooms at the end of the restaurant block, shown in two Studio Five finish proposals: terracotta and stone, and black basins.",
+   "audio": "restaurant",
+   "map": {
+    "level": "zoneb",
+    "x": 80,
+    "y": 50
+   },
+   "defaultView": "p1-a",
+   "unavailable": [
+    {
+     "state": "gcc",
+     "note": "No GCC concept for this place."
+    },
+    {
+     "state": "current",
+     "note": "This part of the restaurant is not built yet, so no site photograph exists."
+    }
+   ],
+   "views": [
+    {
+     "id": "p1-a",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf-r04-restroom-p1-1",
+     "label": "Proposal 1",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "lamps": true,
+     "caption": "Guest restrooms, proposal 1: terracotta walls and a stone washbasin run. Studio Five render, Rev 04, 7 Dec 2026. Schematic design, not approved."
+    },
+    {
+     "id": "p1-b",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf-r04-restroom-p1-2",
+     "label": "Proposal 1, basins",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "lamps": true,
+     "caption": "Guest restrooms, proposal 1, the washbasins. Studio Five render, Rev 04, 7 Dec 2026. Schematic design, not approved."
+    },
+    {
+     "id": "p2-a",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf-r04-restroom-p2-1",
+     "label": "Proposal 2",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "lamps": true,
+     "caption": "Guest restrooms, proposal 2: terracotta walls and black basins. Studio Five render, Rev 04, 7 Dec 2026. Schematic design, not approved."
+    },
+    {
+     "id": "p2-b",
+     "state": "sf",
+     "time": "day",
+     "asset": "sf-r04-restroom-p2-2",
+     "label": "Proposal 2, basins",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "drift": {
+      "from": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "to": [
+       6,
+       5,
+       88,
+       88
+      ]
+     },
+     "lamps": true,
+     "caption": "Guest restrooms, proposal 2, the washbasins. Studio Five render, Rev 04, 7 Dec 2026. Schematic design, not approved."
+    }
+   ],
+   "next": "kitchen-boh",
+   "prev": "restaurant-hall"
+  },
+  {
+   "id": "kitchen-boh",
+   "area": "kitchen",
+   "title": "The back kitchen",
+   "kicker": "Kitchen and back of house",
+   "summary": "The kitchen block behind the restaurant: back kitchen, staff zone, off-loading yard and food lift, joined to the hall by the service bridge.",
+   "audio": "kitchen",
+   "map": {
+    "level": "zoneb",
+    "x": 95,
+    "y": 44
+   },
+   "defaultView": "plan",
+   "views": [
+    {
+     "id": "plan",
+     "state": "sf",
+     "asset": "plan-restaurant",
+     "label": "Layout plan",
+     "caption": "Studio Five layout Rev 01. The kitchen is drawn without its layout; no render exists.",
+     "initial": {
+      "x": 57,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "kitchen",
+       "type": "info",
+       "x": 80.7,
+       "y": 36,
+       "topic": "Layout",
+       "title": "Back kitchen · 05",
+       "text": "The kitchen block behind the restaurant, joined to the hall by the service bridge. No kitchen layout is drawn on this Rev 01 plan.",
+       "src": "Master plan element 09; Studio Five layout Rev 01, 16 Nov 2026"
+      },
+      {
+       "id": "brief",
+       "type": "info",
+       "x": 85,
+       "y": 53,
+       "topic": "Operator brief",
+       "title": "The Operator's kitchen brief",
+       "text": "A satellite kitchen with its own cold, freezer and dry stores; butchery and bakery come from the main kitchen, and every buffet station needs chilled, heated and holding support.",
+       "src": "Operator answers to SF-JGM-RFI-002, 12 Oct 2026; GCC reply RFI-01, 13 Oct 2026 (GCC project file, 28 Nov 2026)",
+       "ref": "rfis:SF-JGM-RFI-002"
+      },
+      {
+       "id": "equipment",
+       "type": "info",
+       "x": 74,
+       "y": 47,
+       "topic": "Equipment",
+       "title": "Kitchen equipment list",
+       "text": "Asked of the Operator at MOM-03 (item 3-6), due 28 Oct 2026, and not on file. GCC is to get it, review it and send it to Studio Five.",
+       "src": "MOM-03 item 3-6; actions GCC-08 and OP-03; client action 'Restaurant kitchen equipment list'",
+       "ref": "actions:GCC-08"
+      },
+      {
+       "id": "estimate",
+       "type": "info",
+       "x": 75,
+       "y": 58,
+       "topic": "Cost",
+       "title": "In the GCC estimate",
+       "text": "GCC's OCE Rev.00 carries EGP 102,110,000 for the restaurant and kitchen including FF&E, and the zone scope names the kitchen equipment. The GCC project file of 28 Nov treats kitchen, buffet and bar equipment as budgeted separately: the two do not agree yet.",
+       "src": "GCC-JGM-COST-OCE-001 Rev.00, 22 Nov 2026; project zone R; GCC project file, 28 Nov 2026",
+       "ref": "estimatePackages:gt-03-restaurant-and-kitchen-incl-ff-and-e"
+      },
+      {
+       "id": "staff",
+       "type": "info",
+       "x": 73,
+       "y": 69,
+       "topic": "Layout",
+       "title": "Staff zone · 06",
+       "text": "The staff zone sits south of the kitchen, with its own door to the outside.",
+       "src": "Master plan element 09"
+      },
+      {
+       "id": "offload",
+       "type": "info",
+       "x": 64,
+       "y": 8,
+       "topic": "Service",
+       "title": "Off-loading zone · 07",
+       "text": "The delivery yard at the north end, beside the main building. Supplier trucks are at most 3 m high.",
+       "src": "Master plan element 09; GCC project file, 28 Nov 2026"
+      },
+      {
+       "id": "lift",
+       "type": "info",
+       "x": 78,
+       "y": 18.1,
+       "topic": "Service",
+       "title": "Food and supplies elevator · 07",
+       "text": "The food and supplies elevator stands at the kitchen's north door, on the off-loading side.",
+       "src": "Studio Five layout Rev 01"
+      },
+      {
+       "id": "bridge",
+       "type": "info",
+       "x": 65,
+       "y": 33,
+       "topic": "Service",
+       "title": "Bridge · 08",
+       "text": "An enclosed link between kitchen and dining hall, with double doors at both ends; the GCC cost file notes 6 m clear height.",
+       "src": "Studio Five layout Rev 01; GCC project file, 28 Nov 2026"
+      },
+      {
+       "id": "ramp",
+       "type": "info",
+       "x": 61.3,
+       "y": 55,
+       "topic": "Service",
+       "title": "Service ramp · 08",
+       "text": "A service ramp runs south from the bridge, in the gap between the hall and the kitchen.",
+       "src": "Studio Five layout Rev 01"
+      },
+      {
+       "id": "to-hall",
+       "type": "nav",
+       "to": "restaurant-hall",
+       "toView": "plan",
+       "x": 55.5,
+       "y": 27,
+       "label": "Back to the dining hall"
+      },
+      {
+       "id": "to-rooftop",
+       "type": "nav",
+       "to": "rooftop-bar",
+       "toView": "gcc",
+       "x": 44,
+       "y": 21,
+       "label": "To the rooftop bar"
+      },
+      {
+       "id": "rec-rfi2",
+       "type": "data",
+       "ref": "rfis:SF-JGM-RFI-002",
+       "x": 91,
+       "y": 28,
+       "label": "RFI · kitchen queries"
+      },
+      {
+       "id": "rec-budget",
+       "type": "data",
+       "ref": "actions:GCC-23",
+       "x": 91,
+       "y": 38,
+       "label": "Kitchen and bar budget"
+      },
+      {
+       "id": "rec-hvac",
+       "type": "data",
+       "ref": "costLines:ck-resort-hvac-kitchen-and-restaurant",
+       "x": 91,
+       "y": 46,
+       "label": "Cost line · kitchen HVAC"
+      },
+      {
+       "id": "on-master",
+       "type": "plan",
+       "asset": "plan-masterplan",
+       "at": {
+        "x": 95,
+        "y": 40
+       },
+       "x": 90,
+       "y": 75,
+       "label": "On the master plan"
+      }
+     ]
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-room-blocks-and-pergola",
+     "caption": "Open land in Area B today (GCC site visit, Aug 2026). Viewpoint approximate: the workspace tour register pairs this photograph with the restaurant terrace.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
+    },
+    {
+     "id": "gcc-offload",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gcc-render-offload",
+     "label": "Off-loading render",
+     "caption": "The off-loading bay as a GCC concept render, for discussion. The Studio Five plan governs the layout."
+    }
+   ],
+   "unavailable": [
+    {
+     "state": "gcc",
+     "note": "No GCC concept for this place."
+    }
+   ],
+   "stops": [
+    {
+     "id": "kitchen",
+     "label": "Back kitchen",
+     "x": 80,
+     "y": 44,
+     "zoom": 2.6
+    },
+    {
+     "id": "bridge",
+     "label": "Bridge and ramp",
+     "x": 61,
+     "y": 40,
+     "zoom": 2.8
+    },
+    {
+     "id": "service",
+     "label": "Off-loading",
+     "x": 72,
+     "y": 13,
+     "zoom": 2.8
+    }
+   ],
+   "facts": [
+    {
+     "label": "Equipment list",
+     "value": "Not on file (due 28 Oct 2026)",
+     "src": "MOM-03 item 3-6; GCC-08, OP-03"
+    },
+    {
+     "label": "Kitchen and bar budget",
+     "value": "Not given by the Operator",
+     "src": "MOM-01 item 1-22; GCC-23, OP-09"
+    },
+    {
+     "label": "HVAC kitchen and restaurant",
+     "value": "Studio Five EGP 14,500,000; GCC inside the building rates",
+     "src": "MEP cost comparison, line 'HVAC kitchen and restaurant'"
+    }
+   ],
+   "links": [
+    "rfis:SF-JGM-RFI-002",
+    "actions:GCC-08",
+    "actions:OP-03",
+    "actions:GCC-23",
+    "actions:OP-09",
+    "clientActions:ca-mom-003-01",
+    "clientActions:ca-mom-001-09",
+    "costLines:ck-resort-hvac-kitchen-and-restaurant",
+    "estimatePackages:gt-03-restaurant-and-kitchen-incl-ff-and-e",
+    "masterPlanElements:09",
+    "closedActions:DONE-01"
+   ],
+   "drawings": [
+    {
+     "asset": "plan-masterplan",
+     "at": {
+      "x": 95,
+      "y": 40
+     }
+    }
+   ],
+   "next": "rooftop-bar",
+   "prev": "restaurant-restrooms"
+  },
+  {
+   "id": "rooftop-bar",
+   "area": "rooftop",
+   "title": "Rooftop bar",
+   "kicker": "On the restaurant roof · RFI-004",
+   "summary": "The rooftop bar on the roof of the new restaurant: an island bar under a timber pergola, seen in a GCC concept image for discussion, with the brief as GCC answered it on 29 Nov 2026.",
+   "audio": "rooftop",
+   "map": {
+    "level": "zoneb",
+    "x": 83,
+    "y": 55
+   },
+   "defaultView": "gcc-360",
+   "views": [
+    {
+     "id": "gcc-360",
+     "state": "gcc",
+     "time": "day",
+     "asset": "gcc360-rooftop-bar",
+     "label": "360° view",
+     "initial": {
+      "yaw": 0,
+      "pitch": 0,
+      "fov": 100
+     },
+     "caption": "The rooftop bar as a GCC concept panorama: island bar under a timber pergola with sail shade, overlooking the pool, at sunset. AI-generated, for discussion. Layout option A or B is not selected and Studio Five's proposal is awaited.",
+     "hotspots": [],
+     "lamps": true
+    },
+    {
+     "id": "gcc",
+     "state": "gcc",
+     "time": "sunset",
+     "asset": "gcc-roof-island",
+     "caption": "The rooftop bar on the restaurant roof, as a GCC concept image for discussion, not the design. Option A or B is not selected and Studio Five's proposal is awaited.",
+     "initial": {
+      "x": 55,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [
+      {
+       "id": "island",
+       "type": "info",
+       "x": 56,
+       "y": 67,
+       "topic": "Bar",
+       "title": "Island bar",
+       "text": "GCC's reply of 29 Nov allows the bar to be developed as an island-type bar, subject to the operational equipment and service requirements.",
+       "src": "GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026, item 3",
+       "ref": "rfis:JGM-SF-RFI-004"
+      },
+      {
+       "id": "stations",
+       "type": "info",
+       "x": 64,
+       "y": 51.5,
+       "topic": "Bar",
+       "title": "Two service stations",
+       "text": "Two dedicated service stations are to be built into the bar counter.",
+       "src": "GCC reply of 29 Nov 2026, item 5; Operator answer, 27 Nov 2026"
+      },
+      {
+       "id": "equipment",
+       "type": "info",
+       "x": 60,
+       "y": 45,
+       "topic": "Equipment",
+       "title": "Bar equipment",
+       "text": "Essential equipment named so far: beer dispensing, post-mix, ice machine, coffee, a cocktail preparation unit and a bar presentation background. No cooking or food production area.",
+       "src": "GCC reply of 29 Nov 2026, item 10"
+      },
+      {
+       "id": "seats",
+       "type": "info",
+       "x": 86,
+       "y": 64,
+       "topic": "Seats",
+       "title": "Counter seats",
+       "text": "The Operator asked for 8 seats at the counter on top of 400; GCC's reply recommends 400 seats and does not restate the counter seats.",
+       "src": "Operator answer, 27 Nov 2026; GCC reply of 29 Nov 2026, item 4"
+      },
+      {
+       "id": "lounge",
+       "type": "info",
+       "x": 22,
+       "y": 71,
+       "topic": "Seats",
+       "title": "Lounge group",
+       "text": "Lounge-style seating mixed with tables and chairs is the reply's seating concept for the roof.",
+       "src": "GCC reply of 29 Nov 2026, item 4"
+      },
+      {
+       "id": "tables",
+       "type": "info",
+       "x": 92,
+       "y": 76,
+       "title": "Café tables",
+       "text": "Tables for drinks round the bar. The reply rules out cooking on the roof, and a direct connection to the kitchen is not required.",
+       "src": "GCC reply of 29 Nov 2026, item 10, and its cover email"
+      },
+      {
+       "id": "enclosure",
+       "type": "info",
+       "x": 89,
+       "y": 40,
+       "topic": "Back of house",
+       "title": "Slatted enclosure",
+       "text": "A timber-screened volume at the far end. In the record, back of house holds beverage preparation, dry and refrigerated storage, glass-washing and staff routes, hidden from guests.",
+       "src": "GCC reply of 29 Nov 2026, items 1 and 8"
+      },
+      {
+       "id": "pool",
+       "type": "info",
+       "x": 12,
+       "y": 50,
+       "topic": "View",
+       "title": "Pool and gardens",
+       "text": "Below the edge, the pool court: the side the reply asks the bar to overlook.",
+       "src": "GCC reply of 29 Nov 2026, item 2"
+      },
+      {
+       "id": "pergola",
+       "type": "info",
+       "x": 72,
+       "y": 17,
+       "title": "Slatted pergola",
+       "text": "Open shade over the bar rather than an enclosed room; the reply asks for enclosed masses on the roof to be kept to a minimum.",
+       "src": "GCC reply of 29 Nov 2026, item 2"
+      },
+      {
+       "id": "rec-op27",
+       "type": "data",
+       "ref": "documents:doc-2026-11-27-05",
+       "x": 47,
+       "y": 67,
+       "label": "Operator answers · 27 Nov"
+      },
+      {
+       "id": "to-restaurant",
+       "type": "nav",
+       "to": "restaurant-terrace",
+       "x": 35,
+       "y": 64,
+       "label": "Down to the restaurant"
+      },
+      {
+       "id": "to-hall",
+       "type": "nav",
+       "to": "restaurant-hall",
+       "x": 25,
+       "y": 46,
+       "label": "Into the dining hall"
+      },
+      {
+       "id": "rec-rfi4",
+       "type": "data",
+       "ref": "rfis:JGM-SF-RFI-004",
+       "x": 40,
+       "y": 84,
+       "label": "Rooftop bar · RFI-004"
+      }
+     ]
+    },
+    {
+     "id": "current",
+     "state": "current",
+     "asset": "site-room-blocks-and-pergola",
+     "caption": "Open land in Area B today (GCC site visit, Aug 2026). Viewpoint approximate: the workspace tour register pairs this photograph with the restaurant terrace.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": []
+    },
+    {
+     "id": "sf",
+     "state": "sf",
+     "asset": "plan-restaurant",
+     "caption": "Studio Five’s restaurant and kitchen layout, the Studio Five drawing on record for this building. It draws the ground floor, not the rooftop.",
+     "initial": {
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+     },
+     "hotspots": [],
+     "label": "Restaurant layout"
+    }
+   ],
+   "facts": [
+    {
+     "label": "Guest area",
+     "value": "About 600 m², not a fixed maximum",
+     "src": "GCC-JGM-SF-RFI-004-REPLY Rev 00, 29 Nov 2026, item 1"
+    },
+    {
+     "label": "Seats",
+     "value": "400 recommended",
+     "src": "GCC reply of 29 Nov 2026, item 4"
+    },
+    {
+     "label": "Restaurant roof",
+     "value": "1,187.5 m²",
+     "src": "JGM-SF-RFI-004 Rev 000, 24 Nov 2026"
+    }
+   ],
+   "links": [
+    "rfis:JGM-SF-RFI-004",
+    "actions:SF-33",
+    "actions:GCC-36",
+    "actions:GCC-35",
+    "closedActions:DONE-24",
+    "closedActions:DONE-25",
+    "closedActions:DONE-26",
+    "documents:doc-2026-11-27-05",
+    "clientActions:ca-mom-007-02",
+    "forwardingCheck:fw-2026-11-27-01"
+   ],
+   "drawings": [
+    {
+     "asset": "plan-restaurant",
+     "at": {
+      "x": 39.5,
+      "y": 55
+     }
+    }
+   ],
+   "next": null,
+   "prev": "kitchen-boh"
+  }
+ ]
 }

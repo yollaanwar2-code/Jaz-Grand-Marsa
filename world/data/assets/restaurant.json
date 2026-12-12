@@ -1,74 +1,312 @@
 {
-  "assets": {
-    "plan-restaurant": {
-      "title": "Restaurant and kitchen layout",
-      "caption": "Studio Five layout, Rev 01: indoor dining (01), outdoor dining (02), bar area (03), restrooms (04), back kitchen (05), staff zone (06), off-loading zone and food/supplies elevator (07), bridge and service ramp (08). Positions only: no furniture, counters or kitchen layout are drawn.",
-      "area": "restaurant",
-      "related": [
-        "zones:R",
-        "masterPlanElements:08",
-        "masterPlanElements:09",
-        "estimatePackages:gt-03-restaurant-and-kitchen-incl-ff-and-e"
-      ]
-    },
-    "gcc-cv-restaurant": {
-      "title": "Restaurant and fountain at sunset",
-      "caption": "A GCC concept image of the restaurant seen from the paving in front of it: terrace pergola, glazed hall and a low fountain basin.",
-      "area": "restaurant",
-      "time": "sunset",
-      "related": [
-        "masterPlanElements:08"
-      ],
-      "srcset": {
-        "1920": "world/media/hq/gcc-cv-restaurant-1920.webp",
-        "3840": "world/media/hq/gcc-cv-restaurant.webp"
-      },
-      "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
-    },
-    "gcc-roof-initial": {
-      "title": "Rooftop bar: arrival and lounge",
-      "caption": "A GCC concept image at dusk: a stair and a lift arriving on the roof, a bar under a reed pergola and lounge seating by the edge over the pool.",
-      "area": "rooftop",
-      "related": [
-        "rfis:JGM-SF-RFI-004"
-      ]
-    },
-    "gcc-roof-island": {
-      "title": "Rooftop bar: the island bar",
-      "caption": "A GCC concept image at sunset: an island bar under a slatted pergola, lounge and table seating round it, the pool below.",
-      "area": "rooftop",
-      "related": [
-        "rfis:JGM-SF-RFI-004"
-      ],
-      "srcset": {
-        "1920": "world/media/hq/gcc-roof-island-1920.webp",
-        "3840": "world/media/hq/gcc-roof-island.webp"
-      },
-      "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
-    },
-    "gcc-roof-sunset": {
-      "title": "Rooftop bar: bar counter at sunset",
-      "caption": "A GCC concept image at sunset: a bar counter against a back wall with a door, stools, lounge chairs and the pool beyond the glass edge.",
-      "area": "rooftop",
-      "related": [
-        "rfis:JGM-SF-RFI-004"
-      ]
-    },
-    "gcc-roof-barzone": {
-      "title": "Rooftop bar: bar counter by day",
-      "caption": "A GCC concept image by day: a stone bar counter with six stools under a timber and reed pergola.",
-      "area": "rooftop",
-      "related": [
-        "rfis:JGM-SF-RFI-004"
-      ]
-    },
-    "gcc-rooftop-wide": {
-      "title": "Rooftop bar: wide concept view",
-      "caption": "A wide GCC concept view at sunset: island bar under a curved pergola, lounge on the pool side, café tables on the other.",
-      "area": "rooftop",
-      "related": [
-        "rfis:JGM-SF-RFI-004"
-      ]
-    }
+ "assets": {
+  "plan-restaurant": {
+   "title": "Restaurant and kitchen layout",
+   "caption": "Studio Five layout, Rev 01: indoor dining (01), outdoor dining (02), bar area (03), restrooms (04), back kitchen (05), staff zone (06), off-loading zone and food/supplies elevator (07), bridge and service ramp (08). Positions only: no furniture, counters or kitchen layout are drawn.",
+   "area": "restaurant",
+   "related": [
+    "zones:R",
+    "masterPlanElements:08",
+    "masterPlanElements:09",
+    "estimatePackages:gt-03-restaurant-and-kitchen-incl-ff-and-e"
+   ]
+  },
+  "gcc-cv-restaurant": {
+   "title": "Restaurant and fountain at sunset",
+   "caption": "A GCC concept image of the restaurant seen from the paving in front of it: terrace pergola, glazed hall and a low fountain basin.",
+   "area": "restaurant",
+   "time": "sunset",
+   "related": [
+    "masterPlanElements:08"
+   ],
+   "srcset": {
+    "1920": "world/media/hq/gcc-cv-restaurant-1920.webp",
+    "3840": "world/media/hq/gcc-cv-restaurant.webp"
+   },
+   "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
+  },
+  "gcc-roof-initial": {
+   "title": "Rooftop bar: arrival and lounge",
+   "caption": "A GCC concept image at dusk: a stair and a lift arriving on the roof, a bar under a reed pergola and lounge seating by the edge over the pool.",
+   "area": "rooftop",
+   "related": [
+    "rfis:JGM-SF-RFI-004"
+   ]
+  },
+  "gcc-roof-island": {
+   "title": "Rooftop bar: the island bar",
+   "caption": "A GCC concept image at sunset: an island bar under a slatted pergola, lounge and table seating round it, the pool below.",
+   "area": "rooftop",
+   "related": [
+    "rfis:JGM-SF-RFI-004"
+   ],
+   "srcset": {
+    "1920": "world/media/hq/gcc-roof-island-1920.webp",
+    "3840": "world/media/hq/gcc-roof-island.webp"
+   },
+   "enlarged": "Enlarged from the source image with an AI upscaler. Nothing was added to the picture."
+  },
+  "gcc-roof-sunset": {
+   "title": "Rooftop bar: bar counter at sunset",
+   "caption": "A GCC concept image at sunset: a bar counter against a back wall with a door, stools, lounge chairs and the pool beyond the glass edge.",
+   "area": "rooftop",
+   "related": [
+    "rfis:JGM-SF-RFI-004"
+   ]
+  },
+  "gcc-roof-barzone": {
+   "title": "Rooftop bar: bar counter by day",
+   "caption": "A GCC concept image by day: a stone bar counter with six stools under a timber and reed pergola.",
+   "area": "rooftop",
+   "related": [
+    "rfis:JGM-SF-RFI-004"
+   ]
+  },
+  "gcc-rooftop-wide": {
+   "title": "Rooftop bar: wide concept view",
+   "caption": "A wide GCC concept view at sunset: island bar under a curved pergola, lounge on the pool side, café tables on the other.",
+   "area": "rooftop",
+   "related": [
+    "rfis:JGM-SF-RFI-004"
+   ]
+  },
+  "sf-r04-garden-terrace": {
+   "src": "assets/sf/rev04/garden-terrace.jpg",
+   "kind": "still",
+   "provenance": "sf-render",
+   "time": "day",
+   "area": "restaurant",
+   "title": "Restaurant and garden",
+   "source": "Studio Five · Resort Masterplan & Restaurant Rev 04 · 7 Dec 2026",
+   "approval": "Schematic design · Rev 04 issued 7 Dec 2026, under GCC review · not approved design",
+   "restrictions": "Studio Five design material: show only as proposed design (state \"sf\") or inside Design · Studio Five. Never present as existing condition or as GCC work.",
+   "w": 1676,
+   "h": 939,
+   "thumb": "world/media/thumb/sf-r04-garden-terrace.webp"
+  },
+  "sf-r04-garden-lawn": {
+   "src": "assets/sf/rev04/garden-lawn.jpg",
+   "kind": "still",
+   "provenance": "sf-render",
+   "time": "day",
+   "area": "restaurant",
+   "title": "Restaurant and lawn",
+   "source": "Studio Five · Resort Masterplan & Restaurant Rev 04 · 7 Dec 2026",
+   "approval": "Schematic design · Rev 04 issued 7 Dec 2026, under GCC review · not approved design",
+   "restrictions": "Studio Five design material: show only as proposed design (state \"sf\") or inside Design · Studio Five. Never present as existing condition or as GCC work.",
+   "w": 1677,
+   "h": 938,
+   "thumb": "world/media/thumb/sf-r04-garden-lawn.webp"
+  },
+  "sf-r04-side-facade": {
+   "src": "assets/sf/rev04/side-facade.jpg",
+   "kind": "still",
+   "provenance": "sf-render",
+   "time": "day",
+   "area": "restaurant",
+   "title": "Restaurant side facade",
+   "source": "Studio Five · Resort Masterplan & Restaurant Rev 04 · 7 Dec 2026",
+   "approval": "Schematic design · Rev 04 issued 7 Dec 2026, under GCC review · not approved design",
+   "restrictions": "Studio Five design material: show only as proposed design (state \"sf\") or inside Design · Studio Five. Never present as existing condition or as GCC work.",
+   "w": 1681,
+   "h": 935,
+   "thumb": "world/media/thumb/sf-r04-side-facade.webp"
+  },
+  "sf-r04-stair-detail": {
+   "src": "assets/sf/rev04/stair-detail.jpg",
+   "kind": "still",
+   "provenance": "sf-render",
+   "time": "day",
+   "area": "restaurant",
+   "title": "Terracotta stair to the roof",
+   "source": "Studio Five · Resort Masterplan & Restaurant Rev 04 · 7 Dec 2026",
+   "approval": "Schematic design · Rev 04 issued 7 Dec 2026, under GCC review · not approved design",
+   "restrictions": "Studio Five design material: show only as proposed design (state \"sf\") or inside Design · Studio Five. Never present as existing condition or as GCC work.",
+   "w": 1657,
+   "h": 949,
+   "thumb": "world/media/thumb/sf-r04-stair-detail.webp"
+  },
+  "sf-r04-service-ramp": {
+   "src": "assets/sf/rev04/service-ramp.jpg",
+   "kind": "still",
+   "provenance": "sf-render",
+   "time": "day",
+   "area": "restaurant",
+   "title": "Service ramp and back of the restaurant",
+   "source": "Studio Five · Resort Masterplan & Restaurant Rev 04 · 7 Dec 2026",
+   "approval": "Schematic design · Rev 04 issued 7 Dec 2026, under GCC review · not approved design",
+   "restrictions": "Studio Five design material: show only as proposed design (state \"sf\") or inside Design · Studio Five. Never present as existing condition or as GCC work.",
+   "w": 1680,
+   "h": 936,
+   "thumb": "world/media/thumb/sf-r04-service-ramp.webp"
+  },
+  "sf-r04-outdoor-buffet": {
+   "src": "assets/sf/rev04/outdoor-buffet.jpg",
+   "kind": "still",
+   "provenance": "sf-render",
+   "time": "day",
+   "area": "restaurant",
+   "title": "Outdoor buffet counter under the roof",
+   "source": "Studio Five · Resort Masterplan & Restaurant Rev 04 · 7 Dec 2026",
+   "approval": "Schematic design · Rev 04 issued 7 Dec 2026, under GCC review · not approved design",
+   "restrictions": "Studio Five design material: show only as proposed design (state \"sf\") or inside Design · Studio Five. Never present as existing condition or as GCC work.",
+   "w": 1713,
+   "h": 918,
+   "thumb": "world/media/thumb/sf-r04-outdoor-buffet.webp"
+  },
+  "sf-r04-shaded-terrace-1": {
+   "src": "assets/sf/rev04/shaded-terrace-1.jpg",
+   "kind": "still",
+   "provenance": "sf-render",
+   "time": "day",
+   "area": "restaurant",
+   "title": "Shaded terrace dining",
+   "source": "Studio Five · Resort Masterplan & Restaurant Rev 04 · 7 Dec 2026",
+   "approval": "Schematic design · Rev 04 issued 7 Dec 2026, under GCC review · not approved design",
+   "restrictions": "Studio Five design material: show only as proposed design (state \"sf\") or inside Design · Studio Five. Never present as existing condition or as GCC work.",
+   "w": 1750,
+   "h": 899,
+   "thumb": "world/media/thumb/sf-r04-shaded-terrace-1.webp"
+  },
+  "sf-r04-shaded-terrace-2": {
+   "src": "assets/sf/rev04/shaded-terrace-2.jpg",
+   "kind": "still",
+   "provenance": "sf-render",
+   "time": "day",
+   "area": "restaurant",
+   "title": "Shaded terrace dining, towards the glazing",
+   "source": "Studio Five · Resort Masterplan & Restaurant Rev 04 · 7 Dec 2026",
+   "approval": "Schematic design · Rev 04 issued 7 Dec 2026, under GCC review · not approved design",
+   "restrictions": "Studio Five design material: show only as proposed design (state \"sf\") or inside Design · Studio Five. Never present as existing condition or as GCC work.",
+   "w": 1530,
+   "h": 899,
+   "thumb": "world/media/thumb/sf-r04-shaded-terrace-2.webp"
+  },
+  "sf-r04-hall-olive-tree": {
+   "src": "assets/sf/rev04/hall-olive-tree.jpg",
+   "kind": "still",
+   "provenance": "sf-render",
+   "time": "day",
+   "area": "restaurant",
+   "title": "Dining hall with the olive tree",
+   "source": "Studio Five · Resort Masterplan & Restaurant Rev 04 · 7 Dec 2026",
+   "approval": "Schematic design · Rev 04 issued 7 Dec 2026, under GCC review · not approved design",
+   "restrictions": "Studio Five design material: show only as proposed design (state \"sf\") or inside Design · Studio Five. Never present as existing condition or as GCC work.",
+   "w": 1675,
+   "h": 939,
+   "thumb": "world/media/thumb/sf-r04-hall-olive-tree.webp"
+  },
+  "sf-r04-buffet-1": {
+   "src": "assets/sf/rev04/buffet-1.jpg",
+   "kind": "still",
+   "provenance": "sf-render",
+   "time": "day",
+   "area": "restaurant",
+   "title": "Buffet counter",
+   "source": "Studio Five · Resort Masterplan & Restaurant Rev 04 · 7 Dec 2026",
+   "approval": "Schematic design · Rev 04 issued 7 Dec 2026, under GCC review · not approved design",
+   "restrictions": "Studio Five design material: show only as proposed design (state \"sf\") or inside Design · Studio Five. Never present as existing condition or as GCC work.",
+   "w": 1600,
+   "h": 901,
+   "thumb": "world/media/thumb/sf-r04-buffet-1.webp"
+  },
+  "sf-r04-buffet-2": {
+   "src": "assets/sf/rev04/buffet-2.jpg",
+   "kind": "still",
+   "provenance": "sf-render",
+   "time": "day",
+   "area": "restaurant",
+   "title": "Buffet and dining hall",
+   "source": "Studio Five · Resort Masterplan & Restaurant Rev 04 · 7 Dec 2026",
+   "approval": "Schematic design · Rev 04 issued 7 Dec 2026, under GCC review · not approved design",
+   "restrictions": "Studio Five design material: show only as proposed design (state \"sf\") or inside Design · Studio Five. Never present as existing condition or as GCC work.",
+   "w": 1600,
+   "h": 898,
+   "thumb": "world/media/thumb/sf-r04-buffet-2.webp"
+  },
+  "sf-r04-buffet-live-cooking": {
+   "src": "assets/sf/rev04/buffet-live-cooking.jpg",
+   "kind": "still",
+   "provenance": "sf-render",
+   "time": "day",
+   "area": "restaurant",
+   "title": "Buffet and live cooking",
+   "source": "Studio Five · Resort Masterplan & Restaurant Rev 04 · 7 Dec 2026",
+   "approval": "Schematic design · Rev 04 issued 7 Dec 2026, under GCC review · not approved design",
+   "restrictions": "Studio Five design material: show only as proposed design (state \"sf\") or inside Design · Studio Five. Never present as existing condition or as GCC work.",
+   "w": 1600,
+   "h": 959,
+   "thumb": "world/media/thumb/sf-r04-buffet-live-cooking.webp"
+  },
+  "sf-r04-bakery-counter": {
+   "src": "assets/sf/rev04/bakery-counter.jpg",
+   "kind": "still",
+   "provenance": "sf-render",
+   "time": "day",
+   "area": "restaurant",
+   "title": "Bakery and juice counter",
+   "source": "Studio Five · Resort Masterplan & Restaurant Rev 04 · 7 Dec 2026",
+   "approval": "Schematic design · Rev 04 issued 7 Dec 2026, under GCC review · not approved design",
+   "restrictions": "Studio Five design material: show only as proposed design (state \"sf\") or inside Design · Studio Five. Never present as existing condition or as GCC work.",
+   "w": 1600,
+   "h": 893,
+   "thumb": "world/media/thumb/sf-r04-bakery-counter.webp"
+  },
+  "sf-r04-restroom-p1-1": {
+   "src": "assets/sf/rev04/restroom-p1-1.jpg",
+   "kind": "still",
+   "provenance": "sf-render",
+   "time": "day",
+   "area": "restaurant",
+   "title": "Guest restrooms, proposal 1",
+   "source": "Studio Five · Resort Masterplan & Restaurant Rev 04 · 7 Dec 2026",
+   "approval": "Schematic design · Rev 04 issued 7 Dec 2026, under GCC review · not approved design",
+   "restrictions": "Studio Five design material: show only as proposed design (state \"sf\") or inside Design · Studio Five. Never present as existing condition or as GCC work.",
+   "w": 1676,
+   "h": 939,
+   "thumb": "world/media/thumb/sf-r04-restroom-p1-1.webp"
+  },
+  "sf-r04-restroom-p1-2": {
+   "src": "assets/sf/rev04/restroom-p1-2.jpg",
+   "kind": "still",
+   "provenance": "sf-render",
+   "time": "day",
+   "area": "restaurant",
+   "title": "Guest restrooms, proposal 1, washbasins",
+   "source": "Studio Five · Resort Masterplan & Restaurant Rev 04 · 7 Dec 2026",
+   "approval": "Schematic design · Rev 04 issued 7 Dec 2026, under GCC review · not approved design",
+   "restrictions": "Studio Five design material: show only as proposed design (state \"sf\") or inside Design · Studio Five. Never present as existing condition or as GCC work.",
+   "w": 1675,
+   "h": 939,
+   "thumb": "world/media/thumb/sf-r04-restroom-p1-2.webp"
+  },
+  "sf-r04-restroom-p2-1": {
+   "src": "assets/sf/rev04/restroom-p2-1.jpg",
+   "kind": "still",
+   "provenance": "sf-render",
+   "time": "day",
+   "area": "restaurant",
+   "title": "Guest restrooms, proposal 2",
+   "source": "Studio Five · Resort Masterplan & Restaurant Rev 04 · 7 Dec 2026",
+   "approval": "Schematic design · Rev 04 issued 7 Dec 2026, under GCC review · not approved design",
+   "restrictions": "Studio Five design material: show only as proposed design (state \"sf\") or inside Design · Studio Five. Never present as existing condition or as GCC work.",
+   "w": 1675,
+   "h": 939,
+   "thumb": "world/media/thumb/sf-r04-restroom-p2-1.webp"
+  },
+  "sf-r04-restroom-p2-2": {
+   "src": "assets/sf/rev04/restroom-p2-2.jpg",
+   "kind": "still",
+   "provenance": "sf-render",
+   "time": "day",
+   "area": "restaurant",
+   "title": "Guest restrooms, proposal 2, washbasins",
+   "source": "Studio Five · Resort Masterplan & Restaurant Rev 04 · 7 Dec 2026",
+   "approval": "Schematic design · Rev 04 issued 7 Dec 2026, under GCC review · not approved design",
+   "restrictions": "Studio Five design material: show only as proposed design (state \"sf\") or inside Design · Studio Five. Never present as existing condition or as GCC work.",
+   "w": 1675,
+   "h": 939,
+   "thumb": "world/media/thumb/sf-r04-restroom-p2-2.webp"
   }
+ }
 }
